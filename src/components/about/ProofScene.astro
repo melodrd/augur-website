@@ -1,0 +1,33 @@
+---
+// The three things anyone can check, each in a window in the tenet scenes' own hand: the design (a paper being
+// read, page after page), the code (a file being written, line after line) and the status (a chart that
+// gains a bar every quarter). proof-scenes.ts draws each one here as markup, at the frame where its loop
+// begins, and the page script plays the loop on from that frame. No JavaScript, reduced motion and print
+// show that finished picture.
+import { renderProof, type ProofKind } from './proof-scenes';
+interface Props { kind: ProofKind }
+const { kind } = Astro.props;
+---
+<svg class="tenet proof-scene" viewBox="0 0 240 150" aria-hidden="true" data-proof={kind} set:html={renderProof(kind)} />
+<style is:global>
+ /* The marks are written by proof-scenes.ts, so their styles are global. The window, its dot grid, the Green
+    light and the plain fills come from .tenet (TenetScene.astro); what follows is only what these three add:
+    sheets, lines of text and code, and a chart's rules. */
+ .proof-scene .p-sheet{fill:var(--web-quiet);stroke:var(--ink);stroke-width:1.5}
+ .proof-scene .p-under{fill:var(--web-quiet);stroke:var(--border);stroke-width:1.5}
+ .proof-scene .p-edge{fill:none;stroke:var(--ink);stroke-width:1.5}
+ .proof-scene .p-figure{fill:var(--background);stroke:var(--border);stroke-width:1.5}
+ .proof-scene .p-cell{fill:none;stroke:var(--border);stroke-width:1.5}
+ .proof-scene .p-text{stroke:var(--border);stroke-width:3;stroke-opacity:.6}
+ .proof-scene .p-read{stroke:var(--ink);stroke-width:3;stroke-dasharray:1}
+ .proof-scene .p-hair{stroke:var(--outline);stroke-width:1}
+ .proof-scene .p-band{fill:var(--foreground);fill-opacity:.04}
+ .proof-scene .p-num{fill:var(--mark-past,#4a4b61)}
+ .proof-scene .p-run{stroke-width:4;stroke-dasharray:1}
+ .proof-scene .p-run.ink{stroke:var(--ink)}
+ .proof-scene .p-run.mist{stroke:var(--border)}
+ .proof-scene .p-run.lit{stroke:var(--primary)}
+ .proof-scene .p-rule{stroke:var(--outline);stroke-width:1.5;stroke-dasharray:3 4}
+ .proof-scene .p-rule.lit{stroke:var(--primary)}
+ .proof-scene .p-tick{stroke:var(--border);stroke-width:2;stroke-opacity:.7}
+</style>

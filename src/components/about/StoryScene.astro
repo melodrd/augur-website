@@ -1,0 +1,22 @@
+---
+// The picture in the story's 2027: the test bench, under "Get it audited" (the owner's pick, 26 November 2026).
+// It is a scene in the tenet scenes' own hand. story-scenes.ts draws it as markup, at the frame where its
+// loop begins, and the page script plays the loop on from that frame. No JavaScript, reduced motion and
+// print show that finished picture.
+import { renderStory, storyBox, type StoryKind } from './story-scenes';
+interface Props { kind: StoryKind }
+const { kind } = Astro.props;
+---
+<svg class="tenet story-scene" viewBox={storyBox[kind]} aria-hidden="true" data-story={kind} set:html={renderStory(kind)} />
+<style is:global>
+ /* The marks are written by story-scenes.ts, so their styles are global. The window, its dot grid, the Green
+    light and the plain fills come from .tenet (TenetScene.astro); what follows is only what this scene adds:
+    Augur's glyph on the box, cast grey until it is read and in its own two colours after, the Green edge the
+    box shows when it passes, and the light under the reader's bar. */
+ .story-scene .s-cast{fill:var(--border);fill-opacity:.55}
+ .story-scene .s-chevron{fill:var(--primary)}
+ .story-scene .s-cup{fill:var(--foreground)}
+ .story-scene .s-edge{fill:none;stroke:var(--primary);stroke-width:2}
+ .story-scene .s-band0{stop-color:var(--primary);stop-opacity:.34}
+ .story-scene .s-band1{stop-color:var(--primary);stop-opacity:0}
+</style>
