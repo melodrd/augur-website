@@ -8,10 +8,10 @@ import { currentRep, legacyRep } from '../rep';
 // the Moon Fork) stay in parked.ts, with "Do $REP holders need to take any action?", removed on 16 November.
 // The token is written $REP in every question and answer, never bare REP (owner, 16 November 2026); the
 // versioned symbols (REPv1, REPv2, REPv2_Yes_1, REPv2_No_1) are token names and stay as they are.
-// The REP page (/rep/) shows rep-role and rep-holding too (repFaq in rep.ts), so a link in those answers must
-// make sense on both pages. Token identity: rep.ts currentRep, the Moon Fork case study
+// The $REP page (/rep/) showed rep-role and rep-holding too until it was rebuilt on 27 November 2026; it now
+// links to this section instead (/faq/#rep). Token identity: rep.ts currentRep, the Moon Fork case study
 // (src/content/fork-guides/moon-fork.mdx) and the Q2 2026 report. No price or value claims about legacy REP
-// (rep.ts, versions). The migration window is closed: no answer may read as an instruction to migrate.
+// (rep.ts, lineage). The migration window is closed: no answer may read as an instruction to migrate.
 // Nothing in Augur Lituus is deployed: an answer about what a holder does in it says "will" or "under its design".
 // Professional register, as in general.ts.
 export const rep: FaqEntryInput[] = [
