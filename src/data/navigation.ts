@@ -1,5 +1,5 @@
 import { links, type LinkKey } from './links';
-import { products, showStatoblast, showZoltar } from './products';
+import { forkLayer, products, showStatoblast, showZoltar } from './products';
 
 /** `logo` marks a community destination wherever it is listed; `icon`,
  * `description` and `cta` only enrich the header panels. An item with a `cta`
@@ -15,9 +15,13 @@ const tagline = (id: (typeof products)[number]['id']) => products.find(product =
 export const navigation = {
   augur: [{ label: 'About', href: '/about/' }, { label: 'Contact', href: pages.contact }, { label: 'Brand assets', href: '/brand/' }],
   // Product taglines come from the products directory (Figma 219:81).
-  // Augur Lituus leads the panel; Zoltar (showZoltar) and Augur Statoblast (showStatoblast) follow it when on.
+  // Augur Lituus leads the panel and opens the Products page at its top, which is Augur Lituus's own hero (owner,
+  // 27 November 2026: "redirecting to the top of the products page"). The fork layer follows it, by its role and
+  // never its code name, linking to its part of the Products page (owner, 27 November 2026). Zoltar (showZoltar) and Augur Statoblast
+  // (showStatoblast) follow when on.
   products: [
-    { label: 'Augur Lituus', href: '/products/#augur-lituus', description: tagline('augur-lituus'), cta: 'Explore Augur Lituus' },
+    { label: 'Augur Lituus', href: '/products/', description: tagline('augur-lituus'), cta: 'Explore Augur Lituus' },
+    { label: forkLayer.name, href: forkLayer.href, description: forkLayer.tagline },
     ...(showZoltar ? [{ label: 'Zoltar', href: '/products/#zoltar', description: tagline('zoltar') }] : []),
     ...(showStatoblast ? [{ label: 'Augur Statoblast', href: '/products/#augur-statoblast', description: tagline('augur-statoblast') }] : []),
   ],
