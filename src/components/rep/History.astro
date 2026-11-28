@@ -1,0 +1,129 @@
+---
+import { lineage } from '../../data/rep';
+/** Which $REP is which, with the reason each one changed, drawn as one line that forks (owner, 27 November 2026:
+ * "'Which $REP is which' should be an animation" and "more emphasis on REPv2_Yes_1 and show REPv2_No_1"). A
+ * heading and one sentence on the site's 500 / 668 split; then a map across the frame, with nothing drawn around
+ * it.
+ *   The line starts at 2018 and passes 2020, each a stop with its year set large over the line and the token's
+ *   name and what happened under it. At 2026 it forks, and what happened there stands beside the year, so the
+ *   room under the fork is free. One arm goes straight on, thick and Green, to the token that won, which is the
+ *   page's subject and is set largest, with the word that says it is current. The other arm leaves the line in a
+ *   curve, thin and grey, and ends lower at the copy that lost, set small with an empty mark, the page's sign for
+ *   what is lost.
+ * One loop, twelve seconds (loops.ts): the map clears to its first stop and is drawn again in the order it
+ * happened, each stop and its words lighting as the line reaches it; at the fork both arms are drawn together,
+ * then the two tokens appear and the current one's mark is ringed once. It begins and ends as the finished map,
+ * which is what the markup holds and what no JavaScript, reduced motion and print show.
+ * On a narrow screen the stops run down the page, each under its own rule, the two copies last, and they light in
+ * the same order; the drawn line is left out. */
+const { stops, yes, no } = lineage;
+---
+<section class="section site-container hs" id="versions" aria-labelledby="hs-title">
+ <div class="section-heading">
+  <h2 id="hs-title" data-reveal>{lineage.title}</h2>
+  <p class="lead augur-type-editorial-lead" data-reveal>{lineage.lead}</p>
+ </div>
+ <div class="hs-map" data-loop data-reveal>
+  <div class="hs-rails" aria-hidden="true">
+   <i class="hs-seg hs-a"></i><i class="hs-seg hs-b"></i><i class="hs-seg hs-y"></i>
+   <svg class="hs-curve" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M0 0C58 0 42 100 100 100" /></svg>
+   <i class="hs-seg hs-n"></i>
+  </div>
+  <ol class="hs-line">
+   {stops.map(stop => (
+    <li class:list={['hs-stop', { 'hs-fork': !('symbol' in stop) }]}>
+     <p class="hs-year">{stop.year}</p>
+     {'symbol' in stop && <h3>{stop.symbol}</h3>}
+     <p class="hs-text">{stop.text}</p>
+    </li>
+   ))}
+   <li class="hs-end hs-yes"><p class="hs-tag">{yes.tag}</p><h3>{yes.symbol}</h3><p class="hs-text">{yes.text}</p></li>
+   <li class="hs-end hs-no"><h3>{no.symbol}</h3><p class="hs-text">{no.text}</p></li>
+  </ol>
+ </div>
+</section>
+<style>
+ .lead{color:var(--muted-foreground);text-wrap:pretty}
+ /* The map's measures: where each stop stands along the line, how far under the years the line runs, and how
+    far below it the losing copy ends. */
+ .hs-map{--year:clamp(48px,4.8vw,68px);--line-y:calc(var(--year) + 30px);--drop:136px;--x2:19%;--x3:38%;--xe:66%;--bend:15%;--lead:36px;position:relative;min-height:calc(var(--line-y) + var(--drop) + 64px)}
+ .hs-line{display:grid;grid-template-columns:var(--x2) calc(var(--x3) - var(--x2)) calc(var(--xe) - var(--x3));margin:0;padding:0;list-style:none}
+ /* A stop: its year over the line, its mark on the line, the token and what happened under it. */
+ .hs-stop{position:relative;padding-right:32px;color:var(--muted-foreground)}
+ .hs-year{height:var(--year);font:600 var(--year)/1 var(--font-heading);letter-spacing:-.04em;font-variant-numeric:tabular-nums;color:var(--color-mist)}
+ .hs-stop::before{content:'';position:absolute;left:0;top:var(--line-y);width:10px;height:10px;translate:0 -50%;background:var(--color-mist)}
+ h3{font:600 22px/30px var(--font-heading);overflow-wrap:anywhere}
+ .hs-stop h3{margin-top:54px}
+ .hs-text{margin-top:8px;font-size:17px;line-height:26px;text-wrap:pretty}
+ /* The fork: what happened stands beside the year, and its mark is the line's own Paper. */
+ .hs-fork{display:flex;align-items:flex-end;gap:18px;height:var(--year)}
+ .hs-fork .hs-year{color:var(--color-paper)}
+ .hs-fork .hs-text{max-width:10.5em;margin:0 0 5px;font-size:15px;line-height:20px}
+ .hs-fork::before{width:12px;height:12px;background:var(--color-paper)}
+ /* The two copies, each at the end of its arm and centred on it. */
+ .hs-end{position:absolute;left:calc(var(--xe) + var(--lead));right:0;translate:0 -50%}
+ .hs-end::before{content:'';position:absolute;top:50%;translate:0 -50%}
+ /* The one that is $REP: the largest words on the map, a Green mark with a ring, the word that says so. */
+ .hs-yes{top:var(--line-y)}
+ .hs-yes::before{left:calc(var(--lead) * -1);width:16px;height:16px;background:var(--color-signal);box-shadow:0 0 0 6px color-mix(in srgb,var(--color-signal) 24%,transparent)}
+ .hs-tag{display:inline-block;padding:3px 10px;background:var(--color-signal);color:var(--color-navy);font:600 13px/18px var(--font-heading);white-space:nowrap}
+ .hs-yes h3{margin-top:10px;font-size:clamp(26px,2.7vw,36px);line-height:1.15;letter-spacing:-.02em}
+ .hs-yes .hs-text{color:var(--muted-foreground)}
+ /* The one that lost: small, grey, an empty mark. */
+ .hs-no{top:calc(var(--line-y) + var(--drop));color:var(--muted-foreground)}
+ .hs-no::before{left:calc(var(--lead) * -1 + 2px);width:12px;height:12px;box-shadow:inset 0 0 0 1.5px var(--color-mist)}
+ .hs-no h3{font-size:19px;line-height:26px}
+ .hs-no .hs-text{margin-top:4px;font-size:15px;line-height:22px}
+
+ /* The line. Straight parts are bars that grow from their left; the losing arm's bend is a curve. */
+ .hs-rails{position:absolute;inset:0;pointer-events:none}
+ .hs-seg{position:absolute;top:var(--line-y);height:2px;translate:0 -50%;background:var(--outline);transform-origin:left}
+ .hs-a{left:0;width:var(--x2)}
+ .hs-b{left:var(--x2);width:calc(var(--x3) - var(--x2))}
+ .hs-y{left:var(--x3);width:calc(var(--xe) - var(--x3));height:4px;background:var(--color-signal)}
+ .hs-curve{position:absolute;left:var(--x3);top:var(--line-y);width:var(--bend);height:var(--drop);overflow:visible}
+ .hs-curve path{fill:none;stroke:var(--color-mist);stroke-width:1.5px;vector-effect:non-scaling-stroke}
+ .hs-n{left:calc(var(--x3) + var(--bend));width:calc(var(--xe) - var(--x3) - var(--bend));top:calc(var(--line-y) + var(--drop));height:1.5px;background:var(--color-mist)}
+
+ /* One loop, twelve seconds: the map clears to its first stop, then is drawn in the order it happened. */
+ @media(prefers-reduced-motion:no-preference){
+  .is-live .hs-a{animation:hs-a 12s var(--augur-ease-draw) infinite both}
+  .is-live .hs-b{animation:hs-b 12s var(--augur-ease-draw) infinite both}
+  .is-live .hs-y{animation:hs-y 12s var(--augur-ease-draw) infinite both}
+  .is-live .hs-curve{animation:hs-curve 12s var(--augur-ease-draw) infinite both}
+  .is-live .hs-n{animation:hs-n 12s var(--augur-ease-draw) infinite both}
+  .is-live .hs-stop:nth-child(2){animation:hs-lit-b 12s var(--augur-ease-reveal) infinite both}
+  .is-live .hs-fork{animation:hs-lit-c 12s var(--augur-ease-reveal) infinite both}
+  .is-live .hs-end{animation:hs-lit-d 12s var(--augur-ease-reveal) infinite both}
+  .is-live .hs-yes::before{animation:hs-ring 12s var(--augur-ease-reveal) infinite both}
+ }
+ @keyframes hs-a{0%,3%{scale:1 1;opacity:1}5%{scale:1 1;opacity:0}6%,8%{scale:0 1;opacity:1}18%,100%{scale:1 1;opacity:1}}
+ @keyframes hs-b{0%,3%{scale:1 1;opacity:1}5%{scale:1 1;opacity:0}6%,23%{scale:0 1;opacity:1}33%,100%{scale:1 1;opacity:1}}
+ @keyframes hs-y{0%,3%{scale:1 1;opacity:1}5%{scale:1 1;opacity:0}6%,39%{scale:0 1;opacity:1}52%,100%{scale:1 1;opacity:1}}
+ @keyframes hs-curve{0%,3%{clip-path:inset(-4px 0 -4px 0);opacity:1}5%{clip-path:inset(-4px 0 -4px 0);opacity:0}6%,39%{clip-path:inset(-4px 100% -4px 0);opacity:1}47%,100%{clip-path:inset(-4px 0 -4px 0);opacity:1}}
+ @keyframes hs-n{0%,3%{scale:1 1;opacity:1}5%{scale:1 1;opacity:0}6%,47%{scale:0 1;opacity:1}52%,100%{scale:1 1;opacity:1}}
+ @keyframes hs-lit-b{0%,3%{opacity:1}6%,18%{opacity:.22}22%,100%{opacity:1}}
+ @keyframes hs-lit-c{0%,3%{opacity:1}6%,33%{opacity:.22}37%,100%{opacity:1}}
+ @keyframes hs-lit-d{0%,3%{opacity:1}6%,51%{opacity:.22}56%,100%{opacity:1}}
+ @keyframes hs-ring{0%,56%{box-shadow:0 0 0 6px color-mix(in srgb,var(--color-signal) 24%,transparent)}57%{box-shadow:0 0 0 0 color-mix(in srgb,var(--color-signal) 60%,transparent)}68%{box-shadow:0 0 0 18px transparent}69%{box-shadow:0 0 0 6px transparent}76%,100%{box-shadow:0 0 0 6px color-mix(in srgb,var(--color-signal) 24%,transparent)}}
+
+ @media(max-width:1200px){.hs-map{--lead:30px}.hs-stop{padding-right:24px}}
+ /* Narrow: the stops run down the page, each under its own rule, the two copies last. */
+ @media(max-width:1023px){
+  .hs-map{--year:48px;--lead:0px;min-height:0}
+  .hs-rails{display:none}
+  .hs-line{grid-template-columns:1fr;row-gap:36px}
+  .hs-stop{padding-right:0}
+  .hs-stop::after{content:'';position:absolute;inset:var(--line-y) 0 auto;height:2px;translate:0 -50%;background:var(--outline)}
+  .hs-stop::before{z-index:1}
+  .hs-fork{margin-bottom:30px}
+  .hs-fork .hs-text{max-width:none}
+  .hs-end{position:relative;left:auto;top:auto;translate:none;padding-left:28px}
+  .hs-end::before{left:0;top:12px;translate:none}
+  .hs-yes{margin-top:-8px}
+  .hs-yes::before{top:42px}
+  .hs-no::before{left:2px;top:7px}
+ }
+ @media(max-width:599px){.hs-text{font-size:16px;line-height:24px}}
+ @media(forced-colors:active){.hs-tag,.hs-yes::before,.hs-y{background:Highlight;color:HighlightText;forced-color-adjust:none}.hs-seg{background:CanvasText}.hs-curve path{stroke:CanvasText}}
+</style>
