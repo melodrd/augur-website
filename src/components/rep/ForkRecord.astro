@@ -1,0 +1,87 @@
+---
+import Icon from '../primitives/Icon.astro';
+import ForkSteps from './ForkSteps.astro';
+import { forkRecord } from '../../data/rep';
+
+const { restoration, link, rare, stats } = forkRecord;
+---
+<section class="fork" id="fork" aria-labelledby="fork-title">
+  <div class="site-container">
+    <div class="section-heading">
+      <h2 id="fork-title" data-reveal>{forkRecord.title}</h2>
+      <p class="lead augur-type-editorial-lead" data-reveal>{forkRecord.lead}</p>
+    </div>
+    <div class="fork-body">
+      <div data-reveal>
+        <ForkSteps />
+        <details class="restoration">
+          <summary>{restoration.title}<Icon name="chevron-down" /></summary>
+          <p>{restoration.text}</p>
+        </details>
+      </div>
+
+      <div data-reveal>
+        <figure class="record">
+          <figcaption>
+            <span class="rf-label">{forkRecord.label}</span>
+            <h3>{forkRecord.name}</h3>
+          </figcaption>
+          <p class="question">{forkRecord.question} <strong>{forkRecord.answer}</strong></p>
+          <p class="record-note">{forkRecord.note}</p>
+          <div class="allocation" aria-hidden="true">
+            {stats.map(stat => <i class={stat.id} style={`width:${100 * stat.share}%`}></i>)}
+          </div>
+          <dl class="counts">
+            {stats.map(stat => (
+              <div><dt><i class={stat.id} aria-hidden="true"></i>{stat.text}</dt><dd>{stat.figure}</dd></div>
+            ))}
+          </dl>
+          <a class="button text" href={link.href}><span class="button-label">{link.label}</span><Icon name="arrow-right" /></a>
+        </figure>
+        <p class="rare"><strong>{rare.lead}</strong> {rare.rest}</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .fork { padding-block: var(--section-space); background: var(--web-band); scroll-margin-top: 32px; }
+  .fork-body { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr); gap: clamp(32px, 5vw, 72px); }
+  .lead, .record-note, .restoration p, .rare { color: var(--muted-foreground); }
+  .restoration { margin-top: 26px; border-top: 1px solid var(--color-mist); }
+  summary { display: flex; justify-content: space-between; align-items: center; gap: 16px; min-height: 48px; padding-block: 10px; font: 600 16px/24px var(--font-heading); }
+  summary::-webkit-details-marker { display: none; }
+  summary:focus-visible { outline: 2px solid var(--ring); outline-offset: 3px; }
+  summary:hover { color: var(--color-signal); }
+  details[open] summary :global(.web-icon) { transform: rotate(180deg); }
+  .restoration p { padding: 2px 0 12px; line-height: 1.55; }
+  .record { padding: clamp(20px, 2.8vw, 36px); background: var(--web-well); }
+  figcaption h3 { margin-top: 6px; font-size: clamp(24px, 2.5vw, 34px); line-height: 1.2; letter-spacing: -.035em; }
+  .question { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-top: 18px; font-size: 18px; line-height: 1.4; }
+  .question strong { padding: 2px 9px; background: var(--color-signal); color: var(--color-navy); font: 600 14px/21px var(--font-heading); }
+  .record-note { margin-top: 10px; font-size: 16px; line-height: 1.5; }
+  .allocation { display: flex; height: 12px; margin: 24px 0 14px; }
+  .yes { background: var(--color-signal); }
+  .no { background: var(--color-paper); }
+  .unmoved { background: repeating-linear-gradient(135deg, var(--color-mist) 0 2px, transparent 2px 6px); }
+  .counts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 0; }
+  .counts dt { display: flex; align-items: center; gap: 6px; font-size: 14px; line-height: 20px; color: var(--muted-foreground); }
+  .counts i { flex: none; width: 8px; height: 8px; }
+  .counts dd { margin: 5px 0 0; font: 600 clamp(21px, 2.2vw, 31px)/1.2 var(--font-heading); letter-spacing: -.04em; font-variant-numeric: tabular-nums; }
+  .record a { margin-top: 12px; }
+  .rare { margin: 14px 0 0; padding: 4px 0 4px 16px; border-left: 3px solid var(--color-signal); line-height: 1.5; }
+  .rare strong { color: var(--color-paper); }
+  @media (max-width: 920px) { .fork-body { grid-template-columns: 1fr; } }
+  @media (max-width: 440px) {
+    .counts { grid-template-columns: 1fr; gap: 9px; }
+    .counts div { display: flex; align-items: baseline; justify-content: space-between; }
+    .counts dd { margin: 0; }
+  }
+  @media (forced-colors: active) { .record { border: 1px solid CanvasText; } }
+  @media print {
+    .fork { background: transparent; }
+    .restoration::details-content { content-visibility: visible; display: block; block-size: auto; }
+    .restoration p { opacity: 1; }
+    .record a, summary :global(.web-icon) { display: none; }
+  }
+</style>

@@ -1,0 +1,79 @@
+---
+import { protect } from '../../data/rep';
+/** The three figures show the losing stake, the next bond and the modeled attack cost. */
+const squares = (count: number) => Array.from({ length: count }, (_, i) => i);
+---
+<section class="section site-container pt" id="protects" aria-labelledby="pt-title">
+ <div class="section-heading">
+  <h2 id="pt-title" data-reveal>{protect.title}</h2>
+  <p class="lead augur-type-editorial-lead" data-reveal>{protect.lead}</p>
+ </div>
+ <ol class="pt-tiles" data-loop data-reveal>
+  {protect.stats.map(stat => (
+   <li class="rf" data-stat={stat.id}>
+    <p class="pt-label">{stat.label}</p>
+    <p class="rf-num pt-num">{stat.figure}</p>
+    <div class="pt-vis" aria-hidden="true">
+     {stat.id === 'double' && <><span class="pt-row pt-first">{squares(5).map(() => <i></i>)}</span><span class="pt-row pt-second">{squares(10).map(i => <i style={`--i:${i}`}></i>)}</span></>}
+     {stat.id === 'lost' && <span class="pt-row">{squares(4).map(i => <i class="pt-kept" style={`--i:${i}`}></i>)}<i class="pt-burned"></i></span>}
+     {stat.id === 'cost' && <><span class="pt-bar pt-all"></span><span class="pt-bar pt-cost"></span></>}
+    </div>
+    <p class="pt-text">{stat.text}</p>
+   </li>
+  ))}
+ </ol>
+</section>
+<style>
+ .lead{color:var(--muted-foreground);text-wrap:pretty}
+ .pt-tiles{--sq:20px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;margin:0;padding:0;list-style:none}
+ .pt-tiles li{grid-template-rows:auto auto auto 1fr;gap:0}
+ .pt-label{font:600 17px/24px var(--font-heading)}
+ /* The number is what the tile says: larger than the figures' other numbers. */
+ .pt-tiles .pt-num{margin-top:16px;font-size:clamp(52px,5.2vw,72px)}
+ /* The picture: two lines at most, resting on one line across the three tiles. */
+ .pt-vis{display:grid;align-content:end;gap:6px;height:calc(var(--sq) * 2 + 6px);margin-top:28px}
+ .pt-row{display:flex;gap:4px}
+ .pt-row i{flex:none;width:var(--sq);height:var(--sq);background:var(--color-signal)}
+ .pt-first i{background:var(--color-paper)}
+ .pt-row .pt-burned{background:none;box-shadow:inset 0 0 0 1.5px var(--color-mist)}
+ .pt-bar{display:block;height:var(--sq);transform-origin:left}
+ /* To scale: all the $REP is 100, the cost 134. */
+ .pt-all{width:calc(100% * 100 / 134);background:var(--color-paper)}
+ .pt-cost{background:var(--loss)}
+ .pt-text{margin-top:20px;font-size:17px;line-height:26px;color:var(--muted-foreground);text-wrap:pretty}
+ @media(prefers-reduced-motion:no-preference){
+  .is-live .pt-second i{animation:pt-double 12s var(--augur-ease-reveal) calc(var(--i) * 60ms) infinite both}
+  .is-live .pt-kept{animation:pt-kept 12s var(--augur-ease-reveal) calc(var(--i) * 60ms) infinite both}
+  .is-live .pt-row .pt-burned{animation:pt-burned 12s var(--augur-ease-reveal) infinite both}
+  .is-live .pt-cost{animation:pt-cost 12s var(--augur-ease-draw) infinite both}
+ }
+ /* Each picture stays finished until its own turn, then clears and is made again. */
+ @keyframes pt-kept{0%,5%{opacity:1;scale:1}8%,9%{opacity:0;scale:.5}13%,100%{opacity:1;scale:1}}
+ @keyframes pt-double{0%,33%{opacity:1;scale:1}36%,37%{opacity:0;scale:.5}41%,100%{opacity:1;scale:1}}
+ @keyframes pt-burned{0%,5%{opacity:1;background-color:transparent;box-shadow:inset 0 0 0 1.5px var(--color-mist)}8%{opacity:0;background-color:transparent;box-shadow:inset 0 0 0 1.5px var(--color-mist)}9%,16%{opacity:0;background-color:var(--color-signal);box-shadow:inset 0 0 0 1.5px transparent}20%,23%{opacity:1;background-color:var(--color-signal);box-shadow:inset 0 0 0 1.5px transparent}29%,100%{opacity:1;background-color:transparent;box-shadow:inset 0 0 0 1.5px var(--color-mist)}}
+ @keyframes pt-cost{0%,63%{scale:1 1;opacity:1}65%{scale:1 1;opacity:0}66%{scale:0 1;opacity:1}80%,100%{scale:1 1;opacity:1}}
+ @media(max-width:1200px){.pt-tiles{--sq:14px}}
+ @media (max-width: 1023px) {
+   .pt-tiles { --sq: 14px; grid-template-columns: 1fr; gap: 8px; }
+   .pt-tiles li {
+     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+     grid-template-rows: auto auto;
+     align-items: center;
+     column-gap: 24px;
+   }
+   .pt-label { grid-column: 1; }
+   .pt-tiles .pt-num { grid-column: 1; grid-row: 2; margin-top: 8px; }
+   .pt-vis { grid-column: 2; grid-row: 1; margin-top: 0; }
+   .pt-text { grid-column: 2; grid-row: 2; margin-top: 10px; }
+ }
+ @media (max-width: 599px) {
+   .pt-tiles { --sq: clamp(6px, 2vw, 11px); }
+   .pt-tiles li { grid-template-columns: 1fr 1fr; grid-template-rows: auto auto auto; gap: 8px 12px; }
+   .pt-label { grid-column: 1 / -1; }
+   .pt-tiles .pt-num { margin: 0; font-size: clamp(38px, 11vw, 54px); }
+   .pt-vis { grid-row: 2; justify-self: end; width: min(100%, 130px); align-content: center; gap: 3px; }
+   .pt-row { gap: 2px; }
+   .pt-text { grid-column: 1 / -1; grid-row: 3; font-size: 16px; line-height: 24px; margin: 4px 0 0; }
+ }
+ @media(forced-colors:active){.pt-row i,.pt-bar{background:Highlight;forced-color-adjust:none}.pt-row .pt-burned{background:none;box-shadow:inset 0 0 0 1.5px CanvasText}}
+</style>
