@@ -1,0 +1,208 @@
+---
+import Icon from '../primitives/Icon.astro';
+import { problem } from '../../data/product-page';
+/** The reader's own stake, told one event at a time (owner, 27 November 2026: "Focus is the key", "Remove the
+ * minus signal", "too slow. Figure out the appropriate and ideal pace", "the empty space that is saved to show
+ * numbers, text later ... Can't we show them small then later expand?"; then, of the last two events: "extra
+ * attention", "Allow me to click on any step", "add more problems ... and display them nicer", and for the
+ * payout "like 'you lost $100. they won $100' focus on what matters"; then: "some steps ... contain a huge empty
+ * space", "The 'What happened' could use a bit more context", "The 'Payout' could use more storytelling").
+ * Nothing waits in an empty place, on the slip or inside an event. All five events are on the slip from the
+ * start, each as one short line: a mark, its name, and, once it has happened, a few words. The one that is
+ * happening is opened large, to exactly the height of what it says, and the one before it closes back to its
+ * line. So the slip is as tall as its open event and no taller. The room for its tallest state is kept under it,
+ * outside the tile, by the figure around it, which the script measures: nothing else on the page moves.
+ *   You: "You put $100 on Yes."
+ *   Them: "The other side put $100 on No."
+ *   What happened: "The trial succeeded.", the two things the question asked for, each ticked, what follows from
+ *   them, and in Green, "You were right."
+ *   Settlement, a band in the soft red of a loss: "The market was settled as No.", then what could be behind
+ *   it, six of them in a grid of equal dark tiles, and under them "It only takes one."
+ *   Payout: "The wrong side got paid.", the largest words on the slip; then the two sums side by side, "You lost
+ *   $100." in red and "They won $100."; then the turn the story ends on.
+ * Each line is a button: picking one opens it, and the slip goes on from there. The pace is the reading's
+ * (owner, 27 November 2026, of a slip that turned in nineteen seconds: "too fast! It doesn't even wait the
+ * visitor to read the copy!"): an event stays for about a third of a second a word, and a little more to find
+ * one's place, so the two stakes are short and what happened, the settlement and the payout are long. A thin
+ * line along the foot of the open event fills until the next one, so the wait is seen to be a wait. It plays
+ * while it is in view, and rests while the keyboard is inside it; nothing needs a click.
+ * Every state is a class set by the script; opening and closing are one transition of the rows' heights. Without
+ * JavaScript, under reduced motion and in print every event is open: that is the markup. */
+const { figure } = problem;
+---
+<figure class="bs" data-reveal data-bet>
+ <div class="bs-card" data-card>
+ <figcaption class="bs-kind">{figure.label}</figcaption>
+ <p class="bs-question">{figure.question}</p>
+ <ol class="bs-beats">
+  {figure.beats.map(beat => (
+   <li class="is-open" data-beat={beat.id}>
+    <button type="button" class="bs-head" data-pick><i aria-hidden="true"></i><span class="bs-when">{beat.label}</span><span class="bs-short" aria-hidden="true">{beat.short}</span></button>
+    <i class="bs-time" aria-hidden="true" data-time></i>
+    <div class="bs-more" data-more>
+     <div class="bs-in">
+      <div class="bs-body" data-body>
+       <div class="bs-fit">
+        <p class="bs-text">{beat.text}</p>
+        {(beat.id === 'you' || beat.id === 'them') && <p class="bs-stake"><strong>{figure.stake.sum}</strong>{figure.stake.label}</p>}
+        {beat.id === 'fact' && <>
+         <ul class="bs-checks" role="list">{figure.fact.checks.map(check => <li><Icon name="check" />{check}</li>)}</ul>
+         <p class="bs-right"><span>{figure.fact.rule}</span><b>{figure.right}</b></p>
+        </>}
+        {beat.id === 'call' && <>
+         <ul class="bs-causes" role="list">{figure.causes.items.map(item => <li>{item}</li>)}</ul>
+         <p class="bs-close">{figure.causes.close}</p>
+        </>}
+        {beat.id === 'paid' && <>
+         <p class="bs-sums">{figure.sums.map((sum, at) => <span class:list={{ 'is-you': at === 0 }}>{sum.text} <strong>{sum.sum}</strong>.</span>)}</p>
+         <p class="bs-turn">{figure.turn.map(line => <span>{line} </span>)}</p>
+        </>}
+       </div>
+      </div>
+     </div>
+    </div>
+   </li>
+  ))}
+ </ol>
+ </div>
+</figure>
+<script>
+ import { animate, inView } from 'motion';
+ // How long each event stays open, in seconds: as long as its words take to read at an easy pace, about a third
+ // of a second a word and a little more to find one's place. The two stakes are a sentence each; what happened,
+ // the settlement and the payout hold some twenty words each, and the payout, the end, stays longest.
+ const STAY = [2.8, 2.8, 7.5, 7.5, 9];
+ if (!matchMedia('(prefers-reduced-motion: reduce)').matches) for (const slip of document.querySelectorAll<HTMLElement>('[data-bet]')) {
+  const beats = [...slip.querySelectorAll<HTMLElement>('[data-beat]')];
+  const heads = beats.map(beat => beat.querySelector<HTMLButtonElement>('[data-pick]')!);
+  const bars = beats.map(beat => beat.querySelector<HTMLElement>('[data-time]')!);
+  let clock: ReturnType<typeof animate> | undefined, run = 0, showing = false, inside = false;
+  // One event is open; the ones before it have happened, and the ones after it have not.
+  const show = (now: number) => beats.forEach((beat, at) => {
+   beat.classList.toggle('is-open', at === now); beat.classList.toggle('is-done', at < now); beat.classList.toggle('is-next', at > now);
+   heads[at]!.setAttribute('aria-expanded', String(at === now));
+  });
+  // The clock is the line along the foot of the open event: it fills, and when it is full the next event opens.
+  // It rests while the slip cannot be seen and while the keyboard is inside it.
+  const halt = () => { run += 1; clock?.stop(); clock = undefined; bars.forEach(bar => { bar.style.transform = ''; }); };
+  const pace = () => { if (!clock) return; if (showing && !inside && !document.hidden) clock.play(); else clock.pause(); };
+  const play = (now = 0) => {
+   halt();
+   const mine = run;
+   show(now);
+   clock = animate(bars[now]!, { scaleX: [0, 1] }, { duration: STAY[now]!, ease: 'linear' });
+   clock.then(() => { if (mine === run) play((now + 1) % beats.length); });
+   pace();
+  };
+  const start = () => { halt(); show(0); };
+  // Each event opens to its own height, so the tile grows and shrinks with it. The figure around it keeps the
+  // room of its tallest state, so nothing else on the page moves: the tile as it stands, less whatever is open
+  // in it now, plus its tallest event. It is measured again when the slip's width or the type changes.
+  const card = slip.querySelector<HTMLElement>('[data-card]')!;
+  const mores = [...slip.querySelectorAll<HTMLElement>('[data-more]')], bodies = [...slip.querySelectorAll<HTMLElement>('[data-body]')];
+  const measure = () => {
+   const open = mores.reduce((sum, more) => sum + more.getBoundingClientRect().height, 0);
+   slip.style.minHeight = `${Math.ceil(card.offsetHeight - open + Math.max(...bodies.map(body => body.offsetHeight))) + 1}px`;
+  };
+  measure();
+  new ResizeObserver(measure).observe(slip);
+  document.fonts?.ready.then(measure);
+  slip.classList.add('is-live');
+  start();
+  // Picking an event opens it, and the slip goes on from there.
+  heads.forEach((head, at) => head.addEventListener('click', () => play(at)));
+  // It plays while it is in view and the tab is showing, and waits at its first event while it is not.
+  inView(slip, () => { showing = true; if (!document.hidden) play(); return () => { showing = false; start(); }; }, { amount: .6 });
+  document.addEventListener('visibilitychange', () => { if (document.hidden) start(); else if (showing) play(); });
+  slip.addEventListener('focusin', () => { inside = slip.querySelector(':focus-visible') !== null; pace(); });
+  slip.addEventListener('focusout', () => { inside = false; pace(); });
+  // Left before it finished: the page is kept with every event open.
+  window.addEventListener('pagehide', () => { halt(); slip.classList.remove('is-live'); slip.style.minHeight = ''; beats.forEach(beat => { beat.classList.add('is-open'); beat.classList.remove('is-done', 'is-next'); }); });
+ }
+</script>
+<style>
+ p{margin:0}
+ /* The soft red of a loss (the owner's). */
+ .bs{--loss:#f2898f;margin:0}
+ .bs-card{padding:32px 40px 40px;background:var(--web-tile)}
+ .bs-kind{font:600 14px/20px var(--font-heading);color:var(--muted-foreground)}
+ .bs-question{margin-top:8px;font:600 clamp(22px,2vw,26px)/1.25 var(--font-heading);letter-spacing:-.01em;text-wrap:balance}
+ /* The events: a row each, on a rail that runs down their left. */
+ .bs-beats{display:grid;gap:4px;margin:28px 0 0;padding:0;list-style:none}
+ .bs-beats>li{--inset:24px;position:relative;background:var(--web-quiet);isolation:isolate;transition:background-color 420ms var(--augur-ease-reveal),color 420ms var(--augur-ease-reveal)}
+ /* The short line: a mark, the event's name and, once it has happened, a few words. With a script it is a
+    button; without one it is only a line. */
+ .bs-head{display:grid;grid-template-columns:12px 128px minmax(0,1fr);align-items:center;column-gap:16px;width:100%;min-height:52px;padding:0 var(--inset);border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:default}
+ .bs.is-live .bs-head{cursor:pointer}
+ .bs.is-live li:not(.is-open) .bs-head:hover .bs-when{color:var(--color-paper)}
+ .bs-head:focus-visible{outline-offset:-3px}
+ .bs-head i{width:12px;height:12px;background:var(--color-signal);transition:background-color 420ms var(--augur-ease-reveal),box-shadow 420ms var(--augur-ease-reveal)}
+ .bs-when{font:600 14px/20px var(--font-heading);color:var(--muted-foreground);transition:color 320ms var(--augur-ease-reveal)}
+ .bs-short{font:600 16px/24px var(--font-heading);transition:opacity 320ms var(--augur-ease-reveal)}
+ /* The rail: from each mark up to the row above and down to the row below. */
+ .bs-beats>li::before,.bs-beats>li::after{content:'';position:absolute;z-index:-1;left:calc(var(--inset) + 5px);width:2px;background:var(--outline)}
+ .bs-beats>li::before{top:-4px;height:30px}
+ .bs-beats>li::after{top:26px;bottom:0}
+ .bs-beats>li:first-child::before,.bs-beats>li:last-child::after{content:none}
+ /* The line that fills until the next event, along the foot of the open one. */
+ .bs-time{position:absolute;inset:auto 0 0;height:2px;background:var(--color-signal);transform:scaleX(0);transform-origin:left;opacity:0;transition:opacity 240ms var(--augur-ease-reveal)}
+ .bs.is-live li.is-open .bs-time{opacity:1}
+ [data-beat=call] .bs-time{background:var(--color-navy)}
+ [data-beat=paid] .bs-time{background:var(--loss)}
+ /* The event opened: its words large, and what goes with them. */
+ .bs-more{display:grid;grid-template-rows:1fr}
+ .bs-in{min-height:0;overflow:hidden}
+ .bs-body{padding:4px var(--inset) 24px calc(var(--inset) + 28px)}
+ .bs-fit{display:grid;gap:16px}
+ .bs-text{font:600 clamp(20px,1.9vw,24px)/1.25 var(--font-heading);letter-spacing:-.01em;text-wrap:balance}
+ .bs-stake{display:flex;align-items:baseline;gap:10px;font:600 15px/24px var(--font-heading);color:var(--muted-foreground)}
+ .bs-stake strong{font:600 clamp(32px,3vw,44px)/1 var(--font-heading);font-variant-numeric:tabular-nums;letter-spacing:-.025em;color:var(--color-paper)}
+ /* Why: the two things the question asked for, each ticked. */
+ .bs-checks{display:flex;flex-wrap:wrap;gap:6px 24px;margin:0;padding:0;list-style:none}
+ .bs-checks li{display:flex;align-items:center;gap:8px;font:600 15px/22px var(--font-heading)}
+ .bs-checks :global(.web-icon){flex:none;color:var(--color-signal)}
+ .bs-checks :global(.web-icon),.bs-checks :global(.web-icon>span),.bs-checks :global(.web-icon svg){width:16px;height:16px}
+ /* What follows from them, and that you were right, in Green. */
+ .bs-right{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;font-size:15px;line-height:22px;color:var(--muted-foreground)}
+ .bs-right b{display:inline-grid;place-items:center;height:36px;padding:0 14px;background:var(--color-signal);color:var(--color-navy);font:600 16px/24px var(--font-heading)}
+ /* What could be behind the settlement: equal dark tiles, three across, and under them the line that matters. */
+ .bs-causes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;margin:0;padding:0;list-style:none}
+ .bs-causes li{display:flex;align-items:center;min-height:44px;padding:8px 12px;background:var(--color-navy);color:var(--color-paper);font:600 14px/18px var(--font-heading)}
+ .bs-close{font:600 clamp(20px,1.9vw,24px)/1.25 var(--font-heading);letter-spacing:-.01em}
+ /* The payout: its sentence is the largest thing on the slip; under it the two sums, side by side; then the
+    turn the story ends on. */
+ .bs-sums{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;font:600 clamp(18px,1.7vw,22px)/1.25 var(--font-heading);letter-spacing:-.01em;color:var(--color-paper)}
+ .bs-sums span{padding:16px;background:var(--color-navy)}
+ .bs-sums strong{font-weight:600;font-variant-numeric:tabular-nums}
+ .bs-sums .is-you{box-shadow:inset 0 0 0 2px var(--loss);color:var(--loss)}
+ .bs-turn{font:600 17px/24px var(--font-heading);color:var(--muted-foreground)}
+ .bs-turn span:last-child{color:var(--color-paper)}
+ /* The settlement is a red band, and what follows from it is the same red. */
+ .bs-beats>[data-beat=call]{background:var(--loss);color:var(--color-navy)}
+ [data-beat=call] .bs-head i{background:var(--color-navy)}
+ [data-beat=call] .bs-when{color:color-mix(in srgb,var(--color-navy) 76%,transparent)}
+ .bs-beats>[data-beat=call]::before,.bs-beats>[data-beat=call]::after{background:color-mix(in srgb,var(--color-navy) 36%,transparent)}
+ [data-beat=paid] .bs-head i{background:var(--loss)}
+ [data-beat=paid] .bs-short{color:var(--loss)}
+ [data-beat=paid] .bs-text{font-size:clamp(26px,2.6vw,36px);line-height:1.15;letter-spacing:-.02em}
+ /* Without a script every event is open, so its few words are not needed beside its name. */
+ .bs:not(.is-live) .bs-short{display:none}
+ /* With one: only the event that is happening is open. Opening and closing are the same change of height, at
+    the same pace, so the slip keeps its height. */
+ .bs.is-live .bs-more{transition:grid-template-rows 520ms var(--augur-ease-draw)}
+ .bs.is-live .bs-body{transition:opacity 360ms var(--augur-ease-reveal) 120ms}
+ .bs.is-live li:not(.is-open) .bs-more{grid-template-rows:0fr}
+ .bs.is-live li:not(.is-open) .bs-body{opacity:0;transition-delay:0ms}
+ .bs.is-live li.is-open .bs-short{opacity:0}
+ /* An event that has not happened yet: its name only, quiet, with an open mark. */
+ .bs.is-live .bs-beats>li.is-next{background:color-mix(in srgb,var(--web-quiet) 55%,var(--web-tile));color:inherit}
+ .bs.is-live li.is-next .bs-head i{background:none;box-shadow:inset 0 0 0 1.5px var(--outline)}
+ .bs.is-live li.is-next .bs-short{opacity:0}
+ .bs.is-live li.is-next .bs-when{color:var(--muted-foreground)}
+ .bs.is-live .bs-beats>li.is-next::before,.bs.is-live .bs-beats>li.is-next::after{background:var(--outline)}
+ @media(prefers-reduced-motion:reduce){.bs *{transition:none!important}}
+ @media print{.bs-time{display:none}}
+ @media(max-width:1200px){.bs-card{padding:28px 32px 32px}.bs-causes{grid-template-columns:repeat(2,minmax(0,1fr))}}
+ @media(max-width:1023px){.bs-causes{grid-template-columns:repeat(3,minmax(0,1fr))}}
+ @media(max-width:599px){.bs-card{padding:20px}.bs-sums span{padding:12px}.bs-beats>li{--inset:16px}.bs-head{grid-template-columns:12px 112px minmax(0,1fr);column-gap:12px}.bs-short{font-size:15px}.bs-body{padding-left:calc(var(--inset) + 24px)}.bs-fit{gap:12px}.bs-causes{grid-template-columns:repeat(2,minmax(0,1fr))}.bs-causes li{min-height:40px;padding:6px 10px;font-size:13px}}
+</style>

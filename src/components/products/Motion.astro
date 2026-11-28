@@ -1,0 +1,27 @@
+---
+/** The page's motion that belongs to no one section (owner, 27 November 2026: motion on the page, made with the
+ * motion package, and animations as it scrolls): as the page scrolls, each heading and figure marked
+ * `data-reveal` rises into place when it comes into view. The overview's own arrival, and its headline's lift as
+ * it scrolls away, are in Overview.astro.
+ * Nothing is hidden in the markup: an element is only made transparent by this script, just before it animates
+ * it, and only when it starts below the fold. So with no JavaScript or under reduced motion everything is simply
+ * there. */
+---
+<script>
+ import { animate, inView } from 'motion';
+ if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  const ease = [.22, .61, .36, 1] as const;
+  const clear = (element: HTMLElement) => { element.style.opacity = ''; element.style.transform = ''; };
+  // Whatever starts below the fold rises into place when it is reached.
+  const below = [...document.querySelectorAll<HTMLElement>('main [data-reveal]')].filter(part => part.getBoundingClientRect().top > innerHeight * .92);
+  below.forEach(part => { part.style.opacity = '0'; });
+  if (below.length) inView(below, element => {
+   const part = element as HTMLElement;
+   // Parts that arrive together follow one another: the heading, then what stands beside or under it.
+   const order = below.filter(other => other.parentElement === part.parentElement).indexOf(part);
+   animate(part, { opacity: [0, 1], y: [36, 0] }, { duration: .8, delay: Math.max(order, 0) * .08, ease }).then(() => clear(part));
+  }, { amount: .18 });
+  // Whatever was passed without being seen (a jump to an anchor) is shown without ceremony.
+  window.addEventListener('pagehide', () => below.forEach(clear));
+ }
+</script>

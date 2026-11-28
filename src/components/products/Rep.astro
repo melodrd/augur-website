@@ -1,0 +1,83 @@
+---
+import Icon from '../primitives/Icon.astro';
+import { token } from '../../data/product-page';
+/** What $REP is for (owner, 27 November 2026: "emphasize the role of REP ... users can earn by backing truth and
+ * REP protects the oracle. Simple!"). It stands after the cost section and before the fork layer.
+ * A heading and one sentence on the site's 500 / 668 split; then two tiles built alike, one for each job, so they
+ * stand level: a small picture in a well, the job's number, its name and one sentence. Then the way on to the
+ * $REP page, as the section's one button, beside the line that says taking part is optional.
+ * The pictures use the page's own signs: an answer in a square, and $REP as Green squares.
+ *   It protects the oracle: the false answer, No, with the $REP behind it; the squares empty one after the
+ *   other, and the row is marked "Lost".
+ *   It pays whoever backs the truth: the true answer, Yes, with the $REP behind it; more squares arrive, and the
+ *   row is marked "Paid".
+ * Both run on one clock while the tiles are in view (plain CSS, switched on by the motion package's inView) and
+ * are put back when they are not. At rest, which is what no JavaScript, reduced motion and print show, each is at
+ * its end: the squares behind No empty, the squares behind Yes all there. */
+const squares = (count: number) => Array.from({ length: count });
+---
+<section class="section site-container rp" id="rep" aria-labelledby="rp-title">
+ <div class="section-heading">
+  <h2 id="rp-title" data-reveal>{token.title}</h2>
+  <p class="lead augur-type-editorial-lead" data-reveal>{token.lead}</p>
+ </div>
+ <ol class="rp-jobs" data-jobs>
+  {token.jobs.map((job, index) => (
+   <li data-reveal data-job={job.id}>
+    <p class="rp-pic" aria-hidden="true">
+     <b class="rp-answer">{job.answer}</b>
+     <span class="rp-coins">{squares(job.held).map((_, at) => <i style={`--i:${at}`}></i>)}{squares(job.more).map((_, at) => <i class="is-more" style={`--i:${at}`}></i>)}</span>
+     <span class="rp-tag">{job.tag}</span>
+    </p>
+    <h3><span class="rp-n" aria-hidden="true">{index + 1}</span>{job.title}</h3>
+    <p class="rp-text">{job.text}</p>
+   </li>
+  ))}
+ </ol>
+ <p class="rp-more" data-reveal><a class="button" href={token.action.href}>{token.action.label}<Icon name="arrow-right" /></a><span>{token.note}</span></p>
+</section>
+<script>
+ import { inView } from 'motion';
+ // The two pictures run on one clock while they are in view, and are put back when they are not.
+ const jobs = document.querySelector<HTMLElement>('[data-jobs]');
+ if (jobs && !matchMedia('(prefers-reduced-motion: reduce)').matches) inView(jobs, () => { jobs.classList.add('is-live'); return () => jobs.classList.remove('is-live'); }, { amount: .5 });
+</script>
+<style>
+ p{margin:0}
+ .lead{color:var(--muted-foreground)}
+ /* Two tiles built alike: a picture in a well, then the job's number and name, then one sentence. */
+ .rp{--loss:#f2898f}
+ .rp-jobs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;margin:0;padding:0;list-style:none}
+ .rp-jobs li{display:grid;align-content:start;gap:16px;padding:40px;background:var(--web-tile)}
+ h3{display:flex;align-items:center;gap:16px;margin-top:12px;font:600 clamp(22px,2vw,26px)/1.25 var(--font-heading);letter-spacing:-.01em}
+ .rp-n{display:grid;place-items:center;flex:none;width:36px;height:36px;background:var(--color-paper);color:var(--color-navy);font:600 16px/1 var(--font-heading);letter-spacing:0}
+ .rp-text{max-width:30em;font-size:17px;line-height:26px;color:var(--muted-foreground);text-wrap:pretty}
+ /* The picture: an answer, the $REP behind it, and what became of it. */
+ .rp-pic{display:flex;align-items:center;gap:16px;min-height:104px;padding:24px;background:var(--web-well)}
+ .rp-answer{display:grid;place-items:center;flex:none;min-width:72px;height:48px;font:600 17px/24px var(--font-heading)}
+ [data-job=protect] .rp-answer{box-shadow:inset 0 0 0 2px var(--loss);color:var(--loss)}
+ [data-job=pay] .rp-answer{background:var(--color-signal);color:var(--color-navy)}
+ .rp-coins{display:flex;flex-wrap:wrap;gap:4px;min-width:0}
+ .rp-coins i{width:24px;height:24px;background:var(--color-signal)}
+ /* At rest: what was behind the false answer is gone, and what was behind the true one has grown. */
+ [data-job=protect] .rp-coins i{background:none;box-shadow:inset 0 0 0 1.5px var(--outline)}
+ .rp-tag{margin-left:auto;padding:4px 12px;font:600 15px/24px var(--font-heading);white-space:nowrap}
+ [data-job=protect] .rp-tag{box-shadow:inset 0 0 0 1.5px var(--loss);color:var(--loss)}
+ [data-job=pay] .rp-tag{background:var(--color-signal);color:var(--color-navy)}
+ /* The way on, and the line that says taking part is optional. */
+ .rp-more{display:flex;flex-wrap:wrap;align-items:center;gap:16px 24px;margin-top:32px;font-size:16px;line-height:24px;color:var(--muted-foreground)}
+ /* One clock for both, while they are in view: the $REP is there; then it goes from the false answer and comes
+    to the true one, a square at a time; then each row is marked. */
+ @media(prefers-reduced-motion:no-preference){
+  .is-live [data-job=protect] .rp-coins i{animation:rp-lost 7s var(--augur-ease-draw) calc(var(--i) * 160ms) infinite both}
+  .is-live [data-job=pay] .rp-coins .is-more{animation:rp-paid 7s var(--augur-ease-draw) calc(var(--i) * 160ms + 320ms) infinite both}
+  .is-live .rp-tag{animation:rp-tag 7s var(--augur-ease-draw) infinite both}
+ }
+ @keyframes rp-lost{0%,26%{background-color:var(--color-signal);box-shadow:inset 0 0 0 1.5px transparent}34%,100%{background-color:transparent;box-shadow:inset 0 0 0 1.5px var(--outline)}}
+ @keyframes rp-paid{0%,26%{background-color:transparent;box-shadow:inset 0 0 0 1.5px var(--outline)}34%,100%{background-color:var(--color-signal);box-shadow:inset 0 0 0 1.5px transparent}}
+ @keyframes rp-tag{0%,44%{opacity:0;transform:translateX(-8px)}52%,100%{opacity:1;transform:none}}
+ @media(max-width:1200px){.rp-jobs li{padding:32px}}
+ @media(max-width:1023px){.rp-jobs{grid-template-columns:1fr}}
+ @media(max-width:599px){.rp-jobs li{padding:24px 20px 28px;gap:12px}.rp-pic{gap:10px;min-height:88px;padding:20px 16px}.rp-answer{min-width:56px;height:40px;font-size:15px}.rp-coins i{width:18px;height:18px}.rp-tag{padding:2px 8px;font-size:14px}h3{gap:12px}.rp-n{width:32px;height:32px;font-size:15px}.rp-text{font-size:16px;line-height:24px}.rp-more .button{flex:1 1 100%}}
+ @media print{.rp-more .button{display:none}}
+</style>
