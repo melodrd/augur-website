@@ -1,10 +1,12 @@
 ---
 import PageLayout from '../layouts/PageLayout.astro';
 import RepHero from '../components/rep/RepHero.astro';
+import Roles from '../components/rep/Roles.astro';
 import Protect from '../components/rep/Protect.astro';
 import FeeFlow from '../components/rep/FeeFlow.astro';
 import Earn from '../components/rep/Earn.astro';
-import ForkRecord from '../components/rep/ForkRecord.astro';
+import Ways from '../components/rep/Ways.astro';
+import Holding from '../components/rep/Holding.astro';
 import History from '../components/rep/History.astro';
 import Contract from '../components/rep/Contract.astro';
 import RepClosing from '../components/rep/RepClosing.astro';
@@ -14,10 +16,12 @@ import { meta } from '../data/rep';
 ---
 <PageLayout title={meta.title} description={meta.description} contactBand={false} class="rep-page">
  <RepHero />
+ <Roles />
  <Protect />
  <FeeFlow />
  <Earn />
- <ForkRecord />
+ <Ways />
+ <Holding />
  <History />
  <Contract />
  <RepClosing />

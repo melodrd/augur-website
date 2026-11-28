@@ -45,7 +45,6 @@ export const meta = {
 const square = example.bond / 5;
 const squares = (amount: number) => { const count = amount / square; if (!Number.isInteger(count)) throw new Error('the hero draws whole squares'); return count; };
 export const hero = {
-  name: '$REP', kind: 'Augur’s token',
   title: ['The stake behind', 'every answer.'],
   lead: '$REP is Augur’s token. Anyone who answers a question on Augur Lituus puts $REP behind the answer: back the truth and it comes back with a reward, back a lie and it is gone.',
   // Each card: what the answer is, its verdict in the page's own words (an answer stands or falls), the answer,
@@ -58,9 +57,44 @@ export const hero = {
   },
 };
 
+/** The page's introduction, first under the hero (owner, 28 November 2026: "a first section that explains
+ * succintly, briefly, clearly that $REP has two mains roles: keep the oracle honest and its users earn by helping
+ * the oracle", with the Products page's "$REP does two jobs." as its model, in other words and another picture).
+ * Each role is one leading word (owner: "I'd like one leading word for each box then subtext"), a little text
+ * that says how and why (owner: "a bit of text as well explaining why/how"), and one figure.
+ * The figure, after squares, a line, a chart and a pair of numbers with an arrow, is the owner's own: "at the end
+ * delete the stuff and add '-15 $REP for those who lie' and '+2.5 $REP for those who said the truth'", with the
+ * owner's doubt beside it: "this gives the impression that pays too litle to the ones who are truthful ... and idk
+ * too much text?" So each figure is one signed amount and three words or fewer. The two amounts are one dispute's,
+ * the hero's: the 15 REP behind the lie is lost, and 12 of it, the 80% of §4.3.1, goes to whoever backed the
+ * truth (the other 3 are burned). The 2.5 REP was a different case, the fee's share for a first report that nobody
+ * disputes (§4.5); set beside the 15 it compared a loss in one case with a gain in another. The earning part
+ * shows both cases.
+ * Facts: every answer has $REP staked behind it, and a stake behind an outcome that does not stand is forfeited
+ * (§4.1, §4.3.1); a reporter whose outcome stands and a challenger whose outcome stands get the stake back and
+ * are paid (§4.3.1, §4.4.3). */
+export const roles = {
+  title: 'One token, two roles.',
+  unit: '$REP',
+  list: [
+    {
+      id: 'protects', word: 'Protects.',
+      text: 'A false answer loses the $REP staked behind it. That keeps the oracle honest.',
+      figure: { amount: -example.bond, text: 'for lying' },
+    },
+    {
+      id: 'pays', word: 'Pays.',
+      text: 'Report what happened, or correct a wrong answer. If you are right, you earn $REP.',
+      figure: { amount: example.share, text: 'for telling the truth' },
+    },
+  ],
+} as const;
+
 /** §§4.1, 4.3.1 and 3. The 134% estimate uses pre-attack FDV and the paper's model parameters (§7.0.1). */
 export const protect = {
-  title: '$REP keeps the oracle honest.',
+  // The introduction above names the role ("It keeps the oracle honest."), so this part's heading says what its
+  // three numbers are: what a lie costs.
+  title: 'What a lie costs.',
   lead: 'Augur Lituus is in development. Under its proposed rules, anyone who spots a wrong answer can put $REP behind a correction.',
   stats: [
     { id: 'lost', label: 'Stake at risk', figure: '100%', text: 'Back the losing answer and you lose your stake. Winners share 80% of it in proportion to their stakes. The other 20% is burned.' },
@@ -69,78 +103,79 @@ export const protect = {
   ],
 } as const;
 
-/** §4.5 supplies one observation. Later rows extend its linear, no-tip offer (§4.4.3)
- * while the question is still open. The time to reach the full fee is configurable. */
+/** §4.5 supplies one observation: a 15 REP fee, of which the reporter takes 2.5 after 12 hours. The offer rises
+ * in a straight line while the question waits (§4.4.3), up to the whole fee; how fast is a setting, so the page
+ * shows amounts and no hours. What the reporter is not paid is burned (§4.4.4). */
 const reportHour = 12;
-const feeSplitAt = (hours: number) => {
-  const pay = Math.min(example.fee, example.reward0 * hours / reportHour);
-  return { hours, pay, burn: example.fee - pay };
-};
 export const fee = {
   title: 'Every question pays in $REP.',
   lead: 'Whoever asks the question pays a fee. The first person to report the answer that becomes final earns a share. The oracle burns the rest.',
-  total: example.fee,
-  reportHour,
-  samples: [reportHour, 24, 48].map(feeSplitAt),
-  titleForFigure: `How a ${example.fee} $REP fee is split`,
-  note: 'The whitepaper gives the 12-hour split for a question with no tip. Later rows use the same rate. The protocol can set a different pace.',
+  // One square for each sixth of the fee: the paper's example is the first, and the offer rises by the same
+  // amount until the reporter's share is the whole fee (as on the homepage's meter).
+  steps: Array.from({ length: example.fee / example.reward0 }, (_, i) => example.reward0 * (i + 1)),
+  figure: {
+    label: 'Reward', of: `of a ${example.fee} $REP fee`,
+    grows: 'The longer a question waits, the larger the reward.',
+    key: { reward: 'Reward', burned: 'Burned' },
+  },
 } as const;
 
-/** §4.5 has no appeal. The second case applies §4.3.1 to a single successful challenge:
- * 42 REP from the bonds, plus Reporter Pay. The paper gives no amount for that challenger's fee. */
+/** Two ways, one sentence and one example each. The report is the paper's own example (§4.5): a 15 REP stake
+ * comes back with 2.5 REP of the fee. The challenge applies §4.3.1 to one successful challenge: a 30 REP stake
+ * comes back with 80% of the 15 REP behind the answer it corrected. That challenger is also the first to back
+ * the final answer and so is owed Reporter Pay (§4.4.3); the paper gives no amount for it, so the page leaves it
+ * out and the 40% is the least such a challenge returns. The percentages are these examples' gains on a stake,
+ * never a rate. */
 export const earn = {
   title: 'Earn $REP by backing the truth.',
   lead: 'Once Augur Lituus is live, anyone can report or challenge. If your answer loses, you forfeit everything you staked on it.',
   ways: [
-    {
-      title: 'Report', context: 'Whitepaper example',
-      summary: `You’re first to report. You stake ${example.bond} $REP on Yes after ${reportHour} hours, and nobody challenges it.`,
-      stake: example.bond, rewardLabel: 'Reporter pay', reward: example.reward0,
-      total: example.bond + example.reward0,
-      note: `The fee adds about ${(100 * example.reward0 / example.bond).toFixed(1)}% to this stake. A different reporting time changes the payment.`,
-    },
-    {
-      title: 'Challenge', context: 'One successful challenge',
-      summary: `Suppose the first report is wrong. You stake ${example.challenge} $REP on a different answer and your correction stands.`,
-      stake: example.challenge, rewardLabel: '80% of the losing stake', reward: example.share,
-      total: example.challenge + example.share, extra: '+ reporter pay',
-      note: `The losing stake adds ${100 * example.share / example.challenge}% to yours. You also receive reporter pay as the first to back the final answer.`,
-    },
+    { title: 'Report', text: 'Be the first to report the answer that stands, and earn part of the fee.', stake: example.bond, back: example.bond + example.reward0 },
+    { title: 'Challenge', text: 'Correct a wrong answer, and win 80% of the stake behind it.', stake: example.challenge, back: example.challenge + example.share },
+  ],
+  // Under each bar, what its two colours are (owner, 28 November 2026: "make it clear ... The white bar is the
+  // stake. The green is the earn/reward").
+  labels: { stake: 'Stake', reward: 'Reward', unit: '$REP', on: 'on the stake' },
+  example: `From the whitepaper’s example: a ${example.fee} $REP fee, first reported after ${reportHour} hours.`,
+} as const;
+
+/** Two ways to hold $REP, a part of its own before the band (owner, 28 November 2026). Six forms came before
+ * this one: two boxes over the Moon Fork's numbers; two wide boxes with a card in each; a ruled list with a strip
+ * in each ("it occupies to omuch space", and nothing here is to imply that a fork happens); two small boxes with
+ * a bar in each, on the band over the statement ("come up with something that actually looks good think dude");
+ * two tiles side by side with a staircase of squares in each ("I love this! But ... the two boxes next by each
+ * other literally copies the rest ... without being two retacngles next each to each other?"); one open
+ * staircase with the two phrases beside it ("Nope. Redesign. I'd like them to be clearly separated. Not just two
+ * text floating around."). So the fifth form's tiles are back, each way a box of its own with its own picture,
+ * and they stand one over the other beside the heading, not side by side.
+ * It says nothing of forks: what tells the two ways apart here is the reward. Taking part earns one each time the
+ * holder is right; just holding earns none (the FAQ's approved answer: "Not passively. Holding $REP pays no yield,
+ * dividend or share of fees"). Each picture is five turns side by side, the holder's $REP in Paper at the foot of
+ * each: for taking part the rewards so far stand on it in Green, one more each turn, and for just holding those
+ * places are empty.
+ * `gains` is how many rewards stand on each turn's $REP. Ways.astro times its loop by these five turns. */
+export const ways = {
+  title: 'Two ways to hold $REP.',
+  /** Owner's pick, 28 November 2026: "Taking part is optional. Rewards go to the people who do the work.", made more polite at the owner's ask. */
+  lead: 'Taking part is always your choice. Rewards go to those who help keep the oracle honest.',
+  gains: [0, 1, 2, 3, 4],
+  list: [
+    { id: 'active', word: 'Take part.', text: 'Report and challenge answers, and earn $REP when you are right.' },
+    { id: 'hold', word: 'Just hold.', text: 'Keep your $REP and do nothing. Holding alone earns no reward.' },
   ],
 } as const;
 
-/** Proposed fork and auction: §§2.2, 4.2.1–4.2.4. Augur v2 history: the Q2 report
- * distinguishes migration counters from the total supply on each branch. */
-const original = 11_000_000;
-const toYes = 6_398_081.41;
-const toNo = 1_786.23;
-const unmoved = original - toYes - toNo;
-const millions = (value: number) => `${(value / 1e6).toFixed(1)}M`;
-const toNoRounded = Math.round(toNo).toLocaleString('en-US');
-export const forkRecord = {
-  title: 'What a fork asks of holders.',
-  lead: 'You can hold $REP without reporting or challenging. During a fork, even holders who sat out the dispute must choose where their tokens go.',
-  steps: [
-    { title: 'A dispute escalates', text: 'The stake reaches the fork threshold, a set share of all $REP.' },
-    { title: 'The oracle splits', text: 'Each possible answer gets its own version of the oracle and of $REP.' },
-    { title: 'You choose a fork', text: 'Move your $REP to the version whose answer you believe. The move is one-way. Tokens left behind can no longer participate.' },
-  ],
-  restoration: {
-    title: 'What happens after holders migrate?',
-    text: 'Augur Lituus proposes minting and auctioning new $REP to replace the supply missing from the leading fork. Buyers must choose a fork for those tokens too. This makes it more expensive to keep a false answer ahead. The fork that receives the most $REP across the migration rounds wins.',
-  },
+/** What holding $REP can ask, the page's one band and a part of its own (owner, 28 November 2026: "The '$REP is
+ * not a passive asset.' should have its own section! Like it was before!"). The heading is the owner's sentence
+ * ("Rep is not a passive asset. sometimes u gotta to act ... rare"), with three sentences beside it and no
+ * figure; the owner approved it as built ("Great!").
+ * Taking part is optional (AGENTS.md: do not imply that holding REP requires reporting or challenging), and a
+ * fork is the one thing that asks every holder to act: REP that is not moved stays on the version left behind
+ * (proposed fork: §§2.2, 4.2.1–4.2.2). Every sentence about a fork is conditional. */
+export const holding = {
+  title: '$REP is not a passive asset.',
+  lead: 'Most of the time, holding it asks nothing of you. But if the oracle ever forks, every holder has to act: you move your $REP to the answer you believe, or it is left behind.',
   rare: { lead: 'Forks are rare by design.', rest: 'One may never happen again.' },
-  label: 'Augur v2 · 2026',
-  name: 'The Moon Fork',
-  question: 'Did Artemis II lift off in the first week of April?',
-  answer: 'Yes',
-  note: 'Holders deliberately triggered this fork to test Augur v2. Of the original 11 million $REP, the largest share moved to Yes.',
-  stats: [
-    { id: 'yes', figure: millions(toYes), share: toYes / original, text: 'Moved to Yes' },
-    { id: 'no', figure: toNoRounded, share: toNo / original, text: 'Moved to No' },
-    { id: 'unmoved', figure: millions(unmoved), share: unmoved / original, text: 'Stayed behind' },
-  ],
-  link: { href: `${links.q2Report.url}#the-moon-fork`, label: 'View the migration counts' },
 } as const;
 
 /** Token versions in the FAQ’s history and the Q2 report. */
@@ -170,9 +205,7 @@ export const token = {
     { label: 'Symbol', value: currentRep.symbol },
     { label: 'Name', value: currentRep.name },
     { label: 'Network', value: currentRep.chain },
-    { label: 'Decimals', value: String(currentRep.decimals) },
   ],
-  supply: 'Supply',
   copy: { idle: 'Copy address', done: 'Copied', ok: 'Contract address copied', failed: 'Could not copy. Select the address and copy it instead.' },
   explorer: { href: links.repToken.url, label: 'View on Etherscan' },
 } as const;

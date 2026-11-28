@@ -1,0 +1,109 @@
+---
+import { roles } from '../../data/rep';
+/** The page's introduction: $REP has two roles, each one word (owner, 28 November 2026). What the owner said of
+ * the builds before this one, in order:
+ *   a title and a sentence a side: "too much text. I'd like one leading word for each box then subtext";
+ *   the two words on one tile split at the site's 500 / 668 line, one stake between them: "This is triggering my
+ *   OCD really bad! You notice how the 'Pays' is not aligned? ... two small visuals in the 'Protects' and 'Pays'.
+ *   I'd like a bit of text as well explaining why/how" (measured, its halves were 534 and 699 px wide and each
+ *   word's capital stood 6 px right of the lines under it);
+ *   two equal tiles with a row of bare squares in each: "too...simple/abstract? It doesn't really help much";
+ *   a labelled line from "Stake 15" to "Back 0": "I love the idea ... They look like random lines";
+ *   the same as a small chart: "I don't like it ... way better, simpler";
+ *   "15 staked", an arrow and "0 back": "We're improving but this definitely could be improved!", and then the
+ *   owner's own figure: "at the end delete the stuff and add '-15 $REP for those who lie' and '+2.5 $REP for
+ *   those who said the truth'", with a doubt: "this gives the impression that pays too litle to the ones who are
+ *   truthful ... and idk too much text?" (rep.ts says how the amounts were chosen).
+ * So: two tiles of one width, and in each the same three things on the same three lines: the word, a little text
+ * that says how and why, and one figure. All three start on one left edge; the word and the figure's sign are
+ * pulled left by their own side bearing so that their ink stands on that edge too.
+ * The figure is one signed amount, set large in the colour of a loss or of $REP, with its unit beside it and
+ * what it is for under it, in Paper at half the amount's size. Nothing is drawn.
+ * One loop, ten seconds (loops.ts): the loss counts down from nothing, and when it has landed the gain counts
+ * up, as the $REP that left one answer reaches the other. Each begins and ends as its finished amount, which is
+ * what the markup holds and what no JavaScript, reduced motion and print show. The steps on the way are drawn by
+ * CSS from `data-n`, so the page's text holds one amount. */
+const STEP = 3;
+const signed = (amount: number) => amount === 0 ? '0' : `${amount < 0 ? '−' : '+'}${Math.abs(amount)}`;
+---
+<section class="section site-container" id="roles" aria-labelledby="ro-title">
+ <div class="section-heading">
+  <h2 id="ro-title" data-reveal>{roles.title}</h2>
+ </div>
+ <div class="ro-tiles" data-loop data-reveal>
+  {roles.list.map(role => {
+   const { amount } = role.figure;
+   const way = Array.from({ length: Math.abs(amount) / STEP }, (_, i) => Math.sign(amount) * STEP * i);
+   return (
+    <article class="rf ro-role" data-role={role.id} style={`--steps:${way.length}`}>
+     <h3>{role.word}</h3>
+     <p class="ro-text">{role.text}</p>
+     <p class="ro-fig">
+      <span class="ro-amount">
+       <span class="ro-out">
+        <b class="ro-end">{signed(amount)}</b>
+        {way.map((value, k) => <span class="ro-step" data-k={k} data-n={signed(value)} aria-hidden="true"></span>)}
+       </span>
+       <span class="ro-unit">{roles.unit}</span>
+      </span>
+      <span class="ro-for">{role.figure.text}</span>
+     </p>
+    </article>
+   );
+  })}
+ </div>
+</section>
+<style>
+ /* Two tiles of one width; their three lines are shared, so word, text and figure stand level across both. */
+ .ro-tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px}
+ .ro-role{--tone:var(--color-signal);grid-template-rows:subgrid;grid-row:span 3;gap:0}
+ [data-role='protects']{--tone:var(--loss)}
+ /* The word leads. Its capital has a side bearing of 0.0875em, which is taken off, so the capital's stem starts
+    on the tile's inner edge, where the figure starts and the text does. */
+ h3{margin-left:-.0875em;font:600 clamp(48px,5.6vw,80px)/1 var(--font-heading);letter-spacing:-.045em}
+ .ro-text{margin-top:20px;max-width:27em;font-size:17px;line-height:26px;color:var(--muted-foreground);text-wrap:pretty}
+ /* The figure: one signed amount with its unit beside it, and under it what it is for, in Paper and large
+    enough to be read with the amount (owner, of a first setting at 15 px in grey: "we barely can read ... why it
+    looks -rep"). */
+ .ro-fig{display:grid;justify-items:start;row-gap:14px;margin-top:36px;color:var(--color-paper)}
+ .ro-amount{display:flex;align-items:baseline;gap:12px}
+ .ro-for{font:600 clamp(22px,2.1vw,30px)/1.15 var(--font-heading);letter-spacing:-.02em}
+ .ro-end,.ro-step::before{font:600 clamp(44px,4.4vw,64px)/1 var(--font-heading);letter-spacing:-.03em;font-variant-numeric:tabular-nums;color:var(--tone)}
+ .ro-unit{font:600 clamp(18px,1.7vw,24px)/1 var(--font-heading)}
+ /* The amount, and over it the steps on the way there, each in the same place. The sign's own side bearing is
+    (0.047em for the minus and for the plus, measured) is taken off, like the word's. */
+ .ro-out{display:inline-grid;margin-left:-.047em;font-size:clamp(44px,4.4vw,64px);line-height:1}
+ .ro-out > *{grid-area:1/1;justify-self:start}
+ .ro-step{opacity:0}
+ .ro-step::before{content:attr(data-n)}
+ .ro-step[data-k='0']::before{color:var(--color-paper)}
+
+ @media(prefers-reduced-motion:no-preference){
+  .is-live .ro-end{animation:ro-end5 10s linear infinite both}
+  .is-live [style*='--steps:4'] .ro-end{animation-name:ro-end4}
+  .is-live .ro-step[data-k='0']{animation:ro-s0 10s linear infinite both}
+  .is-live .ro-step[data-k='1']{animation:ro-s1 10s linear infinite both}
+  .is-live .ro-step[data-k='2']{animation:ro-s2 10s linear infinite both}
+  .is-live .ro-step[data-k='3']{animation:ro-s3 10s linear infinite both}
+  .is-live .ro-step[data-k='4']{animation:ro-s4 10s linear infinite both}
+  /* The gain starts as the loss lands. */
+  .is-live [data-role='pays'] :is(.ro-end,.ro-step){animation-delay:1.6s}
+ }
+ /* The amount goes back to nothing, waits, then steps to where it ends, a step every 0.2 s: five steps for the
+    loss, four for the gain. */
+ @keyframes ro-end5{0%,4%{opacity:1}5%,18.9%{opacity:0}19%,100%{opacity:1}}
+ @keyframes ro-end4{0%,4%{opacity:1}5%,16.9%{opacity:0}17%,100%{opacity:1}}
+ @keyframes ro-s0{0%,4.9%{opacity:0}5%,10.9%{opacity:1}11%,100%{opacity:0}}
+ @keyframes ro-s1{0%,10.9%{opacity:0}11%,12.9%{opacity:1}13%,100%{opacity:0}}
+ @keyframes ro-s2{0%,12.9%{opacity:0}13%,14.9%{opacity:1}15%,100%{opacity:0}}
+ @keyframes ro-s3{0%,14.9%{opacity:0}15%,16.9%{opacity:1}17%,100%{opacity:0}}
+ @keyframes ro-s4{0%,16.9%{opacity:0}17%,18.9%{opacity:1}19%,100%{opacity:0}}
+
+ @media(max-width:767px){
+  .ro-tiles{grid-template-columns:1fr;gap:8px}
+  .ro-role{grid-template-rows:auto;grid-row:auto}
+  .ro-text{margin-top:14px}
+  .ro-fig{margin-top:28px}
+ }
+ @media(forced-colors:active){.ro-end,.ro-step::before{color:Highlight}}
+</style>

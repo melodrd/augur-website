@@ -1,68 +1,71 @@
 ---
 import { earn } from '../../data/rep';
+/** The two ways to earn, each said once (owner, 27 November 2026, of two receipts with a table and a note each:
+ * "too text, confused. I'd like something simpler"; earlier the same day, of a first pair of tiles led by these
+ * two percentages: "it is good").
+ * Two tiles. Each reads from the top: the way's name with what it adds to a stake, in Green, on the same line;
+ * one sentence that says what you do and where the gain comes from; one bar, the stake in Paper and the gain in
+ * Green, to scale; under the bar's two ends, what its two colours are, each with a square of its colour: the
+ * stake and the reward (owner, 28 November 2026: "make it clear ... The white bar is the stake. The green is the
+ * earn/reward").
+ * One line under both tiles says where the amounts come from, once for the two.
+ * One loop, nine seconds (loops.ts): each bar's gain is drawn again, the second after the first. The markup is
+ * the finished picture, which is what no JavaScript, reduced motion and print show. */
+const gain = (way: (typeof earn.ways)[number]) => Math.round(100 * (way.back - way.stake) / way.stake);
 ---
 <section class="section site-container" id="taking-part" aria-labelledby="er-title">
-  <div class="section-heading">
-    <h2 id="er-title" data-reveal>{earn.title}</h2>
-    <p class="lead augur-type-editorial-lead" data-reveal>{earn.lead}</p>
-  </div>
-
-  <div class="roles" data-reveal>
-    {earn.ways.map(way => (
-      <article class="role">
-        <header>
-          <h3>{way.title}</h3>
-          <p class="context">{way.context}</p>
-        </header>
-        <p class="description">{way.summary}</p>
-        <dl>
-          <div><dt>Stake returned</dt><dd>{way.stake} <small>$REP</small></dd></div>
-          <div><dt>{way.rewardLabel}</dt><dd class="gain">+{way.reward} <small>$REP</small></dd></div>
-          <div class="total">
-            <dt>Total returned</dt>
-            <dd>{way.total} <small>$REP</small>{'extra' in way && <span>{way.extra}</span>}</dd>
-          </div>
-        </dl>
-        <p class="role-note">{way.note}</p>
-      </article>
-    ))}
-  </div>
+ <div class="section-heading">
+  <h2 id="er-title" data-reveal>{earn.title}</h2>
+  <p class="lead augur-type-editorial-lead" data-reveal>{earn.lead}</p>
+ </div>
+ <div class="er-ways" data-loop data-reveal>
+  {earn.ways.map((way, i) => (
+   <article class="rf er-way" style={`--stake:${way.stake};--back:${way.back};--i:${i}`}>
+    <header><h3>{way.title}</h3><p class="er-gain">+{gain(way)}%<span class="sr-only"> {earn.labels.on}</span></p></header>
+    <p class="er-text">{way.text}</p>
+    <div class="er-bar" aria-hidden="true"><i class="er-staked"></i><i class="er-won"></i></div>
+    <dl>
+     <div class="er-stake"><dt>{earn.labels.stake}</dt><dd>{way.stake} <small>{earn.labels.unit}</small></dd></div>
+     <div class="er-reward"><dt>{earn.labels.reward}</dt><dd>+{way.back - way.stake} <small>{earn.labels.unit}</small></dd></div>
+    </dl>
+   </article>
+  ))}
+ </div>
+ <p class="er-example" data-reveal>{earn.example}</p>
 </section>
-
 <style>
-  .lead, .description, .context, .role-note, dt { color: var(--muted-foreground); }
-  .roles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
-  .role {
-    --rule: color-mix(in srgb, var(--color-paper) 18%, transparent);
-    display: grid;
-    grid-template-rows: subgrid;
-    grid-row: span 4;
-    gap: 0;
-    padding: clamp(20px, 3vw, 40px);
-    background: var(--web-tile);
-  }
-  header { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 8px 16px; }
-  h3 { font-size: clamp(34px, 3.5vw, 48px); line-height: 1.1; letter-spacing: -.045em; }
-  .context { font-size: 14px; line-height: 20px; }
-  .description { margin: 14px 0 26px; max-width: 52ch; font-size: 17px; line-height: 1.5; }
-  dl { margin: 0; font-variant-numeric: tabular-nums; }
-  dl > div { display: flex; justify-content: space-between; gap: 16px; align-items: baseline; padding: 5px 0; }
-  dt { font-size: 16px; }
-  dd { margin: 0; font: 600 18px/1.4 var(--font-heading); text-align: right; }
-  dd small { font: 400 13px/1 var(--font-sans); }
-  .gain, .total span { color: var(--color-signal); }
-  .total { margin-top: 12px; padding-top: 15px; border-top: 1px solid var(--rule); }
-  .total dt { font-weight: 600; color: var(--color-paper); }
-  .total dd { font-size: clamp(24px, 2.3vw, 32px); line-height: 1.15; letter-spacing: -.025em; }
-  .total span { display: block; margin-top: 5px; font: 400 15px/21px var(--font-sans); letter-spacing: normal; }
-  .role-note { margin-top: 18px; font-size: 15px; line-height: 1.5; }
-  @media (max-width: 720px) {
-    .roles { grid-template-columns: 1fr; }
-    .role { grid-template-rows: auto; grid-row: auto; }
-  }
-  @media (max-width: 520px) {
-    header { flex-direction: column; align-items: flex-start; gap: 4px; }
-    .description { margin: 12px 0 18px; }
-  }
-  @media (forced-colors: active) { .role { border: 1px solid CanvasText; } }
+ .lead,.er-text,.er-example{color:var(--muted-foreground)}
+ .lead{text-wrap:pretty}
+ .er-ways{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px}
+ .er-way{grid-template-rows:subgrid;grid-row:span 4;gap:0}
+ /* The name and what it adds, on one line. */
+ header{display:flex;align-items:baseline;justify-content:space-between;gap:16px}
+ h3,.er-gain{font:600 clamp(36px,3.7vw,52px)/1.1 var(--font-heading);letter-spacing:-.04em}
+ .er-gain{color:var(--color-signal);font-variant-numeric:tabular-nums}
+ .er-text{margin-top:14px;max-width:26em;font-size:17px;line-height:26px;text-wrap:pretty}
+ /* The bar: what you stake, then what it earns, on one scale. */
+ .er-bar{display:flex;gap:4px;height:20px;margin-top:40px}
+ .er-staked{flex:var(--stake) 1 0px;background:var(--color-paper)}
+ .er-won{flex:calc(var(--back) - var(--stake)) 1 0px;background:var(--color-signal);transform-origin:left}
+ /* Under the bar, what its two colours are: a square of each colour, its name and its amount. The stake's
+    stands under the bar's start and the reward's under its end, where the Green is. */
+ dl{display:flex;justify-content:space-between;gap:16px;margin:14px 0 0}
+ dl div:last-child{text-align:right}
+ dt{display:inline-flex;align-items:center;gap:8px;font:600 14px/18px var(--font-heading);color:var(--color-paper)}
+ dt::before{content:'';flex:none;width:10px;height:10px;background:var(--color-paper)}
+ .er-reward dt::before{background:var(--color-signal)}
+ dd{margin:4px 0 0;font:600 20px/28px var(--font-heading);font-variant-numeric:tabular-nums}
+ .er-reward dd{color:var(--color-signal)}
+ dd small{font:400 13px/1 var(--font-sans);color:var(--muted-foreground)}
+ .er-example{margin-top:20px;font-size:15px;line-height:22px}
+ @media(prefers-reduced-motion:no-preference){
+  .is-live .er-won{animation:er-won 9s var(--augur-ease-draw) calc(var(--i) * .7s) infinite both}
+ }
+ @keyframes er-won{0%,5%{scale:1 1;opacity:1}7%{scale:1 1;opacity:0}8%,11%{scale:0 1;opacity:1}26%,100%{scale:1 1;opacity:1}}
+ @media(max-width:767px){
+  .er-ways{grid-template-columns:1fr;gap:8px}
+  .er-way{grid-template-rows:auto;grid-row:auto}
+  .er-bar{margin-top:28px}
+ }
+ @media(forced-colors:active){.er-staked,dt::before{background:CanvasText}.er-won,.er-reward dt::before{background:Highlight;forced-color-adjust:none}.er-reward dd{color:Highlight}}
 </style>

@@ -1,0 +1,29 @@
+---
+import { holding } from '../../data/rep';
+/** What holding $REP can ask, on the page's one band and a part of its own (owner, 28 November 2026: "The '$REP
+ * is not a passive asset.' should have its own section! Like it was before!"). The owner's sentence is its
+ * heading, on the site's 500 / 668 split, and beside it are two sentences and the note that forks are rare (owner,
+ * 27 November 2026, wanted that note kept in view). It has no figure, and the band has less room over and under
+ * it than the page's other parts. The owner approved it as built ("Great!"). Nothing here moves. */
+const { rare } = holding;
+---
+<section class="fork" id="fork" aria-labelledby="fork-title">
+ <div class="site-container">
+  <div class="section-heading">
+   <h2 id="fork-title" data-reveal>{holding.title}</h2>
+   <div data-reveal>
+    <p class="lead augur-type-editorial-lead">{holding.lead}</p>
+    <p class="rare"><strong>{rare.lead}</strong> {rare.rest}</p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<style>
+ .fork{padding-block:clamp(48px,5.6vw,80px);background:var(--web-band);scroll-margin-top:32px}
+ .section-heading{margin-bottom:0}
+ .lead{color:var(--muted-foreground);text-wrap:pretty}
+ .rare{margin:24px 0 0;padding:4px 0 4px 16px;border-left:3px solid var(--color-signal);line-height:1.5;color:var(--muted-foreground)}
+ .rare strong{color:var(--color-paper)}
+ @media print{.fork{background:transparent}}
+</style>
