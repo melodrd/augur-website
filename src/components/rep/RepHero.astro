@@ -33,7 +33,6 @@ const won = count(art.won).map(j => ({ j, up: Math.floor(j / 2), row: lines - Ma
 <section class="rh" aria-labelledby="rh-title">
  <div class="site-container rh-inner">
   <div class="rh-copy">
-   <p class="rh-name"><i aria-hidden="true"></i><b>{hero.name}</b><span>{hero.kind}</span></p>
    <h1 id="rh-title" class="rh-title">{hero.title.map(line => <span>{line} </span>)}</h1>
    <p class="lead augur-type-editorial-lead">{hero.lead}</p>
   </div>
@@ -66,11 +65,7 @@ const won = count(art.won).map(j => ({ j, up: Math.floor(j / 2), row: lines - Ma
  /* As tall as the screen under the header, like the Products hero: words on the left, the picture on the right. */
  .rh{display:grid;align-items:center;min-height:calc(100svh - 96px - var(--announcement-height,0px));padding-block:40px 72px;overflow:clip}
  .rh-inner{display:grid;grid-template-columns:minmax(0,500fr) minmax(0,668fr);column-gap:80px;align-items:center}
- .rh-name{display:flex;align-items:center;gap:12px;font:15px/24px var(--font-heading)}
- .rh-name i{flex:none;width:8px;height:8px;background:var(--color-signal)}
- .rh-name b{font-weight:600}
- .rh-name span{color:var(--muted-foreground)}
- .rh-title{margin-top:24px;font-size:clamp(2.5rem,4.3vw,3.75rem);line-height:1.08;letter-spacing:-.03em;text-wrap:wrap}
+ .rh-title{font-size:clamp(2.5rem,4.3vw,3.75rem);line-height:1.08;letter-spacing:-.03em;text-wrap:wrap}
  .rh-title span{display:block}
  .lead{max-width:27em;margin-top:28px;color:var(--muted-foreground);text-wrap:pretty}
 
@@ -137,7 +132,7 @@ const won = count(art.won).map(j => ({ j, up: Math.floor(j / 2), row: lines - Ma
 
  @media(max-width:1200px){.rh-inner{column-gap:48px}}
  @media(max-width:1023px){.rh{padding-block:48px 64px}.rh-inner{grid-template-columns:1fr;row-gap:40px}.rh-title span{display:inline}.rh-art{justify-self:start;max-width:460px}}
- @media(max-width:599px){.rh{padding-block:32px 48px}.rh-title{margin-top:20px}.lead{margin-top:20px}.rh-art{max-width:none}}
+ @media(max-width:599px){.rh{padding-block:32px 48px}.lead{margin-top:20px}.rh-art{max-width:none}}
  @media print{.rh{min-height:0;padding-top:0}}
  @media(forced-colors:active){.rh-card{border:1px solid CanvasText}.rh-stake i{background:Highlight;forced-color-adjust:none}.rh-lie .rh-stake i{background:none;box-shadow:inset 0 0 0 1.5px CanvasText}}
 </style>

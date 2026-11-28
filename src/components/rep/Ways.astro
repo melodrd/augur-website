@@ -1,0 +1,95 @@
+---
+import { ways } from '../../data/rep';
+/** Two ways to hold $REP, a part of its own before the band (owner, 28 November 2026). What the owner said of
+ * the two builds before this one:
+ *   two tiles side by side, a staircase of squares in each: "I love this! But ... the two boxes next by each
+ *   other literally copies the rest ... without being two retacngles next each to each other?" (the
+ *   introduction and the earning part are each two tiles side by side already);
+ *   one open staircase with the two phrases beside it: "Nope. Redesign. I'd like them to be clearly separated.
+ *   Not just two text floating around."
+ * So each way is a tile of its own again, with its own picture, and the two stand one over the other. They
+ * fill the lead's column of the site's 500 / 668 split; the heading stands alone in its own column beside them,
+ * on the first phrase's line. No other part of the page is built so.
+ * In each tile the phrase and its sentence stand at the top left and the picture at the bottom right, made of
+ * the page's squares in the earning part's two colours:
+ *   five turns side by side, each on one Paper square, the holder's $REP;
+ *   for taking part, the rewards so far stand on it in Green, one more each turn, so the picture climbs;
+ *   for just holding, the same places are empty outlines, so it stays level.
+ * The two pictures stand in one column, one over the other, so they are read against each other. Nothing here
+ * speaks of forks.
+ * One loop, eight seconds (loops.ts): the rewards fade out and climb again, a square at a time. The markup is
+ * the finished picture, which is what no JavaScript, reduced motion and print show. */
+const squares = (n: number) => Array.from({ length: n }, (_, i) => i);
+---
+<section class="section site-container" id="holding" aria-labelledby="hw-title">
+ <div class="section-heading hw-split">
+  <div data-reveal>
+   <h2 id="hw-title">{ways.title}</h2>
+   <p class="lead augur-type-editorial-lead">{ways.lead}</p>
+  </div>
+  <div class="hw-ways" data-loop data-reveal>
+   {ways.list.map(way => (
+    <article class="rf hw-way" data-way={way.id}>
+     <div class="hw-copy">
+      <h3>{way.word}</h3>
+      <p>{way.text}</p>
+     </div>
+     <div class="hw-steps" aria-hidden="true">
+      {ways.gains.map(n => (
+       <span class="hw-turn">
+        {n > 0 && <span class="hw-gain" data-n={n}>{squares(n).map(() => <i></i>)}</span>}
+        <i class="hw-own"></i>
+       </span>
+      ))}
+     </div>
+    </article>
+   ))}
+  </div>
+ </div>
+</section>
+<style>
+ /* The heading in its column, the two tiles in the lead's. --p is the tiles' padding (rep.astro's .rf) and
+    --f3 the phrases' size. */
+ .hw-split{--p:clamp(20px,3vw,40px);--f3:clamp(36px,3.4vw,48px);margin-bottom:0}
+ /* The heading stands on the first phrase's baseline. The phrase's is 0.833 of its size under its top, which
+    is the tile's padding under the tile's; the heading's is 0.933 of its own size under its top (a line 1.2
+    high, the same face: measured). */
+ h2{padding-top:calc(var(--p) + .8333 * var(--f3) - .9333em)}
+ .lead{margin-top:20px;max-width:22em;color:var(--muted-foreground);text-wrap:pretty}
+ /* Two tiles, one over the other. In each, the words at the top left and the picture at the bottom right. */
+ .hw-ways{--sq:28px;--gap:4px;display:grid;gap:4px}
+ .hw-way{grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:24px 32px}
+ .hw-copy{align-self:start}
+ h3{font:600 var(--f3)/1 var(--font-heading);letter-spacing:-.04em}
+ .hw-copy p{margin-top:14px;max-width:16em;font-size:17px;line-height:26px;color:var(--muted-foreground);text-wrap:pretty}
+ /* The picture: five turns on one line. Each is the holder's own square with the rewards so far over it. */
+ .hw-steps{display:flex;align-items:flex-end;gap:var(--gap)}
+ .hw-turn,.hw-gain{display:grid;gap:var(--gap)}
+ .hw-steps i{width:var(--sq);height:var(--sq)}
+ .hw-own{background:var(--color-paper)}
+ .hw-gain i{background:var(--color-signal)}
+ [data-way='hold'] .hw-gain i{background:none;box-shadow:inset 0 0 0 1.5px var(--color-mist)}
+
+ @media(prefers-reduced-motion:no-preference){
+  .is-live [data-way='active'] .hw-gain[data-n='1']{animation:hw-g1 8s linear infinite both}
+  .is-live [data-way='active'] .hw-gain[data-n='2']{animation:hw-g2 8s linear infinite both}
+  .is-live [data-way='active'] .hw-gain[data-n='3']{animation:hw-g3 8s linear infinite both}
+  .is-live [data-way='active'] .hw-gain[data-n='4']{animation:hw-g4 8s linear infinite both}
+ }
+ /* The rewards fade out together and climb again turn by turn, a square every quarter of a second from the
+    foot up: ten squares in two and a half seconds, then the finished picture for five. Each step ends in the
+    gap over a square, so no square is ever cut. One keyframe a turn, for the turns of `ways.gains`. */
+ @keyframes hw-g1{0%,2%{clip-path:inset(0);opacity:1}5%{clip-path:inset(0);opacity:0;animation-timing-function:step-end}5.1%,10%{clip-path:inset(100% 0 0);opacity:1;animation-timing-function:steps(1,end)}13%,100%{clip-path:inset(0);opacity:1}}
+ @keyframes hw-g2{0%,2%{clip-path:inset(0);opacity:1}5%{clip-path:inset(0);opacity:0;animation-timing-function:step-end}5.1%,13%{clip-path:inset(100% 0 0);opacity:1;animation-timing-function:steps(2,end)}19%,100%{clip-path:inset(0);opacity:1}}
+ @keyframes hw-g3{0%,2%{clip-path:inset(0);opacity:1}5%{clip-path:inset(0);opacity:0;animation-timing-function:step-end}5.1%,19%{clip-path:inset(100% 0 0);opacity:1;animation-timing-function:steps(3,end)}28%,100%{clip-path:inset(0);opacity:1}}
+ @keyframes hw-g4{0%,2%{clip-path:inset(0);opacity:1}5%{clip-path:inset(0);opacity:0;animation-timing-function:step-end}5.1%,28%{clip-path:inset(100% 0 0);opacity:1;animation-timing-function:steps(4,end)}40%,100%{clip-path:inset(0);opacity:1}}
+
+ @media(max-width:1200px){.hw-ways{--sq:20px}}
+ /* Under the page's split: the heading, then the tiles at the frame's full width, as far under it as the
+    page's other tiles are under theirs. */
+ @media(max-width:1023px){.hw-split{row-gap:var(--heading-gap)}h2{padding-top:0}.hw-ways{--sq:28px}}
+ @media(max-width:767px){.hw-ways{--sq:24px;gap:8px}}
+ /* A phone: the picture under the words. */
+ @media(max-width:479px){.hw-way{grid-template-columns:1fr}.hw-steps{justify-self:start}}
+ @media(forced-colors:active){.hw-own{background:CanvasText}.hw-gain i{background:Highlight;forced-color-adjust:none}[data-way='hold'] .hw-gain i{background:none;box-shadow:inset 0 0 0 1.5px CanvasText}}
+</style>

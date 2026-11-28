@@ -1,5 +1,4 @@
 ---
-import supply from '../../../public/api/supply/meta.json';
 import { currentRep, shortAddress, token } from '../../data/rep';
 import Icon from '../primitives/Icon.astro';
 /** Which token, exactly: the page's reference, last before the closing (owner, 27 November 2026: it "should be
@@ -12,16 +11,13 @@ import Icon from '../primitives/Icon.astro';
  *   under it, on the left, what a wallet shows: the names it may give the token (three, so the name settles
  *   nothing; owner, 27 November 2026) and the short form of the address, its two ends in the same Green; on the
  *   right, under the button, the way to the explorer;
- *   under a rule, the token's facts, five of them on one grid of equal columns, each a name over a value.
- * Everything in the sheet starts on one left edge.
- * The supply is the site's own hourly snapshot (public/api/supply/meta.json), read at build time and dated. No
- * price. Nothing here moves by itself.
+ *   under a rule, the token's facts, three of them in one line, each a name over a value: what identifies the
+ *   contract and nothing else (owner, 27 November 2026: "Remove useless info ... Decimals, Supply").
+ * Everything in the sheet starts on one left edge. No price. Nothing here moves by itself.
  * The copy button follows the usual rules: a real button that is never disabled, "Copied" in its own place so its
  * width does not change, and a status line outside the button that says what happened, a failure included. */
 const { names } = token.wallet;
 const head = currentRep.address.slice(0, 6), tail = currentRep.address.slice(-4), middle = currentRep.address.slice(6, -4);
-const total = Math.round(Number(supply.token.totalSupply)).toLocaleString('en-US');
-const snapshot = new Intl.DateTimeFormat('en-GB', { dateStyle: 'long', timeZone: 'UTC' }).format(new Date(supply.generatedAt));
 ---
 <section class="section site-container ct" id="contract" aria-labelledby="ct-title">
  <div class="section-heading">
@@ -46,7 +42,6 @@ const snapshot = new Intl.DateTimeFormat('en-GB', { dateStyle: 'long', timeZone:
   </div>
   <dl class="ct-facts">
    {token.facts.map(fact => <div><dt>{fact.label}</dt><dd>{fact.value}</dd></div>)}
-   <div><dt>{token.supply}</dt><dd>{total}<small><time datetime={supply.generatedAt}>{snapshot}</time></small></dd></div>
   </dl>
  </div>
 </section>
@@ -96,14 +91,13 @@ const snapshot = new Intl.DateTimeFormat('en-GB', { dateStyle: 'long', timeZone:
  .ct-wallet b{font:600 17px/24px var(--font-heading);font-variant-numeric:tabular-nums}
  /* A name a wallet may show: a small plate, so three of them read as three names. */
  .ct-wallet .ct-name{padding:1px 9px;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--color-paper) 26%,transparent);font-size:15px;color:var(--color-paper)}
- /* Under a rule, the facts: one grid of equal columns, a name over a value. */
- .ct-facts{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:24px 32px;margin:32px 0 0;padding-top:32px;border-top:1px solid color-mix(in srgb,var(--color-paper) 12%,transparent)}
+ /* Under a rule, the facts: one line from the sheet's left edge, a name over a value. */
+ .ct-facts{display:flex;flex-wrap:wrap;gap:20px 80px;margin:32px 0 0;padding-top:32px;border-top:1px solid color-mix(in srgb,var(--color-paper) 12%,transparent)}
  .ct-facts dt{font:600 13px/18px var(--font-heading);color:var(--muted-foreground)}
- .ct-facts dd{display:grid;gap:2px;margin:8px 0 0;font:600 18px/26px var(--font-heading);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
- .ct-facts small{font:400 13px/18px var(--font-sans);color:var(--muted-foreground)}
+ .ct-facts dd{margin:8px 0 0;font:600 18px/26px var(--font-heading);overflow-wrap:anywhere}
  @media(max-width:1200px){.ct-sheet{padding:32px}}
- @media(max-width:1023px){.ct-facts{grid-template-columns:repeat(3,minmax(0,1fr))}}
- @media(max-width:767px){.ct-field{grid-template-columns:1fr}.ct-copy{justify-self:start}.ct-facts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+ @media(max-width:1023px){.ct-facts{column-gap:48px}}
+ @media(max-width:767px){.ct-field{grid-template-columns:1fr}.ct-copy{justify-self:start}}
  @media(max-width:599px){.ct-sheet{padding:24px 20px}.ct-copy{justify-self:stretch}.ct-facts{margin-top:24px;padding-top:24px}.ct-facts dd{font-size:17px}}
  @media(forced-colors:active){.ct-sheet{border:1px solid CanvasText}.ct-facts{border-top-color:CanvasText}.ct-end{color:Highlight}}
  @media print{.ct-copy,.ct-row .button{display:none}}

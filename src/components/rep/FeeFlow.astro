@@ -1,171 +1,110 @@
 ---
 import { fee } from '../../data/rep';
-
-const last = fee.samples[fee.samples.length - 1];
-const example = fee.samples[0];
-const series = [{ hours: 0, pay: 0, burn: fee.total }, ...fee.samples];
-const x = (hours: number) => 100 * hours / last.hours;
-const y = (amount: number) => 100 - 100 * amount / fee.total;
-const line = (key: 'pay' | 'burn') => series.map((row, index) =>
-  `${index === 0 ? 'M' : 'L'}${x(row.hours)} ${y(row[key])}`).join(' ');
-const payLine = line('pay');
-const hours = Array.from({ length: last.hours / fee.reportHour + 1 }, (_, i) => i * fee.reportHour);
-const levels = [0, 1, 2, 3].map(step => step * fee.total / 3);
+/** Every question pays in $REP: the idea, and nothing else (owner, 27 November 2026, of a chart with two lines, a
+ * legend, axes, a table and a note: "definitely overengineered. I'd like something simple that proposes the idea,
+ * presents it nicely and that's it. Focus on the reward!").
+ * One tile on the site's 500 / 668 split, in three lines that run across both sides:
+ *   left, the reward: its name, the amount set large in Green, and the fee it comes out of;
+ *   right, the fee as six squares, the page's sign for $REP: the reward's are Green and the burned ones are
+ *   outlines. Over them the one thing the picture adds, that the reward grows while a question waits; under them
+ *   what the two kinds of square are.
+ * The right side starts on the same line as the lead above the tile.
+ * A burned square is not an empty one (owner, 28 November 2026: "Let's have a more detailed animation/details for
+ * the 'burned' ... like lines or idk"): it is ruled with fine slanting lines. The lines stand still (owner, of a
+ * first build in which they drifted: "Make the lines static, no need to make them moving"). No flame is drawn
+ * (the owner ruled a furnace out earlier).
+ * One loop, eleven seconds (loops.ts): from the whitepaper's example, one square of six, a square turns Green at
+ * a time and the amount steps with it, each step held long enough to read; the full fee is held longest. Then
+ * the picture burns back to the example: from the last square to the second, each one's Green is eaten away
+ * upwards, the lines are left, and the amount steps down with them. The markup is the example, which is what no
+ * JavaScript, reduced motion and print show. The later amounts are drawn by CSS from `data-n`, so the page's text
+ * holds one amount. */
+const [, ...later] = fee.steps;
 ---
 <section class="section site-container" id="how-rep-works" aria-labelledby="ff-title">
-  <div class="section-heading">
-    <h2 id="ff-title" data-reveal>{fee.title}</h2>
-    <p class="lead augur-type-editorial-lead" data-reveal>{fee.lead}</p>
+ <div class="section-heading">
+  <h2 id="ff-title" data-reveal>{fee.title}</h2>
+  <p class="lead augur-type-editorial-lead" data-reveal>{fee.lead}</p>
+ </div>
+ <div class="rf ff" data-loop data-reveal>
+  <div class="ff-col">
+   <p class="ff-label">{fee.figure.label}</p>
+   <p class="ff-amount">
+    <span class="ff-now">{fee.steps[0]}<small>$REP</small></span>
+    {later.map((amount, i) => <span class="ff-later" data-k={i + 2} data-n={amount} aria-hidden="true"></span>)}
+   </p>
+   <p class="ff-of">{fee.figure.of}</p>
   </div>
-
-  <figure class="fee-sheet" data-reveal aria-labelledby="fee-caption">
-    <figcaption id="fee-caption">
-      <h3>{fee.titleForFigure}</h3>
-      <div class="legend" aria-hidden="true">
-        <span><i class="pay-key"></i>Reporter pay</span>
-        <span><i class="burn-key"></i>Burned</span>
-      </div>
-    </figcaption>
-
-    <div class="fee-body">
-      <div class="chart" data-loop aria-hidden="true" style={`--example-x:${x(example.hours)}%;--pay-y:${y(example.pay)}%;--burn-y:${y(example.burn)}%`}>
-        <span class="axis-unit">$REP</span>
-        <div class="plot">
-          {levels.map(level => (
-            <div class="gridline" style={`top:${y(level)}%`}><span>{level}</span></div>
-          ))}
-          <svg viewBox="0 0 100 100" preserveAspectRatio="none" focusable="false">
-            <defs>
-              <linearGradient id="fee-pay-fill" x1="0" x2="0" y1="0" y2="1" gradientUnits="objectBoundingBox">
-                <stop offset="0" stop-color="currentColor" stop-opacity=".18" />
-                <stop offset="1" stop-color="currentColor" stop-opacity=".025" />
-              </linearGradient>
-            </defs>
-            <path d={`${payLine} L100 100 Z`} fill="url(#fee-pay-fill)" />
-            <path class="burn-line" d={line('burn')} />
-            <path class="pay-line" d={payLine} />
-          </svg>
-          <div class="sample-guide"></div>
-          <i class="marker burn-marker"></i><i class="marker pay-marker"></i>
-        </div>
-        <div class="hours">
-          {hours.map(hour => <span class:list={{ 'example-hour': hour === example.hours }} style={`left:${x(hour)}%`}>{hour}</span>)}
-        </div>
-        <p class="axis-title">Hours since the question opened</p>
-      </div>
-
-      <table>
-        <caption>If the first report stands</caption>
-        <thead>
-          <tr>
-            <th scope="col">After</th>
-            <th scope="col">Reporter pay<span class="sr-only"> in $REP</span></th>
-            <th scope="col">Burned<span class="sr-only"> in $REP</span></th>
-          </tr>
-        </thead>
-        <tbody>
-          {fee.samples.map(row => (
-            <tr class:list={{ 'example-row': row.hours === example.hours }}>
-              <th scope="row">{row.hours} h</th><td>{row.pay}</td><td>{row.burn}</td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
-    </div>
-    <p class="fee-note">{fee.note}</p>
-  </figure>
+  <div class="ff-col">
+   <p class="ff-label">{fee.figure.grows}</p>
+   <div class="ff-squares" aria-hidden="true">{fee.steps.map(() => <i></i>)}</div>
+   <p class="ff-key" aria-hidden="true"><span><i></i>{fee.figure.key.reward}</span><span><i class="ff-burned"></i>{fee.figure.key.burned}</span></p>
+  </div>
+ </div>
 </section>
-
 <style>
-  .lead, .fee-note, .legend { color: var(--muted-foreground); }
-  .fee-sheet {
-    --rule: color-mix(in srgb, var(--color-paper) 15%, transparent);
-    padding: clamp(20px, 3vw, 40px);
-    background: var(--web-tile);
-  }
-  figcaption, .legend, .legend span { display: flex; align-items: center; }
-  figcaption { justify-content: space-between; flex-wrap: wrap; gap: 12px 24px; }
-  h3 { font-size: clamp(22px, 2.2vw, 30px); line-height: 1.25; letter-spacing: -.03em; }
-  .legend { flex-wrap: wrap; gap: 8px 22px; font-size: 15px; }
-  .legend span { gap: 8px; }
-  .legend i { width: 22px; }
-  .pay-key { border-top: 3px solid var(--color-signal); }
-  .burn-key { border-top: 2px dashed var(--color-paper); }
-  .fee-body {
-    display: grid;
-    grid-template-columns: minmax(0, 3fr) minmax(260px, 2fr);
-    align-items: center;
-    gap: clamp(32px, 6vw, 88px);
-    margin: 30px 0 24px;
-  }
-  .chart { min-width: 0; padding: 0 10px 0 32px; font-size: 13px; line-height: 18px; }
-  .chart, table { font-variant-numeric: tabular-nums; }
-  .axis-unit, .hours, .axis-title, .gridline span { color: var(--muted-foreground); }
-  .axis-unit { display: block; margin: 0 0 12px -32px; }
-  .plot { position: relative; height: clamp(132px, 11vw, 166px); }
-  .gridline { position: absolute; width: 100%; border-top: 1px solid var(--rule); }
-  .gridline span { position: absolute; right: calc(100% + 10px); transform: translateY(-50%); }
-  svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; color: var(--color-signal); }
-  .pay-line, .burn-line { fill: none; vector-effect: non-scaling-stroke; }
-  .pay-line { stroke: currentColor; stroke-width: 3px; }
-  .burn-line { stroke: var(--color-paper); stroke-width: 2px; stroke-dasharray: 5 5; }
-  .sample-guide {
-    position: absolute;
-    inset: 0 auto 0 var(--example-x);
-    border-left: 1px dashed var(--muted-foreground);
-    opacity: .65;
-  }
-  .marker {
-    position: absolute;
-    left: var(--example-x);
-    width: 10px;
-    height: 10px;
-    translate: -50% -50%;
-    outline: 3px solid var(--web-tile);
-  }
-  .pay-marker { top: var(--pay-y); background: var(--color-signal); }
-  .burn-marker { top: var(--burn-y); border: 2px solid var(--color-paper); background: var(--web-tile); }
-  .hours { position: relative; height: 18px; margin-top: 9px; }
-  .hours span { position: absolute; translate: -50% 0; }
-  .example-hour { color: var(--color-signal); font-weight: 600; }
-  .axis-title { margin-top: 6px; text-align: center; }
-  table { width: 100%; border-collapse: collapse; }
-  caption { padding-bottom: 15px; text-align: left; font: 600 17px/24px var(--font-heading); }
-  th, td { text-align: right; }
-  thead th { padding: 0 10px 9px; color: var(--muted-foreground); font: 400 14px/19px var(--font-sans); }
-  th:first-child { text-align: left; }
-  tbody tr { border-top: 1px solid var(--rule); }
-  tbody th, td { padding: 9px 10px; line-height: 1.3; }
-  tbody th { font-size: 16px; font-weight: 400; }
-  td { font-family: var(--font-heading); font-size: clamp(20px, 2vw, 28px); }
-  td:nth-child(2) { color: var(--color-signal); }
-  .example-row { background: color-mix(in srgb, var(--color-signal) 7%, transparent); }
-  .example-row th { box-shadow: inset 2px 0 var(--color-signal); }
-  .fee-note { border-top: 1px solid var(--rule); padding-top: 16px; font-size: 15px; line-height: 1.5; }
-  @media (prefers-reduced-motion: no-preference) {
-    .is-live .marker::after {
-      content: '';
-      position: absolute;
-      inset: -2px;
-      border: 1px solid currentColor;
-      animation: fee-mark 8s ease-out infinite;
-    }
-    .pay-marker { color: var(--color-signal); }
-    @keyframes fee-mark {
-      0% { transform: scale(1); opacity: .8; }
-      18%, 100% { transform: scale(2.4); opacity: 0; }
-    }
-  }
-  @media (max-width: 760px) {
-    .fee-body { grid-template-columns: 1fr; gap: 26px; }
-    .plot { height: 144px; }
-    caption { padding-bottom: 10px; }
-  }
-  @media (forced-colors: active) {
-    .pay-line { stroke: Highlight; }
-    .burn-line { stroke: CanvasText; }
-    .pay-marker, .pay-key { forced-color-adjust: none; background: Highlight; border-color: Highlight; }
-    .burn-marker, .burn-key, .gridline, .sample-guide { border-color: CanvasText; }
-    .fee-sheet { border: 1px solid CanvasText; }
-  }
+ .lead{color:var(--muted-foreground);text-wrap:pretty}
+ /* The tile's two sides stand on the heading's own split: --hg is the heading's gap, --p the tile's padding. */
+ .ff{--p:clamp(20px,3vw,40px);--hg:80px;grid-template-columns:calc((100% + 2 * var(--p) - var(--hg)) * 500 / 1168 + var(--hg) - 2 * var(--p)) minmax(0,1fr);grid-template-rows:auto auto auto;gap:0 var(--p)}
+ .ff-col{display:grid;grid-template-rows:subgrid;grid-row:span 3}
+ .ff-label{align-self:end;font:600 17px/24px var(--font-heading);text-wrap:balance}
+ /* The amount: every step stands in the same place, so the line never moves. */
+ .ff-amount{display:grid;align-self:center;margin-top:20px;font:600 clamp(72px,7.4vw,104px)/1 var(--font-heading);letter-spacing:-.04em;font-variant-numeric:tabular-nums;color:var(--color-signal)}
+ .ff-amount > *{grid-area:1/1;justify-self:start;white-space:nowrap}
+ .ff-amount small,.ff-later::after{margin-left:.6em;font:600 22px/1 var(--font-heading);letter-spacing:0;color:var(--color-paper)}
+ .ff-later{opacity:0}
+ .ff-later::before{content:attr(data-n)}
+ .ff-later::after{content:'$REP'}
+ .ff-of,.ff-key{margin-top:20px;font-size:17px;line-height:26px;color:var(--muted-foreground)}
+ /* The fee: six squares on one line. Green is the reward. A burned square is an outline ruled with slanting
+    lines, 1.5 px every 9 px. */
+ .ff-squares{--lines:repeating-linear-gradient(135deg,color-mix(in srgb,var(--color-mist) 80%,transparent) 0 1.5px,transparent 1.5px 9px);display:flex;gap:8px;align-self:center;margin-top:20px}
+ .ff-squares i{position:relative;flex:1 1 0;max-width:64px;aspect-ratio:1;box-shadow:inset 0 0 0 1.5px var(--color-mist)}
+ .ff-squares i::before{content:'';position:absolute;inset:1.5px;background:var(--lines)}
+ .ff-squares i::after{content:'';position:absolute;inset:0;background:var(--color-signal);opacity:0}
+ .ff-squares i:first-child::after{opacity:1}
+ .ff-key{display:flex;gap:28px;font-size:15px}
+ .ff-key span{display:inline-flex;align-items:center;gap:9px}
+ .ff-key i{flex:none;width:12px;height:12px;background:var(--color-signal)}
+ .ff-key .ff-burned{background:repeating-linear-gradient(135deg,var(--color-mist) 0 1px,transparent 1px 4px);box-shadow:inset 0 0 0 1.5px var(--color-mist)}
+
+ @media(prefers-reduced-motion:no-preference){
+  .is-live .ff-now{animation:ff-n1 11s var(--augur-ease-reveal) infinite both}
+  .is-live .ff-later[data-k='2']{animation:ff-n2 11s var(--augur-ease-reveal) infinite both}
+  .is-live .ff-later[data-k='3']{animation:ff-n3 11s var(--augur-ease-reveal) infinite both}
+  .is-live .ff-later[data-k='4']{animation:ff-n4 11s var(--augur-ease-reveal) infinite both}
+  .is-live .ff-later[data-k='5']{animation:ff-n5 11s var(--augur-ease-reveal) infinite both}
+  .is-live .ff-later[data-k='6']{animation:ff-n6 11s var(--augur-ease-reveal) infinite both}
+  .is-live .ff-squares i:nth-child(2)::after{animation:ff-s2 11s var(--augur-ease-reveal) infinite both}
+  .is-live .ff-squares i:nth-child(3)::after{animation:ff-s3 11s var(--augur-ease-reveal) infinite both}
+  .is-live .ff-squares i:nth-child(4)::after{animation:ff-s4 11s var(--augur-ease-reveal) infinite both}
+  .is-live .ff-squares i:nth-child(5)::after{animation:ff-s5 11s var(--augur-ease-reveal) infinite both}
+  .is-live .ff-squares i:nth-child(6)::after{animation:ff-s6 11s var(--augur-ease-reveal) infinite both}
+ }
+ /* The example rests, then a step every 1.2 s; the whole fee is held. Then it burns back to the example, from
+    the last square to the second: each Green is eaten away upwards in 0.3 s, one starting 0.17 s after the
+    other, and the amount steps down as each one goes. */
+ @keyframes ff-n1{0%,14%{opacity:1}15%,91.4%{opacity:0}91.5%,100%{opacity:1}}
+ @keyframes ff-n2{0%,14%{opacity:0}15%,25%{opacity:1}26%,89.9%{opacity:0}90%,91.4%{opacity:1}91.5%,100%{opacity:0}}
+ @keyframes ff-n3{0%,25%{opacity:0}26%,36%{opacity:1}37%,88.4%{opacity:0}88.5%,89.9%{opacity:1}90%,100%{opacity:0}}
+ @keyframes ff-n4{0%,36%{opacity:0}37%,47%{opacity:1}48%,86.9%{opacity:0}87%,88.4%{opacity:1}88.5%,100%{opacity:0}}
+ @keyframes ff-n5{0%,47%{opacity:0}48%,58%{opacity:1}59%,85.4%{opacity:0}85.5%,86.9%{opacity:1}87%,100%{opacity:0}}
+ @keyframes ff-n6{0%,58%{opacity:0}59%,85.4%{opacity:1}85.5%,100%{opacity:0}}
+ @keyframes ff-s2{0%,13%{opacity:0;scale:.7;clip-path:inset(0)}16%,90%{opacity:1;scale:1;clip-path:inset(0)}92.7%{opacity:1;scale:1;clip-path:inset(0 0 100%)}92.8%,100%{opacity:0;scale:1;clip-path:inset(0)}}
+ @keyframes ff-s3{0%,24%{opacity:0;scale:.7;clip-path:inset(0)}27%,88.5%{opacity:1;scale:1;clip-path:inset(0)}91.2%{opacity:1;scale:1;clip-path:inset(0 0 100%)}91.3%,100%{opacity:0;scale:1;clip-path:inset(0)}}
+ @keyframes ff-s4{0%,35%{opacity:0;scale:.7;clip-path:inset(0)}38%,87%{opacity:1;scale:1;clip-path:inset(0)}89.7%{opacity:1;scale:1;clip-path:inset(0 0 100%)}89.8%,100%{opacity:0;scale:1;clip-path:inset(0)}}
+ @keyframes ff-s5{0%,46%{opacity:0;scale:.7;clip-path:inset(0)}49%,85.5%{opacity:1;scale:1;clip-path:inset(0)}88.2%{opacity:1;scale:1;clip-path:inset(0 0 100%)}88.3%,100%{opacity:0;scale:1;clip-path:inset(0)}}
+ @keyframes ff-s6{0%,57%{opacity:0;scale:.7;clip-path:inset(0)}60%,84%{opacity:1;scale:1;clip-path:inset(0)}86.7%{opacity:1;scale:1;clip-path:inset(0 0 100%)}86.8%,100%{opacity:0;scale:1;clip-path:inset(0)}}
+
+ @media(max-width:1200px){.ff{--hg:48px}}
+ /* Narrow: the reward, then the fee under it. */
+ @media(max-width:1023px){
+  .ff{grid-template-columns:1fr;grid-template-rows:none;row-gap:32px}
+  .ff-col{display:block}
+  .ff-amount{display:grid;margin-top:12px}
+  .ff-of{margin-top:12px}
+ }
+ @media(max-width:599px){.ff-amount{font-size:clamp(56px,19vw,72px)}.ff-amount small,.ff-later::after{font-size:18px}.ff-squares{gap:6px}}
+ @media(forced-colors:active){.ff-squares i::after,.ff-key i{background:Highlight;forced-color-adjust:none}.ff-squares i,.ff-key .ff-burned{box-shadow:inset 0 0 0 1.5px CanvasText}.ff-squares i::before,.ff-key .ff-burned{background:repeating-linear-gradient(135deg,CanvasText 0 1px,transparent 1px 6px);forced-color-adjust:none}}
+ @media print{.ff-squares i::before{background:repeating-linear-gradient(135deg,currentColor 0 1px,transparent 1px 9px)}}
 </style>
