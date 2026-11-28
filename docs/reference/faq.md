@@ -8,7 +8,7 @@ The FAQ at `/faq/`, its data, and the other places its answers appear. Why it is
 - One file per section in [src/data/faq/](../../src/data/faq/): `general.ts` (Augur), `product.ts` (Augur Lituus) and `rep.ts` ($REP). Sections appear in the order `index.ts` lists them, entries in file order.
 - [parked.ts](../../src/data/faq/parked.ts): fifteen answers taken off the page and kept with their sources. Fourteen left on 15 November 2026: two Builders answers the owner deleted (integration and security reporting), seven Product answers for the product page, the comparison with other oracles, removed for now, and four Token answers the owner deleted. "Do $REP holders need to take any action?" followed on 16 November 2026. Nothing imports it, so it is not built. Three of its ids (`who-decides`, `integration-flow` and `rep-missed-migration`) are live questions again with shorter answers; the parked entries under those ids are the longer versions.
 - [faq.astro](../../src/pages/faq.astro): the page.
-- [FaqItem.astro](../../src/components/content/FaqItem.astro): one question, shared with the REP page. Its `quiet` variant is the FAQ page's look and its `reveal` flag marks the question for the page's scroll reveal; the REP page uses neither.
+- [FaqItem.astro](../../src/components/content/FaqItem.astro): one question. Its `quiet` variant is the FAQ page's look and its `reveal` flag marks the question for the page's scroll reveal. No page uses its plain look now.
 - [faq.ts](../../src/markdown/faq.ts) and [rehype-faq.mjs](../../src/markdown/rehype-faq.mjs): render an answer's Markdown to HTML.
 - [faq.md.ts](../../src/pages/faq.md.ts): generates `/faq.md`.
 
@@ -72,5 +72,5 @@ Building fails if an id or alias is not a lower-case slug, if a fragment is used
 
 ## Other places the answers appear
 
-- [rep.astro](../../src/pages/rep.astro) shows two entries by id (`repFaq` in [rep.ts](../../src/data/rep.ts): `rep-role` and `rep-holding`) as an exclusive accordion with `faq-` ids.
+- [rep.astro](../../src/pages/rep.astro) shows no FAQ entries. Its closing links to the FAQ's $REP section, `/faq/#rep`.
 - The homepage shows no FAQ entries; its Learn more door links to `/faq/`.
