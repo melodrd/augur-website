@@ -1,0 +1,64 @@
+---
+// One scene per meaning of "no one", in a window beside its statement (the owner's picks from twenty drawn
+// alternatives, 24 November 2026):
+// decentralized, a mesh with nothing at its middle, where three lights go round every square in turn;
+// trustless, a middleman in the line that cracks and falls apart, and the answer coming straight back;
+// permissionless, a room with a doorway and no door, where newcomers walk in, take a place and speak;
+// censorship-resistant (the card's word is "Unstoppable"), an answer that goes straight through every barrier.
+// tenet-scenes.ts draws each one here as markup, at the frame where its loop begins, and the page script
+// plays the loop on from that frame. No JavaScript, reduced motion and print show that finished picture.
+import { renderScene, type TenetKind } from './tenet-scenes';
+interface Props { kind: TenetKind }
+const { kind } = Astro.props;
+---
+<svg class="scene tenet" viewBox="0 0 240 150" aria-hidden="true" data-scene={kind} set:html={renderScene(kind)} />
+<style is:global>
+ /* The marks are written by tenet-scenes.ts, not by this template, so their styles are global and all sit
+    under .tenet. Outlined tiles for things, hairlines for links, a dashed outline for an empty place, and
+    Green only for the answer. */
+ .tenet{--ink:color-mix(in srgb,var(--foreground) 86%,var(--background));display:block;width:100%;height:auto;background:var(--background);outline:1px solid var(--outline);outline-offset:-1px}
+ .tenet *{transform-box:fill-box;transform-origin:center}
+ .tenet path{fill:none}
+ .tenet .t-dot{fill:var(--outline)}
+ .tenet .t-veil0{stop-color:var(--background);stop-opacity:0}
+ .tenet .t-veil1{stop-color:var(--background);stop-opacity:.9}
+ .tenet .t-glow0{stop-color:var(--primary);stop-opacity:.42}
+ .tenet .t-glow1{stop-color:var(--primary);stop-opacity:.1}
+ .tenet .t-glow2{stop-color:var(--primary);stop-opacity:0}
+ .tenet .t-stop0{stop-color:var(--primary);stop-opacity:0}
+ .tenet .t-stop1{stop-color:var(--primary);stop-opacity:1}
+ .tenet .t-pale0{stop-color:var(--foreground);stop-opacity:0}
+ .tenet .t-pale1{stop-color:var(--foreground);stop-opacity:.85}
+ .tenet .t-link{stroke:var(--border);stroke-opacity:.6;stroke-width:1.25}
+ .tenet .t-after{stroke:var(--primary);stroke-width:1.25}
+ .tenet .t-comet{stroke-width:2}
+ .tenet .t-wind{stroke-width:1.5;stroke-opacity:.7}
+ .tenet .t-trail{stroke-width:1.5;stroke-opacity:.6}
+ .tenet .t-node,.tenet .t-tile,.tenet .t-hollow{fill:var(--web-tile);stroke:var(--ink);stroke-width:1.5}
+ .tenet .t-inner{fill:none;stroke:var(--border);stroke-width:1.5}
+ .tenet .t-lit{fill:var(--primary)}
+ .tenet .t-ink{fill:var(--ink)}
+ .tenet .t-pale{fill:var(--foreground)}
+ .tenet .t-mist{fill:var(--border)}
+ .tenet .t-ghost{fill:none;stroke:var(--border);stroke-width:1.25;stroke-dasharray:3 3}
+ .tenet .t-edge{fill:none;stroke:var(--foreground);stroke-width:2}
+ .tenet .t-figure{fill:var(--border)}
+ .tenet .t-cap{fill:var(--border)}
+ .tenet .t-crack{stroke:var(--foreground);stroke-width:1.5;stroke-dasharray:1}
+ .tenet .t-shard{fill:var(--ink)}
+ .tenet .t-floor{fill:var(--web-quiet)}
+ .tenet .t-way{stroke:var(--outline);stroke-width:1.5;stroke-dasharray:3 4}
+ .tenet .t-wall{stroke:var(--ink);stroke-width:2}
+ .tenet .t-line{stroke:var(--ink);stroke-width:1.5}
+ .tenet .t-flash{stroke:var(--primary);stroke-width:2.5}
+ .tenet .t-say{fill:var(--primary)}
+ .tenet .t-saydot{fill:var(--background)}
+ .tenet .t-shine{stroke:var(--primary);stroke-width:1.5;stroke-opacity:.8}
+ .tenet .t-far{stroke:var(--outline);stroke-width:1}
+ .tenet .t-ticks{stroke:var(--outline);stroke-width:1.5;stroke-dasharray:3 11}
+ .tenet .t-brick,.tenet .t-gate{fill:var(--web-tile);stroke:var(--ink);stroke-width:1.25}
+ .tenet .t-slab{fill:var(--web-raised);stroke:var(--ink);stroke-width:1.5}
+ .tenet .t-hatch{fill:var(--border)}
+ .tenet .t-ring{fill:none;stroke:var(--primary);stroke-width:1.5;vector-effect:non-scaling-stroke}
+ @media(forced-colors:active){.tenet{forced-color-adjust:none}}
+</style>

@@ -1,159 +1,839 @@
 ---
 import PageLayout from '../layouts/PageLayout.astro';
-import PageHero from '../components/pages/PageHero.astro';
-import AboutScene from '../components/pages/AboutScene.astro';
+import TenetScene from '../components/about/TenetScene.astro';
+import ProofScene from '../components/about/ProofScene.astro';
+import StoryScene from '../components/about/StoryScene.astro';
+import Button from '../components/primitives/Button.astro';
 import Icon from '../components/primitives/Icon.astro';
-import { history } from '../data/history';
+import { story, pool, fork, names, florist } from '../data/history';
 import { links, isExternal } from '../data/links';
-import { showStatoblast, showZoltar } from '../data/products';
+import { pages } from '../data/navigation';
 
-// Website first (19 October 2026); Figma About 218:45 follows on "update figma" (figma-workflow.md).
-// The hero's stack fills the space beside its words (owner, 30 Oct 2026: about-scene.ts).
-// Roles: Augur blog 21 July 2026 and Q2 2026 report. No backstop or veto: whitepaper §2.
-type Action = { label: string; href: string; logo?: string; name?: string };
-const allRoles: { role: string; name: string; text: string; actions: Action[] }[] = [
- { role: 'Funds and coordinates', name: 'Lituus Foundation', text: 'Took on stewardship of Augur and its treasury in 2025. It funds more than one team working on the problem and reviews the Augur Lituus code against the whitepaper.', actions: [{ label: 'lituus.foundation', href: links.foundation.url }] },
- { role: 'Engineers Augur Lituus', name: 'ChainSafe', text: 'Builds the Augur Lituus implementation in a public repository, and completed its first milestones in July 2026.', actions: [{ label: 'chainsafe.io', href: links.chainSafe.url }] },
- { role: 'Builds Augur Statoblast', name: 'Dark Florist', text: 'An independent team funded by the Foundation. It builds Augur Statoblast, a prediction market on Zoltar, and pursues its own oracle research.', actions: [{ label: 'GitHub', name: 'Dark Florist on GitHub', href: links.darkFlorist.url, logo: 'github-logo' }] },
+// Rebuilt 19 November 2026 (owner: one professional page on Augur's mission, tenets, history, recent progress
+// and next steps, with visuals, structure and life; nothing on how Augur Lituus resolves a question. The fork and
+// the new REP are named as accomplishments, not explained, and Augur's first years are told once: owner, later the
+// same day). The page has its own language and borrows none of the homepage's parts (owner, 19 November
+// 2026): quiet tiles, rails with framed square stops, windows on a dot grid, numerals that fill.
+// It opens on the mission as a ballot: the final word on what happened belongs to a company, a committee, a
+// few whales (each struck out, with the reason) or no one (marked). Beside it, "Augur is back", as then
+// and now: the quiet years in grey, the return in Paper, then the mission and what is being built in two
+// sentences. What "no one" means follows in four
+// plain statements, each with a scene that keeps moving and, small above it, the one word it stands for:
+// decentralized, trustless, permissionless, unstoppable (owner, 19 and 23 November 2026). Then the story, one section
+// per year (2025, 2026 and the goals for 2027), each a rail of dated moments with no links; which Augur is which,
+// as four rows that each open to a sentence (Augur, Augur Lituus, the fork layer, Dark Florist) with a link to
+// Products, and three things anyone can check. Motion (the `motion` package, added for this page
+// at the owner's request) drives the
+// scenes, the one picture in each year of the story (the fork pool that fills, the REP that moves in the Moon Fork,
+// the test bench every piece is put through) and everything tied to the scroll from the one
+// script below; the opening and the three small loops play in CSS alone. The markup is the finished page, so no
+// JavaScript, reduced motion and print show everything complete and at rest.
+// The ballot. A company and a committee are the position's own ("no company or committee should hold the final
+// word"), with the whitepaper announcement's reasons (29 January 2026: centralized power over outcomes makes
+// pressure "easier to apply … increasing the risk of capture"). The third is a small group of large holders
+// (owner, 19 November 2026, in place of a foundation); "no one" is the homepage's.
+const ballot = [
+ { name: 'a company', why: 'can be pressured' },
+ { name: 'a committee', why: 'can be captured' },
+ { name: 'a few whales', why: 'can collude' },
 ];
-// Dark Florist builds Augur Statoblast, so it is listed only while showStatoblast is on.
-const roles = allRoles.filter(item => showStatoblast || item.name !== 'Dark Florist');
-const principles: { title: string; text: string; actions: Action[] }[] = [
- { title: 'Open source', text: showZoltar ? 'Augur Lituus and Zoltar are developed in public repositories, where anyone can follow or audit the work.' : 'Augur Lituus is developed in a public repository, where anyone can follow or audit the work.', actions: [{ label: 'Augur Lituus code', href: links.lituusCode.url, logo: 'github-logo' }, ...(showZoltar ? [{ label: 'Zoltar code', href: links.zoltarCode.url, logo: 'github-logo' }] : [])] },
- { title: 'Research first', text: 'Each design is published for review before it is built. The whitepaper came out six months before the first implementation milestones.', actions: [{ label: 'Read the whitepaper', href: links.whitepaper.url }] },
- { title: 'Clear about status', text: 'Quarterly reports say what is done and what is still open, including the parts still being worked out.', actions: [{ label: 'Q2 2026 report', href: links.q2Report.url }] },
+// What "no one" means: the four tenets, each as its one word, set small, and that word in plain terms (owner,
+// 23 November 2026: the words and their order; the titles and texts are the owner's picks from lettered
+// options, the same day). Three of the words are the whitepaper's (§2: "an open, decentralized, trustless
+// oracle that publishes truth for permissionless use"); the fourth stands where censorship-resistant stood (the
+// owner asked for one word) and is the Foundation's own ("an unstoppable truth machine", Augur blog, 2025).
+// The section's lead, "The four tenets Augur is built on.", is the owner's pick too (24 November 2026).
+// `kind` picks the scene and keeps the tenet's formal name. Each card says one thing in one sentence (owner,
+// 23 November 2026: less text at the same time; the four scenes still move together). What each rests on:
+// the FAQ's "Can the Lituus Foundation or the developers override an outcome? No." (no admin key, governance
+// vote, multisig or veto: so no answer can be taken down); the whitepaper announcement's outcomes enforced by an
+// onchain mechanism "rather than by trust in the market operator" and the homepage's "anyone can challenge" (so
+// not the app, nor the people answering, nor the Foundation: "us" is the page's own voice, as in "Don't take our
+// word for it"); the homepage's Permissionless card (anyone may ask, report or challenge: whitepaper §2 p2,
+// §4.4.1 p7: so no question can be blocked); the whitepaper announcement's "designed to continue functioning
+// correctly even if their creators walk away or attempt to shut them down" (29 January 2026).
+const meanings = [
+ { kind: 'decentralized', word: 'Decentralized', title: 'No one is in charge.', text: 'No company, vote or admin key can overrule an answer.' },
+ { kind: 'trustless', word: 'Trustless', title: 'No one has to be trusted.', text: 'Not the app, not the people answering, not us.' },
+ { kind: 'permissionless', word: 'Permissionless', title: 'No one needs permission.', text: 'Anyone can ask, answer or challenge.' },
+ { kind: 'censorship-resistant', word: 'Unstoppable', title: 'No one can stop it.', text: 'No question can be blocked and no answer taken down.' },
+] as const;
+// The progress card opens the blog on the live site, whichever copy of the site it is read on (owner, 26 November
+// 2026), so its address is written out in full from the configured site. It is still this site's own page, so it
+// keeps the plain arrow: `offSite` leaves out addresses on the site itself.
+const liveBlog = new URL(`${links.archive.url}?topic=progress-report`, Astro.site).href;
+const offSite = (href: string) => isExternal(href) && !href.startsWith(String(Astro.site));
+// What anyone can check, each with who does it (Augur blog, 21 July 2026; Q2 2026 report).
+const proofs = [
+ { kind: 'design', label: 'The design', title: 'Augur Lituus whitepaper', text: 'Published in January 2026. It sets out the design for one of the next iterations of Augur’s oracle.', action: 'Read the whitepaper', href: links.whitepaper.url },
+ { kind: 'code', label: 'The code', title: 'Built in the open', text: 'All of Augur’s code is public and open source.', action: 'Follow the build', href: links.github.url },
+ { kind: 'status', label: 'The progress', title: 'Keeping you updated', text: 'A report every quarter. Each one covers what was done and what comes next.', action: 'Check the progress', href: liveBlog },
+] as const;
+// The page's sections, for the rail at the edge of a wide screen.
+const spine = [
+ { id: 'mission', label: 'The final word' },
+ { id: 'principles', label: 'What “no one” means' },
+ { id: 'history', label: 'The story: 2025' },
+ { id: 'y2026', label: '2026' },
+ { id: 'y2027', label: '2027' },
+ { id: 'names', label: names.title },
+ { id: 'proof', label: 'Check it yourself' },
 ];
-// A quiet stretch of more than three years between entries draws the line dashed.
-const gapAfter = (index: number) => index < history.length - 1 && history[index + 1].year - history[index].year > 3;
+// Augur is back (Q2 2026 report: "the project's quieter years"; restart in March 2025), set as then and now:
+// the owner's pick from six drawn options (24 November 2026), after throwing out a rail of dates, a fact list,
+// a grid of figures and a plain headline over a paragraph. The two sentences under the headline are the owner's
+// pick from lettered options written on the owner's own draft ("Back with the mission of establishing the truth
+// on blockchain without having anyone in charge of the answer. Now building Augur Lituus that incorporates this
+// idea", 24 November 2026). The headline's two lines are still a placeholder: the owner chose the design and left
+// that wording for later. The 2018 launch is left out at the owner's request, because what went live then was an
+// earlier Augur; the block is about the return (23 November 2026).
+// The Moon Fork's picture: one square for each 1% of the original REP supply.
+const cells = Array.from({ length: 100 }, (_, index) => index);
 ---
-<PageLayout title="About Augur" description="Why Augur exists, how it got from a 2018 prediction market to Augur Lituus, and who builds it today.">
- <PageHero title="About Augur" lead="Augur is a decentralized oracle. It tells apps on the blockchain what happened in the real world.">
-  <p class="hero-more">It launched on Ethereum in 2018 as a prediction market. Since 2025 the Lituus Foundation has led its restart, and the work now centers on Augur Lituus, one of the next versions of Augur’s oracle.</p>
-  <AboutScene slot="art" />
- </PageHero>
+<PageLayout title="About Augur" description="Augur’s mission, its revival since 2025 year by year, which Augur is which and what comes next for Augur Lituus." contactBand={false}>
+ <nav class="spine is-away" aria-label="On this page" data-spine>
+  <span class="spine-fill" aria-hidden="true"></span>
+  {spine.map(item => <a href={`#${item.id}`}><span class="spine-stop" aria-hidden="true"></span><span class="spine-label">{item.label}</span></a>)}
+ </nav>
 
- <section id="mission" class="section site-container ruled" aria-labelledby="mission-title">
-  <div class="section-heading mission">
-   <h2 id="mission-title">No company or committee should hold the final word on what happened.</h2>
-   <div class="mission-copy">
-    <p class="lead augur-type-editorial-lead">Augur was built on that position from the start, and Augur Lituus is too.</p>
-    <p>Knowledge of the world is spread across many people, and no central authority can gather all of it without bias. So Augur’s answers come from the people who know, with something to lose if they are wrong.</p>
-    <a class="cite line-link is-ruled" href={links.whitepaper.url}><span class="button-label">Augur Lituus whitepaper, §1</span><span aria-hidden="true">↗</span></a>
+ <header id="mission" class="opening" data-opening>
+  <div class="site-container opening-grid">
+   <div>
+    <h1 class="hidden-title">About Augur</h1>
+    <p class="ballot-lead">The final word on what happened belongs to</p>
+    <ul class="ballot" role="list">
+     {ballot.map((item, index) => <li style={`--n:${index}`}><span class="box" aria-hidden="true"></span><s>{item.name}</s><span class="why">{item.why}</span></li>)}
+     <li class="chosen" style={`--n:${ballot.length}`}><span class="box" aria-hidden="true"></span><span class="choice">no one.</span><span class="why">Augur’s answer</span></li>
+    </ul>
+   </div>
+   <div class="opening-copy">
+    <h2 class="back-title"><span class="then">The quiet is over.</span> <span>Augur is back.</span></h2>
+    <p class="opening-lead">Back with one mission: to establish the truth on the blockchain, with no one in charge of the answer. Now building Augur Lituus, the oracle that puts that idea to work.</p>
    </div>
   </div>
+ </header>
+
+ <section id="principles" class="section site-container" aria-labelledby="principles-title">
+  <div class="section-heading stacked"><h2 id="principles-title" data-rise>What “no one” means</h2><p class="lead augur-type-editorial-lead" data-rise>The four tenets Augur is built on.</p></div>
+  <ul class="meanings" role="list" data-tenets>
+   {meanings.map(item => (
+    <li class="tile" data-tile data-rise data-tenet>
+     <TenetScene kind={item.kind} />
+     <div class="meaning-copy"><p class="term" data-term>{item.word}</p><h3>{item.title}</h3><p class="meaning-text">{item.text}</p></div>
+    </li>
+   ))}
+  </ul>
  </section>
 
- <section id="history" class="section site-container ruled" aria-labelledby="history-title">
-  <div class="section-heading"><h2 id="history-title">The story so far</h2><p class="lead augur-type-editorial-lead">Over a decade on Ethereum, from a prediction market to an oracle for any app.</p></div>
-  <ol class="timeline">
-   {history.map((entry, index) => (
-    <li class:list={['event', { now: !entry.datetime, 'gap-after': gapAfter(index) }]}>
-     <div class="event-head">
-      {entry.datetime ? <time class="event-date" datetime={entry.datetime}>{entry.date}</time> : <p class="event-date">{entry.date}</p>}
-      <h3>{entry.title}</h3>
+ <section id="history" aria-labelledby="history-title">
+  <div class="site-container story-intro"><div class="section-heading stacked"><span class="year-stop" aria-hidden="true"></span><h2 id="history-title" data-rise>The story</h2><p class="lead augur-type-editorial-lead" data-rise>The record so far, and the goals ahead.</p></div></div>
+  {story.map((chapter, index) => (
+   <article id={`y${chapter.year}`} class:list={['chapter', { band: index % 2 === 1, future: chapter.future }]} aria-labelledby={`y${chapter.year}-title`}>
+    <div class="site-container chapter-grid">
+     <div class="chapter-head" data-rise>
+      <span class="year-stop" aria-hidden="true"></span>
+      <p class="year" data-settle data-year><span class="year-outline" aria-hidden={chapter.future ? undefined : 'true'}>{chapter.year}</span>{!chapter.future && <span class="year-fill">{chapter.year}</span>}</p>
+      <h3 id={`y${chapter.year}-title`}>{chapter.title}</h3>
+      <p class="lead augur-type-editorial-lead">{chapter.lead}</p>
      </div>
-     <p class="event-text">{entry.text}</p>
-     {entry.figure && <p class="event-figure"><strong>{entry.figure.value}</strong><span>{entry.figure.caption}</span></p>}
-     <a class="cite line-link is-ruled" href={links[entry.source.key].url}><span class="button-label">{entry.source.label}</span>{isExternal(links[entry.source.key].url) && <span aria-hidden="true">↗</span>}</a>
-    </li>
-   ))}
-  </ol>
-  <div class="timeline-next"><a class="button outline" href="/#roadmap">See what comes next</a></div>
+     <div class="chapter-body">
+      {!chapter.future && <span class="light" aria-hidden="true" data-light></span>}
+      <ol class="moments" data-moments>
+       {chapter.moments.map(moment => (
+        <li class:list={['moment', { now: moment.now }]} data-rise>
+         <span class="stop" aria-hidden="true"></span>
+         <p class="when">{moment.when}</p>
+         <h4>{moment.title}</h4>
+         <p class="moment-text">{moment.text}</p>
+         {moment.pool && (
+          <figure class="moved" data-pool>
+           <div class="moved-window" aria-hidden="true">
+            <div class="pool"><div class="slots"><div class="cells tank">{cells.map(() => <i class="gone"></i>)}</div><div class="cells tank" data-tank>{cells.map(cell => <i class:list={{ late: cell >= pool.start }} style={`grid-area:${5 - Math.floor(cell / 20)}/${cell % 20 + 1}`}></i>)}</div></div>
+            <p class="key"><span>The fork pool</span><span data-goal>{pool.target} REP</span></p></div>
+           </div>
+           <figcaption><strong><span class="hidden-title">100</span><span aria-hidden="true" data-tally="100">100</span>%</strong><span>of the target, up from {pool.start}% at the start of October.</span></figcaption>
+           <p class="moved-note">The pool closed, full, by mid-November.</p>
+          </figure>
+         )}
+         {moment.audit && (
+          <figure class="moved" data-audit>
+           <StoryScene kind="audit" />
+          </figure>
+         )}
+         {moment.fork && (
+          <figure class="moved" data-moved>
+           <div class="moved-window" aria-hidden="true">
+            <div class="moved-pair">
+             <div class="cells" data-from>{cells.map(cell => <i class:list={{ gone: cell < fork.share }}></i>)}</div>
+             <div class="slots"><div class="cells">{cells.map(() => <i class="gone"></i>)}</div><div class="cells" data-to>{cells.map(cell => <i class:list={{ went: cell < fork.share }}></i>)}</div></div>
+             <p class="from">REPv2</p><Icon name="arrow-right" /><p class="to" data-to-name>REPv2_Yes_1</p>
+            </div>
+           </div>
+           <figcaption><strong><span class="hidden-title">{fork.share}</span><span aria-hidden="true" data-tally={fork.share}>{fork.share}</span>%</strong><span>of the REP supply moved to the new token.</span></figcaption>
+           <p class="moved-note">{fork.rep} of {fork.supply} REP. Kraken, OKX and Bitpanda moved their customers’ balances.</p>
+          </figure>
+         )}
+        </li>
+       ))}
+      </ol>
+     </div>
+    </div>
+   </article>
+  ))}
  </section>
 
- <section id="who" class="section site-container ruled" aria-labelledby="who-title">
-  <div class="section-heading"><h2 id="who-title">Who does what</h2><p class="lead augur-type-editorial-lead">The Lituus Foundation funds independent teams to build Augur. Neither the Foundation nor the teams decide what the oracle answers.</p></div>
-  <ul class="builders" role="list" style={`--builders:${roles.length}`}>
-   {roles.map(item => (
-    <li class="tile">
-     <p class="role-label">{item.role}</p>
-     <h3>{item.name}</h3>
-     <p>{item.text}</p>
-     <div class="card-actions">{item.actions.map(action => <a class="button text" href={action.href} aria-label={action.name}>{action.logo && <Icon name={action.logo} />}<span class="button-label">{action.label}</span>{isExternal(action.href) && <Icon name="arrow-up-right" />}</a>)}</div>
+ <section id="names" class="band names" aria-labelledby="names-title">
+  <div class="site-container">
+   <div class="which-head">
+    <h2 id="names-title" data-rise>{names.title}</h2>
+    <a class="line-link is-ruled to-products" href={pages.products} data-rise><span class="button-label">{names.cta}</span><Icon name="arrow-right" /></a>
+   </div>
+   <ul class="rows" role="list">
+    {names.lines.map(line => (
+     <li data-rise>
+      <details class="row">
+       <summary><span class="say"><b>{line.name}</b> {line.text}</span><span class="sq" aria-hidden="true"></span></summary>
+       <div class="row-more">{line.more.map(text => <p>{text}</p>)}</div>
+      </details>
+     </li>
+    ))}
+    <li data-rise>
+     <details class="row" id="dark-florist">
+      <summary><span class="say"><b>{florist.name}</b> {florist.text}</span><span class="sq" aria-hidden="true"></span></summary>
+      <div class="row-more">
+       {florist.more.map(text => <p>{text}</p>)}
+      </div>
+     </details>
     </li>
-   ))}
-  </ul>
-  <div class="decides">
-   <div class="decides-head">
-    <p class="role-label">Decides the answers</p>
-    <h3>Anyone with REP at stake</h3>
-   </div>
-   <div class="decides-body">
-    <p>Anyone can report what happened or challenge a report by putting REP behind it, and a fork is the last resort. No one holds a backstop or veto over Augur Lituus answers, the Foundation included.</p>
-    <a class="button text" href="/#how-it-works"><span class="button-label">See how it works</span></a>
-   </div>
+   </ul>
   </div>
  </section>
 
- <section id="principles" class="section site-container ruled" aria-labelledby="principles-title">
-  <div class="section-heading"><h2 id="principles-title">How the work is done</h2><p class="lead augur-type-editorial-lead">The work happens in public, so anyone can check it.</p></div>
-  <ul class="principles" role="list">
-   {principles.map(item => (
-    <li>
-     <h3>{item.title}</h3>
-     <p>{item.text}</p>
-     <div class="card-actions">{item.actions.map(action => <a class="button text" href={action.href} aria-label={action.name}>{action.logo && <Icon name={action.logo} />}<span class="button-label">{action.label}</span>{isExternal(action.href) && <Icon name="arrow-up-right" />}</a>)}</div>
+ <section id="proof" class="section site-container" aria-labelledby="proof-title">
+  <div class="section-heading stacked"><h2 id="proof-title" data-rise>Don’t take our word for it</h2><p class="lead augur-type-editorial-lead" data-rise>The design, the code and the progress are all public.</p></div>
+  <ul class="proofs" role="list" data-proofs>
+   {proofs.map(item => (
+    <li data-rise>
+     <a class="tile proof" href={item.href} data-tile>
+      <ProofScene kind={item.kind} />
+      <span class="proof-copy">
+       <span class="proof-label">{item.label}</span>
+       <h3>{item.title}</h3>
+       <span class="proof-text">{item.text}</span>
+       <span class="proof-go"><span class="button-label">{item.action}</span><Icon name={offSite(item.href) ? 'arrow-up-right' : 'arrow-right'} /></span>
+      </span>
+     </a>
     </li>
    ))}
   </ul>
+ </section>
+
+ <section id="contact" class="closing site-container" aria-labelledby="closing-title">
+  <div class="tile cta" data-tile data-rise data-cta>
+   <span class="cta-rule" aria-hidden="true"></span>
+   <h2 id="closing-title">Questions, or building on Augur?</h2>
+   <div class="cta-actions">
+    <Button href={pages.contact}>Talk to us<Icon name="arrow-right" /></Button>
+    <a class="button outline" href={links.discord.url}><Icon name="discord-logo" />Discord<Icon name="arrow-up-right" /></a>
+    <a class="button outline" href={links.telegram.url}><Icon name="telegram-logo" />Telegram<Icon name="arrow-up-right" /></a>
+   </div>
+  </div>
  </section>
 </PageLayout>
+<script>
+ import { animate, inView } from 'motion';
+ import { playScene, type TenetKind } from '../components/about/tenet-scenes';
+ import { playProof, type ProofKind } from '../components/about/proof-scenes';
+ import { playStory, type StoryKind } from '../components/about/story-scenes';
+ // Everything here is enhancement: the markup is the finished page. Nothing moves under reduced motion, apart
+ // from the edge rail, which only follows the reader's own scrolling.
+ // One family of curves: `settle` lands a thing in place, `travel` carries it from rest to rest, `approach`
+ // brakes into a stop. Nothing bounces. One script drives every entrance, so the page moves as one piece.
+ const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const settle = [.16, 1, .3, 1] as const, travel = [.65, 0, .35, 1] as const;
+ const clamp = (amount: number) => Math.min(1, Math.max(0, amount));
+ const wait = (seconds: number) => new Promise(resolve => setTimeout(resolve, seconds * 1000));
+
+ // Entrances. Each [data-rise] group fades in as it rises, when it comes on screen; a section heading is
+ // uncovered from the top as it rises. Groups that arrive in the same moment follow one another in reading
+ // order. A group announces `risen` when it has landed, so the picture inside it starts after, never with it.
+ if (!reduced) {
+  let batch: HTMLElement[] = [], queued = false;
+  const flush = () => {
+   queued = false;
+   const list = batch.sort((a, b) => a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1);
+   batch = [];
+   list.forEach((element, index) => {
+    const heading = element.matches('h2');
+    const frames = heading
+     ? { opacity: [0, 1], y: [36, 0], clipPath: ['inset(0% 0% 100% 0%)', 'inset(-20% -5% -30% -5%)'] }
+     : { opacity: [0, 1], y: [30, 0], scale: [.985, 1] };
+    animate(element, frames, { duration: heading ? 1.05 : .95, delay: index * .075, ease: settle }).then(() => {
+     if (heading) element.style.clipPath = '';
+     element.dataset.risen = ''; element.dispatchEvent(new Event('risen'));
+    });
+   });
+  };
+  // Only groups that lie wholly below the fold when the script starts are hidden and brought in; whatever is
+  // already on screen stays as it is, so nothing the reader can see ever blinks out.
+  document.querySelectorAll<HTMLElement>('[data-rise]').forEach(element => {
+   if (element.getBoundingClientRect().top < innerHeight) { element.dataset.risen = ''; return; }
+   element.style.opacity = '0';
+   inView(element, () => { batch.push(element); if (!queued) { queued = true; setTimeout(flush, 20); } }, { margin: '0px 0px -8% 0px' });
+  });
+ }
+ const afterRise = (element: Element, start: () => void) => {
+  const group = element.closest<HTMLElement>('[data-rise]');
+  if (!group || 'risen' in group.dataset) start(); else group.addEventListener('risen', start, { once: true });
+ };
+
+ // Things tied to the scroll. Each has a goal that the scroll position sets, and glides to it at its own pace
+ // instead of stepping, all on one frame loop that sleeps when nothing is left to move.
+ type Tracked = { goal: () => number; paint: (drawn: number) => void; drawn: number };
+ const tracked: Tracked[] = [];
+ let frame = 0;
+ const tick = () => {
+  let moving = false;
+  for (const item of tracked) {
+   const goal = item.goal();
+   item.drawn += (goal - item.drawn) * .13;
+   if (Math.abs(goal - item.drawn) < .001) item.drawn = goal; else moving = true;
+   item.paint(item.drawn);
+  }
+  frame = moving ? requestAnimationFrame(tick) : 0;
+ };
+ const wake = () => { frame ||= requestAnimationFrame(tick); };
+ addEventListener('scroll', wake, { passive: true }); addEventListener('resize', wake);
+ const track = (goal: () => number, paint: (drawn: number) => void, from = goal()) => { paint(from); tracked.push({ goal, paint, drawn: from }); wake(); };
+ // How far an element has come up the screen: 0 as its top crosses the bottom edge, 1 once it is well in view.
+ const seen = (element: Element) => clamp((innerHeight - element.getBoundingClientRect().top) / (innerHeight * .6));
+
+ if (!reduced) {
+  // The opening sinks back and dims as the reader scrolls past it; its marked box breathes while on screen.
+  const opening = document.querySelector<HTMLElement>('[data-opening]'), stage = opening?.querySelector<HTMLElement>('.opening-grid');
+  if (opening && stage) {
+   track(() => clamp(scrollY / (opening.offsetHeight * .9)), drawn => { stage.style.translate = `0 ${(drawn * 64).toFixed(1)}px`; stage.style.opacity = (1 - drawn * .9).toFixed(3); });
+   inView(opening, () => { opening.classList.add('is-live'); return () => opening.classList.remove('is-live'); });
+  }
+  // The big numerals grow into place as they come up the screen.
+  document.querySelectorAll<HTMLElement>('[data-settle]').forEach(numeral => {
+   const holder = numeral.parentElement!;
+   track(() => seen(holder), drawn => { numeral.style.scale = (.86 + .14 * drawn).toFixed(4); numeral.style.translate = `0 ${((1 - drawn) * 30).toFixed(1)}px`; numeral.style.opacity = Math.min(1, drawn * 2.4).toFixed(3); });
+  });
+  // Every window opens up a little as it arrives.
+  document.querySelectorAll<SVGElement>('.scene, .proof-scene').forEach(scene => {
+   const holder = scene.parentElement!;
+   track(() => seen(holder), drawn => { scene.style.scale = (.93 + .07 * drawn).toFixed(4); });
+  });
+ }
+
+ // The rail at the edge of a wide screen: it fills as the page is read and marks the section in view.
+ const spine = document.querySelector<HTMLElement>('[data-spine]');
+ if (spine) {
+  const stops = [...spine.querySelectorAll<HTMLAnchorElement>('a')], fill = spine.querySelector<HTMLElement>('.spine-fill');
+  const sections = stops.map(stop => document.querySelector<HTMLElement>(stop.hash)), footer = document.querySelector('footer');
+  const read = () => {
+   const line = innerHeight * .45;
+   let current = 0;
+   sections.forEach((section, index) => { if (section && section.getBoundingClientRect().top <= line) current = index; });
+   stops.forEach((stop, index) => { if (index === current) stop.setAttribute('aria-current', 'location'); else stop.removeAttribute('aria-current'); stop.classList.toggle('is-read', index <= current); });
+   const here = sections[current]?.getBoundingClientRect(), next = sections[current + 1]?.getBoundingClientRect();
+   const part = here && next ? clamp((line - here.top) / (next.top - here.top || 1)) : 0;
+   if (fill) fill.style.transform = `scaleY(${Math.min(1, (current + part) / (sections.length - 1)).toFixed(4)})`;
+   // It stays out of the way beside the opening, whose ballot has a rail of its own, and at the footer.
+   const second = sections[1]?.getBoundingClientRect();
+   // It also steps aside for the story, whose own line runs down the same margin.
+   const tale = document.querySelector('#history')?.getBoundingClientRect();
+   spine.classList.toggle('is-away', Boolean((second && second.top > innerHeight * .7) || (tale && tale.top < innerHeight * .75 && tale.bottom > innerHeight * .25) || (footer && footer.getBoundingClientRect().top < innerHeight * .8)));
+  };
+  addEventListener('scroll', read, { passive: true }); addEventListener('resize', read); read();
+ }
+
+
+ // The four scenes. Each is drawn finished in the markup, at the frame where its loop begins. Once its tile
+ // has landed the loop plays on from that frame; it is paused while the tile is off screen or the tab is
+ // hidden. All four move at the same time (owner, 23 November 2026). The scenes are in tenet-scenes.ts.
+ const later = (seconds: number, run: () => void) => window.setTimeout(run, seconds * 1000);
+ const looping = (tile: Element, start: () => Animation[]) => {
+  let loop: Animation[] = [], seen = false;
+  const sync = () => loop.forEach(animation => { if (seen && !document.hidden) animation.play(); else animation.pause(); });
+  inView(tile, () => { seen = true; sync(); return () => { seen = false; sync(); }; }, { amount: .2 });
+  document.addEventListener('visibilitychange', sync);
+  afterRise(tile, () => { loop = start(); sync(); });
+ };
+ const tenets = document.querySelector<HTMLElement>('[data-tenets]');
+ if (tenets && !reduced) tenets.querySelectorAll<HTMLElement>('[data-tenet]').forEach(tile => {
+  const scene = tile.querySelector<SVGSVGElement>('[data-scene]');
+  if (!scene) return;
+  looping(tile, () => playScene(scene, scene.dataset.scene as TenetKind));
+  // The tile's one word arrives dim and brightens once the tile has landed. It used to arrive blurred too; the owner
+  // had the blur taken out (26 November 2026).
+  const term = tile.querySelector<HTMLElement>('[data-term]');
+  if (term && !('risen' in tile.dataset)) {
+   term.style.opacity = '.55';
+   afterRise(tile, () => animate(term, { opacity: [.55, 1] }, { duration: 1.1, ease: settle }).then(() => later(.1, () => { term.style.opacity = ''; })));
+  }
+ });
+
+ // The story. Each year's numeral fills as its section comes into view. Down a year's moments runs a line
+ // from stop to stop: a Green light travels down it with the reader, and each stop lights as the light
+ // reaches it. The goals for 2027 are not lit.
+ if (!reduced) {
+  document.querySelectorAll<HTMLElement>('[data-year]').forEach(year => {
+   if (!year.querySelector('.year-fill')) return;
+   year.dataset.live = '';
+   inView(year, () => { year.classList.add('is-on'); }, { amount: .6 });
+  });
+  document.querySelectorAll<HTMLElement>('[data-moments]').forEach(list => {
+   inView(list, () => { list.classList.add('on'); return () => list.classList.remove('on'); });
+   if (list.closest('.future')) return;
+   const moments = [...list.querySelectorAll<HTMLElement>('.moment')], stops = moments.map(moment => moment.querySelector<HTMLElement>('.stop')!);
+   const last = moments.length - 1, body = list.parentElement!, light = body.querySelector<HTMLElement>('[data-light]');
+   list.dataset.live = '';
+   track(() => {
+    const line = innerHeight * .62, tops = stops.map(stop => stop.getBoundingClientRect().top);
+    if (line <= tops[0]!) return -.2;
+    for (let index = 0; index < last; index++) if (line < tops[index + 1]!) return index + (line - tops[index]!) / (tops[index + 1]! - tops[index]! || 1);
+    return last;
+   }, drawn => {
+    moments.forEach((moment, index) => {
+     moment.style.setProperty('--drawn', clamp(drawn - index).toFixed(4));
+     moment.classList.toggle('is-on', drawn >= index - .02);
+    });
+    // The light rides the end of the Green line, and goes out when it comes to rest in a stop.
+    if (!light) return;
+    const at = Math.min(last, Math.max(0, drawn)), index = Math.min(last - 1, Math.floor(at));
+    const top = body.getBoundingClientRect().top, from = stops[index]!.getBoundingClientRect().top - top, to = (stops[index + 1] ?? stops[index]!).getBoundingClientRect().top - top;
+    light.style.translate = `0 ${(from + (to - from) * (at - index)).toFixed(1)}px`;
+    light.classList.toggle('is-out', drawn > .03 && drawn < last - .03);
+   }, -.2);
+  });
+
+  // The story's two figures play the same way. A figure stays out of sight until it plays, so its entrance is
+  // its first frame: it is never seen at rest reading its starting number, and the number never has to step
+  // out and come back. `run` sets the squares off and returns the moments they land, in order, and a clock:
+  // the animation that lights the result's name once the last square is in. The count reads that clock, so
+  // squares and number cannot drift apart. A square is Paper while it travels and Green once it has landed.
+  // The value read out by assistive technology is a separate, fixed copy. Print shows the finished picture.
+  // A figure plays as soon as a fifth of it is on screen. It does not wait for its moment to land: it used to,
+  // and stayed blank for about a second after scrolling into view (owner, 26 November 2026). Its squares are
+  // therefore placed from layout offsets, which a moment that is still settling does not disturb.
+  type Tone = { dim: string; paper: string; green: string; muted: string; outline: string };
+  const curve = (points: readonly number[]) => `cubic-bezier(${points.join(',')})`;
+  const once = (figure: HTMLElement, run: (tone: Tone) => { landings: number[]; clock: Animation; first?: number }) => {
+   const tally = figure.querySelector<HTMLElement>('[data-tally]');
+   const rest = () => { figure.classList.remove('is-waiting'); figure.getAnimations({ subtree: true }).forEach(animation => animation.finish()); if (tally) tally.textContent = tally.dataset.tally ?? ''; };
+   figure.classList.add('is-waiting');
+   let done = false;
+   addEventListener('beforeprint', () => { done = true; rest(); });
+   inView(figure, () => {
+    if (done) return;
+    done = true;
+    const style = getComputedStyle(figure), read = (name: string) => style.getPropertyValue(name).trim();
+    const { landings, clock, first = 0 } = run({ dim: read('--mark-past') || '#4a4b61', paper: read('--foreground'), green: read('--primary'), muted: read('--muted-foreground'), outline: read('--outline') });
+    figure.classList.remove('is-waiting');
+    figure.animate({ opacity: [0, 1], translate: ['0 12px', '0 0'] }, { duration: 450, easing: curve(settle) });
+    if (!tally) return;
+    const count = () => {
+     const now = Number(clock.currentTime ?? 0) / 1000;
+     let landed = 0;
+     while (landed < landings.length && landings[landed]! <= now) landed++;
+     tally.textContent = String(first + landed);
+     if (landed < landings.length && clock.playState !== 'finished') requestAnimationFrame(count); else tally.textContent = tally.dataset.tally ?? '';
+    };
+    count();
+   }, { amount: .2 });
+  };
+  const lights = (name: HTMLElement, tone: Tone, at: number) => name.animate([{ color: tone.muted }, { color: tone.paper }], { duration: 400, delay: (at + .1) * 1000, easing: 'ease-out', fill: 'backwards' });
+
+  // The Moon Fork, shown: the REP that migrated crosses from the old token to the new one, and the figure
+  // counts it in. Each square is 1% of the original supply. The squares leave a row at a time, from the top,
+  // and each lands in the place it left, so a row keeps its own lane and no square ever passes over another.
+  // Within a row the square nearest the new token leads and the rest follow it. A square is dim at rest, and
+  // turns Paper as it lifts. When the last square is in, the new token's name lights.
+  document.querySelectorAll<HTMLElement>('[data-moved]').forEach(figure => {
+   const from = figure.querySelector<HTMLElement>('[data-from]'), to = figure.querySelector<HTMLElement>('[data-to]'), name = figure.querySelector<HTMLElement>('[data-to-name]');
+   if (!from || !to || !name) return;
+   const moved = [...to.querySelectorAll<HTMLElement>('.went')], total = moved.length;
+   once(figure, tone => {
+    const reach = from.offsetLeft - to.parentElement!.offsetLeft;
+    // Seconds. A row sets off every `beat`; its squares follow the leader `follow` apart.
+    const lead = .3, beat = .2, follow = .014, lift = .14, cross = .8, land = .4, wide = 10, whole = lift + cross + land;
+    const landings = moved.map((cell, index) => {
+     const row = Math.floor(index / wide), last = Math.min(total, (row + 1) * wide) - 1, start = lead + row * beat + (last - index) * follow;
+     cell.animate([
+      { offset: 0, translate: `${reach.toFixed(2)}px 0`, backgroundColor: tone.dim, easing: 'ease-out' },
+      { offset: lift / whole, translate: `${reach.toFixed(2)}px 0`, backgroundColor: tone.paper, easing: curve(travel) },
+      { offset: (lift + cross) / whole, translate: '0 0', backgroundColor: tone.paper, easing: 'ease-out' },
+      { offset: 1, translate: '0 0', backgroundColor: tone.green },
+     ], { duration: whole * 1000, delay: (start - lift) * 1000, fill: 'backwards' });
+     return start + cross;
+    }).sort((a, b) => a - b);
+    return { landings, clock: lights(name, tone, landings[total - 1]!) };
+   });
+  });
+
+  // The fork pool, shown: a tank of a hundred places, one for each 1% of the target. Green is REP in the
+  // pool. It opens holding what was in at the start of October; the rest drops in from the top, each square
+  // straight down its own column, a row at a time from the left, and the figure counts up from where the pool
+  // stood. A square that lands lower has always set off earlier, so none passes another. A longer drop takes
+  // longer, as a fall does. When the last square is in the tank is all Green: the window's edge lights once
+  // and the target's figure lights. The pool is full.
+  document.querySelectorAll<HTMLElement>('[data-pool]').forEach(figure => {
+   const tank = figure.querySelector<HTMLElement>('[data-tank]'), frame = tank?.closest<HTMLElement>('.moved-window'), goal = figure.querySelector<HTMLElement>('[data-goal]');
+   if (!tank || !frame || !goal) return;
+   const late = [...tank.querySelectorAll<HTMLElement>('.late')], wide = 20, first = wide * 5 - late.length;
+   once(figure, tone => {
+    const top = frame.offsetTop - tank.parentElement!.offsetTop;
+    // Seconds. Squares follow one another `step` apart, with a `pause` between rows.
+    const lead = .3, step = .02, pause = .12, land = .4, gravity = 'cubic-bezier(.5,0,.85,.5)';
+    const landings = late.map((cell, index) => {
+     const row = Math.floor((first + index) / wide) - Math.floor(first / wide), start = lead + index * step + row * pause;
+     const drop = cell.offsetTop - top + 10, fall = .055 * Math.sqrt(drop), whole = fall + land;
+     cell.animate([
+      { offset: 0, translate: `0 ${(-drop).toFixed(2)}px`, backgroundColor: tone.paper, easing: gravity },
+      { offset: fall / whole, translate: '0 0', backgroundColor: tone.paper, easing: 'ease-out' },
+      { offset: 1, translate: '0 0', backgroundColor: tone.green },
+     ], { duration: whole * 1000, delay: start * 1000, fill: 'backwards' });
+     return start + fall;
+    }).sort((a, b) => a - b);
+    const end = landings[landings.length - 1]!;
+    frame.animate([{ outlineColor: tone.outline }, { outlineColor: tone.green, offset: .08 }, { outlineColor: tone.green, offset: .5 }, { outlineColor: tone.outline }], { duration: 2200, delay: end * 1000, easing: 'ease-out' });
+    return { landings, clock: lights(goal, tone, end), first };
+   });
+  });
+ }
+
+ // Which Augur is which: print opens every row, then puts them back as the reader left them.
+ const rows = [...document.querySelectorAll<HTMLDetailsElement>('.row')];
+ let shut: HTMLDetailsElement[] = [];
+ addEventListener('beforeprint', () => { shut = rows.filter(row => !row.open); shut.forEach(row => { row.open = true; }); });
+ addEventListener('afterprint', () => { shut.forEach(row => { row.open = false; }); shut = []; });
+
+ if (!reduced) {
+  // The three windows of things to check play by the same rules as the four scenes: each starts once its tile
+  // has landed and is paused while off screen or hidden. They are in proof-scenes.ts.
+  document.querySelectorAll<SVGSVGElement>('[data-proofs] [data-proof]').forEach(scene => looping(scene.closest('li')!, () => playProof(scene, scene.dataset.proof as ProofKind)));
+  // So does 2027's picture, the test bench under "Get it audited". It is in story-scenes.ts.
+  document.querySelectorAll<SVGSVGElement>('[data-story]').forEach(scene => looping(scene.closest('figure')!, () => playStory(scene, scene.dataset.story as StoryKind)));
+  // The closing box draws its Green edge as it arrives.
+  const cta = document.querySelector<HTMLElement>('[data-cta]');
+  if (cta) { cta.dataset.live = ''; afterRise(cta, () => cta.classList.add('is-on')); }
+ }
+</script>
 <style>
- .ruled{padding-top:72px}.ruled .section-heading{margin-bottom:48px}
- .hero-more{max-width:65ch;font-size:18px;line-height:28px;color:var(--muted-foreground)}
- /* Mission: the statement is the heading; its reasoning fills the lead column. */
- .ruled .mission{margin-bottom:0}.mission h2{text-wrap:balance}.mission-copy p:not(.lead){margin-top:20px;font-size:18px;line-height:28px;color:var(--muted-foreground)}
- .cite{display:inline-flex;align-items:center;gap:4px;min-height:32px;margin-top:4px;font:400 14px/20px var(--font-heading);color:var(--muted-foreground);transition:color 180ms ease-out}
- .cite:hover{color:var(--foreground)}
- /* Story: one line through square stops, dashed where years pass between them.
-    Date and title on the left, what happened and its source on the right, both from the row's top. */
- .timeline{list-style:none;margin:0;padding:0}
- .event{position:relative;display:grid;grid-template-columns:minmax(0,500fr) minmax(0,668fr);grid-template-areas:"head text" "figure cite";grid-template-rows:auto 1fr;column-gap:80px;padding-bottom:40px}
- .event-head{grid-area:head}.event-text{grid-area:text}.event-figure{grid-area:figure}.event .cite{grid-area:cite;align-self:start;justify-self:start}
- .event:last-child{padding-bottom:0}
- .event.gap-after{padding-bottom:88px}
- .event:not(:last-child)::after{content:'';position:absolute;left:3.5px;top:24px;bottom:0;width:1px;background:var(--border)}
- .event.gap-after::after{background:repeating-linear-gradient(to bottom,var(--border) 0 4px,transparent 4px 10px)}
- .event-head{position:relative;padding-left:40px}
- .event-head::before{content:'';position:absolute;left:0;top:8px;width:8px;height:8px;background:var(--muted-foreground)}
- .now .event-head::before{left:-2px;top:6px;width:12px;height:12px;background:var(--primary)}
- .event-date{display:block;font:600 16px/24px var(--font-heading);color:var(--muted-foreground)}
- .now .event-date{color:var(--primary)}
- .event-head h3{margin-top:4px}
- .event-text{font-size:18px;line-height:28px;color:var(--muted-foreground)}
- .event-figure{display:grid;align-content:start;gap:4px;max-width:360px;margin:20px 0 0 40px}
- .event-figure strong{font:600 48px/56px var(--font-heading);letter-spacing:-.02em;color:var(--foreground)}
- .event-figure span{font-size:15px;line-height:22px;color:var(--muted-foreground)}
- .timeline-next{margin-top:48px;padding-left:40px}
- /* Who does what: the three builders, then the one role no organization holds. */
- .builders{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(var(--builders,3),minmax(0,1fr));gap:24px}
- .builders li{display:flex;flex-direction:column}
- .role-label{font:600 14px/20px var(--font-heading);color:var(--muted-foreground)}
- .builders h3{margin-top:8px}
- .builders p:not(.role-label){margin-top:12px;font-size:17px;line-height:26px;color:var(--muted-foreground)}
- .card-actions{display:flex;flex-wrap:wrap;column-gap:24px;margin-top:auto;padding-top:16px}
- .decides{display:grid;grid-template-columns:minmax(0,459fr) minmax(0,627fr);gap:80px;margin-top:24px;padding:40px 40px 32px;border:1px solid var(--primary)}
- .decides .role-label{display:flex;align-items:center;gap:10px;color:var(--foreground)}
- .decides .role-label::before{content:'';flex:none;width:8px;height:8px;background:var(--primary)}
- .decides h3{margin-top:12px;max-width:9em;font-size:clamp(26px,2.5vw,36px);line-height:1.2222;letter-spacing:-.01em;text-wrap:balance}
- .decides-body p{font-size:18px;line-height:28px;color:var(--muted-foreground)}
- .decides-body .button{margin-top:8px}
- /* How the work is done: each practice carries the public evidence for it. */
- .principles{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px clamp(32px,5vw,80px)}
- .principles li{display:flex;flex-direction:column}
- .principles p{margin-top:12px;font-size:17px;line-height:26px;color:var(--muted-foreground)}
- @media(max-width:1200px){.event{column-gap:48px}.decides{gap:48px}}
+ /* Groups the page script has hidden for their entrance show in print. */
+ @media print{[data-rise]{opacity:1!important;transform:none!important}}
+ .hidden-title{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+
+ /* The opening: the mission as a ballot. One line, then three candidates, each considered, struck out and
+    given its reason, down a rail; then the fourth, filled with Green and marked. Without motion the finished
+    ballot simply stands. Sizes are in em so the boxes, rail and strikes scale with the type. */
+ .opening{padding-block:clamp(48px,6.5vw,96px) clamp(56px,7vw,104px)}
+ .opening-grid{display:grid;grid-template-columns:minmax(0,668fr) minmax(0,500fr);gap:40px 80px;align-items:center}
+ .ballot-lead{font:600 clamp(20px,2vw,28px)/1.25 var(--font-heading);letter-spacing:-.015em;text-wrap:balance}
+ .ballot{--ballot:clamp(38px,5.2vw,72px);position:relative;list-style:none;margin:clamp(16px,2vw,28px) 0 0;padding:0;font:600 var(--ballot)/1.16 var(--font-heading);letter-spacing:-.04em}
+ .ballot::before{content:'';position:absolute;left:calc(.09em - .5px);top:.58em;bottom:.812em;width:1px;background:var(--border);transform-origin:top}
+ .ballot li{position:relative;display:flex;align-items:center;gap:.36em}
+ .box{position:relative;flex:none;width:.18em;height:.18em;border:max(1.5px,.022em) solid var(--border);background:var(--background)}
+ .ballot s,.choice{flex:none;justify-self:start;white-space:nowrap}
+ .ballot s{position:relative;text-decoration:none;color:var(--muted-foreground)}
+ .ballot s::after{content:'';position:absolute;left:-.05em;right:calc(-.36em - 44px);top:55%;height:max(2px,.03em);background:var(--foreground);transform-origin:left}
+ /* The reason sits on the strike's own line: the strike runs on past the word and stops just short of it. */
+ .why{position:relative;top:calc(var(--ballot) * .052);display:flex;flex:none;align-items:center;gap:14px;font:600 17px/24px var(--font-heading);letter-spacing:-.005em;white-space:nowrap;color:var(--foreground)}
+ .why::before{content:'';flex:none;width:36px;height:max(2px,calc(var(--ballot) * .03));background:var(--primary)}
+ .ballot li:not(.chosen) .why{padding-left:56px}
+ .ballot li:not(.chosen) .why::before{display:none}
+ .chosen .box{border-color:var(--primary);background:var(--primary)}
+ .chosen .box::after{content:'';position:absolute;inset:-1px;border:1px solid var(--primary);opacity:0}
+ .choice{font-size:1.4em;color:var(--primary)}
+ .chosen .why{color:var(--foreground)}
+ .chosen .why::before{background:var(--primary)}
+ /* Augur is back, as then and now: two short lines in one heading type, the quiet years in grey and the
+    return in Paper, the way the ballot greys out what it rejects; then the mission and what is being built. */
+ .opening-copy{display:grid;gap:clamp(16px,1.6vw,22px)}
+ .back-title{font-size:clamp(32px,3.2vw,44px);line-height:1.14;letter-spacing:-.032em}
+ .back-title span{display:block}
+ .back-title .then{color:var(--border)}
+ .opening-lead{max-width:24em;font-size:clamp(18px,1.45vw,20px);line-height:1.5;color:var(--muted-foreground);text-wrap:pretty}
+ @media(prefers-reduced-motion:no-preference){
+  .ballot-lead{animation:opening-in .8s cubic-bezier(.16,1,.3,1) both}
+  .opening-copy{animation:opening-in .8s cubic-bezier(.16,1,.3,1) .18s both}
+  /* Each candidate has its moment: it arrives, is struck, dims, and its reason follows. */
+  .ballot li{--at:calc(.4s + var(--n) * .62s)}
+  .ballot li>.box,.choice{animation:opening-in .55s cubic-bezier(.16,1,.3,1) var(--at) both}
+  .ballot s{animation:opening-in .55s cubic-bezier(.16,1,.3,1) var(--at) both,ballot-dim .4s ease-out calc(var(--at) + .4s) both}
+  .ballot s::after{animation:ballot-strike .6s var(--augur-ease-draw) calc(var(--at) + .32s) both}
+  .why{animation:ballot-why .5s ease-out calc(var(--at) + .7s) both}
+  .ballot::before{animation:ballot-rail 1.86s linear .4s both}
+  .chosen .box{animation:opening-in .55s cubic-bezier(.16,1,.3,1) var(--at) both,ballot-mark .45s var(--augur-ease-reveal) calc(var(--at) + .3s) both}
+  .chosen .box::after{animation:ring 1.1s cubic-bezier(.16,1,.3,1) calc(var(--at) + .4s) 1}
+  .opening.is-live .chosen .box::after{animation:ring 1.1s cubic-bezier(.16,1,.3,1) calc(var(--at) + .4s) 1,pulse 3.4s cubic-bezier(.16,1,.3,1) 5s infinite}
+  .chosen .why{animation-delay:calc(var(--at) + .8s)}
+
+  @supports ((-webkit-background-clip:text) or (background-clip:text)){
+   .choice{background:linear-gradient(90deg,var(--primary) 50%,var(--foreground) 50%) 100% 0/200% 100% no-repeat;-webkit-background-clip:text;background-clip:text;color:transparent;animation:opening-in .55s cubic-bezier(.16,1,.3,1) var(--at) both,ballot-sweep .7s var(--augur-ease-draw) calc(var(--at) + .3s) forwards}
+  }
+ }
+ @keyframes opening-in{from{opacity:0;transform:translateY(18px)}}
+ @keyframes ballot-rail{from{transform:scaleY(0)}}
+ @keyframes ballot-dim{from{color:var(--foreground)}}
+ @keyframes ballot-strike{from{transform:scaleX(0)}}
+ @keyframes ballot-why{from{opacity:0;transform:translateX(-8px)}}
+ @keyframes ballot-mark{from{border-color:var(--border);background:var(--background)}}
+ @keyframes ballot-sweep{to{background-position:0 0}}
+ @keyframes pulse{0%{opacity:.6;transform:scale(1)}70%,100%{opacity:0;transform:scale(3)}}
+
+ /* The rail at the edge of a wide screen: one stop per section; it fills as the page is read. */
+ .spine{position:fixed;z-index:5;left:calc(var(--page-gutter) / 2 - 12px);top:50%;translate:0 -50%;display:none;flex-direction:column;gap:6px;transition:opacity .4s ease-out}
+ .spine.is-away{opacity:0;pointer-events:none}
+ .spine::before,.spine-fill{content:'';position:absolute;left:11.5px;top:12px;bottom:12px;width:1px;background:var(--border)}
+ .spine-fill{left:11px;width:2px;background:var(--primary);transform-origin:top;transform:scaleY(0)}
+ .spine a{position:relative;display:flex;align-items:center;gap:10px;height:24px;font:600 12px/16px var(--font-heading);color:var(--foreground);text-decoration:none}
+ .spine-stop{flex:none;width:8px;height:8px;margin-inline:8px;border:1.5px solid var(--border);background:var(--background);transition:border-color .3s ease-out,background-color .3s ease-out,scale .3s var(--augur-ease-reveal)}
+ .spine a.is-read .spine-stop{border-color:var(--primary)}
+ .spine a[aria-current] .spine-stop{background:var(--primary);scale:1.35}
+ .spine-label{padding:3px 8px;background:var(--web-tile);white-space:nowrap;opacity:0;translate:-6px 0;pointer-events:none;transition:opacity .2s ease-out,translate .2s ease-out}
+ .spine a:hover .spine-label,.spine a:focus-visible .spine-label{opacity:1;translate:0}
+ @media(min-width:1360px){.spine{display:flex}}
+
+ /* The page's one container: a quiet tile with a faint edge and a little light along its top, which lifts a
+    touch and brightens its edge under the pointer. */
+ .tile{position:relative;padding:28px 28px 32px;background:linear-gradient(180deg,color-mix(in srgb,var(--foreground) 2.5%,var(--web-quiet)),var(--web-quiet) 55%);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--foreground) 5%,transparent),inset 0 1px 0 color-mix(in srgb,var(--foreground) 6%,transparent);transition:box-shadow .3s ease-out,translate .35s var(--augur-ease-reveal)}
+ .band .tile{background:linear-gradient(180deg,color-mix(in srgb,var(--foreground) 2.5%,var(--web-tile)),var(--web-tile) 55%)}
+ @media(hover:hover) and (pointer:fine){
+  .tile:hover{translate:0 -2px;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--primary) 34%,transparent),inset 0 1px 0 color-mix(in srgb,var(--foreground) 6%,transparent)}
+ }
+ .tile h3{font-size:22px;line-height:30px}
+ .tile-text{margin-top:12px;font-size:17px;line-height:26px;color:var(--muted-foreground)}
+
+ @keyframes ring{from{opacity:.7;transform:scale(1)}to{opacity:0;transform:scale(3.4)}}
+
+ /* What "no one" means: four tiles, two by two. In each, a scene in its window with, beside it, the tenet's one
+    word set small, the statement and one sentence. The word brightens under the pointer. */
+ /* A short lead sits under its heading as its second line, in grey, on the left edge of what follows, and not
+    out in the second column, where it lined up with neither the heading nor the cards. Used by "What “no one”
+    means", the story and "Don’t take our word for it" (owner, 26 November 2026: the same as the tenets). */
+ .section-heading.stacked{grid-template-columns:minmax(0,1fr);gap:clamp(10px,1vw,14px)}
+ .section-heading.stacked .lead{color:var(--muted-foreground)}
+ .meanings{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+ .meanings .tile{display:grid;grid-template-columns:clamp(220px,18.2vw,262px) minmax(0,1fr);gap:clamp(20px,1.7vw,24px);align-items:center;padding:12px 24px 12px 12px}
+ .meaning-copy{padding-block:8px}
+ .meanings h3{font-size:clamp(20px,1.5vw,22px);line-height:1.25;letter-spacing:-.015em;text-wrap:balance}
+ .term{margin-bottom:6px;font:600 14px/20px var(--font-heading);color:var(--muted-foreground);transition:color .3s ease-out}
+ .meaning-text{margin-top:10px;font-size:17px;line-height:26px;color:var(--muted-foreground);text-wrap:pretty}
+ @media(hover:hover) and (pointer:fine){.meanings .tile:hover .term{color:var(--foreground)}}
+
+ /* Years: an outline that fills from the left. The stroke is painted under the glyph's own fill (the ground
+    colour), so only its clean outer half shows. They grow into place as they come up the screen. */
+ .year{position:relative;display:inline-block;transform-origin:left bottom;font:600 var(--year,clamp(64px,9.4vw,136px))/1 var(--font-heading);letter-spacing:-.045em;white-space:nowrap}
+ .year-outline{color:var(--ground,var(--background));-webkit-text-stroke:2.5px var(--border);paint-order:stroke fill}
+ .year-fill{position:absolute;inset:0;color:var(--foreground);clip-path:inset(0 0 0 0);transition:clip-path 1.1s var(--augur-ease-draw)}
+ .year[data-live]:not(.is-on) .year-fill{clip-path:inset(0 100% 0 0)}
+ .future .year-outline{-webkit-text-stroke-color:var(--mark-past,#4a4b61)}
+
+ /* A year's moments. Down the left edge of the column, the same edge as the section's lead, runs a
+    line from stop to stop, one stop for each moment: a date, a headline and a sentence, with space between
+    them and no rules. A stop is a small tile; lit, it is Green with a soft glow, like the squares in the
+    scenes above. With motion, a Green light travels down the line with the reader and each stop lights as
+    the light reaches it. The goals for 2027 sit on a dashed line with empty stops. */
+ .band{--ground:var(--web-quiet);background:var(--web-quiet)}
+ /* The story: one block per year. The year, its title and one line stay at the left while the year's
+    moments run down the right. */
+ .story-intro{position:relative;padding-top:var(--section-space)}
+ .story-intro .section-heading{position:relative;margin-bottom:0}
+ .chapter{position:relative;padding-block:var(--section-space)}
+ /* The story's own line (owner's pick from five placements for the header, 24 November 2026). It begins at
+    a small stop beside the header and runs down the left margin to a stop beside each year, dashed on its
+    way to 2027, so the header is plainly where all three years hang from. It is kept quiet on purpose
+    (owner, the same day): a hairline and small grey stops, no Green and no glow, so that the Green line
+    down the moments stays the only bright one. A year's stop travels with its numeral while that year is
+    being read. Wide screens only: below 1024 px the margin is too narrow for it, and the header already
+    stands alone above the first year. */
+ #history{--year:clamp(64px,9.4vw,136px);--edge:max(var(--page-gutter),calc((100% - 1248px) / 2));--reach:calc(var(--section-space) + var(--year) / 2 + 4px);--lead:clamp(28px,calc(var(--page-gutter) - 20px),40px);--rail:calc(var(--lead) - 7px);position:relative}
+ .year-stop{position:absolute;z-index:1;left:calc(var(--rail) * -1 - 4px);width:8px;height:8px;background:var(--border)}
+ .story-intro .year-stop{top:var(--top,22px)}
+ .chapter-head .year-stop{top:calc(var(--year) / 2)}
+ .future .year-stop{background:var(--ground,var(--background));box-shadow:inset 0 0 0 1.5px var(--border)}
+ .story-intro::before,.chapter::before{content:'';position:absolute;top:0;bottom:0;width:1px;background:var(--outline)}
+ .story-intro::before{left:calc(var(--rail) * -1 - .5px);top:calc(var(--section-space) + var(--top,22px) + 4px)}
+ .chapter::before{left:calc(var(--edge) - var(--rail) - .5px)}
+ .chapter.future::before{bottom:auto;height:var(--reach);background:repeating-linear-gradient(180deg,var(--outline) 0 3px,transparent 3px 7px)}
+ .story-intro + .chapter{padding-top:var(--section-space)}
+ .chapter-grid{display:grid;grid-template-columns:minmax(0,500fr) minmax(0,668fr);gap:40px 80px;align-items:start}
+ .chapter-head{position:sticky;top:32px}
+ .chapter-head h3{margin-top:16px;font-size:clamp(28px,2.5vw,36px);line-height:1.2;letter-spacing:-.02em}
+ .chapter-head .lead{margin-top:12px;max-width:22em;font-size:20px;line-height:30px;color:var(--muted-foreground)}
+ /* The first headline starts level with the top of the year's figures, not with the top of their line box. */
+ .chapter-body{position:relative;padding-top:clamp(2px,.42vw,6px)}
+ .moments{--gap:clamp(28px,2.8vw,36px);--rail:32px;position:relative;list-style:none;margin:0;padding:0 0 0 var(--rail);display:grid;row-gap:var(--gap)}
+ .moment{position:relative;display:grid;grid-template-columns:100px minmax(0,1fr);column-gap:20px;align-items:baseline}
+ /* A stop sits on the line, level with the middle of its moment's first line of type. */
+ .stop{position:absolute;z-index:1;left:calc(var(--rail) * -1);top:9px;width:12px;height:12px;border:1.5px solid var(--primary);background:var(--primary);box-shadow:0 0 14px color-mix(in srgb,var(--primary) 42%,transparent);transition:border-color .45s ease-out,background-color .45s ease-out,box-shadow .45s ease-out}
+ .stop::after{content:'';position:absolute;inset:-1.5px;border:1px solid var(--primary);opacity:0}
+ .moment::before,.moment::after{content:'';position:absolute;top:15px;height:calc(100% + var(--gap))}
+ .moment::before{left:calc(6px - var(--rail) - .625px);width:1.25px;background:color-mix(in srgb,var(--border) 60%,transparent)}
+ .moment::after{left:calc(5px - var(--rail));width:2px;background:var(--primary);box-shadow:0 0 10px color-mix(in srgb,var(--primary) 35%,transparent);transform-origin:top;transform:scaleY(var(--drawn,1))}
+ .moment:last-child::before,.moment:last-child::after,.future .moment::after{display:none}
+ .moments[data-live] .moment:not(.is-on)>.stop{border-color:color-mix(in srgb,var(--foreground) 86%,var(--background));background:var(--web-tile);box-shadow:none}
+ .moments[data-live] .is-on>.stop::after{animation:ring 1.1s cubic-bezier(.16,1,.3,1) 1}
+ .moments.on .now.is-on>.stop::after,.moments.on:not([data-live]) .now>.stop::after{animation:pulse 3.2s cubic-bezier(.16,1,.3,1) 1.2s infinite}
+ .future .moment::before{background:repeating-linear-gradient(180deg,color-mix(in srgb,var(--border) 70%,transparent) 0 3px,transparent 3px 7px)}
+ .future .stop{border-color:var(--border);background:var(--ground,var(--background));box-shadow:none}
+ /* The light: a small bright square with its own glow, placed by the page script. */
+ .light{position:absolute;z-index:2;left:3px;top:0;width:6px;height:6px;margin-top:3px;background:var(--foreground);box-shadow:0 0 0 2px var(--primary),0 0 16px 4px color-mix(in srgb,var(--primary) 60%,transparent);opacity:0;transition:opacity .25s ease-out;pointer-events:none}
+ .light.is-out{opacity:1}
+ .when{font:600 17px/30px var(--font-heading);letter-spacing:-.005em;font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--muted-foreground)}
+ .moment.now .when{color:var(--primary)}
+ .moment h4{font-size:22px;line-height:30px;letter-spacing:-.015em}
+ .moment-text,.moved{grid-column:2}
+ .moment-text{margin-top:6px;max-width:46ch;font-size:17px;line-height:26px;color:var(--muted-foreground);text-wrap:pretty}
+
+ /* The Moon Fork, shown under its moment: a window with two grids of a hundred squares, one square for each
+    1% of the original REP supply. The squares that migrated stand in the new token's grid; what stayed is
+    left, dim, in the old one. Under the grids, one line names them: old token, arrow, new token, the new
+    one in Paper because it is the current REP. The arrow sits on that line, not between the grids, so the
+    lane the squares cross is clear. Beside the window, the share as a figure. */
+ /* The figure stands beside its window while there is room for it, and goes under it when there is not. */
+ .moved{display:flex;flex-wrap:wrap;align-items:center;gap:14px 28px;margin:20px 0 0}
+ .moved.is-waiting{opacity:0}
+ .moved figcaption{flex:1 1 150px;min-width:0}
+ .moved-window{flex:none;padding:18px 18px 12px;background:var(--background);outline:1px solid var(--outline);outline-offset:-1px}
+ .moved-pair{display:grid;grid-template-columns:auto minmax(20px,48px) auto;justify-content:start;align-items:center;row-gap:8px}
+ .moved-pair>.cells{grid-area:1/1}
+ .moved-pair>.slots{grid-area:1/3}
+ .moved-pair p{font:600 12px/16px var(--font-heading);color:var(--muted-foreground)}
+ /* The old token's name runs on as a rule to the arrowhead, which stops just short of the new token's name. */
+ .moved-pair .from{grid-area:2/1/auto/3;display:flex;align-items:center;gap:10px;padding-right:16px}
+ .moved-pair .from::after{content:'';flex:1;height:1.4px;background:var(--border)}
+ .moved-pair :global(.web-icon){grid-area:2/2;justify-self:end;margin-right:8px;color:var(--border)}
+ .moved-pair :global(.web-icon),.moved-pair :global(.web-icon>span),.moved-pair :global(svg){width:16px;height:16px}
+ .moved-pair .to{grid-area:2/3;color:var(--foreground)}
+ .cells{display:grid;grid-template-columns:repeat(10,8px);gap:3px}
+ .cells i{position:relative;width:8px;height:8px;background:var(--mark-past,#4a4b61);transition:background-color .5s ease-out}
+ .cells i.gone{background:none;box-shadow:inset 0 0 0 1px var(--outline)}
+ .cells[data-to] i:not(.went){visibility:hidden}
+ /* The new token's empty places lie under its squares, so they show while the squares are still on their way. */
+ .slots{position:relative}
+ .slots>.cells:first-child{position:absolute;inset:0}
+ .cells i.went{z-index:1;background:var(--primary)}
+ .moved strong{display:block;font:600 44px/1 var(--font-heading);letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+ .moved figcaption>span{display:block;margin-top:8px;max-width:20ch;font-size:16px;line-height:24px;color:var(--muted-foreground);text-wrap:balance}
+ .moved-note{flex:1 0 100%;padding-right:max(0px,calc(100% - 46ch));font-size:15px;line-height:22px;color:var(--muted-foreground)}
+ /* The fork pool, in 2025: the same squares as a tank of a hundred places, five rows of twenty, filled from the
+    bottom. Each is 1% of the target, and Green is REP in the pool, so the full pool is all Green. Under the
+    squares lie the tank's hundred empty places, which show while the pool is still filling. The window clips,
+    so the squares that drop in appear from under its top edge. The target's figure is in Paper: it was met. */
+ [data-pool] .moved-window{overflow:hidden}
+ .pool{width:max-content}
+ .tank{grid-template-columns:repeat(20,8px);grid-template-rows:repeat(5,8px)}
+ .tank[data-tank] i{z-index:1;background:var(--primary)}
+ .key{display:flex;justify-content:space-between;gap:16px;margin-top:8px;font:600 12px/16px var(--font-heading);color:var(--muted-foreground)}
+ .key span:last-child{color:var(--foreground)}
+ /* 2027's picture: a scene in its own window (the test bench), where the other two years have squares, because
+    that year has no number yet. Its window is exactly the size of the Moon Fork's, 298 by 161 (owner, 26
+    November 2026: "it should be the same size of the other two animations"), and it stands alone: the owner had
+    the figure and line beside it taken out the same day, so the step's own sentence is its only caption. The
+    scene comes from another component, so the rule reaches it by name. */
+ .moved :global(.story-scene){flex:none;width:298px;max-width:100%}
+
+ /* Which Augur is which: four rows on a faint fill, each a statement in heading type (the name in Paper, the rest
+    of the sentence in the dim grey of the page's borders) that opens to one sentence. The owner picked this from
+    three drawn options to make the section shorter (26 November 2026). Each row is a native disclosure: the whole
+    row is the control, and a square outlined like the site's buttons holds a plus that turns into a Green minus,
+    so it reads as something to press. Rows open on their own, not one at a time. The opening eases its height
+    where the browser can animate to an intrinsic size, and is instant elsewhere and with reduced motion; print
+    opens every row. The heading is the page's usual size and shares its row with the one link to the products
+    page; on a phone the link drops under the heading. */
+ .names{padding-block:clamp(56px,5.56vw,80px)}
+ .which-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 32px}
+ .to-products{display:inline-flex;align-items:center;gap:8px;min-height:48px;font:600 16px/24px var(--font-heading);color:var(--foreground)}
+ .rows{list-style:none;margin:clamp(24px,2.78vw,40px) 0 0;padding:0;display:grid;gap:8px}
+ .row{background:var(--web-tile);transition:background-color .2s ease-out}
+ .row summary{display:flex;align-items:center;justify-content:space-between;gap:32px;padding:18px 18px 18px 32px;list-style:none}
+ .row summary::-webkit-details-marker{display:none}
+ .row summary:focus-visible{outline:2px solid var(--ring);outline-offset:-2px}
+ .say{font:600 clamp(22px,2.5vw,36px)/1.2 var(--font-heading);letter-spacing:-.025em;color:var(--border);text-wrap:balance}
+ .say b{font-weight:inherit;color:var(--foreground)}
+ .sq{position:relative;flex:none;width:48px;height:48px;border:1px solid var(--outline);transition:border-color .2s ease-out}
+ .sq::before,.sq::after{content:'';position:absolute;left:15px;top:23px;width:16px;height:2px;background:var(--foreground);transition:transform 320ms var(--augur-ease-reveal),background-color 180ms ease-out}
+ .sq::after{transform:rotate(90deg)}
+ .row[open] .sq::before,.row[open] .sq::after{background:var(--primary)}
+ .row[open] .sq::after{transform:rotate(0)}
+ @media(hover:hover) and (pointer:fine){.row:hover{background:var(--web-raised)}.row:hover .sq{border-color:var(--border)}}
+ .row-more{display:grid;gap:12px;padding:0 96px 24px 32px;font-size:18px;line-height:28px;color:var(--muted-foreground);text-wrap:pretty}
+ .row-more p{max-width:68ch;margin:0}
+ .row::details-content{interpolate-size:allow-keywords;overflow:clip;contain:layout}
+ .row:not([open])::details-content{block-size:0}
+ @media(prefers-reduced-motion:no-preference){.row::details-content{transition:block-size .32s var(--augur-ease-reveal),content-visibility .32s allow-discrete,display .32s allow-discrete}}
+ @media(prefers-reduced-motion:reduce){.sq::before,.sq::after{transition:none}}
+ @media(max-width:767px){
+  .row summary{gap:16px;padding:14px 14px 14px 20px}
+  .sq{width:44px;height:44px}
+  .sq::before,.sq::after{left:13px;top:21px}
+  .row-more{padding:0 20px 20px}
+ }
+ @media print{.sq{display:none}}
+
+ /* Don't take our word for it: three things anyone can open, each a whole tile to press. */
+ .proofs{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+ .proof{display:flex;flex-direction:column;height:100%;padding:12px 12px 16px;color:inherit;text-decoration:none}
+ .proof-copy{display:flex;flex-direction:column;flex:1;align-items:flex-start;padding:24px 16px 0}
+ .proof-label{font:600 14px/20px var(--font-heading);color:var(--muted-foreground)}
+ .proof h3{margin-top:6px}
+ .proof-text{margin-top:10px;font-size:17px;line-height:26px;color:var(--muted-foreground)}
+ .proof-go{display:inline-flex;align-items:center;gap:12px;min-height:48px;margin-top:auto;padding-top:12px;font:600 16px/24px var(--font-heading)}
+ .proof-go :global(svg){transition:translate .25s var(--augur-ease-reveal)}
+ .proof:hover .proof-go :global(svg){translate:3px 0}
+ .proof:hover .button-label::after,.proof:focus-visible .button-label::after{transform:scaleX(1)}
+
+ /* The closing call: one box, one line, one action, under a Green edge that draws as it arrives. The footer's
+    own contact band is left out on this page. */
+ .closing{padding-bottom:var(--section-space)}
+ .cta{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:24px 48px;padding:44px 48px}
+ .cta h2{font-size:clamp(24px,2.4vw,32px);line-height:1.15;letter-spacing:-.02em}
+ .cta-actions{display:flex;flex-wrap:wrap;gap:8px}
+ .cta-actions .button{gap:10px}
+ .cta .cta-rule{position:absolute;left:0;right:0;top:0;height:2px;background:var(--primary);transform-origin:left;transition:transform 1.1s var(--augur-ease-draw) .1s}
+ .cta[data-live]:not(.is-on) .cta-rule{transform:scaleX(0)}
+
+ @media(max-width:1199px){
+  .ballot li{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:.36em}
+  .why{top:0;grid-column:2;margin:-2px 0 12px}
+  .ballot s::after{right:-.05em}
+  .ballot li:not(.chosen) .why{padding-left:0}
+  .ballot li:not(.chosen) .why::before{display:block;height:1.5px;background:var(--muted-foreground)}
+  .ballot::before{display:none}
+  .meanings{grid-template-columns:1fr}
+  .meanings .tile{grid-template-columns:300px minmax(0,1fr);gap:32px}
+  .meaning-text{max-width:52ch}
+ }
  @media(max-width:1023px){
-  .event{grid-template-columns:1fr;grid-template-areas:"head" "text" "figure" "cite";grid-template-rows:auto;row-gap:8px}
-  .event-text,.event .cite{margin-left:40px}.event-figure{margin:8px 0 0 40px}
-  .builders{grid-template-columns:1fr;gap:16px}
-  .decides{grid-template-columns:1fr;gap:16px;padding:32px 32px 24px}
-  .principles{grid-template-columns:1fr}
+  .opening-grid{grid-template-columns:1fr}
+  .chapter-grid,.proofs{grid-template-columns:1fr}
+  .chapter-head{position:static}
+  .year-stop,.story-intro::before,.chapter::before{display:none!important}
  }
  @media(max-width:767px){
-  .event-figure strong{font-size:40px;line-height:48px}
-  .decides{padding:24px 24px 16px}
-  .timeline-next{padding-left:0}
+  .meanings .tile{grid-template-columns:1fr;gap:16px;padding:12px 12px 20px}
+  .meaning-copy{padding:0 12px}
+  .moments{--rail:26px}
+  .moment{grid-template-columns:minmax(0,1fr)}
+  .moment-text,.moved{grid-column:1}
+  .when{font-size:14px;line-height:20px;margin-bottom:4px}
+  .stop{top:4px}
+  .moment::before,.moment::after{top:10px}
+  .moved-window{flex:1 0 100%;display:grid;justify-content:center}
+  .moved :global(.story-scene){flex:1 0 100%;width:100%}
+  .tile{padding:24px 24px 28px}
+  .cta{padding:28px 24px}
  }
- @media(forced-colors:active){.event-head::before,.event:not(:last-child)::after,.decides .role-label::before{forced-color-adjust:none;background:CanvasText}.decides{border-color:CanvasText}}
+ /* The narrowest phones: the squares go down a size so that two grids, or a tank of twenty, still fit the window. */
+ @media(max-width:359px){
+  .cells{grid-template-columns:repeat(10,7px);gap:2px}
+  .cells i{width:7px;height:7px}
+  .tank{grid-template-columns:repeat(20,7px);grid-template-rows:repeat(5,7px)}
+ }
+ @media print{.spine{display:none}.chapter-head{position:static}.moment::after{transform:none!important}.moments .stop{border-color:var(--primary)!important;background:var(--primary)!important}.light{display:none}.term{opacity:1!important}.moved{opacity:1!important;translate:none!important}.cells i{translate:none!important;opacity:1!important}.cells i.went,.tank[data-tank] i{background:var(--primary)!important}.moved-pair .to,.key span:last-child{color:var(--foreground)!important}.year-fill{clip-path:none!important}.opening *,.opening *::before,.opening *::after{animation:none!important}.opening-grid,.year,.tile :global(svg){translate:none!important;scale:none!important;opacity:1!important}}
+ @media(forced-colors:active){.stop,.box,.spine-stop{forced-color-adjust:none}.year-outline{color:CanvasText;-webkit-text-stroke:0}.year-fill{display:none}.ballot s{text-decoration:line-through}.ballot s::after{display:none}.choice{background:none;color:CanvasText}.tile{border:1px solid CanvasText}}
 </style>
