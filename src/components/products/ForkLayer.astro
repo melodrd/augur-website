@@ -1,0 +1,209 @@
+---
+import PartName from './PartName.astro';
+import { fork } from '../../data/product-page';
+/** The fork layer, the page's second product, in two sections on a band of its own (owner, 27 November 2026: "we
+ * dedicate the whole page to Augur Lituus, let's have at least two sections" for the fork layer; "why it is a
+ * breaktru, great thing, helps the space, how it could be used"; "great visuals, great UI"; never by its code
+ * name). It is told apart from Augur Lituus by starting the page a second time: the line that names it
+ * (PartName.astro), a heading at the hero's size, and a band where the tiles are dark on a lighter ground, the
+ * reverse of the rest of the page; its mark is Paper where Augur Lituus's is Green.
+ * First section, what a fork is: it picks up where the dispute above ends, and says first that a fork is the last
+ * resort and rare (owner, 27 November 2026: "make it clear that forks are extremely rare"): in the lead, as the
+ * first point, and as a tag on the picture. On the left three short points; on
+ * the right the fork itself. All $REP is one Paper bar holding its holders, twelve small squares. A copy of $REP
+ * comes off it for each answer, each on a leg; then the holders move, eleven to Yes and one to No; then the copy
+ * behind No empties. It plays while it is in view, again and again (motion package: each square is carried from where it
+ * was to where it now is).
+ * Second section, "Bring your own oracle.": why it matters to anyone building an oracle. Three short points on
+ * the left; on the right one base with oracles standing on it, Augur Lituus among them and two places still open.
+ * The base draws out, Augur Lituus lands on it and the open places appear one after the other; it holds, and
+ * plays again.
+ * The markup of both pictures is the finished state. */
+const { split, build } = fork;
+const squares = (count: number) => Array.from({ length: count });
+---
+<div class="fl" id="fork-layer">
+ <section class="fl-part" aria-labelledby="fl-title">
+  <div class="site-container">
+   <div class="fl-opening">
+    <div data-reveal><PartName id="fork" /></div>
+    <h2 id="fl-title" class="fl-title" data-reveal>{fork.title}</h2>
+    <p class="lead augur-type-editorial-lead fl-lead" data-reveal>{fork.lead}</p>
+   </div>
+   <div class="fl-body">
+    <dl class="fl-points" data-reveal>
+     {fork.points.map(point => <div><dt>{point.label}</dt><dd>{point.text}</dd></div>)}
+    </dl>
+    <figure class="fl-figure" data-split data-reveal>
+     <figcaption class="fl-tag"><i aria-hidden="true"></i>{fork.tag}</figcaption>
+     <p class="fl-all" data-all><b>{split.all}</b><span class="fl-holders" data-holders="all" aria-hidden="true"></span></p>
+     <ul class="fl-copies" role="list">
+      {split.sides.map(side => (
+       <li class:list={{ 'is-empty': side.side === 'wrong' }} data-side={side.side} data-copy>
+        <p class="fl-copy-bar">{side.side === 'wrong' && <i class="fl-fill" data-fill aria-hidden="true"></i>}<b>{side.name}</b><span class="fl-holders" data-holders={side.side} aria-hidden="true">{squares(side.holders).map(() => <i data-holder={side.side}></i>)}</span></p>
+        {side.text && <p class="fl-cap" data-cap>{side.text}</p>}
+       </li>
+      ))}
+     </ul>
+    </figure>
+   </div>
+  </div>
+ </section>
+ <section class="fl-part" id="bring-your-own-oracle" aria-labelledby="fb-title">
+  <div class="site-container">
+   <div class="section-heading">
+    <h2 id="fb-title" data-reveal>{build.title}</h2>
+    <p class="lead augur-type-editorial-lead" data-reveal>{build.lead}</p>
+   </div>
+   <div class="fl-body">
+    <dl class="fl-points" data-reveal>
+     {build.points.map(point => <div><dt>{point.label}</dt><dd>{point.text}</dd></div>)}
+    </dl>
+    <figure class="fl-figure" data-fork data-reveal>
+     <ul class="fl-oracles" role="list">
+      {build.figure.oracles.map((oracle, index) => <li class:list={{ 'is-open': index > 0 }} data-oracle><span><i aria-hidden="true"></i>{oracle}</span></li>)}
+     </ul>
+     <p class="fl-base" data-base><span>{build.figure.base}</span><span class="fl-token"><b>{build.figure.token}</b>{build.figure.shared}</span></p>
+    </figure>
+   </div>
+   <p class="fl-soon" data-reveal>{fork.soon}</p>
+  </div>
+ </section>
+</div>
+<script>
+ import { animate, inView, stagger } from 'motion';
+ const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const ease = [.22, .61, .36, 1] as const;
+ const clear = (element: HTMLElement) => { element.style.transform = ''; element.style.opacity = ''; element.style.clipPath = ''; };
+ // Both pictures play while they are in view, hold on their end, and play again (owner, 27 November 2026: "all
+ // animations should be in a loop"); out of view they wait at their start.
+
+ // The fork: all $REP, a copy for each answer, the holders moving, and the copy behind the false answer emptying.
+ const split = document.querySelector<HTMLElement>('[data-split]');
+ if (split && !reduced) {
+  const copies = [...split.querySelectorAll<HTMLElement>('[data-copy]')];
+  const holders = [...split.querySelectorAll<HTMLElement>('[data-holder]')], caps = [...split.querySelectorAll<HTMLElement>('[data-cap]')];
+  const place = (name: string) => split.querySelector<HTMLElement>(`[data-holders="${name}"]`)!;
+  const lost = split.querySelector<HTMLElement>('li[data-side=wrong]')!, fill = split.querySelector<HTMLElement>('[data-fill]')!;
+  const carry = { type: 'spring', visualDuration: .5, bounce: .1 } as const;
+  let timers: number[] = [];
+  const later = (ms: number, run: () => void) => { timers.push(window.setTimeout(run, ms)); };
+  const stop = () => { timers.forEach(clearTimeout); timers = []; };
+  // Each square is put where it now belongs, and carried there from where it was.
+  const move = (to: (holder: HTMLElement) => HTMLElement, moved: boolean) => {
+   const before = holders.map(holder => holder.getBoundingClientRect());
+   for (const holder of holders) to(holder).append(holder);
+   if (!moved) return;
+   holders.forEach((holder, at) => {
+    const now = holder.getBoundingClientRect(), from = before[at]!;
+    animate(holder, { x: [from.left - now.left, 0], y: [from.top - now.top, 0] }, { ...carry, delay: at * .04 }).then(() => requestAnimationFrame(() => { holder.style.transform = ''; }));
+   });
+  };
+  const home = (holder: HTMLElement) => place(holder.dataset.holder!);
+  // The start: every holder is still in the one $REP, and there are no copies yet.
+  const start = () => {
+   stop();
+   move(() => place('all'), false);
+   for (const part of [...copies, ...caps]) part.style.opacity = '0';
+   lost.classList.remove('is-empty');
+   fill.style.opacity = '1';
+  };
+  const play = () => {
+   start();
+   animate(copies, { opacity: [0, 1], y: [-20, 0] }, { type: 'spring', visualDuration: .4, bounce: .1, delay: stagger(.25, { startDelay: .6 }) }).then(() => requestAnimationFrame(() => copies.forEach(copy => { copy.style.transform = ''; })));
+   later(1900, () => {
+    move(home, true);
+    animate(caps, { opacity: [0, 1] }, { duration: .4, delay: .5, ease });
+   });
+   later(3200, () => {
+    lost.classList.add('is-empty');
+    animate(fill, { opacity: [1, 0] }, { duration: .5, ease: 'easeOut' });
+   });
+   later(9000, play);
+  };
+  start();
+  inView(split, () => { play(); return start; }, { amount: .6 });
+  document.addEventListener('visibilitychange', () => { if (document.hidden) stop(); });
+  // Left before it played, or halfway: the page is kept as the finished picture.
+  window.addEventListener('pagehide', () => { stop(); move(home, false); lost.classList.add('is-empty'); [...copies, ...caps, fill].forEach(clear); });
+ }
+
+ // The base draws out from its left edge; Augur Lituus lands on it; then the open places, one after the other.
+ const figure = document.querySelector<HTMLElement>('[data-fork]');
+ if (figure && !reduced) {
+  const base = figure.querySelector<HTMLElement>('[data-base]')!;
+  const [first, ...open] = [...figure.querySelectorAll<HTMLElement>('[data-oracle]')];
+  const parts = [base, first!, ...open];
+  let timer = 0;
+  // Hidden only once the script is here to bring them back.
+  const start = () => { clearTimeout(timer); parts.forEach(part => { part.style.opacity = '0'; }); };
+  const play = () => {
+   start();
+   animate(base, { opacity: [1, 1], clipPath: ['inset(0 100% 0 0)', 'inset(0 0% 0 0)'] }, { duration: .8, ease: [.45, 0, .2, 1] });
+   animate(first!, { opacity: [0, 1], y: [-36, 0] }, { type: 'spring', stiffness: 380, damping: 24, delay: .75 });
+   animate(open, { opacity: [0, 1], y: [-10, 0] }, { duration: .5, delay: stagger(.28, { startDelay: 1.35 }), ease });
+   timer = window.setTimeout(play, 8500);
+  };
+  start();
+  inView(figure, () => { play(); return start; }, { amount: .5 });
+  document.addEventListener('visibilitychange', () => { if (document.hidden) clearTimeout(timer); });
+  window.addEventListener('pagehide', () => { clearTimeout(timer); parts.forEach(clear); });
+ }
+</script>
+<style>
+ p{margin:0}
+ dl,dd{margin:0}
+ /* A band of its own: the page's surfaces the other way round. */
+ .fl{--loss:#f2898f;background:var(--web-band)}
+ .fl-part{padding-block:calc(var(--section-space,96px) + 24px) calc(var(--section-space,96px) / 2)}
+ .fl-part+.fl-part{padding-block:calc(var(--section-space,96px) / 2 + 24px) var(--section-space,96px)}
+ /* A second start: the measures of Augur Lituus's opening, for the heading and the space under it. */
+ .fl-title{max-width:18em;margin-top:20px;font-size:clamp(2.25rem,3.9vw,3.5rem);line-height:1.125;letter-spacing:-.02em}
+ .fl-lead{max-width:36em;margin-top:24px;color:var(--muted-foreground);text-wrap:pretty}
+ .lead{color:var(--muted-foreground)}
+ .fl-opening+.fl-body{margin-top:56px}
+ .fl-body{display:grid;grid-template-columns:minmax(0,500fr) minmax(0,668fr);column-gap:80px;align-items:stretch}
+ /* Three short points. */
+ .fl-points{display:grid;gap:4px}
+ .fl-points div{display:grid;align-content:center;gap:6px;min-height:116px;padding:22px 28px;background:var(--web-well)}
+ dt{font:600 14px/20px var(--font-heading);color:var(--muted-foreground)}
+ dd{font-size:17px;line-height:26px}
+ .fl-figure{display:grid;align-content:center;gap:0;margin:0;padding:40px;background:var(--web-well)}
+ /* What kind of event this is, said on the picture itself: it plays again and again, a fork does not. */
+ .fl-tag{display:flex;align-items:center;gap:10px;margin-bottom:24px;font:600 14px/20px var(--font-heading);color:var(--muted-foreground)}
+ .fl-tag i{flex:none;width:8px;height:8px;background:var(--color-paper)}
+ /* The fork: all $REP with its holders, and under it a copy for each answer, each on a leg. */
+ .fl-all{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:72px;padding:0 24px;background:var(--color-paper);color:var(--color-navy);font:600 22px/28px var(--font-heading)}
+ .fl-holders{display:flex;flex-wrap:wrap;gap:4px;min-height:12px}
+ .fl-holders i{width:12px;height:12px;background:var(--color-navy)}
+ .fl-copies{display:grid;grid-template-columns:minmax(0,3.2fr) minmax(0,1.9fr) minmax(0,1.1fr);gap:8px;margin:0;padding:0;list-style:none}
+ .fl-copies li{position:relative;padding-top:28px}
+ .fl-copies li::before{content:'';position:absolute;left:28px;top:0;width:4px;height:28px;background:var(--color-paper)}
+ .fl-copy-bar{position:relative;display:grid;align-content:center;gap:10px;min-height:88px;padding:14px 20px;font:600 18px/24px var(--font-heading);isolation:isolate}
+ [data-side=truth] .fl-copy-bar{background:var(--color-signal);color:var(--color-navy)}
+ [data-side=wrong] .fl-copy-bar{box-shadow:inset 0 0 0 1.5px var(--loss);color:var(--color-navy);transition:color 420ms var(--augur-ease-reveal)}
+ [data-side=wrong].is-empty .fl-copy-bar{color:var(--loss)}
+ [data-side=wrong].is-empty .fl-holders i{background:var(--loss)}
+ [data-side=other] .fl-copy-bar{box-shadow:inset 0 0 0 1.5px var(--outline);color:var(--muted-foreground)}
+ [data-side=other]::before{background:var(--outline)}
+ .fl-fill{position:absolute;inset:0;z-index:-1;background:var(--loss);opacity:0}
+ .fl-cap{margin-top:10px;font-size:15px;line-height:22px;color:var(--muted-foreground)}
+ /* One base, and the oracles that stand on it. */
+ .fl-oracles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:0;padding:0;list-style:none}
+ .fl-oracles li{position:relative;padding-bottom:28px}
+ /* Each oracle stands on the base by one leg. */
+ .fl-oracles li::after{content:'';position:absolute;left:28px;bottom:0;width:4px;height:28px;background:var(--color-paper)}
+ .fl-oracles span{display:flex;flex-direction:column;justify-content:space-between;gap:28px;min-height:124px;padding:20px;background:var(--web-raised);font:600 18px/24px var(--font-heading)}
+ .fl-oracles i{width:20px;height:20px;background:var(--color-signal)}
+ .fl-oracles .is-open span{background:none;box-shadow:inset 0 0 0 1.5px var(--outline);color:var(--muted-foreground)}
+ .fl-oracles .is-open i{background:none;box-shadow:inset 0 0 0 1.5px var(--color-mist)}
+ .fl-oracles .is-open::after{background:var(--outline)}
+ .fl-base{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:88px;padding:0 28px;background:var(--color-paper);color:var(--color-navy);font:600 22px/28px var(--font-heading)}
+ .fl-token{display:flex;align-items:center;gap:12px;font:400 15px/22px var(--font-body)}
+ .fl-token b{padding:4px 10px;background:var(--color-navy);color:var(--color-paper);font:600 14px/20px var(--font-heading)}
+ .fl-soon{margin-top:32px;font-size:16px;line-height:24px;color:var(--muted-foreground)}
+ @media(max-width:1200px){.fl-body{column-gap:48px}.fl-figure{padding:32px}}
+ @media(max-width:1023px){.fl-body{grid-template-columns:1fr;row-gap:16px}.fl-points div{min-height:0}}
+ @media(max-width:767px){.fl-opening+.fl-body{margin-top:40px}}
+ @media(max-width:599px){.fl-figure{padding:20px}.fl-oracles{gap:6px}.fl-oracles span{min-height:104px;padding:14px 12px;font-size:15px;line-height:20px}.fl-oracles i{width:16px;height:16px}.fl-oracles li::after{left:18px}.fl-base{flex-direction:column;align-items:flex-start;justify-content:center;gap:6px;min-height:96px;padding:16px 20px;font-size:20px}.fl-points div{padding:18px 20px}dd{font-size:16px;line-height:24px}.fl-all{min-height:64px;padding:0 16px;font-size:18px}.fl-holders{gap:3px}.fl-holders i{width:9px;height:9px}.fl-copies{grid-template-columns:minmax(0,1.8fr) minmax(0,1.3fr) minmax(0,1.2fr);gap:4px}.fl-copies li::before{left:16px}.fl-copy-bar{padding:12px 10px;font-size:15px}.fl-cap{font-size:14px;line-height:20px}}
+</style>

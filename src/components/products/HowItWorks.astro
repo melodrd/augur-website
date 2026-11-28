@@ -1,0 +1,346 @@
+---
+import Icon from '../primitives/Icon.astro';
+import PartName from './PartName.astro';
+import StepScene from './StepScene.astro';
+import { how } from '../../data/product-page';
+/** Augur Lituus's part of the page: what it is, then how it works.
+ * What it is. On the left, the line that names it (PartName.astro), a claim at the hero's size, "Same bet. No one
+ * decides.", and one sentence that says what Augur Lituus is and is not: the settlement, not the trades or the
+ * money. On the right, a picture of its own (owner, 27 November 2026, of the bet replayed in Green that stood
+ * here: "I definitely don't appreciate we havint two identical animations"; then, of its first form: "'who settles
+ * is' super small ... it lookks like 'no one' is the answer to the question asked"; then: the result "looks
+ * amateur and weird", and "The small 'On Augur Lituus' isn't enough"). It is four parts, each under its own name,
+ * so each answer sits beside its own question. The question, small. Then "Who settles it?", with those who settle
+ * it elsewhere, a company, a committee, a vote, a few whales, each struck out in turn. Then Augur Lituus's own
+ * part, the one Green part of the picture, with its name on it as the red band carries "Without Augur Lituus"
+ * in the problem: "No one", the largest words in the picture, and how: anyone can answer, anyone can challenge.
+ * Then the result, drawn as the page draws an answer: Yes in a Green square, beside one sentence. Nothing in it
+ * waits in an empty place: every part is there from the start, open, and is lit in its turn.
+ * How it works, one step at a time (owner: "should show one step at the time! Not everything at the screen").
+ * One stage. Along its top, the whole process on a rail: six stages, of which two, the escalation game and the
+ * fork, are drawn open and say when they happen. Under the rail, a single step: on the left its number, its name
+ * and one sentence, large, and under them, quieter, what is happening in the picture; on the right its picture,
+ * the same scene at every step, with the $REP travelling through it (StepScene.astro). The fork carries a mark,
+ * "Extremely rare".
+ * The stage turns by itself through all six, in order, and round again; a line along its top fills until the
+ * next step. Picking a stage on the rail shows it at once, and the turning goes on from there (owner: "should
+ * keep looping, even if the user clicks one section"). Nothing on the rail moves the page (owner: "Do not move
+ * the page down"). It rests off-screen, in a hidden tab, and while the keyboard is inside it.
+ * The first step waits to be seen: the stage starts when its picture is on screen, and the fee leaves the app
+ * two seconds after that, slowly (owner, 27 November 2026: "Show the fee going to the augur lituus a few moments
+ * later the user scrolls otherwise he misses it").
+ * The motion package carries each step and each travelling square in. Under reduced motion and without
+ * JavaScript the six steps stand one under the other, each in its end state, and the rail's stages are plain
+ * links to them: that is the markup. */
+const { steps, process, figure } = how;
+---
+<section class="site-container lh" id="augur-lituus" aria-labelledby="lh-title">
+ <div class="lh-inner">
+  <div class="lh-copy">
+   <div data-reveal><PartName id="lituus" /></div>
+   <h2 id="lh-title" class="lh-title" data-reveal>{how.claim.map(line => <span>{line} </span>)}</h2>
+   <p class="lead augur-type-editorial-lead lh-lead" data-reveal>{how.idea}</p>
+  </div>
+  <figure class="wd" data-who data-reveal>
+   <div class="wd-part is-quiet">
+    <p class="wd-name">{figure.rows.question}</p>
+    <p class="wd-question">{figure.question}</p>
+   </div>
+   <div class="wd-part is-main">
+    <figcaption class="wd-ask">{figure.rows.who}</figcaption>
+    <div class="wd-line">
+     <p class="wd-where">{figure.elsewhere}</p>
+     <ul class="wd-options" role="list">
+      {figure.options.map(option => <li class="is-out" data-option>{option}</li>)}
+     </ul>
+    </div>
+   </div>
+   <div class="wd-here is-on" data-answer>
+    <p class="wd-brand"><i aria-hidden="true"></i>{figure.here}</p>
+    <p class="wd-answer"><b>{figure.answer}</b><span>{figure.how.map(item => <em>{item}</em>)}</span></p>
+   </div>
+   <div class="wd-part is-quiet is-result is-on" data-result>
+    <p class="wd-name">{figure.rows.result}</p>
+    <p class="wd-result"><b>{figure.result}</b><span>{figure.paid}</span></p>
+   </div>
+  </figure>
+ </div>
+</section>
+<section class="section site-container hw" id="how-it-works" aria-labelledby="hw-title" data-how>
+ <div class="section-heading">
+  <h2 id="hw-title" data-reveal>{how.title}</h2>
+  <p class="lead augur-type-editorial-lead" data-reveal>{how.lead[0]} <a href={how.rep.href}>{how.rep.label}</a>{how.lead[1]}</p>
+ </div>
+ <div class="hw-stage" data-stage data-reveal>
+  <nav class="hw-map" aria-label={process.label}>
+   <ol data-rail>
+    {process.stages.map((stage, index) => (
+     <li class:list={{ 'is-if': Boolean(stage.when), 'is-end': stage.id === 'final' }}>
+      <a href={`#step-${stage.id}`} data-go={stage.id}>
+       <span class="hw-dot">{stage.id === 'final' ? <Icon name="check" /> : index + 1}</span>
+       <b>{stage.name}</b>
+       {stage.when && <span class="hw-when">{stage.when}</span>}
+      </a>
+     </li>
+    ))}
+   </ol>
+  </nav>
+  <p class="hw-timer" aria-hidden="true"><i data-timer></i></p>
+  <ol class="hw-steps">
+   {steps.map((step, index) => (
+    <li class:list={['hw-step', { 'is-if': Boolean(process.stages[index]!.when) }]} id={`step-${step.id}`} data-step={step.id}>
+     <div class="hw-words" data-words>
+      <p class="hw-head">
+       <span class="hw-n" aria-hidden="true">{step.id === 'final' ? <Icon name="check" /> : index + 1}</span>
+       {process.stages[index]!.when && <span class="hw-if">{process.stages[index]!.when}</span>}
+       {step.id === 'fork' && <b class="hw-rare">{how.rare}</b>}
+      </p>
+      <h3>{step.title}</h3>
+      <p class="hw-s">{step.text}</p>
+      <p class="hw-more">{step.more}</p>
+     </div>
+     <figure class="hw-pic" data-pic><StepScene step={step.id} /></figure>
+    </li>
+   ))}
+  </ol>
+ </div>
+</section>
+<script>
+ import { animate, inView } from 'motion';
+ // Who settles it: the four who could are struck out, one after the other; "No one" is left, and the result
+ // follows. It holds, and plays again while it is in view.
+ const who = document.querySelector<HTMLElement>('[data-who]');
+ if (who && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  const options = [...who.querySelectorAll<HTMLElement>('[data-option]')];
+  const answer = who.querySelector<HTMLElement>('[data-answer]')!, result = who.querySelector<HTMLElement>('[data-result]')!;
+  let timers: number[] = [];
+  const later = (ms: number, run: () => void) => { timers.push(window.setTimeout(run, ms)); };
+  const stop = () => { timers.forEach(clearTimeout); timers = []; };
+  const start = () => { stop(); options.forEach(option => option.classList.remove('is-out')); answer.classList.remove('is-on'); result.classList.remove('is-on'); };
+  const play = () => {
+   start();
+   options.forEach((option, at) => later(900 + at * 650, () => option.classList.add('is-out')));
+   later(900 + options.length * 650 + 250, () => answer.classList.add('is-on'));
+   later(900 + options.length * 650 + 1150, () => result.classList.add('is-on'));
+   later(900 + options.length * 650 + 8200, play);
+  };
+  start();
+  inView(who, () => { if (!document.hidden) play(); return start; }, { amount: .6 });
+  document.addEventListener('visibilitychange', () => { if (document.hidden) stop(); });
+  window.addEventListener('pagehide', () => { stop(); options.forEach(option => option.classList.add('is-out')); answer.classList.add('is-on'); result.classList.add('is-on'); });
+ }
+
+ // How it works: one step on the stage at a time, turning through all six and round again.
+ const section = document.querySelector<HTMLElement>('[data-how]');
+ if (section && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  const stage = section.querySelector<HTMLElement>('[data-stage]')!, rail = section.querySelector<HTMLElement>('[data-rail]')!;
+  const steps = [...section.querySelectorAll<HTMLElement>('[data-step]')];
+  const links = [...section.querySelectorAll<HTMLAnchorElement>('[data-go]')];
+  const bar = section.querySelector<HTMLElement>('[data-timer]')!;
+  const ease = [.22, .61, .36, 1] as const;
+  const HOLD = 8.5, carry = { type: 'spring', visualDuration: .7, bounce: .12 } as const, slow = { type: 'spring', visualDuration: 1.2, bounce: .08 } as const;
+  let index = 0, visible = false, inside = false, run = 0, pieces: number[] = [], moves: ReturnType<typeof animate>[] = [], scene = 0;
+  let timer: ReturnType<typeof animate> | undefined;
+  const clear = (element: HTMLElement) => { element.style.opacity = ''; element.style.transform = ''; };
+  const part = (step: HTMLElement, name: string) => step.querySelector<HTMLElement>(`[data-${name}]`)!;
+  const each = (step: HTMLElement, name: string) => [...step.querySelectorAll<HTMLElement>(`[data-${name}]`)];
+  // A class a step adds part-way through, written "class@ms".
+  const then = (element: HTMLElement) => { const [name, at] = element.dataset.then!.split('@'); return { name: name!, at: Number(at) }; };
+  // A step at rest is its end state: every square where it ends up, every class in place.
+  // Whatever was still on its way is stopped where it is, and then put in its place.
+  const rest = (step: HTMLElement) => {
+   scene += 1;
+   pieces.forEach(clearTimeout); pieces = [];
+   moves.forEach(move => move.stop()); moves = [];
+   each(step, 'token').forEach(clear);
+   for (const element of each(step, 'then')) element.classList.add(then(element).name);
+  };
+  // What a step adds, played from its start: each square leaves the place it comes from and is carried to
+  // where it now belongs, one after the other, and each class arrives at its moment.
+  const arrive = (step: HTMLElement) => {
+   rest(step);
+   const mine = scene;
+   const settle = (token: HTMLElement, move: ReturnType<typeof animate>) => { moves.push(move); move.then(() => requestAnimationFrame(() => { if (mine === scene) clear(token); })); };
+   for (const element of each(step, 'then')) {
+    const { name, at } = then(element);
+    element.classList.remove(name);
+    pieces.push(window.setTimeout(() => element.classList.add(name), at));
+   }
+   for (const token of each(step, 'token')) {
+    token.style.opacity = '0';
+    pieces.push(window.setTimeout(() => {
+     const from = token.dataset.from!;
+     // A piece that comes from nowhere simply appears, in place, so what it holds can be measured against it.
+     if (from === 'fade') { settle(token, animate(token, { opacity: [0, 1] }, { duration: .4, ease })); return; }
+     const origin = step.querySelector<HTMLElement>(`[data-place="${from}"][data-origin],[data-place="${from}"] [data-origin]`)!;
+     const start = origin.getBoundingClientRect(), end = token.getBoundingClientRect();
+     settle(token, animate(token, { opacity: [0, 1], x: [start.left + start.width / 2 - end.left - end.width / 2, 0], y: [start.top + start.height / 2 - end.top - end.height / 2, 0] }, token.dataset.pace === 'slow' ? slow : carry));
+    }, Number(token.dataset.at)));
+   }
+  };
+  const show = (next: number, moved = true) => {
+   const from = steps[index]!, to = steps[next]!;
+   if (from !== to) rest(from);
+   index = next;
+   from.classList.remove('is-now');
+   to.classList.add('is-now');
+   links.forEach((link, at) => {
+    link.parentElement!.classList.toggle('is-now', at === next);
+    link.parentElement!.classList.toggle('is-done', at < next);
+    if (at === next) link.setAttribute('aria-current', 'step'); else link.removeAttribute('aria-current');
+   });
+   // On a narrow screen the rail scrolls sideways; the stage being shown is kept in sight.
+   const item = links[next]!.parentElement!;
+   if (rail.scrollWidth > rail.clientWidth) rail.scrollTo({ left: rail.scrollLeft + item.getBoundingClientRect().left - rail.getBoundingClientRect().left - parseFloat(getComputedStyle(rail).paddingLeft), behavior: moved ? 'smooth' : 'instant' });
+   if (moved) {
+    animate(part(to, 'words'), { opacity: [0, 1], y: [14, 0] }, { duration: .45, ease }).then(() => requestAnimationFrame(() => clear(part(to, 'words'))));
+    animate(part(to, 'pic'), { opacity: [0, 1] }, { duration: .4, ease }).then(() => requestAnimationFrame(() => clear(part(to, 'pic'))));
+   }
+   // A step that is shown without being seen stands in its end state; one that is seen plays.
+   if (moved) arrive(to); else rest(to);
+  };
+  // The turning waits while it cannot be seen, and while the keyboard is inside the stage.
+  const pace = () => {
+   if (!timer) return;
+   if (visible && !inside && !document.hidden) timer.play(); else timer.pause();
+  };
+  // The line along the top fills until the next step; when it is full, the stage moves on.
+  const turn = () => {
+   const mine = ++run;
+   timer?.stop();
+   timer = animate(bar, { scaleX: [0, 1] }, { duration: HOLD, ease: 'linear' });
+   timer.then(() => { if (mine !== run) return; show((index + 1) % steps.length); turn(); });
+   pace();
+  };
+  // Picking a stage shows it at once, in the stage, and the turning goes on from there. Nothing here moves the
+  // page.
+  links.forEach((link, at) => link.addEventListener('click', event => { event.preventDefault(); show(at); turn(); }));
+  stage.addEventListener('focusin', () => { inside = stage.querySelector(':focus-visible') !== null; pace(); });
+  stage.addEventListener('focusout', () => { inside = false; pace(); });
+  section.classList.add('is-ready');
+  show(0, false);
+  // It starts from the first step the first time that step's picture is on screen, so what the picture does is
+  // seen; after that it carries on from where it was, while the stage is in view.
+  let started = false;
+  inView(part(steps[0]!, 'pic'), () => { if (started) return; started = true; show(0); turn(); }, { amount: .7 });
+  inView(stage, () => { visible = true; pace(); return () => { visible = false; pace(); }; }, { amount: .5 });
+  document.addEventListener('visibilitychange', pace);
+  window.addEventListener('pagehide', () => steps.forEach(rest));
+ }
+</script>
+<style>
+ p{margin:0}
+ /* What it is: the name, the claim and one sentence on the left; the reader's bet, settled here, on the right. */
+ .lh{padding-block:calc(var(--section-space,96px) + 24px) 0}
+ .lh-inner{display:grid;grid-template-columns:minmax(0,500fr) minmax(0,668fr);column-gap:80px;align-items:center}
+ .lh-title{margin-top:20px;font-size:clamp(2.25rem,3.9vw,3.5rem);line-height:1.125;letter-spacing:-.02em}
+ .lh-title span{display:block}
+ .lh-title span:first-child{color:var(--muted-foreground)}
+ .lh-lead{margin-top:24px;color:var(--muted-foreground);text-wrap:pretty}
+ /* Who settles it. Three parts, each under its own name, so each answer sits beside its own question: the
+    question, small; who settles it, which is what the picture is about; and the result. */
+ .wd{--loss:#f2898f;display:grid;gap:4px;margin:0}
+ .wd-part{padding:24px 40px;background:var(--web-tile)}
+ .wd-part.is-quiet{display:grid;grid-template-columns:132px minmax(0,1fr);align-items:center;column-gap:20px;background:var(--web-quiet)}
+ .wd-name,.wd-where{font:600 14px/20px var(--font-heading);color:var(--muted-foreground)}
+ .wd-question{font:600 18px/26px var(--font-heading);letter-spacing:-.005em;text-wrap:balance}
+ /* The part the picture is about: its question is the largest thing in it. */
+ .wd-part.is-main{display:grid;gap:20px;padding-block:32px 36px}
+ .wd-ask{margin-bottom:4px;font:600 clamp(28px,2.6vw,36px)/1.15 var(--font-heading);letter-spacing:-.02em}
+ /* Each line has its name over it, so the four who could have the picture's whole width. */
+ .wd-line{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
+ /* Elsewhere: the four who could, each struck out in its turn. */
+ .wd-options{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;margin:0;padding:0;list-style:none}
+ .wd-options li{display:grid;place-items:center;min-height:56px;padding:8px 10px;background:var(--web-well);font:600 16px/22px var(--font-heading);text-align:center;text-decoration:line-through transparent 2px;transition:color 380ms var(--augur-ease-reveal),text-decoration-color 380ms var(--augur-ease-reveal),box-shadow 380ms var(--augur-ease-reveal)}
+ .wd-options li.is-out{box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--loss) 60%,transparent);color:var(--muted-foreground);text-decoration-color:var(--loss)}
+ /* With Augur Lituus: a part of its own, with its name on it. Open until the others are out, then the one Green
+    part of the picture. */
+ .wd-here{display:grid;gap:14px;padding:22px 40px 28px;box-shadow:inset 0 0 0 1.5px var(--outline);color:var(--muted-foreground);transition:background-color 460ms var(--augur-ease-reveal),color 460ms var(--augur-ease-reveal),box-shadow 460ms var(--augur-ease-reveal)}
+ .wd-here.is-on{background:var(--color-signal);box-shadow:none;color:var(--color-navy)}
+ .wd-brand{display:flex;align-items:center;gap:12px;font:600 20px/28px var(--font-heading);letter-spacing:-.005em}
+ .wd-brand i{flex:none;width:10px;height:10px;background:currentColor}
+ .wd-answer{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:10px 24px}
+ .wd-answer b{font:600 clamp(40px,3.9vw,56px)/1 var(--font-heading);letter-spacing:-.03em}
+ .wd-answer span{display:grid;font:600 16px/24px var(--font-heading)}
+ .wd-answer em{font-style:normal}
+ /* The result, drawn as the page draws an answer: a square with the answer in it, open until its turn and then
+    Green, beside one sentence. */
+ .wd-result{display:flex;align-items:center;gap:20px}
+ .wd-result b{display:grid;place-items:center;flex:none;min-width:92px;height:56px;box-shadow:inset 0 0 0 1.5px var(--outline);color:var(--muted-foreground);font:600 18px/24px var(--font-heading);transition:background-color 460ms var(--augur-ease-reveal),color 460ms var(--augur-ease-reveal),box-shadow 460ms var(--augur-ease-reveal)}
+ .wd-result span{font:600 18px/26px var(--font-heading);letter-spacing:-.005em;color:var(--muted-foreground);text-wrap:balance;transition:color 460ms var(--augur-ease-reveal)}
+ .is-result.is-on .wd-result b{background:var(--color-signal);box-shadow:none;color:var(--color-navy)}
+ .is-result.is-on .wd-result span{color:var(--color-paper)}
+ .section-heading .lead{color:var(--muted-foreground)}
+ .lead a{color:var(--color-paper)}
+ /* The stage: the whole process along its top, and under it one step. */
+ .hw-stage{background:var(--web-tile)}
+ /* The rail. A stage every question reaches is filled; one only some reach is open. */
+ .hw-map{padding:28px 40px 24px;background:var(--web-quiet)}
+ .hw-map ol{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));margin:0;padding:0;list-style:none}
+ .hw-map li{position:relative}
+ .hw-map li:not(:last-child)::before{content:'';position:absolute;left:36px;right:0;top:17px;height:2px;background:var(--outline);transition:background-color 320ms}
+ .hw-map li.is-if::before,.hw-map li:has(+.is-if)::before{background:repeating-linear-gradient(90deg,var(--outline) 0 6px,transparent 6px 12px)}
+ .hw-map a{position:relative;display:grid;justify-items:start;gap:2px;padding-right:16px;color:var(--muted-foreground);text-decoration:none;transition:color 240ms}
+ .hw-dot{display:grid;place-items:center;width:36px;height:36px;margin-bottom:10px;background:var(--web-raised);color:var(--color-paper);font:600 15px/1 var(--font-heading);transition:background-color 320ms var(--augur-ease-reveal),color 320ms var(--augur-ease-reveal),box-shadow 320ms var(--augur-ease-reveal)}
+ .hw-dot :global(.web-icon),.hw-dot :global(.web-icon>span),.hw-dot :global(.web-icon svg){width:18px;height:18px}
+ .is-if .hw-dot{background:none;box-shadow:inset 0 0 0 1.5px var(--color-mist)}
+ .hw-map b{font:600 16px/24px var(--font-heading)}
+ .hw-when{font-size:14px;line-height:20px}
+ .hw-map a:is(:hover,:focus-visible){color:var(--color-paper)}
+ .hw-map a:focus-visible{outline-offset:6px}
+ /* Where the stage is: the stage being shown is lit, and the rail behind it is filled. */
+ .hw-map li.is-now a{color:var(--color-paper)}
+ .hw-map li.is-now .hw-dot{background:var(--color-paper);box-shadow:none;color:var(--color-navy)}
+ .hw-map li.is-now.is-end .hw-dot{background:var(--color-signal)}
+ .hw-map li.is-done:not(:has(+.is-if)):not(.is-if)::before{background:var(--color-paper)}
+ /* With the script, only the stage being shown is at full strength (owner, 27 November 2026: "fade a little bit
+    the other steps ... and keep only the one in focus", "visual cognitive overload"). The others step back, and
+    come forward under the pointer or the keyboard. */
+ .hw.is-ready .hw-map li::before{transition:opacity 320ms var(--augur-ease-reveal),background-color 320ms}
+ .hw.is-ready .hw-map a{transition:opacity 320ms var(--augur-ease-reveal),color 240ms}
+ .hw.is-ready .hw-map li:not(.is-now) a{opacity:.5}
+ .hw.is-ready .hw-map li:not(.is-now) a:is(:hover,:focus-visible){opacity:1}
+ .hw.is-ready .hw-map li:not(.is-now)::before{opacity:.5}
+ /* The line that fills until the next step. */
+ .hw-timer{height:3px;background:var(--web-raised)}
+ .hw-timer i{display:block;height:100%;background:var(--color-signal);transform:scaleX(0);transform-origin:left}
+ .hw:not(.is-ready) .hw-timer{visibility:hidden}
+ /* One step: its number, its name and one sentence on the left; its picture on the right. */
+ .hw-steps{display:grid;grid-template-columns:minmax(0,1fr);margin:0;padding:0;list-style:none}
+ .hw-step{display:grid;grid-template-columns:minmax(0,372fr) minmax(0,740fr);column-gap:56px;align-items:center;min-height:456px;padding:48px 40px;scroll-margin-top:120px}
+ .hw-step+.hw-step{box-shadow:inset 0 4px 0 var(--web-well)}
+ /* With the script, the steps share one place, and only the one being shown is there. */
+ .hw.is-ready .hw-step{grid-area:1/1;box-shadow:none}
+ .hw.is-ready .hw-step:not(.is-now){visibility:hidden}
+ .hw-words{display:grid;justify-items:start;gap:16px;min-width:0}
+ .hw-head{display:flex;align-items:center;gap:14px;margin-bottom:8px}
+ .hw-n{display:grid;place-items:center;width:44px;height:44px;background:var(--color-paper);color:var(--color-navy);font:600 18px/1 var(--font-heading)}
+ .hw-n :global(.web-icon),.hw-n :global(.web-icon>span),.hw-n :global(.web-icon svg){width:20px;height:20px}
+ [data-step=final] .hw-n{background:var(--color-signal)}
+ /* A stage only some questions reach says when, beside its number, and its number is drawn open. */
+ .hw-step.is-if .hw-n{background:none;box-shadow:inset 0 0 0 1.5px var(--color-mist);color:var(--color-paper)}
+ .hw-if{font:600 15px/24px var(--font-heading);color:var(--muted-foreground)}
+ h3{font:600 clamp(34px,3.6vw,52px)/1.08 var(--font-heading);letter-spacing:-.025em}
+ .hw-s{max-width:18em;font-size:21px;line-height:32px;text-wrap:pretty}
+ /* What is happening in the picture beside it. */
+ .hw-more{max-width:26em;padding-left:16px;box-shadow:inset 2px 0 0 var(--color-signal);font-size:16px;line-height:26px;color:var(--muted-foreground);text-wrap:pretty}
+ /* The fork is said to be rare where its name is. */
+ .hw-rare{padding:2px 10px;background:var(--color-paper);color:var(--color-navy);font:600 14px/22px var(--font-heading);white-space:nowrap}
+ .hw-head{flex-wrap:wrap}
+ .hw-pic{min-width:0;margin:0}
+ @media(prefers-reduced-motion:reduce){.hw-dot,.wd *{transition:none}.hw-timer{display:none}}
+ @media(max-width:1200px){.lh-inner{column-gap:48px}.wd-part,.wd-here{padding-inline:32px}.wd-options li{padding-inline:4px;font-size:15px}.hw-step{grid-template-columns:minmax(0,340fr) minmax(0,640fr);column-gap:40px;padding:40px 32px}.hw-map{padding:24px 32px 20px}}
+ @media(max-width:1099px){
+  /* The rail no longer fits in a row: it scrolls sideways inside the stage, and the page does not. */
+  .hw-map{padding-inline:0}
+  .hw-map ol{display:flex;overflow-x:auto;padding-inline:32px;scrollbar-width:none}
+  .hw-map ol::-webkit-scrollbar{display:none}
+  .hw-map li{flex:none;width:156px}
+  .hw-step{grid-template-columns:minmax(0,1fr);row-gap:32px;min-height:0;align-content:start}
+  .hw-s{max-width:none}
+ }
+ @media(min-width:1024px) and (max-width:1099px){.wd-options li{font-size:14px}}
+ @media(max-width:1023px){.lh-inner{grid-template-columns:1fr;row-gap:36px}}
+ @media(max-width:599px){.wd-part{padding:20px}.wd-part.is-quiet{grid-template-columns:minmax(0,1fr);row-gap:6px}.wd-options{grid-template-columns:repeat(2,minmax(0,1fr))}.wd-options li{min-height:44px;font-size:15px}.wd-here{padding:18px 20px 22px}.wd-brand{font-size:18px}.wd-result{gap:14px}.wd-result b{min-width:72px;height:48px;font-size:16px}.wd-result span{font-size:16px;line-height:24px}.hw-more{font-size:15px;line-height:24px}.hw-map ol{padding-inline:20px}.hw-map li{width:140px}.hw-step{padding:32px 20px}.hw-n{width:36px;height:36px;font-size:15px}.hw-s{font-size:18px;line-height:28px}}
+ @media print{.hw-timer{display:none}}
+</style>

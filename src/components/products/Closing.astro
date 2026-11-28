@@ -1,0 +1,32 @@
+---
+import Icon from '../primitives/Icon.astro';
+import { closing } from '../../data/product-page';
+import { isExternal } from '../../data/links';
+/** The page's own closing, built like its other sections (owner, 27 November 2026: "similar to the other ones,
+ * simple yet useful"): one tile on the same 500 / 668 split, the call and where things stand on the left, the
+ * ways on at the right. It replaces the footer's contact call on this page and keeps that call's Green square, as
+ * the site's other closing sections do. The links stay on this site, so none carries ↗. */
+---
+<section class="section site-container cl" id="talk" aria-labelledby="cl-title">
+ <div class="cl-tile" data-reveal>
+  <div class="cl-copy">
+   <h2 id="cl-title"><i aria-hidden="true"></i>{closing.title}</h2>
+   <p>{closing.text}</p>
+  </div>
+  <div class="cl-actions">
+   <a class="button" href={closing.action.href}>{closing.action.label}<Icon name={isExternal(closing.action.href) ? 'arrow-up-right' : 'arrow-right'} /></a>
+   {closing.links.map(link => <a class="button outline" href={link.href}>{link.label}{isExternal(link.href) && <Icon name="arrow-up-right" />}</a>)}
+  </div>
+ </div>
+</section>
+<style>
+ .cl-tile{display:grid;grid-template-columns:minmax(0,500fr) minmax(0,668fr);align-items:center;column-gap:80px;padding:48px;background:var(--web-tile);box-shadow:inset 0 4px 0 var(--color-signal)}
+ h2{display:flex;align-items:baseline;gap:16px;font-size:clamp(28px,2.5vw,36px);line-height:1.2}
+ h2 i{flex:none;width:.3em;height:.3em;background:var(--color-signal);transform:translateY(-.18em)}
+ p{margin:16px 0 0;font-size:17px;line-height:26px;color:var(--muted-foreground)}
+ .cl-actions{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:12px}
+ @media(max-width:1200px){.cl-tile{column-gap:48px}}
+ @media(max-width:1023px){.cl-tile{grid-template-columns:1fr;row-gap:28px;padding:32px}.cl-actions{justify-content:flex-start}}
+ @media(max-width:599px){.cl-tile{padding:24px 20px}.cl-actions .button{flex:1 1 100%}}
+ @media print{.cl-actions{display:none}}
+</style>

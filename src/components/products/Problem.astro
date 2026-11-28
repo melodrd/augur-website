@@ -1,0 +1,144 @@
+---
+import BetSlip from './BetSlip.astro';
+import { problem } from '../../data/product-page';
+/** The problem, for someone who has never thought about it, told as their own loss (owner, 27 November 2026:
+ * "more human and skin in the game like the visitor is feeling the loss").
+ * On the site's 500 / 668 split: the question at the hero's size, and one line that it has happened, on the left;
+ * the reader's bet on the right (BetSlip.astro), told one event at a time.
+ * Under it, one block that says where it holds: "Without Augur Lituus", on a band in the red of a loss that
+ * runs over the whole block, as the settlement's band does on the slip (owner: the block gave "the impression
+ * that the person who runs the market ... decides the outcome if he uses augur lituus"; then, of a small label:
+ * it "still doesn't make it clear that this happens if the integrator isn't using Augur Lituus ... We gotta make
+ * it clear"). Under the band, the answer to the question, large, in two lines; then what it means for each
+ * reader. Each has a card, and each card a small picture about the result (owner: "make it explcit we talking
+ * avbout the result"; of the first: "sucks redesign"):
+ *   if you trade: what happened, Yes, in Green, which never changes, beside the result, which turns over from
+ *   Yes to No as a card does; the sign between them goes from "is" to "is not", and what it means for the
+ *   reader from "You win" to "You lose" (owner: "I'm not happy with the 'If you trade' animation ... something
+ *   simple but let's polish or create something nicer"). It turns at the moment the other card's switch is
+ *   flipped, so the two cards tell one thing: someone flips it, and you lose;
+ *   if you run the market: the result as a switch between Yes and No, marked "Someone can flip it" (owner: "'Set
+ *   by you' isn't necessarily correct, the integrator could be using a centralized tool that says it is
+ *   decentralized"). It flips, slowly.
+ * Both pictures are plain CSS on one clock, started together when the cards come into view and put back when
+ * they leave it. At rest, which is what no JavaScript, reduced motion and print show, the result is No.
+ * The cards are built alike, a name behind a Green square, the picture, one line, so they stand level. Where it
+ * went wrong, at settlement and not in the trade, is said at the opening of Augur Lituus's part, which follows.
+ * The soft red (the owner's, for a loss) marks the wrong call and the money lost. */
+const { why } = problem;
+---
+<section class="section site-container pb" id="problem" aria-labelledby="pb-title">
+ <div class="pb-inner">
+  <div class="pb-copy">
+   <p class="pb-label" data-reveal><i aria-hidden="true"></i>{problem.label}</p>
+   <h2 id="pb-title" data-reveal>{problem.title}</h2>
+   <p class="pb-seen" data-reveal>{problem.seen}</p>
+  </div>
+  <BetSlip />
+ </div>
+ <div class="pb-why">
+  <p class="pb-band" data-reveal><i aria-hidden="true"></i>{why.label}</p>
+  <h3 data-reveal><span>{why.answer} </span><span>{why.rule}</span></h3>
+  <ul class="pb-readers" role="list" data-readers>
+   {why.readers.map(reader => (
+    <li data-reveal data-reader={reader.id}>
+     <p class="pb-reader"><i aria-hidden="true"></i>{reader.who}</p>
+     <p class="pb-pic" aria-hidden="true">
+      {reader.id === 'trade' ? <>
+       <span class="pb-fact"><em>{reader.happened}</em><b class="is-true">{why.marks[0]}</b></span>
+       <span class="pb-sign"><i></i></span>
+       <span class="pb-fact"><em>{reader.result}</em><span class="pb-turn"><b class="is-false">{why.marks[1]}</b><b class="is-true">{why.marks[0]}</b></span></span>
+       <span class="pb-call is-ends"><span>{reader.call}</span><span>{reader.other}</span></span>
+      </> : <>
+       <span class="pb-fact"><em>{reader.result}</em><span class="pb-switch">{why.marks.map(mark => <b>{mark}</b>)}<i></i></span></span>
+       <span class="pb-call">{reader.call}</span>
+      </>}
+     </p>
+     <p class="pb-say">{reader.say}</p>
+    </li>
+   ))}
+  </ul>
+ </div>
+</section>
+<script>
+ import { inView } from 'motion';
+ // The two readers' pictures run on one clock while they are in view, and are put back when they are not.
+ const readers = document.querySelector<HTMLElement>('[data-readers]');
+ if (readers && !matchMedia('(prefers-reduced-motion: reduce)').matches) inView(readers, () => { readers.classList.add('is-live'); return () => readers.classList.remove('is-live'); }, { amount: .4 });
+</script>
+<style>
+ p{margin:0}
+ .pb{--loss:#f2898f}
+ .pb-inner{display:grid;grid-template-columns:minmax(0,500fr) minmax(0,668fr);column-gap:80px;align-items:center}
+ .pb-label{display:flex;align-items:center;gap:12px;font:600 15px/24px var(--font-heading)}
+ .pb-label i{flex:none;width:8px;height:8px;background:var(--loss)}
+ /* The question, at the size of a part's opening. */
+ h2{margin-top:20px;font-size:clamp(2.25rem,3.9vw,3.5rem);line-height:1.125;letter-spacing:-.02em}
+ /* It has happened: one quiet line under the question. */
+ .pb-seen{max-width:24em;margin-top:24px;font-size:18px;line-height:28px;color:var(--muted-foreground);text-wrap:pretty}
+ /* Why: one block of tiles under a band that says where it holds. Then the answer, large, in two lines; then a
+    card for each reader. */
+ .pb-why{display:grid;gap:4px;margin-top:88px}
+ .pb-band{display:flex;align-items:center;gap:14px;padding:16px 40px;background:var(--loss);color:var(--color-navy);font:600 20px/28px var(--font-heading);letter-spacing:-.005em}
+ .pb-band i{flex:none;width:10px;height:10px;background:var(--color-navy)}
+ h3{margin:0;padding:36px 40px 40px;background:var(--web-tile);font:600 clamp(28px,2.7vw,40px)/1.2 var(--font-heading);letter-spacing:-.02em;text-wrap:balance}
+ h3 span{display:block}
+ h3 span:first-child{color:var(--muted-foreground)}
+ /* The readers: two cards built alike, so their parts stand level: a name, a picture, one line. */
+ .pb-readers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;margin:0;padding:0;list-style:none}
+ .pb-readers li{display:grid;grid-template-rows:auto 84px auto;align-content:start;gap:28px;padding:32px 40px 36px;background:var(--web-tile)}
+ .pb-reader{display:flex;align-items:center;gap:14px;font:600 17px/24px var(--font-heading)}
+ .pb-reader i{flex:none;width:12px;height:12px;background:var(--color-signal)}
+ .pb-say{min-height:2.6em;font:600 clamp(22px,2vw,26px)/1.3 var(--font-heading);letter-spacing:-.01em;text-wrap:balance}
+ /* The pictures are both about the result: each thing in them has its name over it, and they share one line. */
+ .pb-pic{display:flex;align-items:end;gap:16px}
+ .pb-fact{display:grid;gap:8px}
+ .pb-fact em{font:600 13px/20px var(--font-heading);font-style:normal;color:var(--muted-foreground)}
+ .pb-fact b{display:grid;place-items:center;min-width:92px;height:56px;font:600 18px/24px var(--font-heading)}
+ /* If you trade: what happened, and the result, which is not the same. */
+ .pb-fact .is-true{background:var(--color-signal);color:var(--color-navy)}
+ .pb-fact .is-false{box-shadow:inset 0 0 0 2px var(--loss);color:var(--loss)}
+ /* The sign between them, drawn: two bars, and a stroke through them when they are not the same. */
+ .pb-sign{position:relative;flex:none;width:24px;height:56px;color:var(--loss)}
+ .pb-sign::before,.pb-sign::after{content:'';position:absolute;left:1px;right:1px;top:calc(50% - 7px);height:3px;background:currentColor}
+ .pb-sign::after{top:calc(50% + 4px)}
+ .pb-sign i{position:absolute;left:-2px;right:-2px;top:calc(50% - 1.5px);height:3px;background:var(--loss);transform:rotate(-58deg)}
+ /* The result is a card with two faces: No at rest, and Yes on its back. */
+ .pb-turn{position:relative;display:block;min-width:92px;height:56px;transform-style:preserve-3d}
+ .pb-fact:has(.pb-turn){perspective:420px}
+ .pb-turn b{position:absolute;inset:0;backface-visibility:hidden}
+ .pb-turn b.is-false{background:var(--web-tile)}
+ .pb-turn b.is-true{transform:rotateX(180deg)}
+ /* What it means for the reader: one of two endings, in one place. */
+ .pb-call.is-ends{display:grid;grid-template-columns:auto auto;justify-content:start}
+ .pb-call.is-ends::before{grid-area:1/1}
+ .pb-call.is-ends span{grid-area:1/2;color:var(--loss)}
+ .pb-call.is-ends span+span{color:var(--color-signal);opacity:0}
+ /* If you run the market: the result is a switch, and the hand on it is yours. */
+ .pb-switch{position:relative;display:grid;grid-template-columns:repeat(2,92px);height:56px;background:var(--web-well)}
+ .pb-switch b{min-width:0;color:var(--color-paper)}
+ .pb-switch i{position:absolute;inset:0 0 0 50%;box-shadow:inset 0 0 0 2px var(--color-paper)}
+ .pb-call{display:flex;align-items:center;gap:12px;height:56px;font:600 16px/24px var(--font-heading)}
+ .pb-call::before{content:'';width:28px;height:2px;background:var(--color-paper)}
+ /* One clock for both cards, running while they are in view: for the first part of it the result is Yes, as it
+    should be; then the switch is flipped, the result turns over to No, and it is put back at the end. */
+ @media(prefers-reduced-motion:no-preference){
+  .is-live .pb-switch i{animation:pb-flip 7s var(--augur-ease-draw) infinite}
+  .is-live .pb-turn{animation:pb-turn 7s var(--augur-ease-draw) infinite}
+  .is-live .pb-sign{animation:pb-same 7s var(--augur-ease-draw) infinite}
+  .is-live .pb-sign i{animation:pb-strike 7s var(--augur-ease-draw) infinite}
+  .is-live .pb-call.is-ends span{animation:pb-lose 7s var(--augur-ease-draw) infinite}
+  .is-live .pb-call.is-ends span+span{animation-name:pb-win}
+ }
+ @keyframes pb-flip{0%,40%{transform:translateX(-100%)}48%,92%{transform:translateX(0)}100%{transform:translateX(-100%)}}
+ @keyframes pb-turn{0%,40%{transform:rotateX(-180deg)}48%,92%{transform:rotateX(0)}100%{transform:rotateX(180deg)}}
+ @keyframes pb-same{0%,40%{color:var(--color-paper)}48%,92%{color:var(--loss)}100%{color:var(--color-paper)}}
+ @keyframes pb-strike{0%,40%{transform:rotate(-58deg) scaleX(0)}48%,92%{transform:rotate(-58deg) scaleX(1)}100%{transform:rotate(-58deg) scaleX(0)}}
+ @keyframes pb-lose{0%,40%{opacity:0}48%,92%{opacity:1}100%{opacity:0}}
+ @keyframes pb-win{0%,40%{opacity:1}48%,92%{opacity:0}100%{opacity:1}}
+ @media(max-width:1200px){.pb-inner{column-gap:48px}.pb-readers li{padding:28px 32px 32px}.pb-band{padding-inline:32px}h3{padding:32px}}
+ /* Below the two-column page the cards stand one over the other, so each picture keeps its one line. */
+ @media(max-width:1023px){.pb-inner{grid-template-columns:1fr;row-gap:36px}.pb-why{margin-top:64px}.pb-readers{grid-template-columns:1fr}.pb-say{min-height:0}}
+ @media(max-width:599px){.pb-band{padding:14px 20px;font-size:18px}h3{padding:24px 20px 28px}.pb-seen{font-size:17px;line-height:26px}.pb-readers li{grid-template-rows:auto 76px auto;gap:20px;padding:24px 20px 28px}.pb-pic{gap:10px}.pb-fact b{min-width:72px;height:48px;font-size:16px}.pb-sign,.pb-call,.pb-turn{height:48px}.pb-sign{width:20px}.pb-turn{min-width:64px}.pb-fact em,.pb-call.is-ends span{white-space:nowrap}.pb-call.is-ends::before{display:none}[data-reader=trade] .pb-pic{gap:8px}.pb-switch{grid-template-columns:repeat(2,72px);height:48px}.pb-call{font-size:15px}.pb-call::before{width:14px}}
+ @media(max-width:359px){.pb-readers li{grid-template-rows:auto auto auto}.pb-pic{flex-wrap:wrap}}
+</style>

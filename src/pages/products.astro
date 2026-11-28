@@ -1,34 +1,41 @@
 ---
 import PageLayout from '../layouts/PageLayout.astro';
-import PageHero from '../components/pages/PageHero.astro';
-import Button from '../components/primitives/Button.astro';
-import { products, showStatoblast, showZoltar } from '../data/products';
-import Icon from '../components/primitives/Icon.astro';
-const showFit = showZoltar || showStatoblast;
-const names = ['Augur Lituus', ...(showZoltar ? ['Zoltar'] : []), ...(showStatoblast ? ['Augur Statoblast'] : [])];
-const description = `What ${names.length > 1 ? names.slice(0, -1).join(', ') + ' and ' + names.at(-1) : names[0]} ${names.length > 1 ? 'do' : 'does'}, ${names.length > 1 ? 'their current status' : 'its current status'}, research and code.`;
-const lead = 'Augur Lituus answers real-world questions for any app.' + (showZoltar ? ' Zoltar is a shared foundation that lets different oracle designs use REP.' : '') + (showStatoblast ? ' Augur Statoblast is a prediction market built on Zoltar.' : '');
-const diagramLabel = showStatoblast
- ? 'Any app can ask Augur Lituus to resolve a real-world question. Separately, Statoblast Trading is the interface for Augur Statoblast, the prediction-market layer on Zoltar. REP secures the designs; this does not imply Augur Lituus runs on Zoltar.'
- : 'Any app can ask Augur Lituus to resolve a real-world question. Separately, Zoltar is a forkable oracle ledger. REP secures the designs; this does not imply Augur Lituus runs on Zoltar.';
+import Overview from '../components/products/Overview.astro';
+import Problem from '../components/products/Problem.astro';
+import HowItWorks from '../components/products/HowItWorks.astro';
+import Dispute from '../components/products/Dispute.astro';
+import Cost from '../components/products/Cost.astro';
+import Rep from '../components/products/Rep.astro';
+import ForkLayer from '../components/products/ForkLayer.astro';
+import Closing from '../components/products/Closing.astro';
+import Motion from '../components/products/Motion.astro';
+import { meta } from '../data/product-page';
+// The Products page tells one story (owner, 27 November 2026: the problem, why it is a problem, how we solve it
+// and how it works), for a reader who may know nothing about oracles, and never needs a click: every figure plays
+// by itself while it is in view, again and again. It holds two products and marks them apart. In order:
+//   the hero: Augur Lituus alone, with one title, one sentence and one abstract picture on the first screen;
+//   the problem: you were right, why didn't you get paid (your own bet, and the two sentences that explain it);
+//   Augur Lituus, the oracle: its name, its claim and one sentence;
+//   how it works: four short steps, each one sentence and one small picture, the one being read lit;
+//   what if someone lies: a dispute that doubles each round, playing by itself;
+//   a lie costs more than it can win: a slider, and the attacker's loss;
+//   $REP does two jobs: it protects the oracle and pays whoever backs the truth, with the way on to the $REP page;
+//   the fork layer, the foundation, on a band of its own, in two sections: what a fork is, and "Bring your own
+//   oracle.";
+//   a closing section of the page's own, in place of the footer's contact call.
+// One example question, a bet on a final, runs through it. Each product begins with a line that names it and a
+// heading at the hero's size; sections put words on the left and the figure on the right, on the site's 500 / 668
+// split. Motion comes from the motion package. The tenets stay on About, and the use cases and the roadmap on the
+// homepage. Copy and sources are in product-page.ts.
 ---
-<PageLayout title="Augur products" description={description}>
- <PageHero title="Products" lead={lead}>
-  <nav class="flex flex-wrap gap-3" aria-label="Products">
-   {products.map(product => <Button variant="outline" href={`#${product.id}`}>{product.name}</Button>)}
-  </nav>
- </PageHero>
- {showFit&&<section class="section site-container ruled">
-  <div class="section-heading"><h2>How they fit together</h2><p class="lead augur-type-editorial-lead">Each product has its own job. REP, Augur’s token, secures all of them.</p></div>
-  <div class="roles" role="img" aria-label={diagramLabel}>
-   <div class="role-column"><div class="role app"><h3>Any app</h3><p>Asks a real-world question and acts on the answer.</p></div><div class="role lituus"><h3>Augur Lituus</h3><p>The oracle: anyone can report, anyone can challenge, a fork is the last resort.</p></div></div>
-   <div class="role-column">{showStatoblast&&<><div class="role"><h3>Statoblast Trading</h3><p>Trading interface for Augur Statoblast.</p></div><div class="role"><h3>Augur Statoblast</h3><p>Prediction markets: collateral, reporting, disputes and settlement.</p></div></>}{showZoltar&&<div class="role"><h3>Zoltar</h3><p>Forkable oracle ledger that records questions, universes, REP and forks.</p></div>}</div>
-  </div>
-  <div class="rep-role"><h3>REP</h3><p>Reputation: the token holders put at risk to report, challenge and choose a side in a fork.</p></div>
-  <p class="diagram-caption">Shows each product’s role. It doesn’t imply that Augur Lituus runs on Zoltar.</p>
- </section>}
- {products.map((product,index)=><section id={product.id} class="section site-container ruled product"><div><h2 class:list={[{compact:product.id==='augur-statoblast'}]}>{product.name}</h2><p class="tagline">{product.tagline}</p><p class="description">{product.description}</p>{product.detail&&<p class="description">{product.detail}</p>}<div class="actions">{index===0&&<a class="button primary" href="/#how-it-works">See how it works</a>}{product.paper&&<a class="button outline" href={product.paper}>{index===0?'Read the whitepaper':'Read the research'}<Icon name="arrow-up-right"/></a>}<a class="button text" href={product.code}><span class="button-label">View the code</span><Icon name="arrow-up-right"/></a></div></div><dl class="product-facts"><div><dt>Status</dt><dd>{product.status}</dd></div>{product.builder&&<div><dt>Built by</dt><dd>{product.builder}</dd></div>}{product.design&&<div><dt>{index===0?'Design':'Research'}</dt><dd>{product.id==='zoltar'?'Zoltar system overview':product.design}</dd></div>}<div><dt>Code</dt><dd>{product.codeLabel}</dd></div></dl></section>)}
+<PageLayout title={meta.title} description={meta.description} contactBand={false}>
+ <Overview />
+ <Problem />
+ <HowItWorks />
+ <Dispute />
+ <Cost />
+ <Rep />
+ <ForkLayer />
+ <Closing />
+ <Motion />
 </PageLayout>
-<style>
- .ruled{padding-top:72px}.ruled .section-heading{margin-bottom:48px}.actions{display:flex;flex-wrap:wrap;gap:16px;margin-top:24px}.roles{display:grid;grid-template-columns:1fr 1fr;gap:16px}.role-column{display:flex;flex-direction:column;gap:16px}.role{padding:24px 28px;background:var(--web-quiet);border:1px solid var(--outline)}.role h3{font-size:22px;line-height:30px}.role p{margin-top:6px;color:var(--muted-foreground)}.app{border-style:dashed;background:transparent}.lituus{flex:1}.rep-role{display:flex;align-items:center;gap:24px;padding:24px 28px;background:var(--web-quiet);border:1px solid var(--outline);margin-top:16px}.rep-role h3::before{content:'';display:inline-block;background:var(--primary);width:7px;height:7px;margin-right:16px}.rep-role p{color:var(--muted-foreground)}.diagram-caption{font-size:15px;line-height:22px;color:var(--muted-foreground);margin-top:48px}.product{display:grid;grid-template-columns:minmax(0,748fr) minmax(0,420fr);gap:80px}.product h2{font-size:clamp(36px,3.89vw,56px);line-height:1.143}.product h2.compact{font-size:40px;line-height:48px}.tagline{font-size:26px;line-height:34px;color:var(--primary);margin-top:24px}.description{font-size:19px;line-height:30px;color:var(--muted-foreground);margin-top:24px}.product-facts{align-self:start;margin:0;background:var(--web-quiet);border:1px solid var(--outline);padding:28px}.product-facts>div+div{margin-top:24px}.product-facts dd{overflow-wrap:anywhere}.product-facts dt{color:var(--muted-foreground);font-size:13px;line-height:18px}.product-facts dd{font-size:17px;line-height:26px;margin:4px 0 0}@media(max-width:1023px){.product{grid-template-columns:1fr;gap:40px}}@media(max-width:767px){.roles{grid-template-columns:1fr}.rep-role{display:block}.rep-role p{margin-top:12px}.product h2.compact{font-size:32px;line-height:40px}}
-</style>
