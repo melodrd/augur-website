@@ -15,6 +15,89 @@ Dated checks, newest first, with what each did and did not cover. A check is evi
 - The contact form against Proton's real SMTP server and a deployed `augur-forms` Worker; it has been checked only locally, with the `log` provider and a fake SMTP server (29 October 2026).
 - Live inspection of the Figma file, and a visual-conformity audit against it. Hover, focus, error, reduced-motion and responsive states need browser checks before conformity with the design is claimed.
 
+## 28 November 2026: "Two ways to hold $REP." as two tiles, one over the other
+
+Checked the working tree of `feat/new-rep-page` at `388cdcc` with the day's changes applied, in the Claude desktop app's browser pane (Chromium) against the dev server. This build replaces the open figure in the next entry; the band under it is unchanged. The loop's timing was read by pausing its animations and setting them to chosen moments.
+
+- `npm run build` produced 44 pages.
+- Alignment, measured at 1440 px: the two tiles are 659.4 px wide and 236 px tall, 4 px apart, and start at 669.6 px, where the lead of the band under them starts. In both, the phrase starts 40 px from the tile's left and top edges, the sentence is two lines, and the picture is 156 px square and ends 40 px from the tile's right and bottom edges. The heading starts on the frame's left edge (96 px) and its baseline is on the first phrase's to within 0.4 px (at 1280, 1100 and 1024 px to within 0.4 px too). The part is 668 px tall.
+- Other widths, measured: at 1280 px the tiles are 622.8 by 232.8 px; at 1100 and 1024 px the squares are 20 px and the tiles 538.2 by 182 px and 494.7 by 177.4 px. At 820 px the heading stands over the tiles, which are 741 by 205.2 px. At 375 px the tiles are 327 by 302 px, 8 px apart, with the picture under the words. At every width the picture's distance from the tile's right and bottom edges equalled the phrase's from its left and top, except at 375 px where the picture is on the left. The document was no wider than the screen at any of them. Seen in screenshots at 1440, 1100, 820 and 375 px.
+- The loop, eight seconds, in the first tile only: the rewards whole at the start, half faded at 0.28 s and gone by 0.42 s; the first square back at 1.04 s and one more every 0.24 s, turn by turn from the foot up, to the tenth at 3.2 s; whole from then to the end. Nothing in the second tile moves.
+- The part holds 31 words, the band 51 and `main` 579, by a plain count of the built page's text.
+
+Not checked: the loop watched in real time; reduced motion and scripts turned off in a browser (the markup is the finished picture and every animation is inside the no-preference query, by reading the code); keyboard order; print; forced colours; Safari, Firefox, a real phone and a screen reader.
+
+## 28 November 2026: "Two ways to hold $REP." as one open figure, and the statement alone on the band
+
+Checked the working tree of `feat/new-rep-page` at `388cdcc` with the day's changes applied, in the Claude desktop app's browser pane (Chromium) against the dev server. This build replaces the one in the next entry. The loop was seen running once in a screenshot (the rewards cleared, at 820 px); its timing was read by pausing its animations and setting them to chosen moments.
+
+- `npm run build` produced 44 pages.
+- Alignment, measured at 1440 px: the staircase starts on the heading's left edge (96 px) and its squares are 45 px with 4 px gaps, ten across (486 px) and five high (241 px). Both phrases and both sentences start at 669.6 px, where the lead of the band under them starts. The middle of each phrase's capitals is on the middle of its row of squares to within 0.3 px: "Take part." on the top step and "Just hold." on the level row. Each sentence is one line; the second ends 41 px under the staircase's foot. The part is 570 px tall and the band under it 315 px.
+- Other widths, measured: at 1280 px the squares are 43 px, at 1100 px 36 px, both with one-line sentences; at 1024 px 33 px and at 820 and 768 px (two equal columns) 31 and 29 px, with two-line sentences that end 48, 40 and 32 px over the second phrase. At 600 and 375 px the three stand in a column (taking part, the staircase, just holding) with squares of 44 and 29 px. Squares were whole pixels at every width, and the document was no wider than the screen at any of them. Seen in screenshots at 1440, 1100, 820 and 375 px.
+- The loop, ten seconds: the rewards whole at the start, half faded at 0.35 s and gone by 0.52 s; the first square back at 1.1 s and one more every 0.2 s, turn by turn from the foot up, to the twentieth at 4.9 s; whole from then to the end.
+- The part holds 31 words, the band 51 and `main` 579, by a plain count of the built page's text.
+
+Not checked: the loop watched in real time from start to end; reduced motion and scripts turned off in a browser (the markup is the finished picture and every animation is inside the no-preference query, by reading the code); a browser without CSS `round()`, where the squares fall back to unrounded sizes; keyboard order; print; forced colours; Safari, Firefox, a real phone and a screen reader.
+
+## 28 November 2026: the band, "Two ways to hold $REP." over "$REP is not a passive asset."
+
+Checked the working tree of `feat/new-rep-page` at `388cdcc` with the day's changes applied, as the band stood after the two ways were put back over the statement, in the Claude desktop app's browser pane (Chromium) against the dev server. The pane was hidden, which holds the page's loops, so the one loop was not watched in time: its animation was paused and set to chosen moments, and the page's computed styles read at each.
+
+- `npm run build` produced 44 pages.
+- Alignment, measured at 1440 px: the two boxes are 614.5 px wide and 184 px tall, 4 px apart. In both, the phrase's first letter (from the font's own metrics) and the sentence start 40 px from the box's edge, the phrase 40 px from its top; the bar starts 374.5 px from the edge, is 200 px long (156.8 px of stake, 39.2 px for the reward's place) and ends 40 px from the box's far edge. "or" stands on the middle of the gap. The statement under them starts 80 px lower; its heading starts on the frame's left edge and its sentences at 573.6 px from it, where the leads elsewhere on the page start. The band is 675 px tall.
+- The loop: the reward whole at the start, gone at 0.5 s, drawn again from 0.7 s (0.09 of its length at 1.2 s, 0.85 at 1.7 s) and whole from 2.4 s.
+- At 1100 px each box is 492.5 by 229 px with the bar under the words, and the band 686 px; at 820 px the boxes are 369 by 211 px and the band 654 px; at 375 px the boxes stand one over the other, 327 by 202 px each and 8 px apart with "or" on the gap, and the band is 986 px. Seen in screenshots at 1440, 1100 and 375 px. The document was no wider than the screen at 1100, 820 and 375 px.
+- The band holds 86 words and `main` 578.
+
+Not checked: the loop running in real time; reduced motion and scripts turned off in a browser; keyboard order; print; Safari, Firefox, a real phone and a screen reader.
+
+## 28 November 2026: the earning bars' colours named
+
+Same tree and pane. At 1440 px, in both tiles, "Stake" with a Paper square starts on the bar's left edge (40 px from the tile's edge) and "Reward" with a Green square ends on the bar's right edge (574.5 px); the amounts read 15 and +2.5 $REP, and 30 and +12 $REP. Both tiles are 333 px tall. Seen in one screenshot. Not checked at other widths.
+
+## 28 November 2026: what the introduction's amounts are for
+
+Same tree and pane. At 1440 px "for lying" and "for telling the truth" are set at 30 px and "$REP" at 24 px, in Paper; each starts 40 px from its tile's edge, from the font's own metrics, as the amount's sign does. Both tiles are 381 px tall, and the words end 40 px over the tile's bottom. Seen in one screenshot. Not checked at other widths.
+
+## 28 November 2026: the fee figure's burned squares
+
+Checked the working tree of `feat/new-rep-page` at `388cdcc` with the day's changes applied, in the Claude desktop app's browser pane (Chromium) against the dev server. The pane was hidden, which holds the page's loops, so the loop was not watched in time: its animations were paused and set to chosen moments, and the page's computed styles read at each. After that check the drift of the burned squares' lines was removed at the owner's request; the build was run again and the lines' rule confirmed to carry no animation.
+
+- `npm run build` produced 44 pages.
+- At rest, seen in a screenshot at 1440 px: one Green square and five outlines ruled with slanting lines; the key's "Burned" mark is ruled too.
+- The loop, moment by moment: 2.5 with one Green square at the start; 7.5 with three at 2.9 s; 15 with six from 6.6 s to 9.2 s. Then the burn back: at 9.35 s the sixth square's Green is cut away from below by 76%; at 9.45 s the amount is 12.5 and the fifth is being cut; then 10 at 9.7 s, 7.5 at 9.85 s, 5 at 10 s and 2.5 from 10.15 s, each as the next square goes; by 10.3 s only the first square is Green.
+- One frame of the burn back was seen in a screenshot, at 9.75 s: two squares Green, the third with its lines showing at the foot, the fourth a strip of Green at its top, the last two ruled.
+- The console showed no error or warning.
+- At 375 px, seen in a screenshot at rest: the six squares are 43 px, the five burned ones ruled, and the document was no wider than the screen.
+
+Not checked: the loop running in real time; 1100 and 820 px; reduced motion and scripts turned off in a browser; print and forced colours, for which the ruling has rules of its own.
+
+## 28 November 2026: the $REP page's two roles
+
+Checked the working tree of `feat/new-rep-page` at `388cdcc` with the simplification and the new first part applied, as that part stood after its eighth build (two equal tiles; in each, one signed amount over a few words), in the Claude desktop app's browser pane (Chromium) against the dev server.
+
+- `npm run build` produced 44 pages.
+- Alignment, measured at 1440 px: both tiles are 614.5 px wide and 362 px tall; in both, the word starts 40 px from the tile's top, the text 140 px and the figure 228 px, and the figure ends 40 px over the tile's bottom. From the font's own metrics, the word's capital and the amount's sign both start 40 px from the tile's edge, where the words under the amount start too. The amounts are set at 63.4 px.
+- Seen once at 1440 px, at rest: "−15 $REP" over "for lying" in the colour of a loss, "+12 $REP" over "for telling the truth" in Green.
+- The steps the loop draws, read from the markup: 0, −3, −6, −9, −12 before −15, and 0, +3, +6, +9 before +12. The loop itself was not watched: the pane was hidden during this check, and a hidden page holds its loops.
+- The tiles are 492.5 px wide and 315 px tall at 1100 px, 369 by 306 px at 820 px (side by side), and 327 by 283 px each at 375 px (one over the other). The document was no wider than the screen at those three widths; no screenshot was taken at them.
+- The console showed no error or warning. The part holds 45 words and `main` 624, counted at 375 px.
+
+Not checked: the loop in motion; reduced motion and scripts turned off in a browser; keyboard order; print; Safari, Firefox, a real phone and a screen reader.
+
+## 27 November 2026: the $REP page's parts simplified
+
+Checked the working tree of `feat/new-rep-page` at `388cdcc` with the simplification applied, in the Claude desktop app's browser pane (Chromium) against the dev server.
+
+- `npm run build` produced 44 pages.
+- Looked at the hero, the fee, earning, the fork, the token history and the contract at 1440 px, and at the changed parts at 1100, 820 and 375 px. The document was no wider than the screen at 1100, 820 and 375 px. At 1440 and 1100 px the right side of the fee tile and of the Moon Fork's sheet start on the same x as the lead above them (670 and 499 px).
+- The fee's loop was watched at rest (2.5 $REP, one Green square), at 10 $REP (four) and at 15 $REP (six), and seen to return to 2.5. The page's text holds one amount: the later ones are drawn from `data-n`.
+- The token history was watched until its loop had finished at 1440 and 1100 px: the Green line ends at the card's edge, the card's top stands on the years' top, and the losing copy stands clear below it.
+- The console showed no error or warning.
+- `main` holds 580 words at 1440 px, down from 716 (765 with the disclosure that was removed).
+
+Not checked: reduced motion and scripts turned off in a browser (the markup is the resting picture and every loop is written under `prefers-reduced-motion: no-preference`, but neither state was looked at); keyboard order; print; Safari, Firefox, a real phone and a screen reader. The whitepaper was not read again: the amounts are those already checked below, and the new sentences restate them.
+
 ## 27 November 2026: the Products page rebuilt and revised
 
 Checked on `feat/new-product-page`, with the rebuild and its three revisions uncommitted on top of `f4076d2`. `npm run build` completes with 44 pages; the built `/products/` contains no code name and links `/products.md`. The other checks ran against the dev server in headless Chromium 158, driven over the DevTools protocol, not against the build, and on the draft route the page was built on before it was swapped in; after the swap only the response code and the section ids were read. The lines below were written for the third revision; the fourth (27 November: five parts, the four steps merged into the figure) is covered by the last line.
@@ -58,6 +141,37 @@ Later the same day, after eight more changes. `npm run build` passes with 44 pag
 Later again, after three more changes. `npm run build` passes with 44 pages; the built page holds no code name, no other platform and no football example. In headless Chromium at 1440 by 900, in real time: the slip's events were timed opening at 0, 2.6, 5.4, 12.9 and 20.4 seconds and the slip began again at 29.5, with the line along the foot of the open event filling; a real mouse press on "Settlement" opened it, the payout followed 8 seconds later, and neither the page nor the block under the slip moved; ten real Tab presses put the keyboard on the slip's first event, which then stayed open past 5 seconds and moved on once focus left; a real mouse press on "Fork" on the rail showed the fork and the page did not move. Looked at: the who-settles-it picture before and after it is lit (the Green part "With Augur Lituus" over "No one", and the result as Yes in a Green square), and the rail with "Answer" being shown and the other five stages at half strength. No sideways scroll at 320, 390, 768, 1024, 1280 and 1920. At 390 by 844, looked at the who-settles-it picture. Under reduced motion the slip's line is not shown and every stage on the rail is at full strength. Not checked: the faded stages' contrast against a standard, a screen reader, touch, Safari and Firefox, print.
 
 Later again, after the $REP part, the menu and the trader's picture. `npm run build` passes with 44 pages; the built page holds no code name, no other platform and no football example, and has one part with the id `rep`. The built homepage's menu links read `/products/` for Augur Lituus and `/products/#fork-layer` for the fork layer. In headless Chromium at 1440 by 900, filmed in real time: the trader's picture showed Yes, the sign for "is", Yes and "You win", then Yes, "is not", No and "You lose", with the other card's switch on Yes and then on No in the same frames; read from the page, the two pictures' animations were at the same moment (1100ms each). The $REP part was looked at at its start (four squares behind No, two behind Yes) and at its end (the squares behind No empty and marked "Lost", five behind Yes and marked "Paid"). No sideways scroll at 320, 360, 390, 600, 768, 1024, 1280 and 1920, and the trader's picture stays inside its card at each, 1023 included. At 390 by 844, looked at both reader cards and the $REP part. Under reduced motion neither part animates and each rests at its end ("You lose"; "Lost" and "Paid"). Not checked: the menu opened and clicked by hand, the "How $REP works" button followed, a screen reader, touch, Safari and Firefox, print.
+
+## 27 November 2026 — REP fees, rewards and forks
+
+Checked the working tree of `feat/new-rep-page` at `d65f199` with the REP follow-up applied.
+
+- Read the January 2026 Augur Lituus whitepaper. Sections 3 and 6 use pre-attack FDV for the estimated 134% attack cost. Sections 4.4.3–4.5 give a 15 $REP fee, 2.5 $REP reporter pay after 12 hours and 12.5 $REP burned. The 24- and 48-hour rows extrapolate from that example. Section 4.3.1 allocates 80% of losing stakes to winners in proportion to their stakes and pays the first backer of the final outcome the reporter pay as well. The single-challenge illustration applies those rules. Sections 4.2.2–4.2.4 describe migration, the auction and fork selection.
+- Compared the Moon Fork figures with the migration counters in the [Q2 report](../../src/content/blog/q2-2026-progress-report/index.mdx). The Yes and No counts are 6,398,081.41 and 1,786.23 $REP. Subtracting both from the eligible 11 million leaves about 4.6 million unmigrated.
+- `npm run build` produced 44 pages. Inspected the compiled REP page in Chromium 158 at viewport widths of 320, 390, 768, 1024 and 1440 pixels. The security cards, fee chart, reward examples and fork illustrations fit at all five widths. The local links and their destination fragments resolved.
+- In Chromium, Space opened the fork disclosure and Tab reached the migration report link with visible focus. The copy button wrote the full contract address. With JavaScript disabled, the fee amounts, roles and full address were readable and the disclosure opened natively. The fork animation ran in view, stopped off-screen, and followed changes to the reduced-motion preference in both directions. Chromium’s print output included the supply-restoration explanation with the disclosure closed on screen.
+
+Browser coverage was limited to desktop Chromium with emulated viewport sizes. Physical devices, assistive technology and other browsers remain unverified. The revised copy and the maintainer check of the token address remain open in [open decisions](open-decisions.md#content).
+
+## 27 November 2026: the $REP page rebuilt
+
+Checked against the working tree of `feat/new-rep-page`: `cc3d4be` with the page's changes uncommitted, as the page stood after the owner's seven reviews of the same day. Browser checks ran in headless Chromium 158 against the dev server, driven over the DevTools protocol.
+
+- `npm run build` completed: 44 pages, no warnings.
+- Claims: in the fourth review every sentence and number on the page was compared with the text of the January 2026 Augur Lituus whitepaper (§2.1, §2.2, §3, §4.1 to §4.5), and the Moon Fork's 60 days with the Augur v2 whitepaper ("lasts up to 60 days"). What the fifth and sixth reviews added was written from the same sections: anyone may report or challenge (§2, §2.1); a stake on a losing outcome is forfeited whole, 80% and 20% (§4.3.1); each stake is twice the one before (§4.1). What was changed and what was left is in [decisions](decisions.md#27-november-2026) and [open decisions](open-decisions.md#content).
+- The fee and the fork, which the seventh review changed, were looked at in screenshots at 1440×900 and 375×812, the fee also at 820 px. What keeps the oracle honest and earning were looked at on the sixth review's build, and the hero, the history and the contract on the fifth's (the hero also at 320 px); those files have not changed since. At 820, 375 and 320 px wide the document is no wider than the screen.
+- The fee's graph, left alone on screen: it rested at 12 hours (2.5 and 12.5 $REP), then stood in turn at 24 (5 and 10), 48 (10 and 5) and 72 hours (15 and 0), and began again from nothing. Over 120 readings taken while it moved, the two amounts matched the hours shown and added up to 15 every time, and its point stood on the line. The figure holds no input, button or focusable element. At 1440 px the plot is 628 by 208 px.
+- The loops of what keeps the oracle honest, earning and the Moon Fork were filmed in real time on the sixth review's build and the frames read in order (their loops have not changed since; the fork's steps beside its record are still pictures): the three tiles are redrawn left to right, each begins and ends on its finished picture, and the callout under the Moon Fork's record does not move.
+- The hero's and the history's loops were filmed on the fifth review's build, and their files have not changed since. Held on this build while both answers stand, each of the hero's crossing squares lay within 0.01 px of the outline it stands on and the numbers read 30 and 15; held on the finished picture they read 42 and 0, and the tipped card ends inside the page's frame.
+- A figure plays only while it is on screen: the hero's stopped once the page was scrolled past it, and each of the other four loops played when scrolled to. No figure holds a button.
+- With reduced motion emulated: no figure plays, no animation runs, the reveal hides nothing, and the fee's graph stays at 12 hours.
+- With script execution turned off: nothing is hidden, the page's fourteen headings are present, and the fee shows its graph at "12 hours" with 2.5 and 12.5. No screenshot was taken with scripts off on this build.
+- Keyboard: Tab from the top of `main` reaches the whitepaper link, the Moon Fork report, Copy address, View on Etherscan and the closing's three links, in that order, each with a 2 px focus outline.
+- The copy button, without clipboard permission: the status line showed the failure message and the button stayed enabled. With permission it was last tried on the fifth review's build (the clipboard held the full address, the button showed "Copied" at the same width); its file has not changed since.
+- The console showed no error or warning on load or during these checks.
+- `main` holds 401 words, counted without the text that is hidden from assistive technology: the hero picture's labels, the graph's scales and the copy button's "Copied".
+
+Not checked: Safari, Firefox, a real phone, a screen reader, print preview and forced colours; the hero's running numbers in a browser without registered custom properties, where they are written to change in one step. The copy written after the first review was not reviewed by the owner.
 
 ## 25 November 2026: the footer on the contact page
 
