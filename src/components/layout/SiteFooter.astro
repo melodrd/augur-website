@@ -11,6 +11,9 @@ import {forms} from '../../data/forms';
 //    sentence on the left and the ways to talk on the right: the contact page, then Discord and Telegram with
 //    their logos (melo, 29 Nov 2026: "improve it", then "a discord or telegram icon would be highly valuable").
 //    It is the tile the newer pages end with (About, $REP, Products), so every page closes the same way.
+//    A page may word it for itself: `copy` replaces the title and the sentences and nothing else, so the tile,
+//    the actions and their order are the same everywhere (melo, 29 Nov 2026: "standardize this as a single
+//    format ... change only the copy"). The FAQ and the blog do, in place of the closing blocks they had.
 // 2. The footer proper, a full-width band a step lighter than the page, like the homepage's "Keep going" band.
 //    It holds the logo and the newsletter field on the left, the link directory on the right and a base line
 //    under both. Each destination is listed once: the community places are the Community column only.
@@ -20,11 +23,10 @@ import {forms} from '../../data/forms';
 // On the homepage the footer settles in as one group, with no stagger (reveal.js); every other page renders
 // it unchanged.
 const reveal=Astro.url.pathname==='/'?'':undefined;
-// `band={false}` drops the contact call for a page that ends with its own contact block, so the two don't
-// stack: the FAQ's "Still have a question?" and the blog's BlogContact (owner, 15 Nov 2026). The footer proper
-// stays, newsletter included.
-interface Props { band?: boolean }
-const { band = true } = Astro.props;
+// `band={false}` drops the contact call: the contact page does, since the call links to it. The footer proper
+// stays, newsletter included. `copy.text` is one entry per sentence that should hold together on a line.
+interface Props { band?: boolean; copy?: { title: string; text: string[] } }
+const { band = true, copy = { title: 'We’d like to talk to you.', text: ['Questions, feedback and ideas are all welcome.', 'Send us a message, or join us on Discord and Telegram.'] } } = Astro.props;
 // The newsletter field has its own switch (forms.newsletter). Off, the logo stands alone in its column.
 const url=forms.newsletterUrl;
 ---
@@ -32,7 +34,7 @@ const url=forms.newsletterUrl;
   {band && <div id="contact" class="contact-band">
     <div class="site-container">
       <div class="contact-tile">
-        <div class="contact-copy"><h2 id="contact-title">We’d like to talk to you.</h2><p><span>Questions, feedback and ideas are all welcome.</span> <span>Send us a message, or join us on Discord and Telegram.</span></p></div>
+        <div class="contact-copy"><h2 id="contact-title">{copy.title}</h2><p>{copy.text.map((sentence,index)=><Fragment>{index>0&&' '}<span>{sentence}</span></Fragment>)}</p></div>
         <div class="contact-actions"><Button href={pages.contact}>Talk to us<Icon name="arrow-right"/></Button><a class="button outline" href={links.discord.url}><Icon name="discord-logo"/>Discord<Icon name="arrow-up-right"/></a><a class="button outline" href={links.telegram.url}><Icon name="telegram-logo"/>Telegram<Icon name="arrow-up-right"/></a></div>
       </div>
     </div>
@@ -104,7 +106,7 @@ const url=forms.newsletterUrl;
 <style>
 /* The contact call: one tile a step lighter than the page, a Green line along its top, on the site's 500 / 668
    split. The title has no Green square before it (melo, 29 Nov 2026: "I don't like the green square! Remove
-   it."); it had carried one since 15 Nov 2026, as the FAQ's and the blog's closing headings still do. */
+   it."); it had carried one since 15 Nov 2026. */
 .contact-band{padding-block:var(--section-space)}
 .contact-tile{display:grid;grid-template-columns:minmax(0,500fr) minmax(0,668fr);align-items:center;column-gap:80px;padding:48px;background:var(--web-tile);box-shadow:inset 0 4px 0 var(--primary)}
 #contact-title{font-size:clamp(28px,2.5vw,36px);line-height:1.2}

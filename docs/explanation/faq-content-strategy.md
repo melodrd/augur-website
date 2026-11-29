@@ -77,7 +77,7 @@ Each section's name sits in the left column beside its questions, on the grid th
 
 Questions are filled boxes with space between them, because the owner disliked rules between rows and between sections. The fill steps from the quiet surface to the tile surface on hover and when open, so state is carried by the surface and by the plus turning into a Green minus, and no line or underline is needed. The scroll reveal is the homepage's script, so the two pages move alike and follow the same once-per-session rule.
 
-The page ends with one contact block. The footer's contact band would repeat "Still have a question?" directly beneath it, so this page leaves the band out; the cost is that the footer's newsletter column is not on this page.
+The page ends with one contact block: the footer's contact tile, the same one every page ends with, with this page's own words ("Still have a question?"). A block of the page's own above the footer's would ask the same thing twice, and a second layout for the same call made the site's endings differ from page to page, so only the words change here.
 
 ## Why the Markdown copy is generated
 
