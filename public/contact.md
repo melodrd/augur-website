@@ -6,22 +6,16 @@ This is the Markdown copy of `/contact/`, which lists the ways to reach the Augu
 
 ## Let's talk
 
-Ask us anything about Augur. If you're building on it, tell us what your project needs to resolve.
+Questions, feedback and ideas are all welcome. Send us a message and we'll reply by email.
 
-## Talk with the community
+## Send us a message
 
-Compare notes with builders, ask technical questions and follow the discussion on Discord.
-
-- [Join the conversation on Discord ↗](https://discord.gg/Y3tCZsSmz3)
+The message form is on the HTML page at `/contact/`.
 
 ## Find us elsewhere
 
+- [Discord ↗](https://discord.gg/Y3tCZsSmz3)
 - [Telegram ↗](https://t.me/augurlituus)
-- [GitHub ↗](https://github.com/AugurProject/)
 - [X ↗](https://x.com/AugurProject)
-
-## Email the team
-
-Ask a question, or share a project and the answers it depends on.
-
+- [GitHub ↗](https://github.com/AugurProject/)
 - [contact@augur.net](mailto:contact@augur.net)

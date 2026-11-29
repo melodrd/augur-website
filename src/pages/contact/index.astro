@@ -5,45 +5,60 @@ import Button from '../../components/primitives/Button.astro';
 import { links } from '../../data/links';
 import { forms } from '../../data/forms';
 import { contact } from '../../data/contact';
-// Layout, fields and copy follow the lab's contact page (augur-web-lab 1b95a3a), approved by jubalm
-// on 29 October 2026. The form posts to the augur-forms Worker, which emails the team and redirects
-// to /contact/<result>/; without PUBLIC_FORMS_URL in a production build the form is offline.
-const socials = [{ key: 'telegram', label: 'Telegram', icon: 'telegram-logo' }, { key: 'github', label: 'GitHub', icon: 'github-logo' }, { key: 'x', label: 'X', icon: 'x-logo' }] as const;
+// The site's 500 / 668 split (melo, 29 Nov 2026: redesign, with the contact form in it; then "simpler"; then the
+// channels as squares, since a long bar for one word "doesn't make sense"). On the right, the message card: the
+// page's one action, a tile with the Green line along its top, as the closing tiles have. On the left, under the
+// title, the other ways to reach Augur as a grid of square tiles, three across: a mark and a name each, and the
+// email address in a tile two squares wide, which fills the second row. The two sides end on one line: whichever
+// is shorter grows, the tiles a little or the message field. On one column the order is title, card, tiles, which
+// is also the order in the markup.
+// Fields and their wording follow the lab's contact page (augur-web-lab 1b95a3a), approved by jubalm on 29 October
+// 2026, without its two optional fields, Company / project and Website (melo, 29 Nov 2026: "Drop them"). The
+// Worker still accepts both, so contact.ts keeps them. The form posts to the augur-forms Worker, which emails the team and redirects to /contact/<result>/;
+// without PUBLIC_FORMS_URL in a production build the form is offline.
 const email = links.contact.url.replace(/^mailto:/, '');
+const channels = [
+ { key: 'discord', label: 'Discord', icon: 'discord-logo' },
+ { key: 'telegram', label: 'Telegram', icon: 'telegram-logo' },
+ { key: 'x', label: 'X', icon: 'x-logo' },
+ { key: 'github', label: 'GitHub', icon: 'github-logo' },
+] as const;
 const live = Boolean(forms.url);
-// With the forms off (forms.enabled), the message column becomes a mailto link with a subject line.
+// With the forms off (forms.enabled), the message card becomes a mailto link with a subject line.
 const mailto = `${links.contact.url}?subject=${encodeURIComponent('Augur inquiry')}`;
 const max = (field: keyof typeof contact.fields) => contact.fields[field].maxLength;
-const describedBy = (field: string) => `contact-${field}-error${live ? ' contact-notice' : ''}`;
+const describedBy = (field: string) => `contact-${field}-error`;
 ---
 <PageLayout title="Contact Augur | Let’s talk" description="Ask the Augur team anything, or share a project and the answers it depends on." contactBand={false}>
  <div class="site-container contact-layout">
-  <section class="contact-intro" aria-labelledby="contact-title">
+  <header class="contact-intro">
    <h1 id="contact-title">Let’s talk!</h1>
-   <p class="contact-lead">Ask us anything about Augur. If you’re building on it, tell us what your project needs to resolve.</p>
-   <div class="community-invitation"><h2><Icon name="discord-logo"/>Talk with the community.</h2><p>Compare notes with builders, ask technical questions and follow the discussion on Discord.</p><Button href={links.discord.url} variant="outline" external>Join the conversation</Button></div>
-   <div class="socials"><h2>Find us elsewhere</h2><ul>{socials.map(social => <li><a href={links[social.key].url}><Icon name={social.icon}/><span>{social.label}</span><Icon name="arrow-up-right"/></a></li>)}</ul></div>
-   {forms.enabled && <p class="email-direct">Prefer email? <a class="line-link" href={links.contact.url}><span class="button-label">{email}</span></a></p>}
-  </section>
-  {forms.enabled ? 
-  <section class="contact-message" aria-labelledby="message-title"><h2 id="message-title">Send us a message</h2><p>Ask a question, or share a project and the answers it depends on.</p>
-   <form action={live ? forms.url + contact.path : undefined} method={live ? 'post' : 'dialog'} data-contact-form={live ? 'live' : 'offline'} aria-labelledby="message-title">
+   <p class="contact-lead">Questions, feedback and ideas are all welcome. Send us a message and we’ll reply by email.</p>
+  </header>
+  {forms.enabled ?
+  <section class="contact-message" aria-labelledby="message-title"><h2 id="message-title">Send us a message<i aria-hidden="true"></i></h2>
+   <form action={live ? forms.url + contact.path : undefined} method={live ? 'post' : 'dialog'} data-contact-form={live ? 'live' : 'offline'} data-email={email} data-mailto={links.contact.url} aria-labelledby="message-title">
     <div class="error-summary" data-error-summary role="alert" tabindex="-1"></div>
     <div class="form-grid">
      <div class="field"><label for="contact-name">Name</label><input id="contact-name" name="name" autocomplete="name" required maxlength={max('name')} pattern={String.raw`.*\S.*`} placeholder="Your name" aria-describedby={describedBy('name')}/><p class="field-error" id="contact-name-error" hidden></p></div>
      <div class="field"><label for="contact-email">Email</label><input id="contact-email" name="email" type="email" autocomplete="email" inputmode="email" required maxlength={max('email')} pattern={String.raw`[^\s@]+@[^\s@]+\.[^\s@]+`} placeholder="you@example.com" aria-describedby={describedBy('email')}/><p class="field-error" id="contact-email-error" hidden></p></div>
-     <div class="field"><label for="contact-company">Company / project <span>(optional)</span></label><input id="contact-company" name="company" autocomplete="organization" maxlength={max('company')} placeholder="Your company or project" aria-describedby="contact-company-error"/><p class="field-error" id="contact-company-error" hidden></p></div>
-     <div class="field"><label for="contact-website">Website <span>(optional)</span></label><input id="contact-website" name="website" type="url" autocomplete="url" maxlength={max('website')} pattern="https?://.+" placeholder="https://your-project.com" aria-describedby="contact-website-error"/><p class="field-error" id="contact-website-error" hidden></p></div>
-     <div class="field message-field"><label for="contact-message">Message</label><textarea id="contact-message" name="message" required maxlength={max('message')} rows="4" placeholder="Your question, or what a project needs to resolve" aria-describedby={describedBy('message')}></textarea><p class="field-error" id="contact-message-error" hidden></p></div>
+     <div class="field message-field"><label for="contact-message">Message</label><textarea id="contact-message" name="message" required maxlength={max('message')} rows="5" placeholder="Your question, or what a project needs to resolve" aria-describedby={describedBy('message')}></textarea><p class="field-error" id="contact-message-error" hidden></p></div>
     </div>
     {live && <div class="contact-trap" aria-hidden="true"><label for="contact-nickname">Leave this empty</label><input type="text" id="contact-nickname" name={forms.honeypot} tabindex="-1" autocomplete="off" /></div>}
-    {live ? <p class="contact-notice" id="contact-notice">{contact.notice}</p> : <p class="contact-notice">This form isn’t connected yet, so it can’t send anything. Email <a href={links.contact.url}>{email}</a> instead.</p>}
-    <Button type="submit">Send message</Button>
+    {!live && <p class="contact-notice">This form isn’t connected yet, so it can’t send anything. Email <a href={links.contact.url}>{email}</a> instead.</p>}
+    <div class="form-foot"><Button type="submit">Send message</Button></div>
     <p class="contact-status" role="status" aria-live="polite" data-contact-status></p>
    </form>
-  </section> : <section class="contact-message" aria-labelledby="message-title"><h2 id="message-title">Email the team</h2><p>Ask a question, or share a project and the answers it depends on.</p>
+  </section> : <section class="contact-message is-mail" aria-labelledby="message-title"><h2 id="message-title">Email the team<i aria-hidden="true"></i></h2><p class="message-lead">Ask a question, or share a project and the answers it depends on.</p>
    <div class="mailto-actions"><Button href={mailto}>Email us</Button><a class="line-link" href={mailto}><span class="button-label">{email}</span></a></div>
   </section>}
+  <section class="contact-ways" aria-labelledby="ways-title">
+   <h2 id="ways-title">Find us elsewhere</h2>
+   <ul role="list">
+    {channels.map(channel => <li><a href={links[channel.key].url}><Icon name={channel.icon} class="way-icon"/><Icon name="arrow-up-right" class="way-arrow"/><strong>{channel.label}</strong></a></li>)}
+    {forms.enabled && <li class="is-wide"><a href={links.contact.url}><Icon name="envelope-simple" class="way-icon"/><strong>{email}</strong></a></li>}
+   </ul>
+  </section>
  </div>
 </PageLayout>
 <script>
@@ -57,7 +72,6 @@ const describedBy = (field: string) => `contact-${field}-error${live ? ' contact
   const fields = Array.from(form.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>('.field input, .field textarea'));
   const summary = form.querySelector<HTMLElement>('[data-error-summary]')!;
   const status = form.querySelector<HTMLElement>('[data-contact-status]')!;
-  const email = form.closest('.contact-layout')!.querySelector<HTMLAnchorElement>('.email-direct a')!;
   let sending = false;
   const show = (field: HTMLInputElement | HTMLTextAreaElement, error: string) => {
    const message = document.getElementById(`${field.id}-error`)!;
@@ -73,9 +87,11 @@ const describedBy = (field: string) => `contact-${field}-error${live ? ' contact
    summary.textContent = `Please correct ${invalid.length === 1 ? 'the highlighted field' : `the ${invalid.length} highlighted fields`}.`;
    invalid[0]?.focus();
   };
+  // The status line says how it went: `sent` wears the Green edge, anything else the danger edge and the address.
   const say = (message: string, fallback: boolean) => {
+   status.dataset.state = fallback ? 'error' : 'sent';
    status.replaceChildren(message);
-   if (fallback) { const link = document.createElement('a'); link.href = email.href; link.textContent = email.textContent; status.append(' ', link); }
+   if (fallback) { const link = document.createElement('a'); link.href = form.dataset.mailto!; link.textContent = form.dataset.email!; status.append(' ', link); }
   };
   for (const field of fields) {
    field.addEventListener('blur', () => { if (field.value.trim() || field.getAttribute('aria-invalid') === 'true') validate(field); });
@@ -105,37 +121,81 @@ const describedBy = (field: string) => `contact-${field}-error${live ? ' contact
  }
 </script>
 <style>
-.contact-layout{display:grid;grid-template-columns:minmax(0,536fr) minmax(0,644fr);gap:68px;align-items:center;padding-block:64px 96px}
-.contact-intro h1{font-size:clamp(40px,4.445vw,64px);line-height:72px;letter-spacing:-.02em}
-.contact-lead{max-width:490px;font-size:18px;line-height:28px;color:var(--muted-foreground);margin-top:16px}
-.community-invitation{padding:24px;border:1px solid var(--outline);background:var(--web-quiet);margin-top:32px}
-.community-invitation h2{display:flex;align-items:center;gap:12px;font-size:20px;line-height:26px}
-.community-invitation p{color:var(--muted-foreground);margin:14px 0}
-.socials{margin-top:32px}
-.socials h2,.contact-message h2{font-size:20px;line-height:26px}
-.socials ul{display:flex;flex-wrap:wrap;gap:24px;list-style:none;margin:12px 0 0;padding:0}
-.socials a{display:inline-flex;align-items:center;gap:8px;min-height:44px;font:600 14px/20px var(--font-heading);text-decoration:none}
-.socials a :global(.web-icon:last-child){width:14px;height:14px}
-.email-direct{color:var(--muted-foreground);margin-top:16px}
-.email-direct a{transition:color 180ms ease-out}.email-direct a:hover{color:var(--foreground)}
-.contact-message>p{color:var(--muted-foreground);margin-top:12px}
-.contact-message form{margin-top:24px}
-.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 16px}
+/* The page: title and list on the left, the message card on the right through both rows. */
+.contact-layout{display:grid;grid-template-columns:minmax(0,500fr) minmax(0,668fr);grid-template-rows:auto 1fr;grid-template-areas:"intro message" "ways message";gap:40px 80px;padding-block:64px 96px}
+.contact-intro{grid-area:intro}.contact-message{grid-area:message}.contact-ways{grid-area:ways}
+.contact-intro h1{font-size:clamp(40px,4.445vw,64px);line-height:1.125;letter-spacing:-.02em}
+.contact-lead{max-width:460px;margin-top:16px;font-size:18px;line-height:28px;color:var(--muted-foreground)}
+
+/* The message card. Its fields are wells a step darker than the card; the message field takes any height left
+   over, so the card never ends in empty space. */
+.contact-message{display:flex;flex-direction:column;padding:44px 40px 40px;background:var(--web-tile);box-shadow:inset 0 4px 0 var(--primary)}
+/* The card's heading ends in Augur's Green square where its full stop would be (melo, 29 Nov 2026: "in the end
+   like 'message.'"): a square a fifth of the type's size, standing on the baseline. */
+.contact-message h2{font-size:clamp(24px,2vw,28px);line-height:1.2}
+.contact-message h2 i{display:inline-block;width:.2em;height:.2em;margin-left:.1em;background:var(--primary)}
+@media(forced-colors:active){.contact-message h2 i{background:Highlight}}
+/* Only the mail-only card, shown while the form is off, has a sentence under its heading. */
+.message-lead{margin-top:8px;color:var(--muted-foreground)}
+.contact-message form{display:flex;flex-direction:column;flex:1;margin-top:28px}
+.form-grid{flex:1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:auto 1fr;gap:24px 16px}
 .message-field{grid-column:1/-1}
-.field label{font-weight:400}.field label span{color:var(--muted-foreground)}
-.field textarea{min-height:132px;resize:vertical}
-.field :is(input,textarea){background:var(--web-tile)}
-.mailto-actions{display:flex;flex-wrap:wrap;align-items:center;gap:16px 32px;margin-top:24px}
-.mailto-actions .line-link{color:var(--muted-foreground);transition:color 180ms ease-out}.mailto-actions .line-link:hover{color:var(--foreground)}
-.contact-notice{font-size:14px;line-height:20px;color:var(--muted-foreground);margin:20px 0 24px;max-width:560px}
+.message-field textarea{flex:1;min-height:132px;resize:vertical}
+.field :is(input,textarea){background:var(--web-well)}
+.field :is(input,textarea):hover{background:var(--web-quiet)}
+/* The action closes the card, on the fields' left edge. No notice stands beside it (melo, 29 Nov 2026); the one
+   note left is the offline form's, which says it cannot send. */
+.form-foot{display:flex;margin-top:28px}
+.contact-notice{margin-top:20px;font-size:14px;line-height:20px;color:var(--muted-foreground)}
 .contact-notice a{color:var(--foreground)}
-.contact-status{margin-top:16px;font-size:14px;line-height:20px}.contact-status:empty{display:none}
+form[aria-busy="true"] :global(.button){opacity:.6;cursor:progress}
+.error-summary,.contact-status{padding:12px 16px;background:var(--web-well);font-size:14px;line-height:20px}
+.error-summary{margin-bottom:24px;border-left:2px solid var(--danger)}
+.contact-status{margin-top:20px;border-left:2px solid var(--primary)}
+.contact-status[data-state="error"]{border-left-color:var(--danger)}
+.error-summary:empty,.contact-status:empty{display:none}
 .contact-status :global(a){color:var(--foreground)}
-.error-summary:empty{display:none}
-.error-summary{margin-bottom:16px;font-size:14px;line-height:20px}
 /* Off-screen rather than display:none, so form-filling bots still see the trap field. */
 .contact-trap{position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden}
-@media(max-width:1100px){.contact-layout{gap:40px}}
-@media(max-width:900px){.contact-layout{grid-template-columns:1fr;gap:48px;padding-block:48px 64px}.contact-intro h1{line-height:1.15}.contact-lead{max-width:600px}}
-@media(max-width:480px){.form-grid{grid-template-columns:1fr}.socials ul{gap:16px}.community-invitation{padding:20px}.community-invitation h2{align-items:start}}
+/* With the form off, the card holds the mailto action and keeps its own height. */
+.is-mail{align-self:start}
+.mailto-actions{display:flex;flex-wrap:wrap;align-items:center;gap:16px 32px;margin-top:28px}
+.mailto-actions .line-link{color:var(--muted-foreground);transition:color 180ms ease-out}.mailto-actions .line-link:hover{color:var(--foreground)}
+
+/* The other ways: tiles under a small label, three across. A tile is a link with its content in the middle: the
+   channel's mark, large, over its name, and in the corner the small arrow that says it leaves the site. The tiles
+   are kept low and their marks large so no tile is mostly empty (melo, 29 Nov 2026: "I hate so much empty space
+   in the boxes"). The address has a tile two wide. Without it (the form off) the four go two by two. */
+.contact-ways{display:flex;flex-direction:column}
+.contact-ways h2{margin-bottom:16px;font:600 14px/20px var(--font-heading);letter-spacing:0;color:var(--muted-foreground)}
+.contact-ways ul{flex:1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:1fr;gap:12px;list-style:none;margin:0;padding:0}
+.contact-ways ul:not(:has(.is-wide)){grid-template-columns:repeat(2,minmax(0,1fr))}
+.contact-ways li{display:grid;min-width:0}
+.contact-ways .is-wide{grid-column:span 2}
+.contact-ways a{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;min-width:0;min-height:112px;padding:16px 12px;border:1px solid var(--outline);background:var(--web-quiet);text-align:center;text-decoration:none;transition:background-color 180ms ease-out,border-color 180ms ease-out}
+.contact-ways a:hover{background:var(--web-raised);border-color:var(--brand-hover-edge)}
+.contact-ways a:active{background:var(--web-tile)}
+.contact-ways a:focus-visible{outline-offset:2px}
+.contact-ways strong{font:600 16px/24px var(--font-heading);overflow-wrap:anywhere}
+.contact-ways :global(.way-icon),.contact-ways :global(.way-icon svg){width:36px;height:36px}
+.contact-ways :global(.way-arrow),.contact-ways :global(.way-arrow svg){width:14px;height:14px}
+.contact-ways :global(.way-arrow){position:absolute;top:10px;right:10px;color:var(--muted-foreground);transition:color 180ms ease-out}
+.contact-ways a:hover :global(.way-arrow){color:var(--foreground)}
+@media(prefers-reduced-motion:reduce){.contact-ways a,.contact-ways :global(.way-arrow){transition:none}}
+@media(forced-colors:active){.contact-message{border:1px solid CanvasText}}
+
+@media(max-width:1200px){.contact-layout{column-gap:48px}}
+/* One column: title, card, list. The list's rows go back to their own height. */
+@media(max-width:1023px){
+ .contact-layout{grid-template-columns:minmax(0,1fr);grid-template-rows:auto;grid-template-areas:"intro" "message" "ways";gap:40px;padding-block:48px 64px}
+ .contact-lead{max-width:600px}
+ .contact-message{padding:36px 32px 32px}
+ .contact-ways ul{grid-auto-rows:auto}
+}
+@media(max-width:599px){
+ .contact-message{padding:28px 20px 24px}
+ .form-grid{grid-template-columns:minmax(0,1fr);grid-template-rows:auto}
+ .form-foot{flex-direction:column;align-items:stretch}
+ .contact-ways ul{grid-template-columns:repeat(2,minmax(0,1fr))}.contact-ways a{min-height:104px}.contact-ways :global(.way-icon),.contact-ways :global(.way-icon svg){width:32px;height:32px}
+}
 </style>
