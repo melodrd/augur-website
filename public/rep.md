@@ -6,7 +6,14 @@ $REP is Augur's token. Anyone who answers a question on Augur Lituus puts $REP b
 
 The hero shows only the staked $REP. Two answers stand side by side, each with its stake shown as a number and as green squares. "A lie: No" has 15 $REP, five squares. "The truth: Yes" has 30, ten squares, because the answer that challenges another has to put twice as much behind it. Then the lie falls: four of its five squares cross over to the truth, the fifth empties, and its card tips over, marked "Falls", with 0 behind it. The truth is left standing, marked "Stands", with 42.
 
-## $REP keeps the oracle honest.
+## One token, two roles.
+
+- **Protects.** A false answer loses the $REP staked behind it. That keeps the oracle honest. **−15 $REP** for lying.
+- **Pays.** Report what happened, or correct a wrong answer. If you are right, you earn $REP. **+12 $REP** for telling the truth.
+
+The two amounts are one dispute's, the one at the top of the page: the 15 $REP behind the lie is lost, and 12 of it goes to whoever backed the truth.
+
+## What a lie costs.
 
 Augur Lituus is in development. Under its proposed rules, anyone who spots a wrong answer can put $REP behind a correction.
 
@@ -18,69 +25,31 @@ Augur Lituus is in development. Under its proposed rules, anyone who spots a wro
 
 Whoever asks the question pays a fee. The first person to report the answer that becomes final earns a share. The oracle burns the rest.
 
-### How a 15 $REP fee is split
+**Reward: 2.5 $REP of a 15 $REP fee.** The longer a question waits, the larger the reward.
 
-If the first report stands, the person who made it receives the reporter pay shown below.
-
-| After | Reporter pay ($REP) | Burned ($REP) |
-| --- | ---: | ---: |
-| 12 h | 2.5 | 12.5 |
-| 24 h | 5 | 10 |
-| 48 h | 10 | 5 |
-
-The whitepaper gives the 12-hour split for a question with no tip. Later rows use the same rate. The protocol can set a different pace.
+The figure shows the fee as six squares. One is green, the reward, and five are outlines ruled with slanting lines, the part that is burned. One more square turns green at a time and the reward steps with it (5, 7.5, 10, 12.5, 15 $REP) until the whole fee is the reward. Then the squares burn back one by one, from the last to the second, and the reward steps down with them to 2.5 $REP.
 
 ## Earn $REP by backing the truth.
 
 Once Augur Lituus is live, anyone can report or challenge. If your answer loses, you forfeit everything you staked on it.
 
-### Report
+- **Report · +17% on the stake.** Be the first to report the answer that stands, and earn part of the fee. Stake: 15 $REP. Reward: +2.5 $REP.
+- **Challenge · +40% on the stake.** Correct a wrong answer, and win 80% of the stake behind it. Stake: 30 $REP. Reward: +12 $REP.
 
-In the whitepaper example, you’re first to report. You stake 15 $REP on Yes after 12 hours, and nobody challenges it.
+From the whitepaper’s example: a 15 $REP fee, first reported after 12 hours.
 
-| | $REP |
-| --- | ---: |
-| Stake returned | 15 |
-| Reporter pay | +2.5 |
-| Total returned | 17.5 |
+## Two ways to hold $REP.
 
-The fee adds about 16.7% to this stake. A different reporting time changes the payment.
+Taking part is always your choice. Rewards go to those who help keep the oracle honest.
 
-### Challenge
+- **Take part.** Report and challenge answers, and earn $REP when you are right.
+- **Just hold.** Keep your $REP and do nothing. Holding alone earns no reward.
 
-Suppose the first report is wrong. You stake 30 $REP on a different answer and your correction stands.
+Each way has a picture of five turns side by side, the holder's $REP as a white square at the foot of each. For taking part, the rewards so far stand on it in green, one more each turn, so the picture climbs. For just holding, those places are empty, so it stays level.
 
-| | $REP |
-| --- | ---: |
-| Stake returned | 30 |
-| 80% of the losing stake | +12 |
-| Total returned | 42 plus reporter pay |
+## $REP is not a passive asset.
 
-The losing stake adds 40% to yours. You also receive reporter pay as the first to back the final answer.
-
-## What a fork asks of holders.
-
-You can hold $REP without reporting or challenging. During a fork, even holders who sat out the dispute must choose where their tokens go.
-
-1. **A dispute escalates.** The stake reaches the fork threshold, a set share of all $REP.
-2. **The oracle splits.** Each possible answer gets its own version of the oracle and of $REP.
-3. **You choose a fork.** Move your $REP to the version whose answer you believe. The move is one-way. Tokens left behind can no longer participate.
-
-### What happens after holders migrate?
-
-Augur Lituus proposes minting and auctioning new $REP to replace the supply missing from the leading fork. Buyers must choose a fork for those tokens too. This makes it more expensive to keep a false answer ahead. The fork that receives the most $REP across the migration rounds wins.
-
-### The Moon Fork
-
-Augur v2 · 2026. Did Artemis II lift off in the first week of April? **Yes.**
-
-Holders deliberately triggered this fork to test Augur v2. Of the original 11 million $REP, the largest share moved to Yes.
-
-- Moved to Yes — 6.4M $REP.
-- Moved to No — 1,786 $REP.
-- Stayed behind — 4.6M $REP.
-
-[View the migration counts](/blog/q2-2026-progress-report/#the-moon-fork)
+Most of the time, holding it asks nothing of you. But if the oracle ever forks, every holder has to act: you move your $REP to the answer you believe, or it is left behind.
 
 > **Forks are rare by design.** One may never happen again.
 
@@ -105,8 +74,6 @@ A wallet may call it REP, AUGUR or REPv2_Yes_1. The short address is `0xCf6A…5
 - Symbol — REPv2_Yes_1
 - Name — Reputation
 - Network — Ethereum mainnet
-- Decimals — 18
-- Supply — 6,546,320 on 3 November 2026. The page shows the site's latest snapshot. [Total supply](/api/supply/total/)
 
 [View on Etherscan ↗](https://etherscan.io/token/0xCf6A0A7826fa124B7705d6f3c675eAD76f1e540D)
 
@@ -114,4 +81,4 @@ A wallet may call it REP, AUGUR or REPv2_Yes_1. The short address is `0xCf6A…5
 
 [Read the FAQ](/faq.md) · [How the oracle works](/products.md) · [Whitepaper ↗](https://github.com/AugurProject/whitepaper/blob/master/Lituus/English/Augur_Lituus_Whitepaper.pdf)
 
-Review flag — the revised 27 November 2026 copy and figures await owner review. The mechanism is the proposed Augur Lituus design. The uncontested report is the paper’s worked example (§4.5). The challenge applies the payoff rule in §4.3.1 to one successful appeal. The wallet names remain owner-supplied. The contract address was checked on Etherscan on 19 October 2026 and still needs maintainer confirmation.
+Review flag — the 27 November 2026 copy and figures await owner review. The mechanism is the proposed Augur Lituus design. The report is the paper’s worked example (§4.5), and the reward’s later steps follow its straight-line offer up to the whole fee (§4.4.3). The challenge applies the payoff rule in §4.3.1 to one successful challenge and leaves out the reporter pay that challenger is also owed, for which the paper gives no amount. The percentages are these examples’ gains on a stake, not a rate. The wallet names remain owner-supplied. The contract address was checked on Etherscan on 19 October 2026 and still needs maintainer confirmation.
