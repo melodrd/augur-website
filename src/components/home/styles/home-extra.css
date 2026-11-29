@@ -323,21 +323,17 @@
 .home-page .home-hero[data-hero-arrival=entering] :is([data-hero-line],.hero-support){animation-name:hero-rise}
 @keyframes hero-rise{from{transform:translateY(8px)}to{transform:none}}
 
-/* Roadmap (item 5, from the 25 Oct audit; Roadmap.astro is shared, so /2/'s polish is CSS only). The
-   evidence box fills the panel's height on every stop with its content centred, so switching stops no
-   longer moves its foot (its height ran 190–258 px). From 1024 to 1279 the evidence column is 360 wide:
-   at 480 the story column wrapped Now's two links onto two rows, and leaving Now moved the page below by
-   68 px at 1024. Every panel is 376 tall from 1024 up, the tallest stop's height with 14 px captions
-   (Launch's quote, measured 25 Oct), so no stop moves the page. One pulse: the Now stop keeps its ring;
-   the panel's status square rests.
-   Green stays on Now: the completed Moon Fork's bar is Paper. Labels and captions reach 14 px, and the
-   box's padding and label gap sit on the scale. */
-@media(min-width:1024px){.home-page .roadmap-panel{min-height:376px}.home-page .roadmap-evidence{align-self:stretch;display:flex;flex-direction:column;justify-content:center;padding:24px}}
-@media(min-width:1024px) and (max-width:1279px){.home-page .roadmap-panel{grid-template-columns:minmax(0,1fr) 360px}}
+/* Roadmap (item 5, from the 25 Oct audit; Roadmap.astro is shared, so /2/'s polish is CSS only). Every panel is
+   376 tall from 1024 up, so no stop moves the page; the figure's Navy stage fills that height and centres its
+   figure under the label (melo, 28 Nov 2026; before that the figure sat in an outlined box that ran 190–258 px).
+   From 1024 to 1279 the stage is 408 wide: wider, the story column wrapped Now's two links onto two rows. One
+   pulse: the Now stop keeps its ring; the panel's status square rests.
+   Green stays on Now: the completed Moon Fork's bar is Paper. Labels and captions are 14 px. */
+@media(min-width:1024px){.home-page .roadmap-panel{min-height:376px}}
+@media(min-width:1024px) and (max-width:1279px){.home-page .roadmap-panel{grid-template-columns:minmax(0,1fr) 408px}}
 .home-page .roadmap-status.is-now>span::after{animation:none}
 .home-page .roadmap-evidence[data-evidence="fork"] .evidence-bar>span.is-accent{background:var(--foreground)}
 .home-page .roadmap-evidence :is(.evidence-label,.evidence-caption){font-size:14px;line-height:20px}
-.home-page .roadmap-evidence .evidence-label{margin-bottom:24px}
 
 /* Learn more (item 6; owner, 26 Oct 2026: sketch A, polished): three doors, the FAQ, the blog and
    Discord, and nothing else. Each door is a Navy well on the Dark 2 band, the three tiles' 400 / 24 grid

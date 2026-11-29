@@ -113,12 +113,12 @@ The Lituus Foundation restarted Augur in March 2025. In May it proposed Generali
 
 From the blog:
 
-- [Augur Reboot 2025 Roadmap](/blog/augur-reboot-2025/), 1 April 2025
-- [Generalized Augur](/blog/generalized-augur/), 13 May 2025
+- [Augur Reboot 2025 Roadmap](/blog/augur-reboot-2025/), 1 April 2025, 2 min read
+- [Generalized Augur](/blog/generalized-augur/), 13 May 2025, 2 min read
 
 ### The design, published (completed, 29 January 2026)
 
-The Augur Lituus whitepaper sets out how the oracle works, with a comparative analysis of oracle security. [Read the whitepaper ↗](https://github.com/AugurProject/whitepaper/blob/master/Lituus/English/Augur_Lituus_Whitepaper.pdf)
+The whitepaper explains how Augur Lituus works. It also estimates what it would cost to force a false answer, and compares that cost with other oracle designs. [Read the whitepaper ↗](https://github.com/AugurProject/whitepaper/blob/master/Lituus/English/Augur_Lituus_Whitepaper.pdf)
 
 The paper: Augur Lituus Whitepaper, PDF, January 2026, AugurProject/whitepaper on GitHub.
 
@@ -130,26 +130,25 @@ REP migrated, by universe: Yes universe 6,398,081 REP; No universe 1,786 REP. Th
 
 ### Building Augur Lituus (in progress, first milestones completed in July 2026)
 
-ChainSafe is engineering Augur Lituus, and the Foundation reviews the work against the whitepaper. The current focus is dispute resolution and forking. [Follow the build ↗](https://github.com/AugurProject/Lituus-CS) · [Q2 2026 report](/blog/q2-2026-progress-report/)
+ChainSafe is building Augur Lituus in the open, and the Foundation checks the code against the whitepaper. Asking, reporting and resolving are built. Disputes and forks are being built now. [Follow the build ↗](https://github.com/AugurProject/Lituus-CS) · [Q2 2026 report](/blog/q2-2026-progress-report/)
 
-Automated tests in the implementation: about 40 at the start of the quarter, 300+ at the end, across 22 merged pull requests. Source: Q2 2026 report, 1 October 2026.
+Built piece by piece: each piece goes through four steps (1 Plan, 2 Write, 3 Test, 4 Review) and is then added to Augur Lituus.
 
 ### Tested and audited (up next, 2027)
 
-Before applications can depend on Augur Lituus, the implementation has to be tested, audited and explained in plain language. [Read the Q2 2026 report](/blog/q2-2026-progress-report/)
+An oracle matters most when someone wants it to lie. So before any app relies on Augur Lituus, the code gets tested and audited, and we explain how it works in plain language. [Read the Q2 2026 report](/blog/q2-2026-progress-report/)
 
-Goals for the coming quarter:
+Before launch:
 
-- Continue implementation and testing
-- Publish a plain-language walkthrough of Augur Lituus
+- Tested
+- Audited
+- Explained
 
 ### Ready for applications (then, 2027)
 
-Augur Lituus is designed for the prediction markets, protocols and apps that call on it when a real-world outcome is disputed. [Talk to us](/contact.md)
+Augur Lituus is designed for the prediction markets, insurance apps and DAOs that call on it when a real-world outcome is disputed. [Talk to us](/contact.md)
 
-> A whitepaper does not resolve markets by itself; the design has to be implemented, tested, audited, documented, and made usable.
->
-> From "Augur Is Testing Its Past and Building Its Future", 21 July 2026.
+Apps ask, Augur Lituus answers: prediction markets, insurance and DAOs each send a question to Augur Lituus and get its answer back.
 
 ## Keep going
 

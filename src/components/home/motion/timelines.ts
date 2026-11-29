@@ -37,7 +37,8 @@ export const heroTimeline = {
 /** Each word of the statement rises `rise` em into place, in Navy, as the
  * ribbon's front reaches it (owner, 6 Oct 2026: the text should move too). */
 export const ribbonTimeline = { threshold: .6, duration: 900, edgeFade: 180, word: { duration: 420, rise: .45 } } as const;
-export const roadmapTimeline = {track:1000,stopStagger:110,stopDuration:320,evidence:850} as const;
+/** `stepStagger` / `stepDuration`: a picked stop's figure parts (blog rows, tiles, gates, callers) land in turn. `evidence` timed the Moon Fork's bars on a pick; their draw is now part of the figure's own loop (Roadmap.astro). */
+export const roadmapTimeline = {track:1000,stopStagger:110,stopDuration:320,evidence:850,stepStagger:90,stepDuration:360} as const;
 /** Use cases (owner, 25 Oct 2026): each case is a product card that waits, gets its answer
  * and acts (use-cases.js, which gets this and `easing` written in). A pick draws the 2 px Green line from the
  * tab over `link`, fades the shown case out over `out` and the picked one in from `at` over `in`.
