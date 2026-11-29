@@ -7,6 +7,7 @@ import CheckSvg from '@augurproject/design-system/icons/check.svg?raw';
 import ChevronDownSvg from '@augurproject/design-system/icons/chevron-down.svg?raw';
 import ClockSvg from '@phosphor-icons/core/assets/bold/clock-bold.svg?raw';
 import DiscordLogoSvg from '@phosphor-icons/core/assets/bold/discord-logo-bold.svg?raw';
+import EnvelopeSimpleSvg from '@phosphor-icons/core/assets/bold/envelope-simple-bold.svg?raw';
 import EyeSvg from '@phosphor-icons/core/assets/bold/eye-bold.svg?raw';
 import GithubLogoSvg from '@phosphor-icons/core/assets/bold/github-logo-bold.svg?raw';
 import InfoSvg from '@phosphor-icons/core/assets/bold/info-bold.svg?raw';
@@ -65,6 +66,7 @@ const icons: Partial<Record<string, string>> = {
   'users-three': UsersThreeSvg,
   'x': XSvg,
   'x-logo': XLogoSvg,
+  'envelope-simple': EnvelopeSimpleSvg,
 };
 const markup = Object.hasOwn(icons, name) ? icons[name] : undefined;
 if (!markup) throw new Error(`Unknown icon: ${name}`);

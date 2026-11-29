@@ -6,18 +6,19 @@ The form is off for now: with `forms.enabled` false ([forms.ts](../../src/data/f
 
 ## Page
 
-- [contact/index.astro](../../src/pages/contact/index.astro) renders the page with [PageLayout.astro](../../src/layouts/PageLayout.astro) and `contactBand={false}`: the footer's contact call would point back at this page, so it is left out and the footer proper stays. The `/contact/<result>/` pages pass `footer={false}` and render no footer. Layout, fields and copy follow the lab's contact page (augur-web-lab `1b95a3a`), approved by the owner on 29 October 2026; the notice and result wording were recommended on Track #35 and approved the same day.
+- [contact/index.astro](../../src/pages/contact/index.astro) renders the page with [PageLayout.astro](../../src/layouts/PageLayout.astro) and `contactBand={false}`: the footer's contact call would point back at this page, so it is left out and the footer proper stays. The `/contact/<result>/` pages pass `footer={false}` and render no footer. The layout is the redesign of 29 November 2026 (melo): on the site's 500 / 668 split, the title over the other channels as square tiles, three across (Discord, Telegram, X, GitHub and, with the form on, the email address in a tile two squares wide), a mark and a name on each, and on the right the message card, a tile with a Green line along its top. The two end on one line: whichever side is shorter grows, the tiles a little or the message field. On one column the order is title, card, tiles, which is the order in the markup. The form shows no notice about how the message is handled (removed 29 November 2026, melo); `contact.notice` stays in the data, unused by the page. Fields and their wording follow the lab's contact page (augur-web-lab `1b95a3a`), approved by the owner on 29 October 2026; the notice and result wording were recommended on Track #35 and approved the same day.
 - Fields, limits, the notice, the status messages and the field rules are in [contact.ts](../../src/data/contact.ts). The Worker imports the same file, so the page and the server accept the same input.
 
 | Field | `name` | Required | Limit and rule |
 |---|---|---|---|
 | Name | `name` | Yes | 100 characters, one line |
 | Email | `email` | Yes | 254 characters, the shared `isEmail` check |
-| Company / project | `company` | No | 200 characters, one line |
-| Website | `website` | No | 2,048 characters, an `http://` or `https://` address |
+| Company / project | `company` | No | 200 characters, one line. Not asked on the page since 29 November 2026 |
+| Website | `website` | No | 2,048 characters, an `http://` or `https://` address. Not asked on the page since 29 November 2026 |
 | Message | `message` | Yes | 5,000 characters |
 
-- Every field has a visible label, `autocomplete` where one applies, and an error element linked by `aria-describedby`; the notice is linked to the required fields too. An off-screen honeypot field (`forms.honeypot`, `nickname`) is left empty by people.
+- The page asks for three of these: name, email and message. The two optional fields were dropped from the form on 29 November 2026 (melo: simpler); the Worker still accepts them and lists them in the email when given, so they stay in `contact.ts`.
+- Every field has a visible label, `autocomplete` where one applies, and an error element linked by `aria-describedby`. An off-screen honeypot field (`forms.honeypot`, `nickname`) is left empty by people.
 - Without JavaScript the browser enforces `required`, `maxlength`, `type` and `pattern` attributes that mirror the server's rules, then posts to the Worker. With JavaScript, the page script checks each field with `contactError`, shows an error summary and focuses the first invalid field, posts form-urlencoded with `Accept: application/json` (a simple cross-origin request, no preflight), and shows the Worker's message in the status line. Only `ok: true` clears the form.
 - Without `PUBLIC_FORMS_URL` in a production build the form is offline: `method="dialog"`, no honeypot, and a note that the form can't send and gives the email address instead. Development defaults to `http://localhost:8788` ([forms.ts](../../src/data/forms.ts)).
 - [contact/[result].astro](../../src/pages/contact/[result].astro) prerenders the `noindex` result pages `/contact/sent/`, `/contact/invalid/`, `/contact/rate-limited/` and `/contact/error/`. Every result except `sent` also gives the email address. The `invalid` page says the browser's Back button usually returns to the form with what was written; it is reached only when the server rejects something the browser accepted.
