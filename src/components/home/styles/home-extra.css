@@ -350,7 +350,6 @@
 .home-page .door{position:relative;display:grid;grid-template-columns:104px minmax(0,1fr) 20px;grid-template-areas:"art . arrow" "title title title" "line line line";align-content:start;min-width:0;padding:32px;background:var(--web-well);border:1px solid var(--outline);transition:background-color 180ms ease-out,border-color 180ms ease-out}
 .home-page .door::before{content:"";position:absolute;inset:auto -1px -1px;height:2px;background:var(--primary);transform:scaleX(0);transform-origin:left;transition:transform 240ms ease-out}
 .home-page .door-art{grid-area:art;display:block;width:104px;height:64px;overflow:visible}
-.home-page .door-art [data-door-part]{transition:transform 280ms cubic-bezier(.22,.61,.36,1),opacity 200ms ease-out}
 .home-page .door-arrow{grid-area:arrow;align-self:start;color:var(--muted-foreground);transition:transform 180ms ease-out,color 180ms ease-out}
 .home-page .door-title{grid-area:title;margin:24px 0 0;font:600 24px/32px var(--font-heading);letter-spacing:0}
 .home-page .door-link{color:var(--foreground);text-decoration:none}
@@ -361,17 +360,12 @@
 .home-page .door:has(.door-link:focus-visible){background:var(--web-quiet);border-color:var(--border)}
 .home-page .door:has(.door-link:focus-visible)::before{transform:none}
 .home-page .door:has(.door-link:focus-visible) .door-arrow{color:var(--foreground)}
-.home-page .door:has(.door-link:focus-visible) [data-door-part=ask]{opacity:0}
-.home-page .door:has(.door-link:focus-visible) [data-door-part=answer]{opacity:1}
 @media(hover:hover){
  .home-page .door:hover{background:var(--web-quiet);border-color:var(--border)}
  .home-page .door:hover::before{transform:none}
  .home-page .door:hover .door-arrow{color:var(--foreground)}
- .home-page .door:hover [data-door-part=ask]{opacity:0}
- .home-page .door:hover [data-door-part=answer]{opacity:1}
 }
-@media(prefers-reduced-motion:no-preference){.home-page .door:has(.door-link:focus-visible) [data-door-part=lift]{transform:translateY(-3px)}}
-@media(hover:hover) and (prefers-reduced-motion:no-preference){.home-page .door:hover .door-arrow{transform:translateX(4px)}.home-page .door[data-external]:hover .door-arrow{transform:translate(3px,-3px)}.home-page .door:hover [data-door-part=lift]{transform:translateY(-3px)}}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){.home-page .door:hover .door-arrow{transform:translateX(4px)}.home-page .door[data-external]:hover .door-arrow{transform:translate(3px,-3px)}}
 .home-page .door:active{background:var(--web-raised)}
 @media(max-width:1200px){.home-page .door{padding:24px}}
 @media(max-width:1023px){.home-page .doors{grid-template-columns:minmax(0,1fr);gap:12px}}
@@ -383,8 +377,39 @@
  .home-page .door-line{margin-top:4px}
 }
 @media(max-width:767px){.home-page .door{grid-template-columns:78px minmax(0,1fr) 20px;padding:20px}.home-page .door-art{width:78px;height:48px}.home-page .door-title{margin-top:16px;font-size:20px;line-height:28px}}
-@media(prefers-reduced-motion:reduce){.home-page :is(.door,.door::before,.door-arrow,.door-art [data-door-part]){transition:none}}
+@media(prefers-reduced-motion:reduce){.home-page :is(.door,.door::before,.door-arrow){transition:none}}
 @media(forced-colors:active){.home-page .door{border-color:CanvasText}.home-page .door::before{display:none}.home-page .door:hover{border-color:Highlight}.home-page .door-link:focus-visible::after{outline-color:Highlight}}
+
+/* Keep going: three doors across the page, quiet (melo, 29 Nov 2026). The section keeps the pattern of every
+   other one: the standard heading row, and under it the doors across the page's full width, 24 apart, as the Why
+   Augur cards stand ("It goes against the pattern/standard of the rest of the sections, it is less wider"). From
+   1024 up a door is the Why Augur card's size, 400 × 444 at 1440, a little taller than wide; at 400 × 533 with
+   40 px titles the section was "too...brutalist. Occupying too much space. It is aggressive. Make it smaller.
+   Soften it." So the tile is Dark 1, one step under the band instead of Navy's two, with no outline; its scene
+   (door-loops.ts, 246 × 200) takes four fifths of the room over the words, with air around it; the title leads at 28 px ("the titles of each
+   square could be the emphasis"), pulled left by its first letter's side bearing (F and B .075 em, C .025 em in
+   Sora 600) so its stem stands on the line's left edge; the way out is pinned to the top right corner. Under the
+   pointer the tile lifts to Dark 3. From 768 to 1023 the doors are three wide to four tall; phones keep their
+   small tiles. The scenes play like the Why Augur cards': the same kit, 12 s loop and driver (LearnMore.astro
+   renders it), which rests them off screen and never starts them under reduced motion. Turned down the same day:
+   doors of 400 × 480 with the first, larger scenes; the heading in a first column with smaller doors to its
+   right, which pushed them off centre; and a narrower centred block, which broke the page's width. */
+.home-page .door-art{overflow:hidden}
+.home-page .door-art [data-iso]{transform-box:fill-box;transform-origin:50% 50%}
+@media(min-width:768px){
+ .home-page .doors{grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+ .home-page .door{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto auto;grid-template-areas:"art" "title" "line";align-items:stretch;column-gap:0;aspect-ratio:3/4;padding:28px;background:var(--web-quiet);border-color:transparent}
+ .home-page .door-art{align-self:center;width:100%;height:100%}
+ .home-page .door-arrow{grid-area:auto;position:absolute;top:24px;right:24px;align-self:start}
+ .home-page .door-title{margin:16px 0 0 -.05em;align-self:auto;font-size:clamp(22px,1.95vw,28px);line-height:1.3;letter-spacing:0}
+ .home-page .door:has([data-door-scene="community"]) .door-title{margin-left:-.025em}
+ .home-page .door-line{align-self:auto}
+}
+@media(min-width:768px) and (max-width:1199px){.home-page .door{padding:20px}.home-page .door-arrow{top:16px;right:16px}.home-page .door-title{margin-top:16px}.home-page .door-line{margin-top:6px;font-size:14px;line-height:20px}}
+@media(min-width:1024px){.home-page .door{aspect-ratio:100/111}.home-page .door-art{justify-self:center;width:82%;height:82%}}
+@media(min-width:768px) and (hover:hover){.home-page .door:hover{background:var(--web-raised)}}
+@media(min-width:768px){.home-page .door:has(.door-link:focus-visible){background:var(--web-raised)}.home-page .door:active{background:var(--web-tile)}}
+@media(max-width:767px){.home-page .door{grid-template-columns:148px minmax(0,1fr) 20px}.home-page .door-art{width:148px;height:120px}}
 
 /* Hero (item 24, first option from the 25 Oct audit): "decentralized" in Sora 400 against the headline's
    600, so the word keeps its difference after the underline sweep has gone and under reduced motion,
