@@ -2,9 +2,11 @@
 import { dispute } from '../../data/product-page';
 /** What if someone lies: the question a newcomer asks after "How it works" (owner, 27 November 2026: the first
  * telling assumed the reader knew what is wrong with resolution today and how this one works; and "the user
- * interaction should be optional"). It is the fourth stage of the oracle's process, the escalation game, and says
- * so above its heading. It plays by itself while it is in view, again and again; there is no control.
- * On the site's 500 / 668 split, in one tile. Left: the example question, which round it is, and what is
+ * interaction should be optional"). It is the oracle's escalation game, and its lead says so; the line that
+ * numbered it "4" above the heading is gone (owner, 29 November 2026: "it doesn't make sense since we do not have
+ * the other numbers"). It plays by itself while it is in view, again and again; there is no control.
+ * On the site's 500 / 668 split, in one tile. Left: the example as a card of its own (the question, then the
+ * true answer and the lie, each with its mark, in the two sides' colours), which round it is, and what is
  * happening now. Right: what is behind each answer, and a column for each round. Someone backs No, against the
  * result; someone else backs Yes with twice as much; and so on, until a round finds no one to pay for it: Yes is
  * final, and what was behind No is lost.
@@ -28,17 +30,20 @@ const behind = (side: number) => stakes.reduce((total, stake, round) => total + 
 const end = notes.final.replace('{lost}', String(behind(0))).replace('{stake}', String(dispute.next));
 ---
 <section class="section site-container dp" id="disputes" aria-labelledby="dp-title" data-dispute data-phase="final" data-stakes={JSON.stringify(stakes)} data-notes={JSON.stringify(notes)} data-round={dispute.round} data-end={dispute.end} data-next={dispute.next}>
- <p class="dp-stage-name" data-reveal><i aria-hidden="true">{dispute.stage}</i>{dispute.label}</p>
  <div class="section-heading">
   <h2 id="dp-title" data-reveal>{dispute.title}</h2>
   <p class="lead augur-type-editorial-lead" data-reveal>{dispute.lead}</p>
  </div>
  <figure class="dp-stage" data-reveal data-stage>
   <div class="dp-copy">
-   <div>
+   <div class="dp-example">
     <figcaption class="dp-label">{example.label}</figcaption>
     <p class="dp-question">{example.question}</p>
-    <p class="dp-evidence">{example.evidence}</p>
+    <ul class="dp-answers" role="list">
+     {example.answers.map(answer => (
+      <li data-side={answer.side}><b>{answer.answer}</b><p><strong>{answer.label}</strong><span>{answer.text}</span></p></li>
+     ))}
+    </ul>
    </div>
    <div class="dp-now">
     <p class="dp-round" data-round-label>{dispute.end}</p>
@@ -171,23 +176,30 @@ const end = notes.final.replace('{lost}', String(behind(0))).replace('{stake}', 
  p{margin:0}
  dl,dd{margin:0}
  .lead{color:var(--muted-foreground)}
- /* Its place in the whole process, and its name. */
- .dp-stage-name{display:flex;align-items:center;gap:14px;margin-bottom:20px;font:600 16px/24px var(--font-heading)}
- .dp-stage-name i{display:grid;place-items:center;flex:none;width:32px;height:32px;box-shadow:inset 0 0 0 1.5px var(--color-mist);font:600 14px/1 var(--font-heading);font-style:normal}
  /* One tile on the 500 / 668 split: the question and what is happening on the left, the stakes on the right. */
  .dp-stage{--loss:#f2898f;display:grid;grid-template-columns:minmax(0,500fr) minmax(0,668fr);column-gap:80px;margin:0;padding:40px;background:var(--web-tile)}
  .dp-copy{display:grid;align-content:space-between;gap:32px}
+ /* The example: a card of its own, in a well as the rounds are. The question, and under it the two answers the
+    figure is about, each with its mark on one edge and what it is beside it. */
+ .dp-example{display:grid;padding:24px;background:var(--web-well)}
  .dp-label{font:600 14px/20px var(--font-heading);color:var(--muted-foreground)}
  /* The question steps back here: the page has asked it before, and what is happening now is the thing to read. */
- .dp-question{margin-top:8px;font:600 20px/28px var(--font-heading);letter-spacing:-.005em;text-wrap:balance}
- .dp-evidence{margin-top:8px;font-size:16px;line-height:24px;color:var(--muted-foreground)}
+ .dp-question{margin-top:6px;font:600 20px/28px var(--font-heading);letter-spacing:-.005em;text-wrap:balance}
+ .dp-answers{display:grid;gap:8px;margin:20px 0 0;padding:0;list-style:none}
+ .dp-answers li{display:grid;grid-template-columns:64px minmax(0,1fr);align-items:center;column-gap:16px}
+ .dp-answers b{display:grid;place-items:center;height:44px;font:600 16px/24px var(--font-heading)}
+ .dp-answers [data-side=truth] b{background:var(--color-signal);color:var(--color-navy)}
+ .dp-answers [data-side=wrong] b{box-shadow:inset 0 0 0 2px var(--loss);color:var(--loss)}
+ .dp-answers p{display:grid}
+ .dp-answers strong{font:600 15px/22px var(--font-heading)}
+ .dp-answers span{font-size:14px;line-height:20px;color:var(--muted-foreground)}
  /* Which round it is, and what is happening in it. */
  .dp-now{display:grid;align-content:end;gap:10px;min-height:168px;transition:opacity 320ms var(--augur-ease-reveal)}
  .dp-round{min-height:24px;font:600 15px/24px var(--font-heading);color:var(--muted-foreground)}
  /* What is happening now: the largest words in the figure (owner, 27 November 2026: "make this ... bigger ... to
     focus"). */
  .dp-note{font:600 clamp(24px,2.3vw,32px)/1.22 var(--font-heading);letter-spacing:-.015em;text-wrap:balance}
- .dp-board{display:grid;gap:24px;align-content:space-between;transition:opacity 320ms var(--augur-ease-reveal)}
+ .dp-board{display:grid;grid-template-rows:auto minmax(0,1fr);gap:24px;transition:opacity 320ms var(--augur-ease-reveal)}
  /* What is behind each answer. The side that has just acted is lit. */
  .dp-head{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
  dt{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;font:600 14px/20px var(--font-heading);color:var(--muted-foreground);transition:color 320ms var(--augur-ease-reveal)}
@@ -202,7 +214,7 @@ const end = notes.final.replace('{lost}', String(behind(0))).replace('{stake}', 
  /* The rounds: a well for each, and in it the stake. The six that are played are drawn to one scale, so each
     stands twice as tall as the one before it. A round that has not come is open, drawn with a broken line: it
     happens only if someone pays for it. */
- .dp-rounds{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;height:264px}
+ .dp-rounds{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;min-height:264px}
  .dp-col{padding-top:56px;background:var(--web-well);outline:1.5px dashed transparent;outline-offset:-1.5px;transition:box-shadow 320ms var(--augur-ease-reveal),background-color 320ms var(--augur-ease-reveal),outline-color 320ms var(--augur-ease-reveal)}
  .dp-col:not(.is-on){background:none;outline-color:var(--outline)}
  .dp-col.is-new{box-shadow:inset 0 0 0 1.5px var(--color-mist)}
@@ -237,5 +249,5 @@ const end = notes.final.replace('{lost}', String(behind(0))).replace('{stake}', 
  @media(prefers-reduced-motion:reduce){.dp-bar,.dp-amt{transition:none}}
  @media(max-width:1200px){.dp-stage{column-gap:48px;padding:32px}}
  @media(max-width:1023px){.dp-stage{grid-template-columns:1fr;row-gap:32px}.dp-now{min-height:136px;align-content:start}}
- @media(max-width:599px){.dp-stage{padding:20px}.dp-rounds{gap:3px;height:232px}.dp-nobody{font-size:12px;line-height:16px}.dp-amt b{font-size:13px}.dp-amt small{font-size:11px}dd{font-size:24px;line-height:32px}.dp-note{font-size:22px;line-height:28px}.dp-now{min-height:180px}}
+ @media(max-width:599px){.dp-stage{padding:20px}.dp-example{padding:20px 16px}.dp-answers li{grid-template-columns:56px minmax(0,1fr);column-gap:12px}.dp-rounds{gap:3px;min-height:232px}.dp-nobody{font-size:12px;line-height:16px}.dp-amt b{font-size:13px}.dp-amt small{font-size:11px}dd{font-size:24px;line-height:32px}.dp-note{font-size:22px;line-height:28px}.dp-now{min-height:180px}}
 </style>

@@ -1,5 +1,4 @@
 import { rep } from './walkthrough';
-import { links } from './links';
 import { pages } from './navigation';
 import { forkLayer } from './products';
 
@@ -96,7 +95,8 @@ export const problem = {
   // ... something simple but let's polish or create something nicer"). What happened stays Yes. The result turns
   // over from Yes to No, the sign between them from "is" to "is not", and what it means for the reader from "You
   // win" to "You lose". It turns at the moment the switch on the other card is flipped: cause on one card, effect
-  // on the other.
+  // on the other. It turns once, the first time the cards are seen, and stays on No (owner, 29 November 2026:
+  // "keep the 'If you trade' ... stuck on 'The result == No', make it the first animation then stuck it on 'No'").
   why: {
     label: 'Without Augur Lituus',
     answer: 'Because someone else decides what happened.',
@@ -180,6 +180,11 @@ export const how = {
   // isn't enough" to say whose answer it is. So Augur Lituus has a part of its own, the one Green part of the
   // picture, with its name set on it as the red band says "Without Augur Lituus" in the problem; and the result
   // is drawn, an answer in a Green square as the page draws answers elsewhere, beside one sentence.
+  // Then (29 November 2026): the question's row and the result's "look weird and amateur", and a second try,
+  // each with a square mark, did no better ("I still don't like ... something clear, clean, better"); nor did
+  // a third with no boxes at all ("The floating text is pretty ugly, maybe try to use some elements?"). So each
+  // is now one row of cells, as the four struck out under "Elsewhere" are: a tab with the row's name, then what
+  // it holds; for the result, the answer in a Green cell and what it means beside it.
   figure: {
     rows: { question: 'The question', who: 'Who settles it?', result: 'The result' },
     question: hero.examples[0].question,
@@ -250,6 +255,9 @@ export const how = {
   // leaves what they hold. The fee is a mark on Augur Lituus, not a row among the answers (owner: "The 'fee' ...
   // shouldn't occupy the space like it is an outcome option"), and the answer that stands now has a Green border
   // (owner: "a green border or highlight in the escalation game current answer").
+  // $REP that is put in travels on a Paper plate with its amount, slowly, two seconds into its step, and what
+  // has left a wallet stays there as an open square (owner, 29 November 2026: "It isn't very clear when Alice,
+  // Bob or The app puts $REP in the question. We barely can see it moving"). StepScene.astro has the timing.
   scene: {
     app: 'The app',
     oracle: 'Augur Lituus',
@@ -283,17 +291,31 @@ export const how = {
  * House rule (homepage.ts): nothing may suggest that money buys the answer. Here the larger stake never wins
  * anything: the answer that stands is the one no one will challenge. Draft copy. */
 export const dispute = {
-  // Its name in the process (owner, 27 November 2026: "this is the escalation game, mention it!").
-  label: 'The escalation game',
-  stage: 4,
   title: 'What if someone lies?',
+  // The heading stands alone (owner, 29 November 2026: "Remove the tiny '4 The escalation game' since it doesn't
+  // make sense since we do not have the other numbers! Keep only the 'What if someone lies?' and something about
+  // incentives truth people have in the copy"). So the lead names the escalation game (owner, 27 November 2026:
+  // "this is the escalation game, mention it!") and says why people tell the truth in it: whoever backed the
+  // answer that stands takes most of what was staked against it (80% of a losing stake, whitepaper §4.3.1), and
+  // a lie costs twice as much each round (§4.1).
   // When it ends (owner, 27 November 2026: it "doesn't really explain when it ends. It looks like the amount of
   // rounds the way it is!"). There is no set number of rounds: it ends when a round finds no one to pay for it.
   // So the lead says so; no round is counted "of" a total; rounds that have not come are drawn open, as the
   // stages that happen "only if" are; and after the last stake the figure asks for the next one, twice as much
-  // again, and no one puts it in.
-  lead: 'Then the escalation game begins. Anyone can challenge with twice the $REP, so a lie has to be defended again and again, at double the price each time. It ends when no one challenges again.',
-  example: { label: 'Example', question: how.example.question, evidence: 'Published result: the trial met its main goal.' },
+  // again, and no one puts it in. Draft.
+  lead: 'Then the escalation game begins. Anyone can challenge, with twice the $REP, and whoever backs the truth takes most of what was staked on the lie. So the truth pays, a lie costs double every round, and it ends when no one challenges again.',
+  // The example, as a card of its own (owner, 29 November 2026: "Improve the 'Example' tiny section"): the
+  // question, and under it the two answers the figure is about, each drawn as the page draws answers, the true
+  // one in Green and the false one in the red of a loss, with what it is. These are the colours of the two
+  // sides in the chart beside it. Draft.
+  example: {
+    label: 'Example',
+    question: how.example.question,
+    answers: [
+      { side: 'truth', answer: how.example.answer, label: 'What happened', text: 'The trial met its main goal.' },
+      { side: 'wrong', answer: how.example.other, label: 'The lie', text: 'Someone backs it anyway.' },
+    ],
+  },
   stakes: Array.from({ length: 6 }, (_, round) => rep.bond * 2 ** round),
   totals: { wrong: 'Behind No', truth: 'Behind Yes', lost: 'Lost', final: 'Final' },
   next: rep.bond * 2 ** 6,
@@ -319,8 +341,9 @@ export const dispute = {
  * rational only when more than its cost depends on the outcome (§4.6). The attacker's loss is the figure that
  * matters, so it leads, in a soft red (owner, 27 November 2026: "a more soft tone of red", "make it clear the info
  * that matters"); what the attack costs and the most it could win are the two small figures it comes from. The
- * section does not mention or link the whitepaper (owner, 27 November 2026), so the figure stands here without
- * the qualifier the FAQ's approved answer gives it ("under its stated assumptions"). The lead's second sentence
+ * section does not mention or link the whitepaper (owner, 27 November 2026; a plain "Read the whitepaper" link
+ * stood under the lead for two days and was removed at the owner's word on 29 November 2026), so the figure
+ * stands here without the qualifier the FAQ's approved answer gives it ("under its stated assumptions"). The lead's second sentence
  * came from the comparison section when the redesign retired it: the Foundation's own summary of the estimate
  * (Augur blog, 21 July 2026: "buying up and destroying more than half the token supply"). */
 export const cost = {
@@ -330,23 +353,19 @@ export const cost = {
   lead: 'Forcing a false answer means buying more than half of all $REP, and losing it. That costs more than all the $REP in existence is worth.',
   share: 134,
   prize: 10,
-  // "Market cap" is named (owner, 27 November 2026: "mention 'market cap' i guess somewhere so people are aware"),
-  // and said in plain words in the note under the slider. The whitepaper's own measure is the fully diluted
-  // valuation; the page says market cap on the owner's word.
-  slider: { label: 'If $REP’s market cap were', from: 10_000_000, to: 1_000_000_000, start: 100_000_000, steps: 40, ticks: ['$10M', '$100M', '$1B'] },
+  // The measure is named as the whitepaper names it, FDV, the fully diluted value (owner, 29 November 2026: "is
+  // this the right wording? Shouldn't it be FDV? maybe explain what fdv is under a '?' button"). The page said
+  // "market cap" from 27 November, on the owner's word; for $REP the two are the same sum, since all of it is in
+  // circulation (public/api/supply/meta.json). What FDV means is said behind a "?" beside the label. Draft.
+  slider: { label: 'If $REP’s FDV were', from: 10_000_000, to: 1_000_000_000, start: 100_000_000, steps: 40, ticks: ['$10M', '$100M', '$1B'] },
+  fdv: { ask: 'What is FDV?', text: 'FDV is short for fully diluted value: what all the $REP in existence is worth at its current price.' },
   loss: 'The attacker loses',
   sums: [
     { kind: 'cost', label: 'Forcing a false answer costs' },
     { kind: 'prize', label: 'The most it could win back' },
   ],
-  bar: { back: 'Won back', lost: 'Lost', all: 'Market cap' },
-  note: 'Market cap: what all the $REP in existence is worth. In this example, a tenth of it is riding on the answers.',
-  // The whitepaper, as a plain link (owner, 27 November 2026: first "add something about the whitepaper! It
-  // explains it better there", then, of the sentence that came with it: "Remove this statement!", "Learn more
-  // about it" or "Read the whitepaper", "simpler, short"). So the estimate stands without its qualifier again.
-  // It stands under the lead, beside the claim it supports (owner, 27 November 2026: "should be in a better
-  // place", "make it simpler").
-  paper: { label: 'Read the whitepaper', href: links.whitepaper.url },
+  bar: { back: 'Won back', lost: 'Lost', all: 'FDV' },
+  note: 'In this example, a tenth of that value is riding on the answers.',
 } as const;
 
 /** What $REP is for, said once and plainly, with the way on to its own page (owner, 27 November 2026: "emphasize
@@ -366,10 +385,16 @@ export const cost = {
 export const token = {
   title: '$REP does two jobs.',
   lead: '$REP is Augur’s token. Every answer on Augur Lituus has $REP staked behind it.',
+  // Each job's picture names its case and shows one number (owner, 29 November 2026: "new animations, please.
+  // keep it simple. the current ones doesn't make sense at all"). The numbers are one event in the whitepaper's
+  // own example (§4.5, §4.3.1; walkthrough.ts): a 15 $REP stake behind a lie is lost, and 80% of it, 12 $REP,
+  // goes to the side that was right. The $REP page's two roles show the same two amounts. "A lie" and "The
+  // truth" are draft.
   jobs: [
-    { id: 'protect', title: 'It protects the oracle.', text: 'A lie has to be backed with $REP. When it falls, that $REP is lost.', answer: 'No', tag: 'Lost', held: 4, more: 0 },
-    { id: 'pay', title: 'It pays whoever backs the truth.', text: 'Anyone with $REP can back an answer. If it stands, they get it back with a reward.', answer: 'Yes', tag: 'Paid', held: 2, more: 3 },
+    { id: 'protect', title: 'It protects the oracle.', text: 'A lie has to be backed with $REP. When it falls, that $REP is lost.', name: 'A lie', sum: -rep.bond },
+    { id: 'pay', title: 'It pays whoever backs the truth.', text: 'Anyone with $REP can back an answer. If it stands, they get it back with a reward.', name: 'The truth', sum: rep.share },
   ],
+  unit: '$REP',
   action: { label: 'How $REP works', href: pages.rep },
   note: 'Holding $REP never requires you to take part.',
 } as const;

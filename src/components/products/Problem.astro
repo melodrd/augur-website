@@ -15,13 +15,14 @@ import { problem } from '../../data/product-page';
  *   if you trade: what happened, Yes, in Green, which never changes, beside the result, which turns over from
  *   Yes to No as a card does; the sign between them goes from "is" to "is not", and what it means for the
  *   reader from "You win" to "You lose" (owner: "I'm not happy with the 'If you trade' animation ... something
- *   simple but let's polish or create something nicer"). It turns at the moment the other card's switch is
- *   flipped, so the two cards tell one thing: someone flips it, and you lose;
+ *   simple but let's polish or create something nicer"). It turns once, the first time the cards are seen, at
+ *   the moment the other card's switch is first flipped, and then stays on No (owner, 29 November 2026: "make it
+ *   the first animation then stuck it on 'No'");
  *   if you run the market: the result as a switch between Yes and No, marked "Someone can flip it" (owner: "'Set
  *   by you' isn't necessarily correct, the integrator could be using a centralized tool that says it is
- *   decentralized"). It flips, slowly.
- * Both pictures are plain CSS on one clock, started together when the cards come into view and put back when
- * they leave it. At rest, which is what no JavaScript, reduced motion and print show, the result is No.
+ *   decentralized"). It flips, slowly, again and again while it is in view.
+ * Both pictures are plain CSS, started together when the cards first come into view. At rest, which is what no
+ * JavaScript, reduced motion and print show, the result is No.
  * The cards are built alike, a name behind a Green square, the picture, one line, so they stand level. Where it
  * went wrong, at settlement and not in the trade, is said at the opening of Augur Lituus's part, which follows.
  * The soft red (the owner's, for a loss) marks the wrong call and the money lost. */
@@ -64,7 +65,17 @@ const { why } = problem;
  import { inView } from 'motion';
  // The two readers' pictures run on one clock while they are in view, and are put back when they are not.
  const readers = document.querySelector<HTMLElement>('[data-readers]');
- if (readers && !matchMedia('(prefers-reduced-motion: reduce)').matches) inView(readers, () => { readers.classList.add('is-live'); return () => readers.classList.remove('is-live'); }, { amount: .4 });
+ if (readers && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  // Until it is seen, the trader's result is still Yes. The first time the cards are seen it turns over to No,
+  // once, and stays there. The switch on the other card goes on flipping while it is in view.
+  let played = false;
+  readers.classList.add('is-before');
+  inView(readers, () => {
+   if (!played) { played = true; readers.classList.replace('is-before', 'is-played'); }
+   readers.classList.add('is-live');
+   return () => readers.classList.remove('is-live');
+  }, { amount: .4 });
+ }
 </script>
 <style>
  p{margin:0}
@@ -120,22 +131,28 @@ const { why } = problem;
  .pb-switch i{position:absolute;inset:0 0 0 50%;box-shadow:inset 0 0 0 2px var(--color-paper)}
  .pb-call{display:flex;align-items:center;gap:12px;height:56px;font:600 16px/24px var(--font-heading)}
  .pb-call::before{content:'';width:28px;height:2px;background:var(--color-paper)}
- /* One clock for both cards, running while they are in view: for the first part of it the result is Yes, as it
-    should be; then the switch is flipped, the result turns over to No, and it is put back at the end. */
+ /* If you trade, before it is seen (the script sets this): the result is still Yes, as it should be. */
+ .is-before .pb-turn{transform:rotateX(-180deg)}
+ .is-before .pb-sign{color:var(--color-paper)}
+ .is-before .pb-sign i{transform:rotate(-58deg) scaleX(0)}
+ .is-before .pb-call.is-ends span{opacity:0}
+ .is-before .pb-call.is-ends span+span{opacity:1}
+ /* The first time the cards are seen, the switch is flipped and the trader's result turns over to No at that
+    moment. It turns once and stays No. The switch goes on flipping, on its own clock, while it is in view. */
  @media(prefers-reduced-motion:no-preference){
   .is-live .pb-switch i{animation:pb-flip 7s var(--augur-ease-draw) infinite}
-  .is-live .pb-turn{animation:pb-turn 7s var(--augur-ease-draw) infinite}
-  .is-live .pb-sign{animation:pb-same 7s var(--augur-ease-draw) infinite}
-  .is-live .pb-sign i{animation:pb-strike 7s var(--augur-ease-draw) infinite}
-  .is-live .pb-call.is-ends span{animation:pb-lose 7s var(--augur-ease-draw) infinite}
-  .is-live .pb-call.is-ends span+span{animation-name:pb-win}
+  .is-played .pb-turn{animation:pb-turn 3.36s var(--augur-ease-draw) both}
+  .is-played .pb-sign{animation:pb-same 3.36s var(--augur-ease-draw) both}
+  .is-played .pb-sign i{animation:pb-strike 3.36s var(--augur-ease-draw) both}
+  .is-played .pb-call.is-ends span{animation:pb-lose 3.36s var(--augur-ease-draw) both}
+  .is-played .pb-call.is-ends span+span{animation-name:pb-win}
  }
  @keyframes pb-flip{0%,40%{transform:translateX(-100%)}48%,92%{transform:translateX(0)}100%{transform:translateX(-100%)}}
- @keyframes pb-turn{0%,40%{transform:rotateX(-180deg)}48%,92%{transform:rotateX(0)}100%{transform:rotateX(180deg)}}
- @keyframes pb-same{0%,40%{color:var(--color-paper)}48%,92%{color:var(--loss)}100%{color:var(--color-paper)}}
- @keyframes pb-strike{0%,40%{transform:rotate(-58deg) scaleX(0)}48%,92%{transform:rotate(-58deg) scaleX(1)}100%{transform:rotate(-58deg) scaleX(0)}}
- @keyframes pb-lose{0%,40%{opacity:0}48%,92%{opacity:1}100%{opacity:0}}
- @keyframes pb-win{0%,40%{opacity:1}48%,92%{opacity:0}100%{opacity:1}}
+ @keyframes pb-turn{0%,83.33%{transform:rotateX(-180deg)}100%{transform:rotateX(0)}}
+ @keyframes pb-same{0%,83.33%{color:var(--color-paper)}100%{color:var(--loss)}}
+ @keyframes pb-strike{0%,83.33%{transform:rotate(-58deg) scaleX(0)}100%{transform:rotate(-58deg) scaleX(1)}}
+ @keyframes pb-lose{0%,83.33%{opacity:0}100%{opacity:1}}
+ @keyframes pb-win{0%,83.33%{opacity:1}100%{opacity:0}}
  @media(max-width:1200px){.pb-inner{column-gap:48px}.pb-readers li{padding:28px 32px 32px}.pb-band{padding-inline:32px}h3{padding:32px}}
  /* Below the two-column page the cards stand one over the other, so each picture keeps its one line. */
  @media(max-width:1023px){.pb-inner{grid-template-columns:1fr;row-gap:36px}.pb-why{margin-top:64px}.pb-readers{grid-template-columns:1fr}.pb-say{min-height:0}}
