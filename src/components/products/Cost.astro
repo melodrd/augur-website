@@ -1,5 +1,4 @@
 ---
-import Icon from '../primitives/Icon.astro';
 import { cost } from '../../data/product-page';
 /** What it costs to corrupt, as something the reader can move. On the left, the control: what all $REP is worth,
  * on the reader's own what-if, set with a slider from $10M to $1B. On the right, what follows from it, led by the
@@ -14,13 +13,13 @@ import { cost } from '../../data/product-page';
  * the handle is ringed twice, to say it moves.
  * Red is not in the site's palette; it is used here only, for a loss, at the owner's request. The figures roll to
  * their new values and the bar follows the slider (motion package). Left alone, the slider moves by itself, from
- * its lowest value up to where it starts, again and again; the reader's first touch stops that. The whitepaper is
- * one plain text link under the lead, beside the claim it supports (owner, 27 November 2026: "Read the
- * whitepaper", "simpler, short"; then: "should be in a better place", "make it simpler"). What all $REP is worth
- * is called by its name, market cap, on the slider and on the bar, and said in plain words under the slider
- * (owner: "mention 'market cap' ... so people are aware"). The markup is the whole figure at the
- * slider's starting value, so it reads complete without JavaScript; the slider itself only appears when there is
- * a script to move it. */
+ * its lowest value up to where it starts, again and again; the reader's first touch stops that. The section does
+ * not link the whitepaper (owner, 29 November 2026: "Remove the 'Read the whitepaper'"). What all $REP is worth
+ * is called by the whitepaper's name for it, FDV, on the slider and on the bar (owner, 29 November 2026:
+ * "Shouldn't it be FDV? maybe explain what fdv is under a '?' button"); a "?" beside the label opens what it
+ * means. That is a native disclosure, so it works without JavaScript and from the keyboard; its card stands
+ * outside the flow, so opening it moves nothing. The markup is the whole figure at the slider's starting value,
+ * so it reads complete without JavaScript; the slider itself only appears when there is a script to move it. */
 const { slider } = cost;
 const start = Math.round(Math.log(slider.start / slider.from) / Math.log(slider.to / slider.from) * slider.steps);
 // $13.4M, $134M, $1.34B: three figures at most. The page's script uses the same rule.
@@ -31,14 +30,17 @@ const sums = { cost: money(price), prize: money(prize) };
 <section class="section site-container cc" id="cost" aria-labelledby="cc-title">
  <div class="section-heading">
   <h2 id="cc-title" data-reveal>{cost.title}</h2>
-  <div class="cc-lead">
-   <p class="lead augur-type-editorial-lead" data-reveal>{cost.lead}</p>
-   <p class="cc-paper" data-reveal><a href={cost.paper.href} target="_blank" rel="noopener noreferrer">{cost.paper.label}<Icon name="arrow-up-right" /></a></p>
-  </div>
+  <p class="lead augur-type-editorial-lead" data-reveal>{cost.lead}</p>
  </div>
  <figure class="cc-body" data-cost data-share={cost.share} data-prize={cost.prize} data-from={slider.from} data-to={slider.to}>
   <div class="cc-control" data-reveal>
-   <label for="cc-range">{slider.label}</label>
+   <div class="cc-ask">
+    <label for="cc-range">{slider.label}</label>
+    <details class="cc-tip" data-tip>
+     <summary aria-label={cost.fdv.ask}><span aria-hidden="true">?</span></summary>
+     <p>{cost.fdv.text}</p>
+    </details>
+   </div>
    <output class="cc-value" for="cc-range" data-value>{money(slider.start)}</output>
    <div class="cc-slider" data-slider hidden>
     <div class="cc-rail">
@@ -66,6 +68,13 @@ const sums = { cost: money(price), prize: money(prize) };
 <script>
  import { animate, inView } from 'motion';
  const figure = document.querySelector<HTMLElement>('[data-cost]');
+ // What FDV means opens from the "?" as a native disclosure. With the script it also closes on Escape and on a
+ // press anywhere outside it.
+ const tip = document.querySelector<HTMLDetailsElement>('[data-tip]');
+ if (tip) {
+  document.addEventListener('pointerdown', event => { if (tip.open && !tip.contains(event.target as Node)) tip.open = false; });
+  document.addEventListener('keydown', event => { if (event.key !== 'Escape' || !tip.open) return; tip.open = false; tip.querySelector('summary')!.focus(); });
+ }
  if (figure) {
   const input = figure.querySelector<HTMLInputElement>('input[type=range]')!;
   const from = Number(figure.dataset.from), to = Number(figure.dataset.to), share = Number(figure.dataset.share), cut = Number(figure.dataset.prize), steps = Number(input.max);
@@ -141,6 +150,17 @@ const sums = { cost: money(price), prize: money(prize) };
  .cc-body{--t:.67;--at:.5;--loss:#f2898f;--loss-a:color-mix(in srgb,var(--loss) 70%,var(--color-navy));--loss-b:color-mix(in srgb,var(--loss) 52%,var(--color-navy));display:grid;grid-template-columns:minmax(0,500fr) minmax(0,668fr);column-gap:80px;align-items:stretch}
  .cc-control{display:flex;flex-direction:column;align-items:stretch;padding:40px;background:var(--web-tile)}
  label{font:600 16px/24px var(--font-heading);color:var(--muted-foreground)}
+ /* The label, and beside it a "?" that says what FDV means: a small square that opens a Paper card to its right,
+    over the tile's empty corner. The card stands outside the flow, so opening it moves nothing. */
+ .cc-ask{position:relative;display:flex;align-items:center;gap:10px}
+ .cc-tip{position:relative}
+ .cc-tip summary{position:relative;display:grid;place-items:center;width:24px;height:24px;box-shadow:inset 0 0 0 1.5px var(--outline);font:600 14px/1 var(--font-heading);color:var(--color-paper);list-style:none;cursor:pointer;transition:background-color 200ms var(--augur-ease-reveal),color 200ms var(--augur-ease-reveal),box-shadow 200ms var(--augur-ease-reveal)}
+ .cc-tip summary::-webkit-details-marker{display:none}
+ /* A larger place to press than the square that is drawn. */
+ .cc-tip summary::after{content:'';position:absolute;inset:-10px}
+ .cc-tip summary:is(:hover,:focus-visible){box-shadow:inset 0 0 0 1.5px var(--color-paper)}
+ .cc-tip[open] summary{background:var(--color-paper);box-shadow:none;color:var(--color-navy)}
+ .cc-tip p{position:absolute;left:calc(100% + 12px);bottom:0;z-index:2;width:320px;padding:14px 16px;background:var(--color-paper);color:var(--color-navy);font-size:15px;line-height:22px;text-wrap:pretty}
  .cc-value{margin-top:8px;font:600 clamp(40px,4vw,56px)/1 var(--font-heading);font-variant-numeric:tabular-nums;letter-spacing:-.025em}
  /* The slider: a plain track, Green up to the handle, and a square handle with two arrows. The native input
     lies over the drawing, unseen, and does the work. */
@@ -188,10 +208,8 @@ const sums = { cost: money(price), prize: money(prize) };
  @media(max-width:1200px){.cc-body{column-gap:48px}.cc-control,.cc-result{padding:32px}}
  @media(max-width:1023px){.cc-body{grid-template-columns:1fr;row-gap:16px}.cc-note{padding-top:28px}}
  @media(max-width:767px){.cc-control,.cc-result{padding:20px}.cc-sums{gap:20px 24px}.cc-sums dd{font-size:20px;line-height:28px}.cc-sums .is-loss dd{font-size:60px}dt{font-size:14px;line-height:20px}.cc-result{gap:32px}}
- /* The whitepaper: a plain text link under the lead. */
- .cc-paper{margin-top:16px;font-size:16px;line-height:24px}
- .cc-paper a{display:inline-flex;align-items:center;gap:6px;color:var(--color-paper);text-decoration:underline;text-decoration-color:var(--outline);text-decoration-thickness:1.5px;text-underline-offset:5px;transition:text-decoration-color 200ms var(--augur-ease-reveal)}
- .cc-paper a:is(:hover,:focus-visible){text-decoration-color:var(--color-signal)}
- .cc-paper a :global(.web-icon),.cc-paper a :global(.web-icon>span),.cc-paper a :global(.web-icon svg){width:16px;height:16px}
- @media print{.cc-slider{display:none}}
+ /* On a narrow screen the card opens under the label, across the tile. */
+ @media(max-width:599px){.cc-tip{position:static}.cc-tip p{left:0;right:0;bottom:auto;top:calc(100% + 10px);width:auto}}
+ @media(prefers-reduced-motion:reduce){.cc-tip summary{transition:none}}
+ @media print{.cc-slider,.cc-tip summary{display:none}}
 </style>
