@@ -30,6 +30,8 @@ export const heroTimeline = {
   lines:[{start:0,end:280},{start:40,end:320},{start:80,end:360}], copy:{start:120,end:400}, actions:{start:420,end:720},
   underline:{start:280,end:800}, underlineOut:{start:2600,end:3100}, underlineHover:320, field:{start:120,end:520},
   floor:{delay:160, build:1500, phase:.1},
+  /** The hero's art (hero-art.js): on an arrival the scene builds itself over `build`, `delay` after the page's intro. */
+  art:{delay:160, build:1400},
   /** Scroll cue: fades in once the underline has gone, then loops until the page scrolls. */
   scrollCue:{start:3100,end:3500,cycle:2400},
 } as const;
@@ -105,6 +107,12 @@ export const revealTimeline = { line:.9, heading:400, headingRise:12, rise:8, st
  * ms after a size change. Trail: `pool` squares of `size` px, every `greenEvery`th Green, growing from `from`
  * to full by `rise` of `fade` and peaking at `greenPeak` / `paperPeak`. */
 export const fieldTimeline = { margin:12, bandLuminance:.06, density:.22, green:.18, steps:4, paperOpacity:[.05,.12], greenOpacity:[.12,.26], debounce:200, pool:24, greenEvery:3, size:5, from:.4, rise:.18, fade:800, greenPeak:.5, paperPeak:.22 } as const;
+/** The hero's field (hero-field.js): the page field's grid, density, colours and square size, carried into the hero,
+ * plus its light: a square `reach` (px) round a fine pointer, where squares grow by up to `lift` px, brighten by
+ * up to `glow` (Paper) or `greenGlow` (Green) and lean up to `pull` px towards it, fading behind it over `fade`
+ * seconds; ripples from the art run out at `rippleSpeed` px/s, `rippleWidth` px wide, for `rippleLife` seconds;
+ * every `twinkleEvery` ms one lit square brightens and dims over `twinkle` seconds. */
+export const heroFieldTimeline = { grid:40, offset:20, margin:fieldTimeline.margin, density:fieldTimeline.density, green:fieldTimeline.green, steps:fieldTimeline.steps, paperOpacity:fieldTimeline.paperOpacity, greenOpacity:fieldTimeline.greenOpacity, size:3, reach:190, lift:3, glow:.42, greenGlow:.7, fade:.9, pull:6, rippleSpeed:620, rippleWidth:42, rippleLife:2.2, twinkle:1.6, twinkleEvery:700 } as const;
 /** FAQ: the question box eases to its new height over `transition`; the toggle,
  * Green edge and answer text follow over `panel`, the answer lines `stagger` apart. */
 export const faqTimeline = { transition:380, panel:timing.panel, stagger:50 } as const;
