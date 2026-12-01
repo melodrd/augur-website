@@ -40,7 +40,7 @@ export const links = {
   xShare: { url: "https://x.com/intent/tweet", verified: true, source: "X share intent endpoint; HTTP 200." },
   soraFont: { url: "https://fonts.google.com/specimen/Sora", verified: true, source: "Google Fonts specimen for Sora, the Brand Foundation primary typeface; HTTP 200 on 2026-10-13." },
   schibstedFont: { url: "https://fonts.google.com/specimen/Schibsted+Grotesk", verified: true, source: "Google Fonts specimen for Schibsted Grotesk, the Brand Foundation secondary typeface; HTTP 200 on 2026-10-13." },
-  contact: { url: "mailto:contact@augur.net", verified: false, source: "Owner brief and Figma footer. Domain owner must confirm this inbox." },
+  contact: { url: "mailto:contact@augur.net", verified: true, source: "Owner brief and Figma footer. The owner confirmed the inbox exists and is read (melo, 1 December 2026)." },
 } as const satisfies Record<string, ExternalLink>;
 
 export type LinkKey = keyof typeof links;
