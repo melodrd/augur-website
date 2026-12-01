@@ -33,8 +33,10 @@ const oldSitemap = [
   '/whitepapers/augur-v2/appendix-b-bond-size-adjustments/', '/whitepapers/augur-v2/how-augur-works/',
   '/whitepapers/augur-v2/incentives-and-security/', '/whitepapers/augur-v2/potential-issues-and-risks/', '/whitepapers/augur-v2/references/',
 ];
-// Moved legacy routes retain their redirects on Workers and forwarding pages on GitHub Pages.
-const movedPaths = { '/mission/': '/about/', '/team/': '/about/', '/learn/': '/faq/' };
+// Moved legacy routes retain their redirects on Workers and forwarding pages on GitHub Pages. The fork guides
+// under /learn/fork/ were removed on 1 December 2026 and forward to the FAQ, like /learn/ itself.
+const removedGuides = ['/learn/fork/', '/learn/fork/disputes-and-bonds/', '/learn/fork/migration-mechanics/', '/learn/fork/migration/', '/learn/fork/moon-fork/', '/learn/fork/what-to-do/'];
+const movedPaths = { '/mission/': '/about/', '/team/': '/about/', '/learn/': '/faq/', ...Object.fromEntries(removedGuides.map(path => [path, '/faq/'])) };
 
 const PASS = 'PASS', FAIL = 'FAIL', WARN = 'WARN', SKIP = 'SKIP';
 /** A check is { check: label, run: async () => ({ status, detail }) }; a thrown error fails it. */
@@ -213,8 +215,10 @@ const checks = [
     return to ? moved(path, to, `${path} (old sitemap) ${onPages ? 'forwards' : '301'} to ${to}`) : expectStatus(path, 200, `${path} (old sitemap) returns 200`);
   }),
   moved('/learn', '/faq/'),
-  expectStatus('/learn/how-augur-answers-a-question/', 200),
-  expectStatus('/learn/how-augur-answers-a-question.md', 200),
+  // The worked example was removed on 1 December 2026. Its Markdown copy redirects to /faq.md on Cloudflare;
+  // GitHub Pages cannot redirect a file, so there it is gone.
+  moved('/learn/how-augur-answers-a-question/', '/faq/', `/learn/how-augur-answers-a-question/ ${onPages ? 'forwards' : '301'} to /faq/`),
+  onPages ? expectStatus('/learn/how-augur-answers-a-question.md', 404) : expectRedirect('/learn/how-augur-answers-a-question.md', '/faq.md', { codes: [301] }),
   moved('/mission', '/about/', `/mission ${onPages ? 'forwards' : '301'} to /about/`),
   moved('/team', '/about/', `/team ${onPages ? 'forwards' : '301'} to /about/`),
   supplyField('total'),
