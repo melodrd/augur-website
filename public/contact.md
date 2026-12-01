@@ -4,13 +4,15 @@
 
 This is the Markdown copy of `/contact/`, which lists the ways to reach the Augur team.
 
-## Let's talk
+## Let’s talk!
 
-Questions, feedback and ideas are all welcome. Send us a message and we'll reply by email.
+Questions, feedback and ideas are all welcome. Send us a message and we’ll reply by email.
 
-## Send us a message
+## Email the team
 
-The message form is on the HTML page at `/contact/`.
+Ask a question, or share a project and the answers it depends on.
+
+[Email us at contact@augur.net ↗](mailto:contact@augur.net?subject=Augur%20inquiry)
 
 ## Find us elsewhere
 
@@ -18,4 +20,3 @@ The message form is on the HTML page at `/contact/`.
 - [Telegram ↗](https://t.me/augurlituus)
 - [X ↗](https://x.com/AugurProject)
 - [GitHub ↗](https://github.com/AugurProject/)
-- [contact@augur.net](mailto:contact@augur.net)
