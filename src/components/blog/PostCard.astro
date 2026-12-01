@@ -42,9 +42,10 @@ const { title, description, publishDate, topic, featuredImage } = post.data;
 
  /* Featured: a contained horizontal card, image left. */
  .featured{display:grid;grid-template-columns:minmax(0,9fr) minmax(0,11fr);border-color:transparent;background:var(--web-quiet)}
- /* When the text runs taller than the cover, the cover fills the height and crops from the right: the covers
-    set their headline on the left. */
- .featured .cover{height:100%;object-position:left center}
+ /* When the text runs taller than the cover, the cover keeps its whole picture and sits in the middle of its
+    column on Navy, the covers' own ground: a cover holds its title on the left and its picture on the right, so
+    cropping either side would cut one of them. */
+ .featured .cover{height:100%;object-fit:contain;background:var(--color-navy)}
  .featured .body{justify-content:center;gap:16px;padding:40px 48px}
  .featured .meta{margin-top:4px}
  .featured h3{font-size:clamp(24px,2.2vw,30px);line-height:1.25;letter-spacing:-.01em}
