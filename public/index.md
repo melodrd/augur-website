@@ -68,9 +68,9 @@ Want Augur Lituus in a platform you use? Or one you’re building? [Talk to us](
 Every Augur Lituus answer has REP staked behind it. Be right and you’re paid. Be wrong and you lose your stake.
 
 1. **Ask.** Pay a fee in REP. Anyone can ask. A fee funds the reward. The reward grows until someone reports what happened.
-2. **Report.** Stake on an answer. Report what you saw. Stake REP on it. No challenge in time? Your stake comes back with the reward.
-3. **Challenge.** Back another answer. Think it’s wrong? Stake double theirs. The time to challenge starts again on your answer.
-4. **Get paid.** If your answer holds. No new stake in time? The answer is final. Whoever backed it wins most of the losing stake.
+2. **Report.** Stake on an answer. Do research. Stake on your answer. Timer starts. Nobody disputes? You earn the reward and get your stake back.
+3. **Challenge.** Back another answer. Think somebody is wrong? Double their stake to dispute. Timer resets for another round with your answer.
+4. **Get paid.** If your answer holds. No new stake in time? The answer is final. Whoever backed it wins most of the losing stake, plus rewards.
 
 ### An example
 

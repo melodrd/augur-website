@@ -238,7 +238,7 @@ export const homeCopy = {
       // Each step (sketch A of the item 4 board; owner, 25 Oct 2026: "build A on /2"): a tab with its number and
       // name, and a stage with its scene (how-scenes.ts), the claim in two lines (setup in
       // Pewter, payoff in Paper) and one body line, which carries the wait that follows. Nothing sits under the scene (owner, 29 Oct
-      // 2026: a figure row, then captions, then a legend there each took the eye from the claim). Challenge says "double theirs": in the cold read, "stake double" didn't say of what. `scene`
+      // 2026: a figure row, then captions, then a legend there each took the eye from the claim). Challenge says "Double their stake": in the cold read, "stake double" didn't say of what. Report, Challenge and Get paid are the owner's words (melo, 1 Dec 2026). `scene`
       // names the step's drawing.
       // `note` is the tab's line under its name (owner, 26 Oct 2026: "a tiny text below the 'Ask' 'Report' stuff"):
       // read with the name it says what the step is in REP terms, so the row of tabs tells the whole process before
@@ -247,9 +247,9 @@ export const homeCopy = {
       // (§4.0.2 p4), rewards go to the outcome that becomes final (§4.3.1 p6). Short enough for one line from 1024.
       stops: [
         { title: 'Ask', note: 'Pay a fee in REP', scene: 'ask', claim: ['Anyone can ask.', 'A fee funds the reward.'], body: 'The reward grows until someone reports what happened.' },
-        { title: 'Report', note: 'Stake on an answer', scene: 'report', claim: ['Report what you saw.', 'Stake REP on it.'], body: 'No challenge in time? Your stake comes back with the reward.' },
-        { title: 'Challenge', note: 'Back another answer', scene: 'challenge', claim: ['Think it’s wrong?', 'Stake double theirs.'], body: 'The time to challenge starts again on your answer.' },
-        { title: 'Get paid', note: 'If your answer holds', scene: 'paid', claim: ['No new stake in time?', 'The answer is final.'], body: 'Whoever backed it wins most of the losing stake.' },
+        { title: 'Report', note: 'Stake on an answer', scene: 'report', claim: ['Do research.', 'Stake on your answer.'], body: 'Timer starts. Nobody disputes? You earn the reward and get your stake back.' },
+        { title: 'Challenge', note: 'Back another answer', scene: 'challenge', claim: ['Think somebody is wrong?', 'Double their stake to dispute.'], body: 'Timer resets for another round with your answer.' },
+        { title: 'Get paid', note: 'If your answer holds', scene: 'paid', claim: ['No new stake in time?', 'The answer is final.'], body: 'Whoever backed it wins most of the losing stake, plus rewards.' },
       ],
       // The example as a story (owner, 29 Oct 2026: "I love the story in words", sketch D of the example board):
       // walkthrough.ts's question and amounts in four plain sentences, one per step above, each under that step's
