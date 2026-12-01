@@ -209,7 +209,8 @@ const f = landAt(c.lon + E.turn, c.lat), lam = c.lam;
 if (f > .05) return [Math.min(P * .82, P * (.22 + .6 * lam) * Math.sqrt(Math.min(1, f * 1.4)) + P * .2 * L), Math.min(1, (.16 + .84 * lam) * c.rim + .3 * L), true];
 return [P * (.12 + .16 * lam + .14 * L), Math.min(1, (.05 + .2 * (.1 + .9 * lam) * lam) * c.rim + .16 * L), false];
 },
-draw: (fade = 1) => { for (const c of cells) { const r = api.reveal(c.x, c.y), sq = E.square(c, light(c.x, c.y)); put(c.x, c.y, sq[0] * r, sq[1] * r * fade); } },
+// `tint`, if given, says how far each cell's square turns Green (0 to 1).
+draw: (fade = 1, tint) => { for (const c of cells) { const r = api.reveal(c.x, c.y), sq = E.square(c, light(c.x, c.y)); put(c.x, c.y, sq[0] * r, sq[1] * r * fade, tint ? tint(c) : 0); } },
 // Its own pace, plus what a drag adds, coasting back.
 step: dt => { if (!E.held) { E.speed += (E.base - E.speed) * (1 - Math.exp(-dt * 2.2)); E.turn += E.speed * dt; } },
 drag: dx => { E.held = true; E.turn -= dx / R; E.speed = lerp(E.speed, clamp(-dx / R / .016, -1.2, 1.2), .5); },
