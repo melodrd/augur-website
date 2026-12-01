@@ -436,7 +436,7 @@ export const fork = {
     ],
   },
   points: [
-    { label: 'Rare by design', text: 'A dispute only forks once its stake has doubled all the way to a set share of all $REP. Augur’s own fork ran live for the first time in 2026.' },
+    { label: 'Rare by design', text: 'A dispute only forks once its stake has doubled all the way to a set share of all $REP. Augur v2’s fork ran live for the first time in 2026.' },
     { label: 'No one judges', text: 'The fork layer holds $REP and records questions. It never picks an answer.' },
     { label: 'Every holder chooses', text: 'Each moves their $REP to the copy they believe is true.' },
   ],

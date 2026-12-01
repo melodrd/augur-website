@@ -77,7 +77,7 @@ Holding $REP never requires you to take part. [How $REP works](/rep.md).
 
 That is a fork: the last resort, and built to be rare. The fork layer makes a copy of $REP for each answer, and every holder moves to the copy they believe.
 
-- **Rare by design.** A dispute only forks once its stake has doubled all the way to a set share of all $REP. Augur’s own fork ran live for the first time in 2026.
+- **Rare by design.** A dispute only forks once its stake has doubled all the way to a set share of all $REP. Augur v2’s fork ran live for the first time in 2026.
 - **No one judges.** The fork layer holds $REP and records questions. It never picks an answer.
 - **Every holder chooses.** Each moves their $REP to the copy they believe is true.
 
