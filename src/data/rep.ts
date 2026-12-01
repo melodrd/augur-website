@@ -32,7 +32,7 @@ export const stakedBehind = 'Every Augur Lituus answer has REP staked behind it'
 
 export const meta = {
   title: '$REP | Augur’s token',
-  description: 'What $REP is: the stake behind every Augur Lituus answer. How it keeps the oracle honest, how to earn it by reporting and challenging, what a fork asks of holders, and its contract.',
+  description: 'What $REP is: the stake behind every Augur Lituus answer, how it keeps the oracle honest, and how to earn it.',
 };
 
 /** The hero: one title, one sentence, one picture (owner, 27 November 2026, of the Products hero; the same rule
