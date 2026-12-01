@@ -69,6 +69,7 @@ const acting: Record<string, string[]> = { ask: ['app'], answer: ['alice'], chal
 const lit = (who: string) => (acting[step] ?? []).includes(who);
 const left = step === 'ask' ? 'in' : step === 'final' ? 'out' : '';
 const right = step === 'final' ? 'out' : step === 'ask' ? '' : 'in';
+const keyed = step !== 'fork' && step !== 'final';
 const { fork } = scene;
 ---
 {step === 'fork' ? (
@@ -134,7 +135,10 @@ const { fork } = scene;
   </div>
  </div>
 )}
-<p class="fs-key"><i aria-hidden="true"></i><span class="fs-said">{scene.keySaid} </span>{scene.key}</p>
+{/* The key holds only where the squares are stakes. In the fork, all $REP is drawn as a few squares, and the
+ payout draws Bob's 80% and the reward as whole squares, so a 15 $REP square would state wrong amounts there
+ (whitepaper §4.2.1, §4.3.1, §4.4.3). It keeps its line on those steps, hidden, so the stage keeps its height. */}
+<p class:list={['fs-key', { 'is-off': !keyed }]} aria-hidden={keyed ? undefined : 'true'}><i aria-hidden="true"></i><span class="fs-said">{scene.keySaid} </span>{scene.key}</p>
 <style>
  p{margin:0}
  /* Three places in a row, with a lane between each pair; the people's place holds two. */
@@ -201,6 +205,7 @@ const { fork } = scene;
  /* What a square is: drawn once, under the scene, with what it stands for. Its words are only spoken. */
  .fs-key{position:relative;display:flex;align-items:center;justify-content:flex-end;gap:8px;margin-top:12px;font:600 14px/20px var(--font-heading);font-variant-numeric:tabular-nums;color:var(--muted-foreground)}
  .fs-key i{flex:none;width:14px;height:14px;background:var(--color-signal)}
+ .fs-key.is-off{visibility:hidden}
  .fs-said{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
  /* The fork: all $REP, and under it a copy for each answer, each on a leg. The holders move to the copy that is
     true. */
