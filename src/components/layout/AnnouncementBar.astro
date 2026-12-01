@@ -5,7 +5,7 @@ import Icon from '../primitives/Icon.astro';
 import announcementState from './announcement-state.js?raw';
 const enabled=site.announcement.enabled&&(!site.announcement.until||Date.parse(site.announcement.until)>Date.now());
 ---
-{enabled&&<aside class="announcement" aria-label="Latest Augur update" data-announcement={site.announcement.id}><div class="announcement-inner"><div class="announcement-message"><strong>Augur is back.</strong><span>Restarted in 2025, forked in August 2026, building Augur Lituus now.</span><a class="line-link" href={links.q2Report.url}><span class="button-label">Catch up</span> →</a></div><button type="button" class="announcement-dismiss" aria-label="Dismiss announcement" hidden data-announcement-dismiss><Icon name="x"/></button></div></aside><script is:inline set:html={announcementState}></script>}
+{enabled&&<aside class="announcement" aria-label="Latest Augur update" data-announcement={site.announcement.id}><div class="announcement-inner"><div class="announcement-message"><strong>Augur is back.</strong><span>Restarted in 2025, Augur v2 forked in August 2026, building Augur Lituus now.</span><a class="line-link" href={links.q2Report.url}><span class="button-label">Catch up</span> →</a></div><button type="button" class="announcement-dismiss" aria-label="Dismiss announcement" hidden data-announcement-dismiss><Icon name="x"/></button></div></aside><script is:inline set:html={announcementState}></script>}
 <script>
 // Dismissal is remembered per browser; the header slides up over the fading bar (transform and
 // opacity only), or the bar simply goes with reduced motion.
