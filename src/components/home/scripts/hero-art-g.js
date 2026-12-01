@@ -24,15 +24,20 @@ const TILE = '#1d1d30', P = 10, FACE = -.4;
 // setting off after the report lands, how long the answer holds, and the fade.
 // The answer's field on the Earth: how far it spreads (radians of arc), how Green it gets, how long it takes.
 const FIELD = .36, GLOW = .7, SPREAD_FIELD = 1.6;
+// The opening (owner, 1 Dec 2026: "the world should move a bit faster at the start otherwise it looks static"): the
+// Earth arrives turned OPENING[2] radians away and spins in to the first place over the arrival (OPENING[0] seconds,
+// heroTimeline.art.build) and OPENING[1] more, fast at first and easing as it gets there. DRIFT (radians a second) keeps
+// it turning while an answer holds.
+const OPENING = [1.4, 2.2, 2.4], DRIFT = .02;
 const TURN = [0, 1.5], SHOW = [1, 1.5], ASK = 1.6, OUT = 10, SPREAD = .8, OUTFLY = 1, REPORT = 2.9, FLY = 1.3, WINDOW = 2.4, CHALLENGE = .7, HOLD = 4.2, HIDE = .6;
 // Type, in scene units, each with its floor in CSS pixels: the tile's note, its question, its answer.
 const NOTE = [15, 11], ASKS = [20, 13], SAY = [30, 19];
 const random = A.seeded(1212);
 const QS = QUESTIONS.map(q => ({ ...q, lon: q.at[0] * Math.PI / 180, lat: q.at[1] * Math.PI / 180 }));
-let E, n = -1, start = 0, now = 0, released = -9, panel = null, q = null;
+let E, n = -1, start = 0, now = 0, released = -9, panel = null, q = null, replayed = false;
 
 // The Earth on a 7-unit grid: finer than the other scenes', and as fine as the hand-drawn coastlines bear.
-const init = () => { E = A.earth({ x: 1090, y: 470, r: 258, P: 7, turn: 0 }); E.turn = QS[0].lon - FACE; };
+const init = () => { E = A.earth({ x: 1090, y: 470, r: 258, P: 7, turn: 0 }); E.turn = QS[0].lon - FACE + (A.still ? 0 : OPENING[2]); };
 const vec = (lon, lat) => [Math.cos(lat) * Math.cos(lon), Math.cos(lat) * Math.sin(lon), Math.sin(lat)];
 const apart = (a, b) => Math.acos(clamp(a[0] * b[0] + a[1] * b[1] + a[2] * b[2], -1, 1));
 // A point on the arc between two places, lifted off the surface in the middle; and whether it is in front of the Earth.
@@ -94,7 +99,9 @@ for (let k = 1; k < 6; k++) { const b = arc(va, vb, inOut(clamp(v - k * .028)));
 
 const frame = (t, dt) => {
 now = t;
-if (!q) ask(0, t);
+if (!q) { ask(0, t); q.first = true; }
+// Scrolling back up replays the hero's arrival and resets the clock: the current question starts again, spinning in.
+if (replayed) { replayed = false; ask(n, t); q.first = true; E.turn = q.to + OPENING[2]; }
 if (A.still) { if (n !== 0) ask(0, t); start = t - q.final - 2; E.turn = q.to; }
 let u = t - start;
 // While the pointer rests on the tile after the answer, the answer waits for it.
@@ -104,7 +111,9 @@ const Q = q.Q;
 if (u > TURN[1] - .2 || A.still) place();
 // The Earth turns to the place and drifts slowly; after a drag it waits a moment, then eases back.
 if (!A.still && !E.held) {
-const aim = lerp(q.from, q.to, inOut((u - TURN[0]) / (TURN[1] - TURN[0]))) - Math.max(0, u - TURN[1]) * .01, back = smooth((t - released - 1.2) / .8);
+// The first question's turn runs on from the arrival, which holds the scene's clock: arrival and turn are one spin.
+const opening = q.first ? (A.build < 1 ? A.build * OPENING[0] : OPENING[0] + u) / (OPENING[0] + OPENING[1]) : 1;
+const aim = (q.first ? q.to + OPENING[2] * (1 - outCubic(opening)) - Math.max(0, u - OPENING[1]) * DRIFT : lerp(q.from, q.to, inOut((u - TURN[0]) / (TURN[1] - TURN[0]))) - Math.max(0, u - TURN[1]) * DRIFT), back = smooth((t - released - 1.2) / .8);
 E.turn += (aim - E.turn) * (1 - Math.exp(-dt * 7 * back));
 }
 // The answer's field (owner, 1 Dec 2026: "plague some radius/field with green ... like the answer affected that
@@ -221,7 +230,7 @@ text(label, lx, ly, { size: NOTE[0], min: NOTE[1], a: .7, plate: true });
 const open = u => q && !q.report.mine && u >= ASK && u < q.report.at - .05;
 const onTile = (x, y) => panel && x > panel.x0 && x < panel.x1 && y > panel.y0 && y < panel.y1;
 return {
-still: 0, glow: [1090, 470, 640], holdDuringBuild: true, init, frame,
+still: 0, glow: [1090, 470, 640], holdDuringBuild: true, init, frame, replay: () => { replayed = true; },
 covers: (x, y) => (E && Math.hypot(x - E.GX, y - E.GY) < E.R + 30) || onTile(x, y),
 hit: (x, y) => E && (E.inside(x, y) || onTile(x, y)) ? 'pointer' : '',
 grab: (x, y) => E && E.inside(x, y),
