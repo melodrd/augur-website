@@ -24,7 +24,7 @@ import { forkLayer } from './products';
  * oracle is named (owner, 15 November 2026), and no code name (owner, 23 and 27 November 2026). */
 export const meta = {
   title: 'Augur Lituus and the fork layer | Augur products',
-  description: 'Augur Lituus is the oracle for questions a price feed can’t answer. See why a vote can be bought, what happens when someone tries to buy an answer here, what it would cost, and the fork layer underneath.',
+  description: 'Augur Lituus is the oracle for questions a price feed can’t answer. See how it settles a question, what a lie costs, and the fork layer underneath.',
 };
 
 /** The two things on the page (owner, 27 November 2026: tell Augur Lituus and the fork layer apart). The overview
