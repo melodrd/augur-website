@@ -107,8 +107,12 @@ const { figure } = problem;
   measure();
   new ResizeObserver(measure).observe(slip);
   document.fonts?.ready.then(measure);
-  slip.classList.add('is-live');
+  // The first close is instant: the browser may already be scrolling to a link further down the page
+  // (/products/#fork-layer from the menu), and a slip that shrank while it scrolled would leave it past its
+  // heading. Later openings keep their pace.
+  slip.classList.add('is-live', 'is-settling');
   start();
+  requestAnimationFrame(() => requestAnimationFrame(() => slip.classList.remove('is-settling')));
   // Picking an event opens it, and the slip goes on from there.
   heads.forEach((head, at) => head.addEventListener('click', () => play(at)));
   // It plays while it is in view and the tab is showing, and waits at its first event while it is not.
@@ -191,6 +195,7 @@ const { figure } = problem;
     the same pace, so the slip keeps its height. */
  .bs.is-live .bs-more{transition:grid-template-rows 520ms var(--augur-ease-draw)}
  .bs.is-live .bs-body{transition:opacity 360ms var(--augur-ease-reveal) 120ms}
+ .bs.is-live.is-settling .bs-more,.bs.is-live.is-settling .bs-body{transition:none}
  .bs.is-live li:not(.is-open) .bs-more{grid-template-rows:0fr}
  .bs.is-live li:not(.is-open) .bs-body{opacity:0;transition-delay:0ms}
  .bs.is-live li.is-open .bs-short{opacity:0}
