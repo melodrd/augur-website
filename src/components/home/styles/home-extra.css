@@ -422,16 +422,26 @@
    last five words together (Hero.astro), so it never ends on a widow such as "of a lie." at 1280. */
 .home-page .hero-lead{text-wrap:wrap}.home-page .hero-keep{white-space:nowrap}
 .home-page .hero-video{position:relative;z-index:0;display:block;opacity:var(--hero-video-opacity,.9);pointer-events:none;-webkit-mask-image:linear-gradient(to bottom,transparent,#000 48px,#000 calc(100% - 96px),transparent);mask-image:linear-gradient(to bottom,transparent,#000 48px,#000 calc(100% - 96px),transparent)}
+/* The hero's field (hero-field.js), behind the copy and the art. */
+.home-page .hero-field{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+@media print{.home-page .hero-field{display:none}}
+@media(forced-colors:active){.home-page .hero-field{display:none}}
 .home-page .hero-video img,.home-page .hero-video video{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;object-position:90% 50%}
 .home-page .hero-video canvas{position:absolute;inset:0;display:block;width:100%;height:100%}
 .home-page [data-hero-arrival=entering] .hero-video{animation:hero-video-in calc(var(--field-duration) * var(--hero-motion-factor,1)) var(--augur-ease-reveal) calc(var(--field-start) * var(--hero-motion-factor,1)) backwards}
 @media(min-width:1024px){
 .home-page .hero-video{position:absolute;inset:max(0px,calc(50% - 28vw)) 0 max(0px,calc(50% - 28vw)) 30%}
 .home-page .hero-video::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,var(--background) 0%,var(--background) 27%,transparent 45%)}
+/* The art (1 Dec 2026) draws nothing under the copy and its canvas is clear, so the hero's field shows through
+   it; it needs no Navy over the layer's left part. */
+.home-page .hero-video[data-hero-art]::after{background:none}
 }
 @media(max-width:1023px){
 .home-page .home-hero{flex-direction:column;align-items:stretch;justify-content:center;gap:16px;padding-bottom:0}
 .home-page .hero-video{order:1;width:100%;aspect-ratio:4/3;max-height:56svh;margin-top:calc(min(75vw,56svh) * -.3)}.home-page .hero-scroll{display:none}
+/* The art is square on a phone, so the Earth sits in the middle with room under it for the question's tile; it
+   rises only a little under the copy. */
+.home-page .hero-video[data-hero-art]{aspect-ratio:1/1;max-height:none;margin-top:-4vw}
 .home-page .hero-inner{grid-template-columns:minmax(0,1fr)}.home-page .hero-copy{max-width:620px}
 }
 @keyframes hero-video-in{from{opacity:0}}
