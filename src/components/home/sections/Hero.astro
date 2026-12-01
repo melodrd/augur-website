@@ -5,6 +5,7 @@ import {heroTimeline} from '../motion/timelines';
 import heroArrival from '../../../motion/hero-arrival.js?raw';
 import {homeCopy} from '../data/homepage';
 import {homeInline} from '../scripts/inline';
+import {heroScripts} from '../scripts/hero-inline';
 // Each homepage version renders its own copy (homepage.ts). The versions change only the body's
 // last clause (Ryan 2); the headline and art stay (Ryan 1).
 // Ryan 16 swaps "See how it works" for three reader links, `hero.paths` (Ryan's and Melo's); on Ryan's
@@ -15,9 +16,20 @@ import {homeInline} from '../scripts/inline';
 // or the generated video (hero-video.js), chosen by `layer` below. The markup is only a still; the script
 // lays the canvas or the <video> over it. A <video> in the markup would show the browser's own controls
 // without JavaScript.
-const layer=('floor' as 'floor'|'video');
-const still=layer==='floor'?'/images/hero/augur-hero-floor.webp':'/images/hero/augur-hero-loop-poster.webp';
-const stills=layer==='floor'?'/images/hero/augur-hero-floor.webp 1920w, /images/hero/augur-hero-floor-2560.webp 2560w':'/images/hero/augur-hero-loop-poster.webp 1920w, /images/hero/augur-hero-loop-poster-2560.webp 2560w';
+// The hero's art (owner, 1 Dec 2026: a hero "similar to thumbnail stuff", then "something user interactive"):
+// hero-art.js draws a scene in the blog covers' screened squares on the hero's layer, and hero-field.js the field
+// behind it; set `layer` to 'floor' to go back to the live floor. `art` names the scene the page ships with; where
+// `scenes` holds more, `?hero=` picks another in the browser (the page is prerendered, so the server never sees
+// the query), and the inline script after the layer swaps the still to match before it paints.
+const layer=('art' as 'floor'|'art');
+// G, the question on the map, is the hero (owner, 1 Dec 2026: "G it is").
+const art='g';
+const scenes=[art];
+const name=layer==='floor'?'floor':art;
+const still=`/images/hero/augur-hero-${name}.webp`;
+const stills=`/images/hero/augur-hero-${name}.webp 1920w, /images/hero/augur-hero-${name}-2560.webp 2560w`;
+const pick=`(()=>{const l=document.currentScript.previousElementSibling,v=new URLSearchParams(location.search).get('hero');if(!v||!${JSON.stringify(scenes)}.includes(v)||v===l.dataset.heroArt)return;l.dataset.heroArt=v;const i=l.querySelector('img');if(i){i.srcset='/images/hero/augur-hero-'+v+'.webp 1920w, /images/hero/augur-hero-'+v+'-2560.webp 2560w';i.src='/images/hero/augur-hero-'+v+'.webp';}})();`;
+const scripts=layer==='floor'?[homeInline.scripts.floor]:['field','art',...scenes.map(v=>'art'+v.toUpperCase())].map(k=>heroScripts[k]);
 const copy=homeCopy;
 const paths='paths' in copy.hero?copy.hero.paths:undefined;
 const whitepaper='whitepaper' in copy.hero?copy.hero.whitepaper:true;
@@ -42,7 +54,7 @@ const style=`--line-duration:${lines[0].end}ms;--copy-start:${t.copy.start}ms;--
 ---
 <section class="home-hero" aria-labelledby="hero-title" data-home-hero style={style}>
  <script is:inline set:html={arrivalScript}></script>
- <div class="hero-video" data-hero-video={layer==='video'?'':undefined} data-hero-floor={layer==='floor'?'':undefined} aria-hidden="true"><img src={still} srcset={stills} sizes="(min-width:1024px) 95vw, 134vw" alt="" width="1920" height="1080" decoding="async"/></div>
+ <div class="hero-video" data-hero-floor={layer==='floor'?'':undefined} data-hero-art={layer==='art'?art:undefined} aria-hidden="true"><img src={still} srcset={stills} sizes="(min-width:1024px) 95vw, 134vw" alt="" width="1920" height="1080" decoding="async"/></div>{layer==='art'&&<script is:inline set:html={pick}></script>}
  <div class="site-container hero-inner">
   <div class="hero-copy">
    <h1 id="hero-title" class="display augur-type-editorial-display"><span data-hero-line style={`--line-start:${lines[0].start}ms`}>The frontier of</span>{' '}<span data-hero-line style={`--line-start:${lines[1].start}ms`}><span class="hero-emphasis">decentralized</span></span>{' '}<span data-hero-line style={`--line-start:${lines[2].start}ms`}>truth<span class="hero-dot">.</span></span></h1>
@@ -51,7 +63,7 @@ const style=`--line-duration:${lines[0].end}ms;--copy-start:${t.copy.start}ms;--
   </div>
  </div>
  <span class="hero-scroll" aria-hidden="true" data-scroll-cue><span class="hero-scroll-dot"></span></span>
-</section><script is:inline set:html={homeInline.scripts[layer]}></script>
+</section>{scripts.map(js=><script is:inline set:html={js}></script>)}
 <script>
 // The scroll cue has done its job once the page scrolls: it fades out and stops.
 const cue=document.querySelector<HTMLElement>('[data-scroll-cue]');
