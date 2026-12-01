@@ -1,16 +1,15 @@
-# Augur Lituus
+# Augur
 
 > Real-world answers for onchain apps, controlled by no one.
 
-Augur Lituus is the next generation of Augur's oracle. Anyone can answer, anyone can challenge, and every challenge doubles the cost of a lie. Each page has a plain Markdown version, listed below.
+Augur Lituus is Augur’s next-generation oracle: it tells blockchain apps what happened in the real world. Anyone can answer, anyone can challenge, and lying is designed to cost more than ever before. Each page has a plain Markdown version, listed below.
 
 ## Pages
 
 - [Home](/index.md): What Augur Lituus is, what it can power, how reporting and challenging work, and the roadmap.
 - [About](/about.md): Augur's mission, its revival year by year (2025, 2026 with the Moon Fork and the new REP, the goals for 2027), which Augur is which (Augur the ecosystem, Augur Lituus the decentralized truth machine, and the fork layer, its bedrock), who Dark Florist is and how to check the work.
-- [Products](/products.md): Augur Lituus, and the fork layer under it: the problem (whoever settles a question controls who gets paid), how Augur Lituus works in four steps and where the $REP goes, what happens when someone lies (a dispute that doubles each round), what a lie would cost, what $REP is for (it protects the oracle and pays whoever backs the truth), what a fork is and why it is rare, building an oracle on the fork layer, and where it stands.
-- [$REP](/rep.md): The $REP token: how it keeps the oracle honest, where a question's fee goes, how to earn it by reporting and challenging, what a fork asks and the Moon Fork in numbers, which $REP is which, and its contract and supply.
-- [FAQ](/faq.md): Short answers about Augur, its history and revival, Augur Lituus and its status, REP and where to buy it, and building with Augur Lituus.
-- [How Augur answers a question](/learn/how-augur-answers-a-question.md): A worked example under the proposed Augur Lituus design.
+- [Products](/products.md): Augur Lituus, and the fork layer under it: the problem (whoever settles a question controls who gets paid), how Augur Lituus works, step by step, and where the $REP goes, what happens when someone lies (a dispute that doubles each round), what a lie would cost, what $REP is for (it protects the oracle and pays whoever backs the truth), what a fork is and why it is rare, building an oracle on the fork layer, and where it stands.
+- [$REP](/rep.md): The $REP token: its two roles, what a lie costs, where a question's fee goes, how to earn it by reporting and challenging, the two ways to hold it and what a fork asks, which $REP is which, and its contract.
+- [FAQ](/faq.md): Short answers about Augur, its history and revival, Augur Lituus and its status, and $REP and where to buy it.
 - [Brand](/brand.md): Logo, color and typeface guidance, and the brand asset download.
-- [Contact](/contact.md): A form page: the fields it asks for, the notice about how messages are used, and other ways to reach the team.
+- [Contact](/contact.md): How to reach the team: email, Discord, Telegram, X and GitHub.
