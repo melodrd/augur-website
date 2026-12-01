@@ -124,9 +124,9 @@ The paper: Augur Lituus Whitepaper, PDF, January 2026, AugurProject/whitepaper o
 
 ### A fork, run live (completed, Augur v2, 3 August 2026)
 
-Augur v2's fork mechanism completed its first live run on Ethereum mainnet. REP holders migrated to the universe they backed, and Yes won. [Read the fork report](/blog/post-fork-announcements/)
+Augur v2's fork mechanism completed its first live run on Ethereum mainnet. REP holders migrated to the universe they backed, and Yes won. [Read the Q2 2026 report](/blog/q2-2026-progress-report/)
 
-REP migrated, by universe: Yes universe 6,398,081 REP; No universe 1,786 REP. That is 6.4 million REP in total, about 58.2% of the original 11 million supply. Source: fork report, 5 August 2026.
+REP migrated, by universe: Yes universe 6,398,081 REP; No universe 1,786 REP. That is 6.4 million REP in total, about 58.2% of the original 11 million supply. Source: Q2 2026 report, 1 October 2026.
 
 ### Building Augur Lituus (in progress, first milestones completed in July 2026)
 
