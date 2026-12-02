@@ -3,9 +3,9 @@ import BetSlip from './BetSlip.astro';
 import { problem } from '../../data/product-page';
 /** The problem, for someone who has never thought about it, told as their own loss (owner, 27 November 2026:
  * "more human and skin in the game like the visitor is feeling the loss").
- * On the site's 500 / 668 split: the question at the hero's size, and one line that it has happened, on the left;
+ * On the site's 500 / 668 split: the question at the hero’s size, and one line that sets up the example, on the left;
  * the reader's bet on the right (BetSlip.astro), told one event at a time.
- * Under it, one block that says where it holds: "Without Augur Lituus", on a band in the red of a loss that
+ * Under it, one block under a band that says where resolution can go wrong, in the red of a loss that
  * runs over the whole block, as the settlement's band does on the slip (owner: the block gave "the impression
  * that the person who runs the market ... decides the outcome if he uses augur lituus"; then, of a small label:
  * it "still doesn't make it clear that this happens if the integrator isn't using Augur Lituus ... We gotta make
@@ -33,7 +33,7 @@ const { why } = problem;
   <div class="pb-copy">
    <p class="pb-label" data-reveal><i aria-hidden="true"></i>{problem.label}</p>
    <h2 id="pb-title" data-reveal>{problem.title}</h2>
-   <p class="pb-seen" data-reveal>{problem.seen}</p>
+   <p class="pb-lead" data-reveal>{problem.lead}</p>
   </div>
   <BetSlip />
  </div>
@@ -85,8 +85,8 @@ const { why } = problem;
  .pb-label i{flex:none;width:8px;height:8px;background:var(--loss)}
  /* The question, at the size of a part's opening. */
  h2{margin-top:20px;font-size:clamp(2.25rem,3.9vw,3.5rem);line-height:1.125;letter-spacing:-.02em}
- /* It has happened: one quiet line under the question. */
- .pb-seen{max-width:24em;margin-top:24px;font-size:18px;line-height:28px;color:var(--muted-foreground);text-wrap:pretty}
+ /* The example, set up in one quiet line under the question. */
+ .pb-lead{max-width:24em;margin-top:24px;font-size:18px;line-height:28px;color:var(--muted-foreground);text-wrap:pretty}
  /* Why: one block of tiles under a band that says where it holds. Then the answer, large, in two lines; then a
     card for each reader. */
  .pb-why{display:grid;gap:4px;margin-top:88px}
@@ -156,6 +156,6 @@ const { why } = problem;
  @media(max-width:1200px){.pb-inner{column-gap:48px}.pb-readers li{padding:28px 32px 32px}.pb-band{padding-inline:32px}h3{padding:32px}}
  /* Below the two-column page the cards stand one over the other, so each picture keeps its one line. */
  @media(max-width:1023px){.pb-inner{grid-template-columns:1fr;row-gap:36px}.pb-why{margin-top:64px}.pb-readers{grid-template-columns:1fr}.pb-say{min-height:0}}
- @media(max-width:599px){.pb-band{padding:14px 20px;font-size:18px}h3{padding:24px 20px 28px}.pb-seen{font-size:17px;line-height:26px}.pb-readers li{grid-template-rows:auto 76px auto;gap:20px;padding:24px 20px 28px}.pb-pic{gap:10px}.pb-fact b{min-width:72px;height:48px;font-size:16px}.pb-sign,.pb-call,.pb-turn{height:48px}.pb-sign{width:20px}.pb-turn{min-width:64px}.pb-fact em,.pb-call.is-ends span{white-space:nowrap}.pb-call.is-ends::before{display:none}[data-reader=trade] .pb-pic{gap:8px}.pb-switch{grid-template-columns:repeat(2,72px);height:48px}.pb-call{font-size:15px}.pb-call::before{width:14px}}
+ @media(max-width:599px){.pb-band{padding:14px 20px;font-size:18px}h3{padding:24px 20px 28px}.pb-lead{font-size:17px;line-height:26px}.pb-readers li{grid-template-rows:auto 76px auto;gap:20px;padding:24px 20px 28px}.pb-pic{gap:10px}.pb-fact b{min-width:72px;height:48px;font-size:16px}.pb-sign,.pb-call,.pb-turn{height:48px}.pb-sign{width:20px}.pb-turn{min-width:64px}.pb-fact em,.pb-call.is-ends span{white-space:nowrap}.pb-call.is-ends::before{display:none}[data-reader=trade] .pb-pic{gap:8px}.pb-switch{grid-template-columns:repeat(2,72px);height:48px}.pb-call{font-size:15px}.pb-call::before{width:14px}}
  @media(max-width:359px){.pb-readers li{grid-template-rows:auto auto auto}.pb-pic{flex-wrap:wrap}}
 </style>
