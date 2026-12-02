@@ -171,8 +171,9 @@ export const how = {
   // whales", is the owner's, 27 November 2026, and About's: "a few whales who can collude"), and an open protocol
   // is left. "No company, committee or vote" is the Foundation's own claim (29 January and 21 July 2026). The
   // claim, the lead and "An open protocol" are Augus's (1 December 2026); the claim answers the problem's "Who
-  // has the final say?".
-  claim: ['Same question.', 'No one has the final say.'],
+  // has the final say?". "Same" is set in italics (owner, 1 December 2026); Sora has no italic, so the browser
+  // slants it.
+  claim: [{ stress: 'Same', text: ' question.' }, { text: 'No one has the final say.' }],
   idea: 'Your app asks Augur Lituus what happened. Anyone can report or challenge an answer. Every dispute follows the same public rules, and anyone can verify the result.',
   // The picture is three rows, each under its own name, so each answer sits beside its own question (owner, 27
   // November 2026: "'who settles is' super small lol it lookks like 'no one' is the answer to the question

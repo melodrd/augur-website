@@ -46,7 +46,7 @@ const { steps, process, figure } = how;
  <div class="lh-inner">
   <div class="lh-copy">
    <div data-reveal><PartName id="lituus" /></div>
-   <h2 id="lh-title" class="lh-title" data-reveal>{how.claim.map(line => <span>{line} </span>)}</h2>
+   <h2 id="lh-title" class="lh-title" data-reveal>{how.claim.map(line => <span>{'stress' in line && <em>{line.stress}</em>}{line.text} </span>)}</h2>
    <p class="lead augur-type-editorial-lead lh-lead" data-reveal>{how.idea}</p>
   </div>
   <figure class="wd" data-who data-reveal>
