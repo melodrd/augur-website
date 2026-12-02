@@ -4,7 +4,7 @@
 
 Augur Lituus is an oracle: it tells apps what happened in the world. Anyone who knows can answer, anyone can challenge, and no one is in charge of the result.
 
-The picture is abstract: small cubes in three tones stand apart in order, on a sphere; they come together into one block, which turns Green. It turns slowly, and can be turned by hand.
+The picture is abstract, drawn in squares like the blog covers: small cubes in three tones stand apart in order, on a sphere; they come together into one block, which turns Green. It sways slowly, and can be turned by hand.
 
 ## The problem: What if a market pays the wrong side?
 
