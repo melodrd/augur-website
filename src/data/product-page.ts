@@ -115,6 +115,8 @@ export const problem = {
   // show numbers, text later" bothers: "Can't we show them small then later expand?"). So every event is on the
   // slip from the start as one short line, and the one that is happening is opened large; the ones before it
   // close again to their short line. `short` is that line; `text` is what the open event says.
+  // The heading's lead tells the bet up to "Yes wins" (owner, 1 December 2026: "setup the graph nicely"), so the
+  // slip says that in the lead's own words and turns on "But" where the market resolves against it.
   figure: {
     label: 'Your stake',
     question: hero.examples[0].question,
@@ -122,7 +124,7 @@ export const problem = {
       { id: 'you', label: 'You', short: '$100 on Yes', text: 'You put $100 on Yes.' },
       { id: 'them', label: 'Them', short: '$100 on No', text: 'The other side put $100 on No.' },
       { id: 'fact', label: 'What happened', short: 'The trial succeeded', text: 'The trial succeeded.' },
-      { id: 'call', label: 'Resolution', short: 'Settled as No', text: 'The market was settled as No.' },
+      { id: 'call', label: 'Resolution', short: 'Resolved No', text: 'But the market resolved No.' },
       { id: 'paid', label: 'Payout', short: 'You lost $100', text: 'The wrong side got paid.' },
     ],
     // What could be behind a wrong settlement (owner, 27 November 2026: "add more problems next to 'colluding
@@ -134,7 +136,7 @@ export const problem = {
     // Why the reader should have been paid (owner, 27 November 2026: "explaining that the trial was a success and
     // why the user should get paid, like it matched description at right date"): the two things the question
     // asked for, each ticked, and what follows from them. The description and the date are the example's own.
-    fact: { checks: ['It met its main goal', 'Published before the deadline'], rule: 'By the market’s own rules, the answer is Yes.' },
+    fact: { checks: ['It met its main goal', 'Published before the deadline'], rule: 'Under the market’s own rules, Yes wins.' },
     right: 'You were right.',
     // The payout, in the fewest words (owner: "like 'you lost $100. they won $100' focus on what matters"), under
     // its own sentence, which is the largest thing in it (owner: "more mephasis on 'the wrong side got paid'").
