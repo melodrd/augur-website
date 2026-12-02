@@ -6,3 +6,6 @@
 /team/ /about/ 301
 /learn /faq/ 301
 /learn/ /faq/ 301
+# The worked example and the fork guides, removed on 1 December 2026, and their Markdown copy.
+/learn/how-augur-answers-a-question.md /faq.md 301
+/learn/* /faq/ 301

@@ -13,12 +13,13 @@ The site is a plain static build in `dist/` with no adapter: every page is prere
 |---|---|---|
 | Unknown path | [404.astro](../../src/pages/404.astro), built to `dist/404.html`, with status 404 (`assets.not_found_handling: "404-page"`) | the same `404.html`, with status 404 |
 | `/mission`, `/team` (with or without the slash) | 301 to `/about/` ([\_redirects](../../public/_redirects)) | `/mission` 301 to `/mission/`, which is a meta-refresh page to `/about/` with `noindex` and a canonical to `/about/` (`redirects` in [astro.config.mjs](../../astro.config.mjs)) |
+| `/learn` and everything under it (the worked example and the fork guides, removed on 1 December 2026) | 301 to `/faq/`; `/learn/how-augur-answers-a-question.md` 301 to `/faq.md` | a meta-refresh page to `/faq/` for `/learn/` and each removed page; the removed `.md` is a 404 |
 | `/about` without the slash | 301 to `/about/` (rule added at build, below) | 301 to `/about/` (Pages' own behaviour) |
 | Response headers | [\_headers](../../public/_headers), below | none of `_headers`; the workflow deletes `_headers` and `_redirects` from the upload, because Pages would serve them as files |
 | Caching | below | `max-age=600` on every file, not configurable |
 
 - Trailing slashes on Cloudflare: Workers static assets answer `/about` with a temporary 307. At build, [astro.config.mjs](../../astro.config.mjs) appends a `/about /about/ 301` rule to `dist/_redirects` for every folder that holds an `index.html`, pages and supply endpoints alike, after the hand-written rules, which win. Workers allows 2,000 static redirects; the build fails above that. `/about/index.html` still gets the 307 to `/about/`.
-- The meta-refresh pages for `/mission/` and `/team/` are in the Cloudflare upload too, but `_redirects` answers those paths first. They stay out of the sitemap because of their `noindex`.
+- The meta-refresh pages for `/mission/`, `/team/` and the `/learn/` paths are in the Cloudflare upload too, but `_redirects` answers those paths first. They stay out of the sitemap because of their `noindex`.
 - The site assumes it is served from the root of its host. Before the cutover the Pages deploy sits at `https://augurproject.github.io/augur-website/`, where root-relative assets and links break; it isn't linked from anywhere.
 
 ## Response headers

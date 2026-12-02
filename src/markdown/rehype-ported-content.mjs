@@ -1,7 +1,7 @@
 import { visit } from 'unist-util-visit';
 
-// Content ported from the old augur.net (docs/reference/ported-content.md). Learn guides are not touched.
-const ported = ['/src/content/blog/', '/src/content/whitepaper-v2/', '/src/content/fork-guides/'];
+// Content ported from the old augur.net (docs/reference/ported-content.md).
+const ported = ['/src/content/blog/', '/src/content/whitepaper-v2/'];
 // The ported posts link to the old site by absolute URL; those pages now live on this site.
 const ownHosts = new Set(['augur.net', 'www.augur.net']);
 

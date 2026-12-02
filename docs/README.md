@@ -22,7 +22,7 @@ Documents are grouped by type. The [types](#document-types), organization and wr
 - [Contact page](reference/contact.md): The contact page, its fields and result pages, the Worker's `POST /contact` route and the swappable mail sender.
 - [Hosting](reference/hosting.md): What the Worker serves: response headers, redirects, the 404 page, canonical and share metadata, the sitemap, GA4 and the static REP supply endpoints.
 - [Markdown pages](reference/markdown-pages.md): Where the hand-written `.md` copy of each page and `/llms.txt` live, and keeping them in step with the page.
-- [Ported content](reference/ported-content.md): The blog, RSS feed, Augur v2 whitepaper, fork guides, privacy and terms carried over from the old augur.net at their old URLs, how they render and how they differ from the old pages.
+- [Ported content](reference/ported-content.md): The blog, RSS feed, Augur v2 whitepaper, privacy and terms carried over from the old augur.net at their old URLs, how they render and how they differ from the old pages.
 - [Design](reference/design.md): Read before changing identity, controls or geometry. Design references, the design-system package and the website's adaptations.
 
 ## Explanation
