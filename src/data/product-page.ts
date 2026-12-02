@@ -68,15 +68,10 @@ export const hero = {
  * trades and one for whoever runs the market. The score and the $100 stakes are invented, as the example is. */
 export const problem = {
   label: 'The problem',
-  title: 'You were right. Why didn’t you get paid?',
-  // It has happened (owner, 27 November 2026: "mention that this happened several times across the space but like
-  // shortly"; then "better copy. do not add links. disputed is fine but settled wrong or something like against
-  // reality"). The Foundation's post of 21 July 2026 tells three episodes ("None of this is theoretical anymore"):
-  // one market "flipped from Yes to No ... despite substantial media coverage pointing the other way", and two
-  // other fights over resolution. "More than once" is the owner's statement; the page names no platform or oracle.
-  // "Becoming more common" (owner, 27 November 2026: "add that is becoming common or something"); "as the stakes
-  // grow" is the Foundation's own account of why ("the pressure shows up wherever the stakes get high enough").
-  seen: 'This is not hypothetical. Real markets have been settled against what actually happened, more than once, and it is becoming more common as the stakes grow.',
+  // The heading and the line under it are Augus's (1 December 2026). The line sets up the example the slip then
+  // tells; it took the place of a line that such markets have been settled wrong more than once.
+  title: 'What if a market pays the wrong side?',
+  lead: 'You put $100 on Yes in a prediction market about an antibiotic trial. The trial meets its goal. Under the market’s own rules, Yes wins.',
   // The answer to the heading's question, and what it means for each reader (owner, 27 November 2026: "more
   // emphasis" on these two sentences; then, of the two tiles that held them: "improve the ux ui here pls this
   // sucks"). The two sentences are now the section's answer, set large; under them one short line for whoever
@@ -91,6 +86,8 @@ export const problem = {
   // Lituus", so its label is now a band in the red of a loss over the whole block; and "'Set by you' isn't
   // necessarily correct, the integrator could be using a centralized tool that says it is decentralized", so the
   // switch says only that someone can flip it.
+  // The band, the answer, the rule and the market's line are Augus's (1 December 2026): the band names where
+  // resolution can go wrong, and the rule says who picks the winner.
   // The trader's picture moves too now (owner, 27 November 2026: "I'm not happy with the 'If you trade' animation
   // ... something simple but let's polish or create something nicer"). What happened stays Yes. The result turns
   // over from Yes to No, the sign between them from "is" to "is not", and what it means for the reader from "You
@@ -98,12 +95,12 @@ export const problem = {
   // on the other. It turns once, the first time the cards are seen, and stays on No (owner, 29 November 2026:
   // "keep the 'If you trade' ... stuck on 'The result == No', make it the first animation then stuck it on 'No'").
   why: {
-    label: 'Without Augur Lituus',
-    answer: 'Because someone else decides what happened.',
-    rule: 'Whoever settles the question controls who gets paid.',
+    label: 'Where resolution can go wrong',
+    answer: 'Who has the final say?',
+    rule: 'The market follows its oracle. If one operator controls the answer, that operator picks the winner.',
     readers: [
       { id: 'trade', who: 'If you trade', say: 'You can be right and still lose.', happened: 'What happened', result: 'The result', call: 'You lose', other: 'You win' },
-      { id: 'run', who: 'If you run the market', say: 'That someone is you, or whoever you hand it to.', happened: '', result: 'The result', call: 'Someone can flip it', other: '' },
+      { id: 'run', who: 'If you run the market', say: 'Your users have to trust whoever resolves the market.', happened: '', result: 'The result', call: 'Someone can flip it', other: '' },
     ],
     marks: ['Yes', 'No'],
   },
@@ -125,7 +122,7 @@ export const problem = {
       { id: 'you', label: 'You', short: '$100 on Yes', text: 'You put $100 on Yes.' },
       { id: 'them', label: 'Them', short: '$100 on No', text: 'The other side put $100 on No.' },
       { id: 'fact', label: 'What happened', short: 'The trial succeeded', text: 'The trial succeeded.' },
-      { id: 'call', label: 'Settlement', short: 'Settled as No', text: 'The market was settled as No.' },
+      { id: 'call', label: 'Resolution', short: 'Settled as No', text: 'The market was settled as No.' },
       { id: 'paid', label: 'Payout', short: 'You lost $100', text: 'The wrong side got paid.' },
     ],
     // What could be behind a wrong settlement (owner, 27 November 2026: "add more problems next to 'colluding
@@ -142,9 +139,10 @@ export const problem = {
     // The payout, in the fewest words (owner: "like 'you lost $100. they won $100' focus on what matters"), under
     // its own sentence, which is the largest thing in it (owner: "more mephasis on 'the wrong side got paid'").
     // `turn` ends the story and turns it toward the rest of the page (owner: "more storytelling! Like 'This could
-    // be avoided'"). It promises nothing: the page makes its case further down.
+    // be avoided'"). It promises nothing: the page makes its case further down. The sentence is Augus's (1
+    // December 2026), split at its comma so its second half takes the light the old turn's last line had.
     sums: [{ text: 'You lost', sum: '$100' }, { text: 'They won', sum: '$100' }],
-    turn: ['Being right was not enough.', 'It should be.'],
+    turn: ['To rig the payout,', 'you only have to rig the answer.'],
   },
 } as const;
 
@@ -168,17 +166,18 @@ export const how = {
   // Green, of which: "I definitely don't appreciate we havint two identical animations! Even if it is to show
   // that our application is great! Figure out a better way". So the bet is not played again. The picture asks the
   // one thing that differs, who settles it, and answers it: the four who could are struck out (the fourth, "A few
-  // whales", is the owner's, 27 November 2026, and About's: "a few whales who can collude"), and "No one" is
-  // left. "No company, committee or vote" is the Foundation's own claim (29 January and 21 July 2026); the lead
-  // says what Augur Lituus is and is not (owner: "the resolution layer, not the trading"). Draft.
-  claim: ['Same question.', 'No one decides.'],
-  idea: 'Augur Lituus does one job: the settlement. Your app keeps the trades and the money, and asks it what happened. Anyone can answer, anyone can challenge, and being wrong costs money.',
+  // whales", is the owner's, 27 November 2026, and About's: "a few whales who can collude"), and an open protocol
+  // is left. "No company, committee or vote" is the Foundation's own claim (29 January and 21 July 2026). The
+  // claim, the lead and "An open protocol" are Augus's (1 December 2026); the claim answers the problem's "Who
+  // has the final say?".
+  claim: ['Same question.', 'No one has the final say.'],
+  idea: 'Your app asks Augur Lituus what happened. Anyone can report or challenge an answer. Every dispute follows the same public rules, and anyone can verify the result.',
   // The picture is three rows, each under its own name, so each answer sits beside its own question (owner, 27
   // November 2026: "'who settles is' super small lol it lookks like 'no one' is the answer to the question
   // asked"): the question, small; who settles it, the row the picture is about; and the result.
   // The next review (27 November 2026): the result "looks amateur and weird", and "The small 'On Augur Lituus'
   // isn't enough" to say whose answer it is. So Augur Lituus has a part of its own, the one Green part of the
-  // picture, with its name set on it as the red band says "Without Augur Lituus" in the problem; and the result
+  // picture, with its name set on it as the red band names where resolution can go wrong; and the result
   // is drawn, an answer in a Green square as the page draws answers elsewhere, beside one sentence.
   // Then (29 November 2026): the question's row and the result's "look weird and amateur", and a second try,
   // each with a square mark, did no better ("I still don't like ... something clear, clean, better"); nor did
@@ -191,7 +190,7 @@ export const how = {
     elsewhere: 'Elsewhere',
     options: ['A company', 'A committee', 'A vote', 'A few whales'],
     here: 'With Augur Lituus',
-    answer: 'No one',
+    answer: 'An open protocol',
     how: ['Anyone can answer', 'Anyone can challenge'],
     result: hero.examples[0].final,
     paid: 'You were right, and you are paid.',
