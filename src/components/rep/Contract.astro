@@ -1,0 +1,104 @@
+---
+import { currentRep, shortAddress, token } from '../../data/rep';
+import Icon from '../primitives/Icon.astro';
+/** Which token, exactly: the page's reference, last before the closing (owner, 27 November 2026: it "should be
+ * one of the last sections, if not the last ... without the weird widget"; then: "polish this section make it
+ * more organized clear etc good ux ui"). It is also the contract reference that exchanges, wallets and explorers
+ * check, at `#contract` (linked from outside the page, so the id stays).
+ * One sheet across the frame, read from the top in the order a reader needs it:
+ *   the address, with the button that copies it at the line's end. Its first six and last four characters are
+ *   Green, the parts a wallet shows, and the rest is grey;
+ *   under it, on the left, what a wallet shows: the names it may give the token (three, so the name settles
+ *   nothing; owner, 27 November 2026) and the short form of the address, its two ends in the same Green; on the
+ *   right, under the button, the way to the explorer;
+ *   under a rule, the token's facts, three of them in one line, each a name over a value: what identifies the
+ *   contract and nothing else (owner, 27 November 2026: "Remove useless info ... Decimals, Supply").
+ * Everything in the sheet starts on one left edge. No price. Nothing here moves by itself.
+ * The copy button follows the usual rules: a real button that is never disabled, "Copied" in its own place so its
+ * width does not change, and a status line outside the button that says what happened, a failure included. */
+const { names } = token.wallet;
+const head = currentRep.address.slice(0, 6), tail = currentRep.address.slice(-4), middle = currentRep.address.slice(6, -4);
+---
+<section class="section site-container ct" id="contract" aria-labelledby="ct-title">
+ <div class="section-heading">
+  <h2 id="ct-title" data-reveal>{token.title}</h2>
+  <p class="lead augur-type-editorial-lead" data-reveal>{token.lead}</p>
+ </div>
+ <div class="ct-sheet" data-reveal>
+  <div class="ct-field">
+   <div class="ct-value">
+    <p class="rf-label" id="ct-label">{token.contractLabel}</p>
+    <p class="ct-address" aria-labelledby="ct-label"><span class="ct-end">{head}</span><span class="ct-middle">{middle}</span><span class="ct-end">{tail}</span></p>
+   </div>
+   <button type="button" class="button ct-copy" hidden data-copy-address={currentRep.address}><span class="ct-idle"><Icon name="copy"/>{token.copy.idle}</span><span class="ct-done" aria-hidden="true"><Icon name="check"/>{token.copy.done}</span></button>
+  </div>
+  <p class="ct-status" role="status" data-copy-status data-ok={token.copy.ok} data-failed={token.copy.failed}></p>
+  <div class="ct-row">
+   <div class="ct-hints">
+    <p class="ct-wallet"><span>{names.label}</span>{names.list.map((name, i) => <>{i > 0 && i === names.list.length - 1 && <span>{names.or}</span>}<b class="ct-name">{name}</b></>)}</p>
+    <p class="ct-wallet"><span>{token.wallet.label}</span><b aria-label={shortAddress}><span class="ct-end">{head}</span>…<span class="ct-end">{tail}</span></b><span>{token.wallet.how}</span></p>
+   </div>
+   <a class="button text" href={token.explorer.href}><span class="button-label">{token.explorer.label}</span><Icon name="arrow-up-right"/></a>
+  </div>
+  <dl class="ct-facts">
+   {token.facts.map(fact => <div><dt>{fact.label}</dt><dd>{fact.value}</dd></div>)}
+  </dl>
+ </div>
+</section>
+<script>
+ // Copy the address. The button shows "Copied" for a moment; the status line says what happened, a failure too.
+ const line = document.querySelector<HTMLElement>('[data-copy-status]');
+ for (const button of document.querySelectorAll<HTMLButtonElement>('[data-copy-address]')) {
+  if (!navigator.clipboard?.writeText) continue;
+  button.hidden = false;
+  let timer = 0;
+  const report = (ok: boolean) => {
+   clearTimeout(timer);
+   button.toggleAttribute('data-copied', ok);
+   if (line) { line.textContent = (ok ? line.dataset.ok : line.dataset.failed) ?? ''; line.toggleAttribute('data-quiet', ok); }
+   timer = window.setTimeout(() => { button.removeAttribute('data-copied'); if (line) line.textContent = ''; }, ok ? 2000 : 6000);
+  };
+  button.addEventListener('click', async () => {
+   try { await navigator.clipboard.writeText(button.dataset.copyAddress!); report(true); } catch { report(false); }
+  });
+ }
+</script>
+<style>
+ .ct{scroll-margin-top:32px}
+ .lead{color:var(--muted-foreground);text-wrap:pretty}
+ /* One sheet. In it the address, and at the line's end the button that copies it. */
+ .ct-sheet{padding:40px;background:var(--web-tile)}
+ .ct-field{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:20px 32px}
+ .ct-address{margin-top:10px;font:600 clamp(18px,2.3vw,33px)/1.25 var(--font-heading);font-variant-numeric:tabular-nums;letter-spacing:.005em;overflow-wrap:anywhere;user-select:all}
+ .ct-middle{color:var(--muted-foreground)}
+ .ct-end{color:var(--color-signal)}
+ /* "Copied" takes the label's place without changing the button's width. */
+ .ct-copy{display:inline-grid}
+ .ct-copy>span{grid-area:1/1;display:inline-flex;align-items:center;justify-content:center;gap:10px;transition:opacity 160ms ease-out}
+ .ct-copy .ct-done{opacity:0}
+ .ct-copy[data-copied] .ct-idle{opacity:0}
+ .ct-copy[data-copied] .ct-done{opacity:1}
+ .ct-copy :global(.web-icon){width:18px;height:18px}
+ /* The status line takes no room until it has something to say; a success is for screen readers only, since the
+    button already shows it. */
+ .ct-status:empty{display:none}
+ .ct-status{margin-top:12px;font-size:14px;line-height:20px}
+ .ct-status[data-quiet]{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+ /* Under the address: how to check it, and the way to the explorer. */
+ .ct-row{display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:12px 32px;margin-top:20px}
+ .ct-wallet{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;font-size:16px;line-height:24px;color:var(--muted-foreground)}
+ .ct-hints{display:grid;gap:8px}
+ .ct-wallet b{font:600 17px/24px var(--font-heading);font-variant-numeric:tabular-nums}
+ /* A name a wallet may show: a small plate, so three of them read as three names. */
+ .ct-wallet .ct-name{padding:1px 9px;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--color-paper) 26%,transparent);font-size:15px;color:var(--color-paper)}
+ /* Under a rule, the facts: one line from the sheet's left edge, a name over a value. */
+ .ct-facts{display:flex;flex-wrap:wrap;gap:20px 80px;margin:32px 0 0;padding-top:32px;border-top:1px solid color-mix(in srgb,var(--color-paper) 12%,transparent)}
+ .ct-facts dt{font:600 13px/18px var(--font-heading);color:var(--muted-foreground)}
+ .ct-facts dd{margin:8px 0 0;font:600 18px/26px var(--font-heading);overflow-wrap:anywhere}
+ @media(max-width:1200px){.ct-sheet{padding:32px}}
+ @media(max-width:1023px){.ct-facts{column-gap:48px}}
+ @media(max-width:767px){.ct-field{grid-template-columns:1fr}.ct-copy{justify-self:start}}
+ @media(max-width:599px){.ct-sheet{padding:24px 20px}.ct-copy{justify-self:stretch}.ct-facts{margin-top:24px;padding-top:24px}.ct-facts dd{font-size:17px}}
+ @media(forced-colors:active){.ct-sheet{border:1px solid CanvasText}.ct-facts{border-top-color:CanvasText}.ct-end{color:Highlight}}
+ @media print{.ct-copy,.ct-row .button{display:none}}
+</style>

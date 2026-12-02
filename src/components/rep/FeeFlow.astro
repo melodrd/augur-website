@@ -1,0 +1,110 @@
+---
+import { fee } from '../../data/rep';
+/** Every question pays in $REP: the idea, and nothing else (owner, 27 November 2026, of a chart with two lines, a
+ * legend, axes, a table and a note: "definitely overengineered. I'd like something simple that proposes the idea,
+ * presents it nicely and that's it. Focus on the reward!").
+ * One tile on the site's 500 / 668 split, in three lines that run across both sides:
+ *   left, the reward: its name, the amount set large in Green, and the fee it comes out of;
+ *   right, the fee as six squares, the page's sign for $REP: the reward's are Green and the burned ones are
+ *   outlines. Over them the one thing the picture adds, that the reward grows while a question waits; under them
+ *   what the two kinds of square are.
+ * The right side starts on the same line as the lead above the tile.
+ * A burned square is not an empty one (owner, 28 November 2026: "Let's have a more detailed animation/details for
+ * the 'burned' ... like lines or idk"): it is ruled with fine slanting lines. The lines stand still (owner, of a
+ * first build in which they drifted: "Make the lines static, no need to make them moving"). No flame is drawn
+ * (the owner ruled a furnace out earlier).
+ * One loop, eleven seconds (loops.ts): from the whitepaper's example, one square of six, a square turns Green at
+ * a time and the amount steps with it, each step held long enough to read; the full fee is held longest. Then
+ * the picture burns back to the example: from the last square to the second, each one's Green is eaten away
+ * upwards, the lines are left, and the amount steps down with them. The markup is the example, which is what no
+ * JavaScript, reduced motion and print show. The later amounts are drawn by CSS from `data-n`, so the page's text
+ * holds one amount. */
+const [, ...later] = fee.steps;
+---
+<section class="section site-container" id="how-rep-works" aria-labelledby="ff-title">
+ <div class="section-heading">
+  <h2 id="ff-title" data-reveal>{fee.title}</h2>
+  <p class="lead augur-type-editorial-lead" data-reveal>{fee.lead}</p>
+ </div>
+ <div class="rf ff" data-loop data-reveal>
+  <div class="ff-col">
+   <p class="ff-label">{fee.figure.label}</p>
+   <p class="ff-amount">
+    <span class="ff-now">{fee.steps[0]}<small>$REP</small></span>
+    {later.map((amount, i) => <span class="ff-later" data-k={i + 2} data-n={amount} aria-hidden="true"></span>)}
+   </p>
+   <p class="ff-of">{fee.figure.of}</p>
+  </div>
+  <div class="ff-col">
+   <p class="ff-label">{fee.figure.grows}</p>
+   <div class="ff-squares" aria-hidden="true">{fee.steps.map(() => <i></i>)}</div>
+   <p class="ff-key" aria-hidden="true"><span><i></i>{fee.figure.key.reward}</span><span><i class="ff-burned"></i>{fee.figure.key.burned}</span></p>
+  </div>
+ </div>
+</section>
+<style>
+ .lead{color:var(--muted-foreground);text-wrap:pretty}
+ /* The tile's two sides stand on the heading's own split: --hg is the heading's gap, --p the tile's padding. */
+ .ff{--p:clamp(20px,3vw,40px);--hg:80px;grid-template-columns:calc((100% + 2 * var(--p) - var(--hg)) * 500 / 1168 + var(--hg) - 2 * var(--p)) minmax(0,1fr);grid-template-rows:auto auto auto;gap:0 var(--p)}
+ .ff-col{display:grid;grid-template-rows:subgrid;grid-row:span 3}
+ .ff-label{align-self:end;font:600 17px/24px var(--font-heading);text-wrap:balance}
+ /* The amount: every step stands in the same place, so the line never moves. */
+ .ff-amount{display:grid;align-self:center;margin-top:20px;font:600 clamp(72px,7.4vw,104px)/1 var(--font-heading);letter-spacing:-.04em;font-variant-numeric:tabular-nums;color:var(--color-signal)}
+ .ff-amount > *{grid-area:1/1;justify-self:start;white-space:nowrap}
+ .ff-amount small,.ff-later::after{margin-left:.6em;font:600 22px/1 var(--font-heading);letter-spacing:0;color:var(--color-paper)}
+ .ff-later{opacity:0}
+ .ff-later::before{content:attr(data-n)}
+ .ff-later::after{content:'$REP'}
+ .ff-of,.ff-key{margin-top:20px;font-size:17px;line-height:26px;color:var(--muted-foreground)}
+ /* The fee: six squares on one line. Green is the reward. A burned square is an outline ruled with slanting
+    lines, 1.5 px every 9 px. */
+ .ff-squares{--lines:repeating-linear-gradient(135deg,color-mix(in srgb,var(--color-mist) 80%,transparent) 0 1.5px,transparent 1.5px 9px);display:flex;gap:8px;align-self:center;margin-top:20px}
+ .ff-squares i{position:relative;flex:1 1 0;max-width:64px;aspect-ratio:1;box-shadow:inset 0 0 0 1.5px var(--color-mist)}
+ .ff-squares i::before{content:'';position:absolute;inset:1.5px;background:var(--lines)}
+ .ff-squares i::after{content:'';position:absolute;inset:0;background:var(--color-signal);opacity:0}
+ .ff-squares i:first-child::after{opacity:1}
+ .ff-key{display:flex;gap:28px;font-size:15px}
+ .ff-key span{display:inline-flex;align-items:center;gap:9px}
+ .ff-key i{flex:none;width:12px;height:12px;background:var(--color-signal)}
+ .ff-key .ff-burned{background:repeating-linear-gradient(135deg,var(--color-mist) 0 1px,transparent 1px 4px);box-shadow:inset 0 0 0 1.5px var(--color-mist)}
+
+ @media(prefers-reduced-motion:no-preference){
+  .is-live .ff-now{animation:ff-n1 11s var(--augur-ease-reveal) infinite both}
+  .is-live .ff-later[data-k='2']{animation:ff-n2 11s var(--augur-ease-reveal) infinite both}
+  .is-live .ff-later[data-k='3']{animation:ff-n3 11s var(--augur-ease-reveal) infinite both}
+  .is-live .ff-later[data-k='4']{animation:ff-n4 11s var(--augur-ease-reveal) infinite both}
+  .is-live .ff-later[data-k='5']{animation:ff-n5 11s var(--augur-ease-reveal) infinite both}
+  .is-live .ff-later[data-k='6']{animation:ff-n6 11s var(--augur-ease-reveal) infinite both}
+  .is-live .ff-squares i:nth-child(2)::after{animation:ff-s2 11s var(--augur-ease-reveal) infinite both}
+  .is-live .ff-squares i:nth-child(3)::after{animation:ff-s3 11s var(--augur-ease-reveal) infinite both}
+  .is-live .ff-squares i:nth-child(4)::after{animation:ff-s4 11s var(--augur-ease-reveal) infinite both}
+  .is-live .ff-squares i:nth-child(5)::after{animation:ff-s5 11s var(--augur-ease-reveal) infinite both}
+  .is-live .ff-squares i:nth-child(6)::after{animation:ff-s6 11s var(--augur-ease-reveal) infinite both}
+ }
+ /* The example rests, then a step every 1.2 s; the whole fee is held. Then it burns back to the example, from
+    the last square to the second: each Green is eaten away upwards in 0.3 s, one starting 0.17 s after the
+    other, and the amount steps down as each one goes. */
+ @keyframes ff-n1{0%,14%{opacity:1}15%,91.4%{opacity:0}91.5%,100%{opacity:1}}
+ @keyframes ff-n2{0%,14%{opacity:0}15%,25%{opacity:1}26%,89.9%{opacity:0}90%,91.4%{opacity:1}91.5%,100%{opacity:0}}
+ @keyframes ff-n3{0%,25%{opacity:0}26%,36%{opacity:1}37%,88.4%{opacity:0}88.5%,89.9%{opacity:1}90%,100%{opacity:0}}
+ @keyframes ff-n4{0%,36%{opacity:0}37%,47%{opacity:1}48%,86.9%{opacity:0}87%,88.4%{opacity:1}88.5%,100%{opacity:0}}
+ @keyframes ff-n5{0%,47%{opacity:0}48%,58%{opacity:1}59%,85.4%{opacity:0}85.5%,86.9%{opacity:1}87%,100%{opacity:0}}
+ @keyframes ff-n6{0%,58%{opacity:0}59%,85.4%{opacity:1}85.5%,100%{opacity:0}}
+ @keyframes ff-s2{0%,13%{opacity:0;scale:.7;clip-path:inset(0)}16%,90%{opacity:1;scale:1;clip-path:inset(0)}92.7%{opacity:1;scale:1;clip-path:inset(0 0 100%)}92.8%,100%{opacity:0;scale:1;clip-path:inset(0)}}
+ @keyframes ff-s3{0%,24%{opacity:0;scale:.7;clip-path:inset(0)}27%,88.5%{opacity:1;scale:1;clip-path:inset(0)}91.2%{opacity:1;scale:1;clip-path:inset(0 0 100%)}91.3%,100%{opacity:0;scale:1;clip-path:inset(0)}}
+ @keyframes ff-s4{0%,35%{opacity:0;scale:.7;clip-path:inset(0)}38%,87%{opacity:1;scale:1;clip-path:inset(0)}89.7%{opacity:1;scale:1;clip-path:inset(0 0 100%)}89.8%,100%{opacity:0;scale:1;clip-path:inset(0)}}
+ @keyframes ff-s5{0%,46%{opacity:0;scale:.7;clip-path:inset(0)}49%,85.5%{opacity:1;scale:1;clip-path:inset(0)}88.2%{opacity:1;scale:1;clip-path:inset(0 0 100%)}88.3%,100%{opacity:0;scale:1;clip-path:inset(0)}}
+ @keyframes ff-s6{0%,57%{opacity:0;scale:.7;clip-path:inset(0)}60%,84%{opacity:1;scale:1;clip-path:inset(0)}86.7%{opacity:1;scale:1;clip-path:inset(0 0 100%)}86.8%,100%{opacity:0;scale:1;clip-path:inset(0)}}
+
+ @media(max-width:1200px){.ff{--hg:48px}}
+ /* Narrow: the reward, then the fee under it. */
+ @media(max-width:1023px){
+  .ff{grid-template-columns:1fr;grid-template-rows:none;row-gap:32px}
+  .ff-col{display:block}
+  .ff-amount{display:grid;margin-top:12px}
+  .ff-of{margin-top:12px}
+ }
+ @media(max-width:599px){.ff-amount{font-size:clamp(56px,19vw,72px)}.ff-amount small,.ff-later::after{font-size:18px}.ff-squares{gap:6px}}
+ @media(forced-colors:active){.ff-squares i::after,.ff-key i{background:Highlight;forced-color-adjust:none}.ff-squares i,.ff-key .ff-burned{box-shadow:inset 0 0 0 1.5px CanvasText}.ff-squares i::before,.ff-key .ff-burned{background:repeating-linear-gradient(135deg,CanvasText 0 1px,transparent 1px 6px);forced-color-adjust:none}}
+ @media print{.ff-squares i::before{background:repeating-linear-gradient(135deg,currentColor 0 1px,transparent 1px 9px)}}
+</style>

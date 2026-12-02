@@ -1,67 +1,84 @@
-# REP
+# $REP
 
-REP (Reputation) is Augur's token. Every Augur Lituus answer has REP staked behind it: back a wrong one and you lose your bond, mostly to whoever was right. Holding REP never requires you to take part.
+## The stake behind every answer.
 
-Review flag: this page is draft copy (19 October 2026) and still needs review.
+$REP is Augur's token. Anyone who answers a question on Augur Lituus puts $REP behind the answer: back the truth and it comes back with a reward, back a lie and it is gone.
 
-## Which REP do I hold?
+The hero shows only the staked $REP. Two answers stand side by side, each with its stake shown as a number and as green squares. "A lie: No" has 15 $REP, five squares. "The truth: Yes" has 30, ten squares, because the answer that challenges another has to put twice as much behind it. Then the lie falls: four of its five squares cross over to the truth, the fifth empties, and its card tips over, marked "Falls", with 0 behind it. The truth is left standing, marked "Stands", with 42.
 
-The current token is REPv2_Yes_1 (name: Reputation, listed as AUGUR on some exchanges).
+## One token, two roles.
 
-- Chain: Ethereum mainnet (chain ID 1)
-- Decimals: 18
-- Contract address: 0xCf6A0A7826fa124B7705d6f3c675eAD76f1e540D
-- [View on Etherscan ↗](https://etherscan.io/token/0xCf6A0A7826fa124B7705d6f3c675eAD76f1e540D)
+- **Protects.** A false answer loses the $REP staked behind it. That keeps the oracle honest. **−15 $REP** for lying.
+- **Pays.** Report what happened, or correct a wrong answer. If you are right, you earn $REP. **+12 $REP** for telling the truth.
 
-Augur Lituus is being built around this token. Address checked on Etherscan, 19 October 2026.
+The two amounts are one dispute's, the one at the top of the page: the 15 $REP behind the lie is lost, and 12 of it goes to whoever backed the truth.
 
-Since the Moon Fork there's more than one REP, and only one is current. Check the contract address, not the name or ticker.
+## What a lie costs.
 
-- **REPv1 (legacy).** The original REP, from Augur's first version. It isn't used by Augur v2 or Augur Lituus.
-- **REPv2 (legacy).** Augur v2's REP, in the universe that forked in 2026. If you didn't move it during the Moon Fork, it stays there. The window closed on 3 August 2026 and can't be reopened. At the Moon Fork, on 3 August 2026, REPv2 split into one REP per answer.
-- **REPv2_Yes_1 (current).** The REP of the Moon Fork's winning universe. Augur development continues on it, and Augur Lituus is being built around it. Some exchanges list it as AUGUR. Contract 0xCf6A…540D.
-- **REPv2_No_1 (other universe).** The REP of the Moon Fork's No universe, separate from Yes. Augur development continues on REPv2_Yes_1, not here.
+Augur Lituus is in development. Under its proposed rules, anyone who spots a wrong answer can put $REP behind a correction.
 
-### Migration is closed
+- **Stake at risk · 100%.** Back the losing answer and you lose your stake. Winners share 80% of it in proportion to their stakes. The other 20% is burned.
+- **Next challenge · 2×.** Each challenge backs a different answer with twice the previous stake, up to the threshold that triggers a fork.
+- **Estimated attack cost · 134%** of $REP’s fully diluted valuation (FDV). The whitepaper models the cost of forcing a false answer relative to the value of the full supply before an attack.
 
-The Moon Fork's window closed on 3 August 2026 and can't be reopened, so anyone offering to migrate, recover or unlock REP is running a scam. Augur and the Lituus Foundation won't DM you first, and no legitimate process asks for your seed phrase or private keys.
+## Every question pays in $REP.
 
-## Lying gets more expensive every round
+Whoever asks the question pays a fee. The first person to report the answer that becomes final earns a share. The oracle burns the rest.
 
-Anyone can report what happened, and anyone who disagrees can challenge. Every challenge doubles the bond, so keeping a false answer standing costs more each round, until every REP holder decides.
+**Reward: 2.5 $REP of a 15 $REP fee.** The longer a question waits, the larger the reward.
 
-- **Report:** 15 REP on YES. Someone stakes a bond equal to the question's fee on what happened.
-- **Challenges:** 30 REP on NO, then 60 REP on YES, 120 REP on NO, 240 REP on YES, and so on. Anyone who disagrees stakes double on a different outcome. Each challenge doubles the bond again and restarts the appeal period.
-- **Fork:** if the next bond would pass the fork threshold (a set share of all REP), the question goes to every REP holder.
+The figure shows the fee as six squares. One is green, the reward, and five are outlines ruled with slanting lines, the part that is burned. One more square turns green at a time and the reward steps with it (5, 7.5, 10, 12.5, 15 $REP) until the whole fee is the reward. Then the squares burn back one by one, from the last to the second, and the reward steps down with them to 2.5 $REP.
 
-When an appeal period ends with no new challenge, the latest answer is final. Whoever backed it gets their bond back plus 80% of the losing bonds; the other 20% is burned.
+## Earn $REP by backing the truth.
 
-## Taking part is optional
+Once Augur Lituus is live, anyone can report or challenge. If your answer loses, you forfeit everything you staked on it.
 
-Holding REP asks nothing of you day to day. Rewards go only to people who report or challenge, and only when their answer holds.
+- **Report · +17% on the stake.** Be the first to report the answer that stands, and earn part of the fee. Stake: 15 $REP. Reward: +2.5 $REP.
+- **Challenge · +40% on the stake.** Correct a wrong answer, and win 80% of the stake behind it. Stake: 30 $REP. Reward: +12 $REP.
 
-- **Hold.** You stake nothing. You get no rewards: holding alone earns none. You risk something only in a fork: move your REP to a new universe, or it loses its value.
-- **Report** (say what happened). You stake 15 REP, a bond equal to the question's fee. You get +2.5 REP and your bond back, if no one challenges. You risk your whole 15 REP bond, if the answer is overturned.
-- **Challenge** (correct a wrong answer). You stake 30 REP, double the bond, on a different outcome. You get +12 REP, which is 80% of the bond you overturned, and your bond back, if your answer holds. You risk your whole 30 REP bond, if your answer is overturned.
+From the whitepaper’s example: a 15 $REP fee, first reported after 12 hours.
 
-Figures follow the whitepaper's own example, a 15 REP fee. The reward rises from 0 REP until someone reports, up to the whole fee. These are the proposed rules: Augur Lituus is in development. [Augur Lituus whitepaper ↗](https://github.com/AugurProject/whitepaper/blob/master/Lituus/English/Augur_Lituus_Whitepaper.pdf) · [See how taking part works](/index.md#how-it-works)
+## Two ways to hold $REP.
 
-## If a fork happens
+Taking part is always your choice. Rewards go to those who help keep the oracle honest.
 
-A fork is the last resort, and the one time holding REP asks something of you: move your REP to the universe you believe reflects reality, or it loses its value.
+- **Take part.** Report and challenge answers, and earn $REP when you are right.
+- **Just hold.** Keep your $REP and do nothing. Holding alone earns no reward.
 
-1. **A bond reaches the fork threshold.** Challenges have doubled the bond until the next one would pass a set share of all REP.
-2. **The universe splits.** One new universe is created for each possible answer, each with its own REP. Other open questions start reporting again there.
-3. **You move your REP.** Move it to the universe you believe reflects reality. Moving is one-way, and the whitepaper proposes a two-week window. REP you don't move loses its value.
-4. **The most-backed universe wins.** The universe that receives the most REP settles the answer, and the original contracts follow it.
+Each way has a picture of five turns side by side, the holder's $REP as a white square at the foot of each. For taking part, the rewards so far stand on it in green, one more each turn, so the picture climbs. For just holding, those places are empty, so it stays level.
 
-### The Moon Fork
+## $REP is not a passive asset.
 
-Augur v2's fork mechanism had its first live run over whether Artemis II had lifted off. It had: REP holders migrated to the universe they backed, and Yes won. Challenges ran from about 8 April for about 8 weeks, and the migration window ran from early June to 3 August, 60 days. Augur v2's rules differ from the proposed Augur Lituus rules: its window was 60 days. [Read the Moon Fork report](/blog/post-fork-announcements/)
+Most of the time, holding it asks nothing of you. But if the oracle ever forks, every holder has to act: you move your $REP to the answer you believe, or it is left behind.
 
-## Questions about REP
+> **Forks are rare by design.** One may never happen again.
 
-- **What is $REP's role in Augur?** $REP derives its value from securing Augur's oracle. Every question submitted to Augur Lituus will pay a fee in $REP: part goes to the reporter whose outcome stands, and the rest is burned. The oracle's usage pays for its own security. In exchange, holders carry the oracle's security. Their staked $REP stands behind every outcome and is forfeited if they back a false one. Holders are paid to protect the truth, and the value of their token rests on the oracle being trusted.
-- **Does holding $REP earn rewards?** Not passively. Holding $REP pays no yield, dividend or share of fees. Once Augur Lituus is live, a holder will earn by taking part in protecting the oracle, in one of two ways. Reporting: a holder stakes $REP on the outcome of a question, and if that outcome stands, the stake is returned with a reward paid from the question's fee. Challenging: a holder stakes $REP against an outcome they believe is false, and if the challenge prevails, the stake is returned with a share of the stakes lost by those who backed the false outcome. Both are optional, and a stake placed on an outcome that does not stand is forfeited.
+## Which $REP is which
 
-See [all questions](/faq.md), or [ask on Discord ↗](https://discord.gg/Y3tCZsSmz3).
+A contract upgrade and the Moon Fork explain why several tokens still carry the REP name.
+
+- **2018 · REPv1.** Augur goes live on Ethereum with the first $REP.
+- **2020 · REPv2.** Augur v2 is a new set of contracts. Holders convert one for one.
+- **2026.** The Moon Fork splits REPv2 in two.
+  - **REPv2_Yes_1 · Current $REP.** The Yes branch won. This is the token Augur Lituus is being built on.
+  - **REPv2_No_1.** The No branch keeps its own token.
+
+## Find the current $REP contract.
+
+A token name can be copied. Check the full address on Ethereum mainnet to identify today’s $REP.
+
+**Contract address** `0xCf6A0A7826fa124B7705d6f3c675eAD76f1e540D`
+
+A wallet may call it REP, AUGUR or REPv2_Yes_1. The short address is `0xCf6A…540D`. Expand it in your wallet to compare the full address.
+
+- Symbol — REPv2_Yes_1
+- Name — Reputation
+- Network — Ethereum mainnet
+
+[View on Etherscan ↗](https://etherscan.io/token/0xCf6A0A7826fa124B7705d6f3c675eAD76f1e540D)
+
+## Still have a question?
+
+[Read the FAQ](/faq.md) · [How the oracle works](/products.md) · [Whitepaper ↗](https://github.com/AugurProject/whitepaper/blob/master/Lituus/English/Augur_Lituus_Whitepaper.pdf)
+
+Review flag — the 27 November 2026 copy and figures await owner review. The mechanism is the proposed Augur Lituus design. The report is the paper’s worked example (§4.5), and the reward’s later steps follow its straight-line offer up to the whole fee (§4.4.3). The challenge applies the payoff rule in §4.3.1 to one successful challenge and leaves out the reporter pay that challenger is also owed, for which the paper gives no amount. The percentages are these examples’ gains on a stake, not a rate. The wallet names remain owner-supplied. The contract address was checked on Etherscan on 19 October 2026 and still needs maintainer confirmation.

@@ -18,7 +18,7 @@ Documents are grouped by type. The [types](#document-types), organization and wr
 
 - [Conventions](reference/conventions.md): The content, design and code rules every change follows.
 - [Homepage](reference/homepage.md): Homepage structure, build inputs, content sources, interactions and assets.
-- [FAQ](reference/faq.md): The FAQ's entries and fields, topics, deep links and aliases, the generated `/faq.md`, structured data and the REP page's shared questions.
+- [FAQ](reference/faq.md): The FAQ's entries and fields, topics, deep links and aliases, the generated `/faq.md`, structured data and where else the answers appear.
 - [Contact page](reference/contact.md): The contact page, its fields and result pages, the Worker's `POST /contact` route and the swappable mail sender.
 - [Hosting](reference/hosting.md): What the Worker serves: response headers, redirects, the 404 page, canonical and share metadata, the sitemap, GA4 and the static REP supply endpoints.
 - [Markdown pages](reference/markdown-pages.md): Where the hand-written `.md` copy of each page and `/llms.txt` live, and keeping them in step with the page.

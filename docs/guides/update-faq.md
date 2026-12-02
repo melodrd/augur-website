@@ -10,7 +10,7 @@ How to add, change or retire a question on `/faq/`. File layout and behaviour: [
 4. Label anything from the whitepaper as proposed, and any made-up figure as an illustration. The exception is the attack cost in "What secures Augur Lituus?" (step 2): record in `sources` that it is the whitepaper authors' estimate.
 5. Update `sources` with where each new claim comes from, and set `reviewed` to today's date.
 6. Leave `needsReview: true` unless the owner has approved the wording.
-7. Run `npm run build`. Check the answer on `/faq/`, at `/faq/#<id>`, and in `/faq.md`. If the entry is in `repFaq` in `rep.ts`, check `/rep/` too.
+7. Run `npm run build`. Check the answer on `/faq/`, at `/faq/#<id>`, and in `/faq.md`.
 
 ## Add a question
 
@@ -24,9 +24,8 @@ How to add, change or retire a question on `/faq/`. File layout and behaviour: [
 
 1. Move anything still needed into the question that replaces it.
 2. Add the retired `id` to the replacement's `aliases`, so links to it still open something.
-3. If `repFaq` in `rep.ts` names the retired id, replace it.
-4. To keep an answer for another page, move its entry to [parked.ts](../../src/data/faq/parked.ts) instead of deleting it. Nothing imports that file.
-5. Run `npm run build`; it fails on a duplicate fragment, and the REP page fails on an unknown id.
+3. To keep an answer for another page, move its entry to [parked.ts](../../src/data/faq/parked.ts) instead of deleting it. Nothing imports that file.
+4. Run `npm run build`; it fails on a duplicate fragment.
 
 ## Review with each quarterly report
 
