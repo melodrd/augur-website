@@ -1,0 +1,253 @@
+---
+import { dispute } from '../../data/product-page';
+/** What if someone lies: the question a newcomer asks after "How it works" (owner, 27 November 2026: the first
+ * telling assumed the reader knew what is wrong with resolution today and how this one works; and "the user
+ * interaction should be optional"). It is the oracle's escalation game, and its lead says so; the line that
+ * numbered it "4" above the heading is gone (owner, 29 November 2026: "it doesn't make sense since we do not have
+ * the other numbers"). It plays by itself while it is in view, again and again; there is no control.
+ * On the site's 500 / 668 split, in one tile. Left: the example as a card of its own (the question, then the
+ * true answer and the lie, each with its mark, in the two sides' colours), which round it is, and what is
+ * happening now. Right: what is behind each answer, and a column for each round. Someone backs No, against the
+ * result; someone else backs Yes with twice as much; and so on, until a round finds no one to pay for it: Yes is
+ * final, and what was behind No is lost.
+ * When it ends is the point (owner, 27 November 2026: it "doesn't really explain when it ends. It looks like the
+ * amount of rounds the way it is!"). There is no set number of rounds, so none is counted "of" a total. A round
+ * that has not come is drawn open, with a broken line, as a stage that happens "only if" is on the rail above;
+ * it is filled when someone pays for it. After the sixth stake the figure asks for the seventh, twice as much
+ * again, and waits; no one puts it in; its place stays open, marked "No one", and that is the end.
+ * Slow, and one thing at a time (owner, 27 November 2026: "Make the animation ... slower. Make it clear what is
+ * happening to the user!"; then: "speed [it] a bit"). A round takes about two seconds. Every bar is drawn to one scale, so a bar never
+ * changes once it is up: each new one simply stands twice as tall as the last, and says so, "2×", over its
+ * amount. The newest column is framed and the ones before it step back; the side that just acted is lit; and
+ * the note, the largest words in the figure, says what has just happened, under the round's number. The end
+ * stays for seven seconds before the figure clears and starts again.
+ * The bars are plain transitions on a class; the totals roll with the motion package. The chart is a picture; the
+ * totals and the note carry the same story in words. The markup is the end of the story, which is what no
+ * JavaScript, reduced motion and print show. */
+const { example, stakes, totals, notes } = dispute;
+const max = stakes[stakes.length - 1]!;
+const behind = (side: number) => stakes.reduce((total, stake, round) => total + (round % 2 === side ? stake : 0), 0);
+const end = notes.final.replace('{lost}', String(behind(0))).replace('{stake}', String(dispute.next));
+---
+<section class="section site-container dp" id="disputes" aria-labelledby="dp-title" data-dispute data-phase="final" data-stakes={JSON.stringify(stakes)} data-notes={JSON.stringify(notes)} data-round={dispute.round} data-end={dispute.end} data-next={dispute.next}>
+ <div class="section-heading">
+  <h2 id="dp-title" data-reveal>{dispute.title}</h2>
+  <p class="lead augur-type-editorial-lead" data-reveal>{dispute.lead}</p>
+ </div>
+ <figure class="dp-stage" data-reveal data-stage>
+  <div class="dp-copy">
+   <div class="dp-example">
+    <figcaption class="dp-label">{example.label}</figcaption>
+    <p class="dp-question">{example.question}</p>
+    <ul class="dp-answers" role="list">
+     {example.answers.map(answer => (
+      <li data-side={answer.side}><b>{answer.answer}</b><p><strong>{answer.label}</strong><span>{answer.text}</span></p></li>
+     ))}
+    </ul>
+   </div>
+   <div class="dp-now">
+    <p class="dp-round" data-round-label>{dispute.end}</p>
+    <p class="dp-note" data-note>{end}</p>
+   </div>
+  </div>
+  <div class="dp-board">
+   <dl class="dp-head">
+    {(['wrong', 'truth'] as const).map((side, at) => (
+     <div data-side={side} data-head={side}>
+      <dt><i aria-hidden="true"></i><span>{totals[side]}</span><span class="dp-tag">{side === 'wrong' ? totals.lost : totals.final}</span></dt>
+      <dd><b data-total={side}>{behind(at)}</b> <span>$REP</span></dd>
+     </div>
+    ))}
+   </dl>
+   <div class="dp-rounds" aria-hidden="true">
+    {stakes.map((stake, round) => (
+     <div class="dp-col is-on" data-col data-side={round % 2 ? 'truth' : 'wrong'} style={`--h:${stake / max}`}>
+      <div class="dp-track">
+       <i class="dp-bar"></i>
+       <span class="dp-amt"><b>{round > 0 && <small>{dispute.twice}</small>}{stake}</b></span>
+      </div>
+     </div>
+    ))}
+    <div class="dp-col is-none is-out" data-none>
+     <div class="dp-track">
+      <span class="dp-amt"><b><small>{dispute.twice}</small>{dispute.next}</b></span>
+      <em class="dp-nobody">{dispute.none}</em>
+     </div>
+    </div>
+   </div>
+  </div>
+ </figure>
+ <p class="dp-more" data-reveal>{dispute.fork.before} <a href={dispute.fork.href}>{dispute.fork.label}</a>{dispute.fork.after}</p>
+</section>
+<script>
+ import { animate, inView } from 'motion';
+ const section = document.querySelector<HTMLElement>('[data-dispute]');
+ if (section && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  type Side = 'wrong' | 'truth';
+  const sides = ['wrong', 'truth'] as const;
+  const stakes = JSON.parse(section.dataset.stakes!) as number[];
+  const notes = JSON.parse(section.dataset.notes!) as Record<'wrong' | 'truth' | 'again' | 'ask' | 'final', string>;
+  const next = section.dataset.next!;
+  const find = <T extends HTMLElement = HTMLElement>(selector: string) => section.querySelector<T>(selector)!;
+  const note = find('[data-note]'), label = find('[data-round-label]'), stage = find('[data-stage]');
+  const columns = [...section.querySelectorAll<HTMLElement>('[data-col]')], none = find('[data-none]');
+  const totals: Record<Side, HTMLElement> = { wrong: find('[data-total=wrong]'), truth: find('[data-total=truth]') };
+  const heads: Record<Side, HTMLElement> = { wrong: find('[data-head=wrong]'), truth: find('[data-head=truth]') };
+  const ease = [.22, .61, .36, 1] as const;
+  const shown: Record<Side, number> = { wrong: 0, truth: 0 }, rolls: Partial<Record<Side, { stop: () => void }>> = {};
+  // A round, the wait before the first, how long the round no one takes is left open, how long the end stays, the
+  // fade, and the rest before it plays again.
+  const STEP = 1900, FIRST = 700, ASK = 2600, HOLD = 7000, CLEAR = 500, REST = 600;
+  let count = stakes.length, timer = 0, showing = false, asked = false;
+  const round = (n: number) => section.dataset.round!.replace('{n}', String(n));
+  const behind = (side: number) => stakes.reduce((total, stake, round) => total + (round < count && round % 2 === side ? stake : 0), 0);
+
+  // What stands now: the columns up to this round, the newest one framed, the side that acted lit, the totals.
+  const draw = (moved: boolean, acting?: Side) => {
+   columns.forEach((column, round) => { column.classList.toggle('is-on', round < count); column.classList.toggle('is-new', moved && round === count - 1); });
+   sides.forEach((side, at) => {
+    heads[side].classList.toggle('is-acting', side === acting);
+    const from = shown[side], to = behind(at), total = totals[side];
+    shown[side] = to;
+    rolls[side]?.stop();
+    if (!moved || from === to) { total.textContent = String(to); return; }
+    rolls[side] = animate(from, to, { duration: .6, ease, onUpdate: latest => { total.textContent = String(Math.round(latest)); } });
+   });
+  };
+  const say = (round: string, text: string, moved: boolean) => {
+   label.textContent = round;
+   note.textContent = text;
+   if (moved) animate(note, { opacity: [0, 1], y: [8, 0] }, { duration: .45, ease }).then(() => requestAnimationFrame(() => { note.style.opacity = ''; note.style.transform = ''; }));
+  };
+  const finish = (moved: boolean) => {
+   clearTimeout(timer);
+   count = stakes.length;
+   draw(false);
+   section.dataset.phase = 'final';
+   none.classList.remove('is-asked');
+   none.classList.add('is-out');
+   say(section.dataset.end!, notes.final.replace('{lost}', String(behind(0))).replace('{stake}', next), moved);
+   // The end stays long enough to be read at leisure; then the figure clears, rests, and plays again.
+   if (moved) timer = window.setTimeout(again, HOLD);
+  };
+  // One round, then the next: No is backed, then Yes with twice as much, until no one backs No again.
+  const step = () => {
+   if (count >= stakes.length) {
+    if (asked) { finish(true); return; }
+    // The round no one takes. What it would cost is asked for, and the figure waits: its place stays open.
+    asked = true;
+    columns.forEach(column => column.classList.remove('is-new'));
+    heads.truth.classList.remove('is-acting');
+    heads.wrong.classList.add('is-acting');
+    none.classList.add('is-asked');
+    say(round(count + 1), notes.ask.replace('{stake}', next), true);
+    timer = window.setTimeout(step, ASK);
+    return;
+   }
+   const at = count, stake = stakes[at]!, text = at % 2 ? notes.truth : at ? notes.again : notes.wrong;
+   count += 1;
+   draw(true, at % 2 ? 'truth' : 'wrong');
+   say(round(count), text.replace('{stake}', String(stake)), true);
+   timer = window.setTimeout(step, STEP);
+  };
+  // The start: nothing is behind either answer yet.
+  const reset = () => { count = 0; asked = false; section.dataset.phase = 'play'; none.classList.remove('is-asked', 'is-out'); draw(false); label.textContent = ''; note.textContent = ''; };
+  const start = () => { clearTimeout(timer); section.classList.remove('is-clearing'); reset(); };
+  function play() { start(); timer = window.setTimeout(step, FIRST); }
+  // Round again: the board fades, is emptied while it cannot be seen, rests, and the first round comes.
+  const again = () => {
+   section.classList.add('is-clearing');
+   timer = window.setTimeout(() => {
+    reset();
+    timer = window.setTimeout(() => { section.classList.remove('is-clearing'); timer = window.setTimeout(step, FIRST); }, REST);
+   }, CLEAR);
+  };
+  // Until it is seen it waits at the start, so the first thing the reader sees is the first stake. It plays
+  // while it is in view and the tab is showing, and goes back to the start when it is not.
+  shown.wrong = behind(0); shown.truth = behind(1);
+  start();
+  inView(stage, () => { showing = true; if (!document.hidden) play(); return () => { showing = false; start(); }; }, { amount: .6 });
+  document.addEventListener('visibilitychange', () => { if (document.hidden) start(); else if (showing) play(); });
+  // Left before it played, or halfway: the page is kept as the end of the story.
+  window.addEventListener('pagehide', () => { showing = false; section.classList.remove('is-clearing'); finish(false); });
+ }
+</script>
+<style>
+ p{margin:0}
+ dl,dd{margin:0}
+ .lead{color:var(--muted-foreground)}
+ /* One tile on the 500 / 668 split: the question and what is happening on the left, the stakes on the right. */
+ .dp-stage{--loss:#f2898f;display:grid;grid-template-columns:minmax(0,500fr) minmax(0,668fr);column-gap:80px;margin:0;padding:40px;background:var(--web-tile)}
+ .dp-copy{display:grid;align-content:space-between;gap:32px}
+ /* The example: a card of its own, in a well as the rounds are. The question, and under it the two answers the
+    figure is about, each with its mark on one edge and what it is beside it. */
+ .dp-example{display:grid;padding:24px;background:var(--web-well)}
+ .dp-label{font:600 14px/20px var(--font-heading);color:var(--muted-foreground)}
+ /* The question steps back here: the page has asked it before, and what is happening now is the thing to read. */
+ .dp-question{margin-top:6px;font:600 20px/28px var(--font-heading);letter-spacing:-.005em;text-wrap:balance}
+ .dp-answers{display:grid;gap:8px;margin:20px 0 0;padding:0;list-style:none}
+ .dp-answers li{display:grid;grid-template-columns:64px minmax(0,1fr);align-items:center;column-gap:16px}
+ .dp-answers b{display:grid;place-items:center;height:44px;font:600 16px/24px var(--font-heading)}
+ .dp-answers [data-side=truth] b{background:var(--color-signal);color:var(--color-navy)}
+ .dp-answers [data-side=wrong] b{box-shadow:inset 0 0 0 2px var(--loss);color:var(--loss)}
+ .dp-answers p{display:grid}
+ .dp-answers strong{font:600 15px/22px var(--font-heading)}
+ .dp-answers span{font-size:14px;line-height:20px;color:var(--muted-foreground)}
+ /* Which round it is, and what is happening in it. */
+ .dp-now{display:grid;align-content:end;gap:10px;min-height:168px;transition:opacity 320ms var(--augur-ease-reveal)}
+ .dp-round{min-height:24px;font:600 15px/24px var(--font-heading);color:var(--muted-foreground)}
+ /* What is happening now: the largest words in the figure (owner, 27 November 2026: "make this ... bigger ... to
+    focus"). */
+ .dp-note{font:600 clamp(24px,2.3vw,32px)/1.22 var(--font-heading);letter-spacing:-.015em;text-wrap:balance}
+ .dp-board{display:grid;grid-template-rows:auto minmax(0,1fr);gap:24px;transition:opacity 320ms var(--augur-ease-reveal)}
+ /* What is behind each answer. The side that has just acted is lit. */
+ .dp-head{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ dt{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;font:600 14px/20px var(--font-heading);color:var(--muted-foreground);transition:color 320ms var(--augur-ease-reveal)}
+ dt span{white-space:nowrap}
+ dt i{flex:none;width:10px;height:10px;background:var(--loss)}
+ [data-side=truth] dt i{background:var(--color-signal)}
+ .is-acting dt{color:var(--color-paper)}
+ dd{margin-top:6px;font:600 28px/36px var(--font-heading);font-variant-numeric:tabular-nums;letter-spacing:-.015em;transition:color 320ms var(--augur-ease-reveal)}
+ dd span{font:400 16px/24px var(--font-body);letter-spacing:0;color:var(--muted-foreground)}
+ .dp-tag{margin-left:2px;padding:0 8px;background:var(--web-raised);color:var(--color-paper);transition:opacity 320ms var(--augur-ease-reveal)}
+ [data-side=truth] .dp-tag{background:var(--color-signal);color:var(--color-navy)}
+ /* The rounds: a well for each, and in it the stake. The six that are played are drawn to one scale, so each
+    stands twice as tall as the one before it. A round that has not come is open, drawn with a broken line: it
+    happens only if someone pays for it. */
+ .dp-rounds{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;min-height:264px}
+ .dp-col{padding-top:56px;background:var(--web-well);outline:1.5px dashed transparent;outline-offset:-1.5px;transition:box-shadow 320ms var(--augur-ease-reveal),background-color 320ms var(--augur-ease-reveal),outline-color 320ms var(--augur-ease-reveal)}
+ .dp-col:not(.is-on){background:none;outline-color:var(--outline)}
+ .dp-col.is-new{box-shadow:inset 0 0 0 1.5px var(--color-mist)}
+ /* The round no one takes: asked for, it is lit; left open, it says who came. */
+ .dp-col.is-asked{outline-color:var(--color-paper)}
+ .dp-nobody{position:absolute;inset:0;display:grid;place-items:center;font:600 15px/20px var(--font-heading);font-style:normal;text-align:center;opacity:0;transition:opacity 320ms var(--augur-ease-reveal)}
+ .dp-col.is-out .dp-nobody{opacity:1}
+ .dp-col.is-out .dp-amt b{text-decoration:line-through}
+ .dp-track{position:relative;height:100%}
+ .dp-bar{position:absolute;inset:0;background:var(--loss);transform:scaleY(var(--h));transform-origin:bottom;transition:transform 650ms var(--augur-ease-draw),opacity 320ms var(--augur-ease-reveal)}
+ [data-side=truth] .dp-bar{background:var(--color-signal)}
+ .dp-amt{position:absolute;inset:0;pointer-events:none;transform:translateY(calc((1 - var(--h)) * 100%));transition:transform 650ms var(--augur-ease-draw)}
+ .dp-amt b{position:absolute;inset:auto 0 100%;display:grid;justify-items:center;padding-bottom:7px;font:600 15px/20px var(--font-heading);font-variant-numeric:tabular-nums;transition:opacity 320ms}
+ /* Twice the stake before it, said over the amount. */
+ .dp-amt small{font:600 12px/16px var(--font-heading);color:var(--muted-foreground)}
+ /* While it plays, the rounds before the newest step back, so the eye stays on the one that has just come. */
+ .dp[data-phase=play] .dp-col.is-on:not(.is-new) .dp-bar{opacity:.4}
+ /* A round that has not come yet: no bar, and its amount waits, faint, on the floor of its well. */
+ .dp-col:not(.is-on) .dp-bar{transform:scaleY(0)}
+ .dp-col:not(.is-on) .dp-amt{transform:translateY(100%)}
+ .dp-col:not(.is-on) .dp-amt b{opacity:.38}
+ .dp-col.is-none:is(.is-asked,.is-out) .dp-amt b{opacity:1}
+ /* The end: what was behind the false answer is lost, and the true one is final. */
+ .dp[data-phase=final] [data-side=wrong] dd{color:var(--muted-foreground);text-decoration:line-through}
+ .dp[data-phase=final] [data-side=wrong] .dp-bar{opacity:.28}
+ .dp[data-phase=play] .dp-tag{opacity:0}
+ /* Before it plays again, the board and the note fade. */
+ .dp.is-clearing :is(.dp-board,.dp-now){opacity:0;transition:opacity 500ms var(--augur-ease-reveal)}
+ .dp.is-clearing :is(.dp-bar,.dp-amt){transition:none}
+ .dp-more{margin-top:32px;font-size:16px;line-height:24px;color:var(--muted-foreground)}
+ .dp-more a{color:var(--color-paper)}
+ @media(prefers-reduced-motion:reduce){.dp-bar,.dp-amt{transition:none}}
+ @media(max-width:1200px){.dp-stage{column-gap:48px;padding:32px}}
+ @media(max-width:1023px){.dp-stage{grid-template-columns:1fr;row-gap:32px}.dp-now{min-height:136px;align-content:start}}
+ @media(max-width:599px){.dp-stage{padding:20px}.dp-example{padding:20px 16px}.dp-answers li{grid-template-columns:56px minmax(0,1fr);column-gap:12px}.dp-rounds{gap:3px;min-height:232px}.dp-nobody{font-size:12px;line-height:16px}.dp-amt b{font-size:13px}.dp-amt small{font-size:11px}dd{font-size:24px;line-height:32px}.dp-note{font-size:22px;line-height:28px}.dp-now{min-height:180px}}
+</style>

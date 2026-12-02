@@ -1,0 +1,118 @@
+---
+import Icon from '../primitives/Icon.astro';
+import { token } from '../../data/product-page';
+/** What $REP is for (owner, 27 November 2026: "emphasize the role of REP ... users can earn by backing truth and
+ * REP protects the oracle. Simple!"). It stands after the cost section and before the fork layer.
+ * A heading and one sentence on the site's 500 / 668 split; then two tiles built alike, one for each job, so they
+ * stand level: a small picture in a well, the job's number, its name and one sentence. Under them, closing the
+ * block, one bar that holds the line that says taking part is optional and the way on to the $REP page (owner,
+ * 29 November 2026: "figure out a better place for the 'How $REP works' button"; it had stood loose under the
+ * tiles with the line floating beside it).
+ * The pictures (owner, 29 November 2026: "new animations, please. keep it simple. the current ones doesn't make
+ * sense at all"; they were an answer, a row of squares that emptied or filled, and a tag). Now each names its
+ * case in words and shows one number, and the two tell one event, read left to right:
+ *   It protects the oracle: "A lie", in the red of a loss, and what it costs whoever backed it;
+ *   It pays whoever backs the truth: "The truth", in Green, and what whoever backed it gains.
+ * A short wire joins the two wells, because the second number comes out of the first: most of what is lost on
+ * the lie goes to the side that was right. It is Green once the $REP has crossed it. The amounts are the whitepaper's own example, as elsewhere on the page:
+ * a stake of 15 $REP, of which 80% goes to the other side.
+ * It plays by itself while the tiles are in view, one thing at a time, and round again: both numbers stand at
+ * nought; the lie is struck out and its number runs down; one square crosses the wire; the truth's number runs
+ * up. Then it holds. The numbers roll with the motion package; the rest is a class on the block. The markup is
+ * the end of it, which is what no JavaScript, reduced motion and print show. Below the two-column page the tiles
+ * stand one over the other and the wire is not drawn. */
+const signed = (value: number) => value < 0 ? `−${-value}` : `+${value}`;
+---
+<section class="section site-container rp" id="rep" aria-labelledby="rp-title">
+ <div class="section-heading">
+  <h2 id="rp-title" data-reveal>{token.title}</h2>
+  <p class="lead augur-type-editorial-lead" data-reveal>{token.lead}</p>
+ </div>
+ <div class="rp-block" data-jobs>
+  <ol class="rp-jobs">
+   {token.jobs.map((job, index) => (
+    <li data-reveal data-job={job.id}>
+     <p class="rp-pic">
+      <b class="rp-case">{job.name}</b>
+      <span class="rp-sum"><b data-sum={job.sum}>{signed(job.sum)}</b> {token.unit}</span>
+     </p>
+     <h3><span class="rp-n" aria-hidden="true">{index + 1}</span>{job.title}</h3>
+     <p class="rp-text">{job.text}</p>
+    </li>
+   ))}
+  </ol>
+  <span class="rp-wire" aria-hidden="true"><i></i></span>
+  <p class="rp-more" data-reveal><span>{token.note}</span><a class="button" href={token.action.href}>{token.action.label}<Icon name="arrow-right" /></a></p>
+ </div>
+</section>
+<script>
+ import { animate, inView } from 'motion';
+ // One event, told one thing at a time while the tiles are in view: the lie falls and its $REP is lost; a square
+ // crosses to the truth; whoever backed the truth is paid. It holds, clears, and plays again.
+ const block = document.querySelector<HTMLElement>('[data-jobs]');
+ if (block && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  const sums = [...block.querySelectorAll<HTMLElement>('[data-sum]')];
+  const [lost, paid] = sums as [HTMLElement, HTMLElement];
+  const signed = (value: number) => value < 0 ? `−${-value}` : value > 0 ? `+${value}` : '0';
+  const ease = [.22, .61, .36, 1] as const;
+  let timers: number[] = [], rolls: { stop: () => void }[] = [], showing = false;
+  const later = (ms: number, run: () => void) => { timers.push(window.setTimeout(run, ms)); };
+  const stop = () => { timers.forEach(clearTimeout); timers = []; rolls.forEach(roll => roll.stop()); rolls = []; };
+  const roll = (sum: HTMLElement) => { rolls.push(animate(0, Number(sum.dataset.sum), { duration: .9, ease, onUpdate: latest => { sum.textContent = signed(Math.round(latest)); } })); };
+  // The end of the story, which is also what the markup holds.
+  const end = () => { stop(); delete block.dataset.phase; for (const sum of sums) sum.textContent = signed(Number(sum.dataset.sum)); };
+  const play = () => {
+   stop();
+   block.dataset.phase = 'start';
+   for (const sum of sums) sum.textContent = '0';
+   later(1400, () => { block.dataset.phase = 'lost'; roll(lost); });
+   later(2700, () => { block.dataset.phase = 'sent'; });
+   later(3900, () => { block.dataset.phase = 'paid'; roll(paid); });
+   later(3900 + 5600, () => { block.dataset.phase = 'clear'; later(520, play); });
+  };
+  inView(block, () => { showing = true; if (!document.hidden) play(); return () => { showing = false; end(); }; }, { amount: .5 });
+  document.addEventListener('visibilitychange', () => { if (document.hidden) end(); else if (showing) play(); });
+  window.addEventListener('pagehide', end);
+ }
+</script>
+<style>
+ p{margin:0}
+ .lead{color:var(--muted-foreground)}
+ /* One block: two tiles built alike, and under them a bar, all 4px apart. */
+ .rp{--loss:#f2898f}
+ .rp-block{--pad:40px;position:relative;display:grid;gap:4px}
+ .rp-jobs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;margin:0;padding:0;list-style:none}
+ .rp-jobs li{display:grid;align-content:start;gap:16px;padding:var(--pad);background:var(--web-tile)}
+ h3{display:flex;align-items:center;gap:16px;margin-top:12px;font:600 clamp(22px,2vw,26px)/1.25 var(--font-heading);letter-spacing:-.01em}
+ .rp-n{display:grid;place-items:center;flex:none;width:36px;height:36px;background:var(--color-paper);color:var(--color-navy);font:600 16px/1 var(--font-heading);letter-spacing:0}
+ .rp-text{max-width:30em;font-size:17px;line-height:26px;color:var(--muted-foreground);text-wrap:pretty}
+ /* The picture: the case, named, on one edge of a well, and its number on the other. */
+ .rp-pic{display:flex;align-items:center;justify-content:space-between;gap:16px;height:104px;padding:0 24px;background:var(--web-well)}
+ .rp-case{display:grid;place-items:center;flex:none;height:48px;padding:0 18px;font:600 17px/24px var(--font-heading);white-space:nowrap;text-decoration:line-through transparent 2px;transition:text-decoration-color 380ms var(--augur-ease-reveal)}
+ [data-job=protect] .rp-case{box-shadow:inset 0 0 0 2px var(--loss);color:var(--loss);text-decoration-color:var(--loss)}
+ [data-job=pay] .rp-case{background:var(--color-signal);color:var(--color-navy)}
+ .rp-sum{font:600 clamp(28px,2.6vw,36px)/1 var(--font-heading);font-variant-numeric:tabular-nums;letter-spacing:-.02em;white-space:nowrap;transition:color 380ms var(--augur-ease-reveal),opacity 380ms var(--augur-ease-reveal)}
+ .rp-sum b{font-weight:inherit}
+ [data-job=protect] .rp-sum{color:var(--loss)}
+ [data-job=pay] .rp-sum{color:var(--color-signal)}
+ /* The wire between the two wells, across the tiles' edges: what is lost on the left is what pays on the right. */
+ .rp-wire{position:absolute;left:calc(50% - 2px - var(--pad));top:calc(var(--pad) + 51px);width:calc(var(--pad) * 2 + 4px);height:2px;background:var(--outline)}
+ .rp-wire::before{content:'';position:absolute;inset:0;background:var(--color-signal);transform-origin:left}
+ .rp-wire i{position:absolute;left:0;top:-5px;width:12px;height:12px;background:var(--color-signal);opacity:0}
+ /* While it plays. At the start nothing has happened: the lie still stands and both numbers are nought. */
+ [data-phase=start] .rp-sum,:is([data-phase=lost],[data-phase=sent]) [data-job=pay] .rp-sum{color:var(--muted-foreground)}
+ [data-phase=start] [data-job=protect] .rp-case{text-decoration-color:transparent}
+ :is([data-phase=start],[data-phase=lost]) .rp-wire::before{transform:scaleX(0)}
+ [data-phase=sent] .rp-wire::before{animation:rp-fill 1.15s var(--augur-ease-draw) both}
+ [data-phase=sent] .rp-wire i{animation:rp-cross 1.15s var(--augur-ease-draw) both}
+ [data-phase=clear] .rp-sum{opacity:0}
+ @keyframes rp-fill{0%{transform:scaleX(0)}100%{transform:scaleX(1)}}
+ @keyframes rp-cross{0%{opacity:0;transform:none}14%,82%{opacity:1}100%{opacity:0;transform:translateX(calc(var(--pad) * 2 - 8px))}}
+ /* The bar that closes the block: the line that says taking part is optional, and the way on. */
+ .rp-more{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 32px;padding:24px var(--pad);background:var(--web-tile);font-size:17px;line-height:26px;color:var(--muted-foreground)}
+ @media(prefers-reduced-motion:reduce){.rp-case,.rp-sum{transition:none}}
+ @media(max-width:1200px){.rp-block{--pad:32px}}
+ @media(max-width:1023px){.rp-jobs{grid-template-columns:1fr}.rp-wire{display:none}}
+ @media(max-width:599px){.rp-jobs li{padding:24px 20px 28px;gap:12px}.rp-pic{gap:10px;height:88px;padding:0 16px}.rp-case{height:40px;padding:0 12px;font-size:15px}h3{gap:12px}.rp-n{width:32px;height:32px;font-size:15px}.rp-text{font-size:16px;line-height:24px}.rp-more{padding:20px;font-size:16px;line-height:24px}.rp-more .button{flex:1 1 100%}}
+ @media print{.rp-more .button,.rp-wire{display:none}}
+</style>

@@ -1,0 +1,17 @@
+---
+import { parts } from '../../data/product-page';
+/** The line that names a product where its part of the page begins: its square (Green for Augur Lituus, Paper for
+ * the fork layer), its name and its kind. The overview at the top of the page names both and links to each
+ * (Overview.astro), so this line is plain text. */
+interface Props { id: 'lituus' | 'fork' }
+const { id } = Astro.props;
+---
+<p class="pn" data-part={id}><i aria-hidden="true"></i><b>{parts[id].name}</b><span>{parts[id].kind}</span></p>
+<style>
+ .pn{display:flex;align-items:center;gap:12px;margin:0;font:15px/24px var(--font-heading)}
+ .pn[data-part=lituus]{--mark:var(--color-signal)}
+ .pn[data-part=fork]{--mark:var(--color-paper)}
+ i{flex:none;width:8px;height:8px;background:var(--mark)}
+ b{font-weight:600}
+ span{color:var(--muted-foreground)}
+</style>
