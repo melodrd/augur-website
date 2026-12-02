@@ -1,6 +1,9 @@
 ---
-import { roadmap, roadmapHref, roadmapPaperSquares } from '../data/roadmap';
+import { Image } from 'astro:assets';
+import { getEntry } from 'astro:content';
+import { roadmap, roadmapHref, roadmapPaperSquares, roadmapPosts, roadmapBuild, roadmapBlocks, roadmapBlocksStill, roadmapFork, roadmapChecks, roadmapApps } from '../data/roadmap';
 import { links, isExternal } from '../../../data/links';
+import { postPath, formatPostDate, isoDate, readingMinutes } from '../../../data/blog';
 import Icon from '../../../components/primitives/Icon.astro';
 import {homeCopy} from '../data/homepage';
 import {homeInline} from '../scripts/inline';
@@ -10,11 +13,52 @@ import {homeInline} from '../scripts/inline';
 // lead: roadmap.js plays it and the picker's motion (the track carries data-roadmap).
 const copy=homeCopy;
 const heading='roadmap' in copy?copy.roadmap.heading:undefined;
+// Each stop's widget (`milestone.evidence`) stands on the panel's Navy stage: a label, the figure, a source line where
+// the figure carries dated facts. Every figure plays by itself while its panel is shown and on screen (melo, 28 Nov
+// 2026), and a pick lands its `data-evidence-step` parts in turn (roadmap.js). Blog posts show with the post's own
+// cover, date and reading time, read from the collection.
+const posts=await Promise.all(roadmapPosts.map(async({id,title})=>{const post=await getEntry('blog',id);if(!post)throw new Error(`Roadmap: no blog post "${id}"`);return {post,title:title??post.data.title};}));
+// The cover's points plot from left to right, each as the Green plotter reaches it: `plotStep` ms a point, the
+// plotter's stops written out as keyframes below (the points are data, so the keyframes are built from them).
+const paperDots=[...roadmapPaperSquares].sort((a,b)=>a[0]-b[0]||a[1]-b[1]);
+const plotCycle=9000,plotStep=220;
+const plotLead=.6,plotStops=paperDots.map(([x,y],k)=>`${(plotLead+k*plotStep/plotCycle*100).toFixed(2)}%{opacity:1;transform:translate(${x-1}px,${y-1}px)}`).join('');
+const plotEnd=plotLead+(paperDots.length-1)*plotStep/plotCycle*100;
+const plotCss=`@keyframes roadmap-plot{0%{opacity:0;transform:translate(${paperDots[0][0]-1}px,${paperDots[0][1]-1}px)}${plotStops}${(plotEnd+2).toFixed(2)}%{opacity:1;transform:translate(${paperDots.at(-1)![0]-1}px,${paperDots.at(-1)![1]-1}px)}${(plotEnd+5).toFixed(2)}%,100%{opacity:0;transform:translate(${paperDots.at(-1)![0]-1}px,${paperDots.at(-1)![1]-1}px)}}`;
+// Now's progress bar, on one clock. Each segment is a piece of Augur Lituus and takes one `lap`: a Green square
+// crosses it in four moves, one per step of roadmapBuild, each move `stepTime` after the last; then the square shows
+// a check and turns to the fill's colour, which leaves the segment full, and the next segment begins. After the last
+// one the full bar rests for `rest` seconds and clears. The step named beside the title changes with each move. The
+// keyframes are built here because they follow from the data: roadmap-seg-N (the square and the fill behind it),
+// roadmap-seg-live-N (its Green), roadmap-seg-ok-N (its check) and roadmap-step-N (the step's word).
+const lap=8,stepTime=1.76,rest=3.2,cycle=lap*roadmapBlocks+rest,moves=roadmapBuild.length;
+const at=(seconds:number)=>`${(Math.min(cycle,Math.max(0,seconds))/cycle*100).toFixed(3)}%`;
+const segCss=Array.from({length:roadmapBlocks},(_,j)=>{
+ const t=j*lap;
+ const run=roadmapBuild.map((_,k)=>`${at(t+k*stepTime+.16)}{opacity:1;transform:translateX(${k*100/moves}%);animation-timing-function:cubic-bezier(.45,0,.55,1)}${at(t+k*stepTime+1.44)}{opacity:1;transform:translateX(${(k+1)*100/moves}%)}`).join('');
+ return `@keyframes roadmap-seg-${j}{0%,${at(t)}{opacity:0;transform:none}${at(t+.12)}{opacity:1;transform:none}${run}${at(cycle-.9)}{opacity:1;transform:translateX(100%)}${at(cycle-.5)},100%{opacity:0;transform:translateX(100%)}}`
+  +`@keyframes roadmap-seg-live-${j}{0%,${at(t+7.6)}{opacity:1}${at(t+7.92)},99.9%{opacity:0}100%{opacity:1}}`
+  +`@keyframes roadmap-seg-ok-${j}{0%,${at(t+6.9)}{opacity:0}${at(t+7.06)},${at(t+7.6)}{opacity:1}${at(t+7.92)},100%{opacity:0}}`;
+}).join('');
+const stepCss=roadmapBuild.map((_,k)=>{
+ const below='{opacity:0;transform:translateY(6px)}',shown='{opacity:1;transform:none}',above='{opacity:0;transform:translateY(-6px)}';
+ const stops=[`0%${k===0?shown:below}`];
+ for(let j=0;j<roadmapBlocks;j++){
+  const t=j*lap,last=k===moves-1;
+  if(k>0||j>0)stops.push(`${at(t+k*stepTime-.2)}${below}`,`${at(t+k*stepTime)}${shown}`);
+  stops.push(`${at(last?t+7.6:t+(k+1)*stepTime-.36)}${shown}`,`${at(last?t+7.8:t+(k+1)*stepTime-.2)}${above}`);
+ }
+ stops.push(k===0?`${at(cycle-.2)}${below}100%${shown}`:`100%${below}`);
+ return `@keyframes roadmap-step-${k+1}{${stops.join('')}}`;
+}).join('');
+const buildCss=segCss+stepCss;
+const repFormat=new Intl.NumberFormat('en-US');
+const labels={posts:'From the blog',paper:'The paper',fork:'REP migrated, by universe',build:'Built piece by piece',checks:'Before launch',apps:'Apps ask, Augur Lituus answers'};
 ---
 <section class="roadmap section" id="roadmap" aria-labelledby="roadmap-heading"><div class="site-container">
  <div class="section-heading"><h2 id="roadmap-heading" data-reveal>{heading?<>{heading[0]}<br/>{heading[1]}</>:<>The road to<br/>Augur Lituus.</>}</h2><p class="lead augur-type-editorial-lead" data-reveal>The research is published and the build is underway.</p></div>
  <div class="roadmap-track" data-tabs data-roadmap data-activation="manual" data-active="3" style="--selected:3">
-  <div class="roadmap-phases" aria-hidden="true"><span>Completed</span><span>In progress</span><span>Up next</span></div>
+  <div class="roadmap-phases" aria-hidden="true"><span class="is-done"><Icon name="check"/>Completed</span><span class="is-now"><i></i>In progress</span><span class="is-next"><i></i>Up next</span></div>
   <div class="roadmap-tabs" role="tablist" aria-label="Augur roadmap">
    <div class="selected-tab" aria-hidden="true"></div><div class="roadmap-done" data-track-done aria-hidden="true"></div><div class="roadmap-live" data-track-live aria-hidden="true"></div><div class="roadmap-ahead" data-track-ahead aria-hidden="true"></div>
    {roadmap.map((milestone,i)=><button type="button" role="tab" id={`roadmap-tab-${milestone.id}`} aria-controls={`roadmap-panel-${milestone.id}`} aria-selected={i===3?'true':'false'} tabindex={i===3?0:-1}><span class:list={['roadmap-stop',{'is-completed':i<3,'is-now':i===3}]} data-stop aria-hidden="true">{i<3&&<Icon name="check"/>}</span><span class="roadmap-date">{milestone.date}</span><span class="roadmap-label"><span class="button-label">{milestone.label}</span></span><span class="roadmap-plus" aria-hidden="true"><Icon name="plus"/></span></button>)}
@@ -22,21 +66,217 @@ const heading='roadmap' in copy?copy.roadmap.heading:undefined;
   <div class="roadmap-panels">{roadmap.map((milestone,i)=><div class="roadmap-panel" role="tabpanel" id={`roadmap-panel-${milestone.id}`} aria-labelledby={`roadmap-tab-${milestone.id}`} hidden={i!==3} tabindex="0">
    <div class="roadmap-story"><p class:list={['roadmap-status',{'is-done':i<3,'is-now':i===3,'is-pending':i>3}]}>{i<3?<Icon name="check"/>:<span aria-hidden="true"></span>}{milestone.status}</p><h3>{milestone.title}</h3><p class="roadmap-body">{milestone.body}</p><div class="roadmap-links">{milestone.links.map(link=><a class="button text" href={roadmapHref(link)}><span class="button-label">{link.label}</span>{isExternal(roadmapHref(link))&&<Icon name="arrow-up-right"/>}</a>)}</div></div>
    <div class="roadmap-evidence" data-evidence={milestone.evidence}>
-    {milestone.evidence==='reboot'&&<><p class="evidence-label">From the blog</p><a class="evidence-post line-link" href={links.reboot.url}><strong class="button-label">Augur Reboot 2025 Roadmap</strong><span>1 April 2025{isExternal(links.reboot.url)&&<Icon name="arrow-up-right"/>}</span></a><a class="evidence-post line-link" href={links.generalized.url}><strong class="button-label">Generalized Augur</strong><span>13 May 2025{isExternal(links.generalized.url)&&<Icon name="arrow-up-right"/>}</span></a></>}
-    {milestone.evidence==='paper'&&<><p class="evidence-label">The paper</p><div class="paper-evidence"><svg class="paper-cover" width="104" height="100" viewBox="0 18 104 100" aria-hidden="true"><rect x=".5" y=".5" width="103" height="135" fill="var(--background)" stroke="var(--outline)"/>{roadmapPaperSquares.map(([x,y,green])=><rect x={x} y={y} width="3" height="3" fill={green?'var(--primary)':'var(--foreground)'} opacity={green?1:.35}/>)}<text x="14" y="79" fill="var(--foreground)" font-family="var(--font-heading)" font-size="13" font-weight="600"><tspan>Augur</tspan><tspan x="14" dy="16">Lituus</tspan></text></svg><div><strong>Augur Lituus Whitepaper</strong><p>PDF · January 2026</p><p>AugurProject/whitepaper on GitHub</p></div></div></>}
-    {milestone.evidence==='fork'&&<><p class="evidence-label">REP migrated, by universe</p><div class="evidence-stat"><span>Yes universe</span><strong>6,398,081 REP</strong><div class="evidence-bar"><span class="is-accent" style="width:100%" data-evidence-bar></span></div></div><div class="evidence-stat"><span>No universe</span><strong>1,786 REP</strong><div class="evidence-bar"><span style="width:.028%;min-width:2px" data-evidence-bar></span></div></div><p class="evidence-caption">6.4 million REP in total, about 58.2% of the original 11 million supply. Fork report, 5 August 2026.</p></>}
-    {milestone.evidence==='tests'&&<><p class="evidence-label">Automated tests in the implementation</p><div class="evidence-stat"><span>Start of the quarter</span><strong>About 40</strong><div class="evidence-bar"><span style="width:13.33%" data-evidence-bar></span></div></div><div class="evidence-stat"><span>End of the quarter</span><strong>300+</strong><div class="evidence-bar"><span class="is-accent" style="width:100%" data-evidence-bar></span></div></div><p class="evidence-caption">Across 22 merged pull requests. Q2 2026 report, 1 October 2026.</p></>}
-    {milestone.evidence==='goals'&&<><p class="evidence-label">Goals for the coming quarter</p><ul class="evidence-goals"><li>Continue implementation and testing</li><li>Publish a plain-language walkthrough of Augur Lituus</li></ul><p class="evidence-caption">Q2 2026 report, 1 October 2026.</p></>}
-    {milestone.evidence==='quote'&&<><span class="quote-mark" aria-hidden="true">“</span><blockquote>A whitepaper does not resolve markets by itself; the design has to be implemented, tested, audited, documented, and made usable.</blockquote><p class="evidence-caption">From “Augur Is Testing Its Past and Building Its Future”, 21 July 2026.</p></>}
+    <p class="evidence-label">{labels[milestone.evidence]}</p>
+    <div class="evidence-figure">
+    {milestone.evidence==='posts'&&<div class="evidence-posts"><span class="posts-rail" aria-hidden="true"><i></i><i></i><span class="posts-run"><b></b></span></span>{posts.map(({post,title},i)=><a class="evidence-post" data-post={i} href={postPath(post)} data-evidence-step><Image class="evidence-cover" src={post.data.featuredImage} alt="" widths={[152,304,456]} sizes="152px" loading="lazy" decoding="async"/><span class="evidence-post-text"><strong>{title}</strong><span class="evidence-post-meta"><time datetime={isoDate(post.data.publishDate)}>{formatPostDate(post.data.publishDate)}</time><span>{readingMinutes(post)} min read</span></span></span><Icon name="arrow-right"/></a>)}</div>}
+    {milestone.evidence==='paper'&&<a class="paper-evidence" href={links.whitepaper.url} data-evidence-step><span class="paper-stack" aria-hidden="true"><i></i><i></i><svg class="paper-cover" width="104" height="136" viewBox="0 0 104 136"><rect class="paper-sheet" x=".5" y=".5" width="103" height="135"/>{paperDots.map(([x,y,green],d)=><rect class="paper-dot" x={x} y={y} width="3" height="3" fill={green?'var(--primary)':'var(--foreground)'} style={`--d:${d};--o:${green?1:.4}`}/>)}<rect class="paper-plot" width="5" height="5" fill="var(--primary)"/><text x="14" y="79" fill="var(--foreground)" font-family="var(--font-heading)" font-size="13" font-weight="600"><tspan>Augur</tspan><tspan x="14" dy="16">Lituus</tspan></text></svg></span><span class="paper-text"><strong>Augur Lituus Whitepaper<Icon name="arrow-up-right"/></strong><span>PDF · January 2026</span><span>AugurProject/<wbr/>whitepaper on GitHub</span></span></a>}
+    {milestone.evidence==='fork'&&<div class="evidence-fork"><span class="fork-wire" aria-hidden="true">{[0,1,2,3,4,5,6,7].map(k=><b style={`--k:${k}`}></b>)}<b class="is-no"></b></span>{roadmapFork.map((universe,i)=><div class:list={['evidence-stat',{'is-no':i>0}]} data-evidence-step><span>{universe.name}</span><strong><span class="sr-only">{repFormat.format(universe.rep)} REP</span><span aria-hidden="true"><span data-count={universe.rep}>{repFormat.format(universe.rep)}</span> REP</span></strong><div class="evidence-bar"><span class:list={{'is-accent':i===0}} style={`width:${universe.share};min-width:2px`}></span></div></div>)}</div>}
+    {milestone.evidence==='build'&&<div class="evidence-loop" style={`--cycle:${cycle}s`} data-evidence-step><p class="loop-name"><i aria-hidden="true"></i>Augur Lituus</p><ol class="loop-steps">{roadmapBuild.map((step,i)=><li class="loop-step" data-step={i+1}><span class="loop-n" aria-hidden="true">{i+1}</span>{step}</li>)}</ol><span class="loop-bar" aria-hidden="true">{Array.from({length:roadmapBlocks},(_,j)=><i class:list={{'is-still':j<roadmapBlocksStill}} style={`--move:roadmap-seg-${j};--live:roadmap-seg-live-${j};--ok:roadmap-seg-ok-${j}`}><span><b><Icon name="check"/></b></span></i>)}</span></div>}
+    {milestone.evidence==='checks'&&<ol class="evidence-gates"><li class="gates-wire" aria-hidden="true"><span class="gates-run"><b></b><b></b></span></li>{roadmapChecks.map((check,i)=><li class="gate" data-gate={i} data-evidence-step><span class="gate-mark" aria-hidden="true"><Icon name="check"/></span><strong>{check}</strong></li>)}</ol>}
+    {milestone.evidence==='apps'&&<div class="evidence-apps"><ul>{roadmapApps.map((app,i)=><li style={`--i:${i}`} data-evidence-step><span class="app-name">{app}</span><span class="app-wire" aria-hidden="true"><span class="app-ask"><b>?</b></span><span class="app-answer"><b><Icon name="check"/></b></span></span></li>)}</ul><span class="apps-drop" aria-hidden="true"><span class="app-ask"><b>?</b></span><span class="app-answer"><b><Icon name="check"/></b></span></span><p class="apps-oracle" data-evidence-step><span aria-hidden="true"></span>Augur Lituus</p></div>}
+    </div>
+    {milestone.evidence==='fork'&&<p class="evidence-caption">6.4 million REP in total, about 58.2% of the original 11 million supply. Q2 2026 report, 1 October 2026.</p>}
    </div>
   </div>)}</div>
  </div>
-</div></section><script is:inline set:html={homeInline.scripts.roadmap}></script>
+</div></section><style is:inline set:html={plotCss+buildCss}></style><script is:inline set:html={homeInline.scripts.roadmap}></script>
 <style>
-/* Phase brackets span their columns exactly, so their ticks meet the selected stop's box edges and the track's ends; the current phase's bracket is Green like the box's top (owner, 19 Oct 2026). */
- .roadmap{padding-top:64px;padding-bottom:96px}.roadmap>.site-container{padding-top:72px}.section-heading{margin-bottom:48px}.roadmap-phases{display:grid;grid-template-columns:3fr 1fr 2fr;gap:0;margin-bottom:24px;font:600 14px/20px var(--font-heading);color:var(--muted-foreground)}.roadmap-phases>span:nth-child(2){color:var(--primary)}.roadmap-tabs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));position:relative}.roadmap-tabs button{position:relative;z-index:1;min-width:0;height:144px;padding:32px 20px 28px;border:0;background:transparent;color:var(--foreground);text-align:left;display:flex;flex-direction:column;align-items:flex-start;cursor:pointer}.roadmap-stop{display:block;width:12px;height:12px;border:1.5px solid var(--mark-participant,#71728A);background:var(--background);margin:2px 0 24px 2px;flex-shrink:0}.roadmap-stop.is-completed{border-color:var(--primary);background:var(--primary)}.roadmap-stop.is-now{width:16px;height:16px;margin:0 0 22px;background:var(--primary);border:0;outline:1px solid color-mix(in srgb,var(--primary),transparent 65%);outline-offset:8px}.roadmap-date{font:400 14px/20px var(--font-body);color:var(--muted-foreground);white-space:nowrap}.roadmap-tabs button:nth-of-type(4) .roadmap-date{color:var(--primary)}.roadmap-label{font:600 16px/22px var(--font-heading);margin-top:4px;padding-right:25px;white-space:nowrap}.roadmap-plus{position:absolute;right:20px;top:96px;display:grid;place-items:center;width:20px;height:20px;border:1px solid var(--outline)}.roadmap-plus :global(.web-icon),.roadmap-plus :global(svg){width:12px;height:12px}
+/* The phases are a band over the track (melo, 28 Nov 2026: loose labels read as floating text): one quiet filled cell per phase, spanning its stops exactly, its mark and word on the stops' left edge; the current phase's cell is tinted Green like the box's top (owner, 19 Oct 2026). */
+ .roadmap{padding-top:64px;padding-bottom:96px}.roadmap>.site-container{padding-top:72px}.section-heading{margin-bottom:48px}.roadmap-phases{display:grid;grid-template-columns:3fr 1fr 2fr;gap:0;margin-bottom:4px;font:600 13px/20px var(--font-heading);color:var(--muted-foreground)}.roadmap-phases>span{display:flex;align-items:center;gap:8px;min-width:0;height:32px;padding-inline:20px;background:color-mix(in srgb,var(--web-quiet) 70%,transparent);white-space:nowrap}.roadmap-phases>span:not(:last-child){margin-right:4px}.roadmap-phases>.is-now{color:var(--primary);background:color-mix(in srgb,var(--primary) 12%,transparent)}.roadmap-phases :global(.web-icon),.roadmap-phases :global(.web-icon>span),.roadmap-phases :global(svg){width:12px;height:12px}.roadmap-phases i{width:8px;height:8px;flex-shrink:0}.roadmap-phases>.is-now i{background:var(--primary)}.roadmap-phases>.is-next i{border:1px solid var(--mark-participant)}.roadmap-tabs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));position:relative}.roadmap-tabs button{position:relative;z-index:1;min-width:0;height:144px;padding:32px 20px 28px;border:0;background:transparent;color:var(--foreground);text-align:left;display:flex;flex-direction:column;align-items:flex-start;cursor:pointer}.roadmap-stop{display:block;width:12px;height:12px;border:1.5px solid var(--mark-participant,#71728A);background:var(--background);margin:2px 0 24px 2px;flex-shrink:0}.roadmap-stop.is-completed{border-color:var(--primary);background:var(--primary)}.roadmap-stop.is-now{width:16px;height:16px;margin:0 0 22px;background:var(--primary);border:0;outline:1px solid color-mix(in srgb,var(--primary),transparent 65%);outline-offset:8px}.roadmap-date{font:400 14px/20px var(--font-body);color:var(--muted-foreground);white-space:nowrap}.roadmap-tabs button:nth-of-type(4) .roadmap-date{color:var(--primary)}.roadmap-label{font:600 16px/22px var(--font-heading);margin-top:4px;padding-right:25px;white-space:nowrap}.roadmap-plus{position:absolute;right:20px;top:96px;display:grid;place-items:center;width:20px;height:20px;border:1px solid var(--outline)}.roadmap-plus :global(.web-icon),.roadmap-plus :global(svg){width:12px;height:12px}
  /* Unselected stops answer the pointer like the other picker rows. */
- .roadmap-tabs button:not([aria-selected="true"]):hover .button-label::after{transform:none}.roadmap-tabs button:not([aria-selected="true"]):hover .roadmap-plus{border-color:var(--brand-hover-edge);background:var(--web-raised)}.roadmap-plus{transition:border-color 180ms ease-out,background-color 180ms ease-out}.roadmap-tabs button:focus-visible{outline-offset:-2px}.roadmap-tabs button[aria-selected="true"] .roadmap-plus{display:none}.selected-tab{position:absolute;top:0;bottom:-1px;left:0;width:calc(100% / 6);transform:translateX(calc(var(--selected) * 100%));background:var(--web-quiet);border:1px solid var(--outline);border-top:2px solid var(--primary);border-bottom:0;transition:transform calc(320ms * var(--motion-factor,1)) cubic-bezier(.22,.61,.36,1)}.roadmap-done,.roadmap-ahead{position:absolute;top:39px;left:0;height:2px;transform-origin:left}.roadmap-done{width:calc(50% + 28px);background:var(--primary)}.roadmap-ahead{left:calc(50% + 28px);right:0;border-top:2px dashed var(--mark-past,#4A4B61)}.roadmap-panels{background:var(--web-quiet);border:1px solid var(--outline)}.roadmap-panel{min-height:356px;display:grid;grid-template-columns:minmax(0,1fr) 480px;gap:64px;padding:48px}.roadmap-panel[hidden]{display:none}.roadmap-status{display:flex;align-items:baseline;gap:10px;color:var(--muted-foreground);font-size:14px;line-height:20px;margin:0 0 20px}.roadmap-status>span{width:8px;height:8px;background:var(--primary);flex-shrink:0}.roadmap-story h3{font:600 24px/32px var(--font-heading);margin:0 0 20px}.roadmap-body{font-size:18px;line-height:28px;margin:0;max-width:540px}.roadmap-links{display:flex;gap:24px;flex-wrap:wrap;margin-top:20px}.roadmap-evidence{border:1px solid var(--outline);padding:24px 28px;background:var(--web-tile);align-self:start;min-width:0}.evidence-label,.evidence-caption{font-size:13px;line-height:18px;color:var(--muted-foreground);margin:0}.evidence-label{margin-bottom:22px}.evidence-stat{display:grid;grid-template-columns:1fr auto;align-items:baseline;gap:8px;margin-bottom:20px}.evidence-stat>span{font-size:14px;line-height:20px;color:var(--muted-foreground)}.evidence-stat>strong{font:600 20px/26px var(--font-heading)}.evidence-bar{height:12px;grid-column:1/-1;background:var(--background)}.evidence-bar>span{display:block;height:100%;background:var(--mark-past,#4A4B61);transform-origin:left}.evidence-bar>span.is-accent{background:var(--primary)}.roadmap-status.is-pending>span{background:transparent;border:1px solid var(--mark-participant)}.roadmap-evidence:is([data-evidence="reboot"],[data-evidence="paper"],[data-evidence="goals"]) .evidence-label{font-size:14px;line-height:20px;margin-bottom:20px}.evidence-post{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 0;color:var(--foreground);text-decoration:none}.evidence-post strong{font:600 15px/22px var(--font-heading)}.evidence-post>span{font-size:14px;line-height:20px;color:var(--muted-foreground);white-space:nowrap}.evidence-post>span{display:inline-flex;align-items:center;gap:6px}.evidence-post>span :global(.web-icon),.evidence-post>span :global(svg){width:14px;height:14px}.paper-evidence{display:flex;align-items:center;gap:24px;height:100px}.paper-cover{width:104px;height:100px;flex-shrink:0}.paper-evidence strong{font:600 18px/24px var(--font-heading)}.paper-evidence p{font-size:14px;line-height:20px;color:var(--muted-foreground);margin:6px 0 0}.evidence-goals{padding:0;margin:0 0 20px;font-size:16px;line-height:24px;list-style:none}.evidence-goals li{position:relative;padding:14px 0 14px 26px}.evidence-goals li::before{content:'';position:absolute;left:0;top:21px;width:10px;height:10px;border:1px solid var(--mark-participant)}.roadmap-evidence:is([data-evidence="goals"],[data-evidence="quote"]) .evidence-caption{line-height:20px}.quote-mark{display:block;height:40px;color:var(--primary);font:600 40px/40px var(--font-heading);margin-bottom:4px}.roadmap-evidence blockquote{font:400 20px/30px var(--font-heading);margin:0 0 20px}
+ .roadmap-tabs button:not([aria-selected="true"]):hover .button-label::after{transform:none}.roadmap-tabs button:not([aria-selected="true"]):hover .roadmap-plus{border-color:var(--brand-hover-edge);background:var(--web-raised)}.roadmap-plus{transition:border-color 180ms ease-out,background-color 180ms ease-out}.roadmap-tabs button:focus-visible{outline-offset:-2px}.roadmap-tabs button[aria-selected="true"] .roadmap-plus{display:none}.selected-tab{position:absolute;top:0;bottom:-1px;left:0;width:calc(100% / 6);transform:translateX(calc(var(--selected) * 100%));background:var(--web-quiet);border:1px solid var(--outline);border-top:2px solid var(--primary);border-bottom:0;transition:transform calc(320ms * var(--motion-factor,1)) cubic-bezier(.22,.61,.36,1)}.roadmap-done,.roadmap-ahead{position:absolute;top:39px;left:0;height:2px;transform-origin:left}.roadmap-done{width:calc(50% + 28px);background:var(--primary)}.roadmap-ahead{left:calc(50% + 28px);right:0;border-top:2px dashed var(--mark-past,#4A4B61)}.roadmap-panels{background:var(--web-quiet);border:1px solid var(--outline)}.roadmap-panel{min-height:356px;display:grid;grid-template-columns:minmax(0,1fr) 560px}.roadmap-story{min-width:0;padding:48px 64px 48px 48px}.roadmap-panel[hidden]{display:none}.roadmap-status{display:flex;align-items:baseline;gap:10px;color:var(--muted-foreground);font-size:14px;line-height:20px;margin:0 0 20px}.roadmap-status>span{width:8px;height:8px;background:var(--primary);flex-shrink:0}.roadmap-story h3{font:600 24px/32px var(--font-heading);margin:0 0 20px}.roadmap-body{font-size:18px;line-height:28px;margin:0;max-width:540px}.roadmap-links{display:flex;gap:24px;flex-wrap:wrap;margin-top:20px}.evidence-stat{display:grid;grid-template-columns:1fr auto;align-items:baseline;gap:8px}.evidence-stat>span{font-size:14px;line-height:20px;color:var(--muted-foreground)}.evidence-stat>strong{font:600 20px/26px var(--font-heading)}.evidence-bar{height:12px;grid-column:1/-1;background:var(--web-tile)}.evidence-bar>span{display:block;height:100%;background:var(--mark-past,#4A4B61);transform-origin:left}.evidence-bar>span.is-accent{background:var(--primary)}.roadmap-status.is-pending>span{background:transparent;border:1px solid var(--mark-participant)}
+ /* The stage (melo, 28 Nov 2026: "the simple box is weird"). The widget no longer sits in an outlined box inside the
+    panel: the panel's right side is a Navy stage, flush with its top, right and bottom edges, as How it works sets
+    its scene. The label keeps one place on every stop, the figure centres in what is left, and the figure's tiles
+    are a step lighter than the stage. */
+ .roadmap-evidence{display:flex;flex-direction:column;min-width:0;padding:32px 40px;background:var(--web-well);container-type:inline-size}
+ .evidence-label,.evidence-caption{margin:0;font-size:14px;line-height:20px;color:var(--muted-foreground)}
+ .evidence-figure{flex:1;display:grid;align-content:center;min-width:0;padding-block:20px}
+ /* Reboots: the year's two posts on a rail, oldest first. Each is a tile with its cover flush left, as the blog's
+    featured card lays a post out, and the whole row is the link. A Green square rests on the first post's node,
+    runs down to the second, and each row's edge lights while the square is on it. */
+ .evidence-posts{display:grid;grid-template-columns:16px minmax(0,1fr);grid-auto-rows:1fr;gap:12px 14px}
+ .posts-rail{grid-column:1;grid-row:1/span 2;position:relative;overflow:clip}
+ .posts-rail::before{content:'';position:absolute;left:7px;width:2px;top:calc((100% - 12px)/4);bottom:calc((100% - 12px)/4);background:var(--mark-past)}
+ .posts-rail>i{position:absolute;left:2px;width:12px;height:12px;border:1.5px solid var(--mark-participant);background:var(--web-well)}
+ .posts-rail>i:first-child{top:calc((100% - 12px)/4 - 6px)}.posts-rail>i:nth-child(2){bottom:calc((100% - 12px)/4 - 6px)}
+ .posts-run{position:absolute;left:0;width:16px;top:calc((100% - 12px)/4);height:calc((100% + 12px)/2);opacity:0}
+ .posts-run>b{position:absolute;left:0;top:-8px;width:16px;height:16px;background:var(--primary)}
+ .evidence-post{grid-column:2;position:relative;display:grid;grid-template-columns:152px minmax(0,1fr) auto;align-items:center;gap:16px;min-height:80px;padding-right:16px;background:var(--web-tile);border:1px solid transparent;color:var(--foreground);text-decoration:none;transition:border-color 180ms ease-out}
+ .evidence-post::after{content:'';position:absolute;inset:-1px;border:1px solid var(--brand-hover-edge);opacity:0;pointer-events:none}
+ .evidence-post:hover{border-color:var(--brand-hover-edge)}
+ .evidence-cover{display:block;width:152px;height:100%;min-height:80px;object-fit:cover;background:var(--web-quiet)}
+ .evidence-post-text{display:grid;gap:4px;min-width:0;padding-block:8px}
+ .evidence-post strong{font:600 15px/22px var(--font-heading)}
+ .evidence-post:hover strong,.paper-evidence:hover .paper-text strong{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px}
+ .evidence-post-meta{display:flex;flex-wrap:wrap;font-size:13px;line-height:18px;color:var(--muted-foreground)}
+ .evidence-post-meta>*{white-space:nowrap}.evidence-post-meta>:not(:last-child)::after{content:'·';margin-inline:6px}
+ .evidence-post>:global(.web-icon){width:16px;height:16px;color:var(--muted-foreground);transition:color 180ms ease-out,transform 180ms ease-out}
+ .evidence-post>:global(.web-icon>span),.evidence-post>:global(.web-icon svg){width:16px;height:16px}
+ .evidence-post:hover>:global(.web-icon){color:var(--foreground);transform:translateX(2px)}
+ /* The paper: the document itself stands on the stage, its full cover over two sheets, and the whole of it with its
+    lines is the link to the PDF (melo, 28 Nov 2026). A Green plotter hops from point to point across the cover's
+    chart, left to right, and each point appears as it is reached; then the points clear. */
+ .paper-evidence{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:32px;color:var(--foreground);text-decoration:none}
+ .paper-stack{position:relative;display:block;width:138px;height:177px}
+ .paper-stack>i{position:absolute;left:0;top:0;width:126px;height:165px;border:1px solid var(--outline);background:var(--web-quiet);transition:transform 220ms var(--augur-ease-reveal)}
+ .paper-stack>i:first-child{transform:translate(12px,12px)}.paper-stack>i:nth-child(2){background:var(--web-tile);transform:translate(6px,6px)}
+ .paper-cover{position:relative;display:block;width:126px;height:165px;overflow:visible;transition:transform 220ms var(--augur-ease-reveal)}
+ .paper-sheet{fill:var(--web-raised);stroke:var(--outline);transition:stroke 180ms ease-out}
+ .paper-dot{opacity:var(--o);transform-box:fill-box;transform-origin:center}
+ .paper-plot{opacity:0}
+ .paper-evidence:hover .paper-cover{transform:translate(-3px,-3px)}.paper-evidence:hover .paper-sheet{stroke:var(--brand-hover-edge)}
+ .paper-evidence:hover .paper-stack>i:first-child{transform:translate(14px,14px)}
+ .paper-text{display:grid;gap:6px;min-width:0}
+ .paper-text strong{margin-bottom:2px;font:600 20px/28px var(--font-heading);text-wrap:balance}
+ .paper-text>span{font-size:14px;line-height:20px;color:var(--muted-foreground);overflow-wrap:anywhere}
+ .paper-text strong :global(.web-icon),.paper-text strong :global(.web-icon>span),.paper-text strong :global(svg){width:16px;height:16px}
+ .paper-text strong :global(.web-icon){margin-left:8px;vertical-align:-1px;color:var(--muted-foreground);transition:color 180ms ease-out,transform 180ms ease-out}
+ .paper-evidence:hover .paper-text strong :global(.web-icon){color:var(--foreground);transform:translate(2px,-2px)}
+ /* The Moon Fork: the wire itself forks. REP (the squares) leaves the old universe on one wire, turns at the split
+    and lands in a universe's tile: eight up to Yes, whose bar draws as they land, then one, dimmer, down to No's
+    sliver. Each total counts up with its bar (roadmap.js reads the bar's drawn width). Tiles are 70 px tall so the split's arms meet their middles (35 and 117 of 152). */
+ .evidence-fork{display:grid;grid-template-columns:56px minmax(0,1fr);gap:12px 0}
+ .fork-wire{grid-row:1/span 2;position:relative}
+ .fork-wire::before{content:'';position:absolute;left:0;top:75px;width:21px;height:2px;background:var(--mark-past)}
+ .fork-wire::after{content:'';position:absolute;left:20px;right:0;top:34px;height:84px;border:solid var(--mark-past);border-width:2px 0 2px 2px}
+ .fork-wire b{position:absolute;z-index:1;left:-4px;top:72px;width:8px;height:8px;background:var(--foreground);opacity:0}
+ .fork-wire b.is-no{background:var(--mark-participant)}
+ .evidence-stat{grid-column:2;height:70px;padding:12px 16px 0;background:var(--web-tile)}
+ .evidence-bar{background:var(--web-well)}
+ .evidence-stat.is-no .evidence-bar>span{background:var(--mark-participant)}
+ .evidence-stat>strong{font-variant-numeric:tabular-nums}
+ /* Now: Augur Lituus, built piece by piece (melo, 28 and 29 Nov 2026: no names, the steps of developing,
+    something that reads as progress, fewer pieces that fill slowly, less noise, one step at a time). One tile:
+    the name, the step the piece in hand is at, and a bar of five segments, a piece each. A Green square crosses
+    the segment being built in four moves (1 Plan, 2 Write, 3 Test, 4 Review), filling it behind itself; at the
+    end it shows a check and the segment stands full; then the next segment. The full bar rests and clears.
+    Before this: four step tiles round a wire, then two tiles on a wire with the step's word flipping, both
+    turned down. Without motion the four steps stand as a list under a bar with its first segments full. */
+ .evidence-loop{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:24px 16px;padding:28px 28px 32px;background:var(--web-tile);border-top:2px solid var(--primary)}
+ .loop-name{grid-area:1/1/2/-1;display:flex;align-items:center;gap:10px;margin:0;font:600 18px/24px var(--font-heading);white-space:nowrap}
+ .loop-name>i{width:8px;height:8px;background:var(--primary);flex-shrink:0}
+ .loop-bar{grid-area:2/1/3/-1;display:flex;gap:6px}
+ .loop-bar>i{position:relative;flex:1;min-width:0;height:16px;background:var(--web-well);overflow:clip}
+ .loop-bar>i>span{position:absolute;inset:0 16px 0 0;opacity:0}
+ .loop-bar>i>span::before{content:'';position:absolute;top:0;bottom:0;right:calc(100% - 1px);width:calc(100% + 2px);background:var(--foreground)}
+ .loop-bar b{position:absolute;left:0;top:0;width:16px;height:16px;background:var(--foreground)}
+ .loop-bar b::before{content:'';position:absolute;inset:0;background:var(--primary);opacity:0}
+ .loop-bar b :global(.web-icon){position:relative;display:grid;place-items:center;width:16px;height:16px;color:var(--background);opacity:0}
+ .loop-bar b :global(.web-icon>span),.loop-bar b :global(svg){width:10px;height:10px}
+ .loop-bar>i.is-still>span{opacity:1;transform:translateX(100%)}
+ .loop-steps{grid-area:3/1/4/-1;display:flex;flex-wrap:wrap;gap:6px 20px;margin:0;padding:0;list-style:none}
+ .loop-step{display:flex;align-items:center;gap:8px;font:600 15px/24px var(--font-heading);white-space:nowrap;color:var(--muted-foreground)}
+ .loop-n{flex:none;width:18px;height:18px;border:1px solid var(--mark-participant);font:600 11px/16px var(--font-heading);text-align:center}
+ /* Up next: three gates on one wire, a mark and one word each (melo, 29 Nov 2026: "less noisy", the line under
+    each word removed). A square passes behind each gate in turn and the gate's mark turns to a Green check; past
+    the last gate the square is Green too. Then all three clear together. */
+ .evidence-gates{position:relative;list-style:none;margin:0;padding:0 16px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:32px}
+ .gates-wire{position:absolute;left:0;right:0;top:50%;height:16px;margin-top:-8px;overflow:clip}
+ .gates-wire::before{content:'';position:absolute;left:0;right:0;top:7px;height:2px;background:var(--mark-past)}
+ .gates-run{position:absolute;inset:0 16px 0 0;opacity:0}
+ .gates-run b{position:absolute;left:0;top:0;width:16px;height:16px;background:var(--foreground)}
+ .gates-run b+b{background:var(--primary);opacity:0}
+ .gate{position:relative;z-index:1;display:grid;align-content:start;min-width:0;padding:16px;background:var(--web-tile)}
+ .gate-mark{position:relative;display:grid;place-items:center;width:16px;height:16px;margin-bottom:12px}
+ .gate-mark::before{content:'';position:absolute;inset:2px;border:1.5px solid var(--mark-participant)}
+ .gate-mark :global(.web-icon){position:relative;display:grid;place-items:center;width:16px;height:16px;background:var(--primary);color:var(--background);opacity:0}
+ .gate strong{font:600 16px/22px var(--font-heading)}
+ :is(.gate-mark,.app-answer) :global(.web-icon>span),:is(.gate-mark,.app-answer) :global(svg){width:10px;height:10px}
+ .app-answer :global(.web-icon){display:grid;place-items:center;width:16px;height:16px}
+ /* Launch: three callers on one oracle. One question (?) runs to Augur Lituus and its answer (the check) runs back,
+    a caller at a time. */
+ .evidence-apps{display:grid;grid-template-columns:minmax(0,1fr) auto}
+ .evidence-apps ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:max-content minmax(32px,1fr);row-gap:12px}
+ .evidence-apps li{grid-column:1/-1;display:grid;grid-template-columns:subgrid;align-items:center}
+ .app-name{display:flex;align-items:center;min-height:44px;padding:0 16px;background:var(--web-tile);font:600 14px/20px var(--font-heading);white-space:nowrap}
+ .app-wire{position:relative;height:16px}
+ .app-wire::before{content:'';position:absolute;left:0;right:0;top:7px;height:2px;background:var(--mark-past)}
+ .app-ask,.app-answer{position:absolute;inset:0 16px 0 0;opacity:0}
+ :is(.app-wire,.apps-drop) b{display:grid;place-items:center;width:16px;height:16px;font:600 11px/1 var(--font-heading)}
+ .app-ask b{background:var(--foreground);color:var(--background)}
+ .app-answer b{background:var(--primary);color:var(--background)}
+ .apps-oracle{display:flex;align-items:center;gap:10px;margin:0;padding:0 20px;background:var(--web-tile);border-top:2px solid var(--primary);font:600 15px/22px var(--font-heading);white-space:nowrap}
+ .apps-oracle>span{width:8px;height:8px;background:var(--primary);flex-shrink:0}
+ .apps-drop{display:none;position:relative;height:32px}
+ .apps-drop::before{content:'';position:absolute;left:19px;top:0;bottom:0;width:2px;background:var(--mark-past)}
+ .apps-drop :is(.app-ask,.app-answer){inset:0 auto 16px 12px;width:16px}
+ /* A narrow stage (the 408 px column from 1024 to 1279, and phones): covers step down and show whole, and the
+    figures that run sideways turn upright: reviewer under writer, the gates as rows, the oracle under its callers. */
+ @container (max-width:420px){
+  .evidence-post{grid-template-columns:96px minmax(0,1fr);gap:12px;min-height:0;padding:8px 12px 8px 8px}
+  .evidence-cover{width:96px;height:auto;min-height:0;aspect-ratio:1200/630}
+  .evidence-post>:global(.web-icon){display:none}
+  .evidence-post-text{padding-block:0}
+  .evidence-post strong{font-size:14px;line-height:20px}
+  .evidence-post-meta{font-size:12px;line-height:16px}
+  .paper-evidence{gap:20px}
+  .paper-stack{width:104px;height:132px}.paper-stack>i,.paper-cover{width:94px;height:123px}
+  .paper-stack>i:first-child{transform:translate(10px,10px)}.paper-stack>i:nth-child(2){transform:translate(5px,5px)}
+  .paper-text{gap:4px}.paper-text strong{font-size:16px;line-height:22px}.paper-text>span{font-size:13px;line-height:18px}
+  .evidence-loop{gap:20px 12px;padding:24px 20px 28px}.loop-name{font-size:16px}.loop-step{font-size:14px}
+  .loop-steps{display:grid;grid-template-columns:repeat(2,max-content);gap:6px 28px}
+  .evidence-gates{grid-template-columns:minmax(0,1fr);row-gap:8px;padding:0}
+  .gates-wire{display:none}
+  .gate{grid-template-columns:16px minmax(0,1fr);column-gap:12px;align-items:center;padding:12px 14px}
+  .gate-mark{margin:0}
+  .evidence-apps,.evidence-apps ul{grid-template-columns:minmax(0,1fr)}
+  .evidence-apps ul{row-gap:8px}
+  .app-wire{display:none}
+  .app-name{min-height:38px}
+  .apps-drop{display:block}
+  .apps-oracle{min-height:40px;padding:0 16px}
+ }
+ /* Phones: the fork's wire goes and its tiles take the width; on the narrowest the covers step down again so a
+    title keeps to two lines. */
+ @container (max-width:330px){.evidence-fork{grid-template-columns:minmax(0,1fr)}.fork-wire{display:none}.evidence-stat{grid-column:1}}
+ @container (max-width:320px){.evidence-loop{gap:18px 10px;padding:20px 16px 24px}.loop-name{gap:8px;font-size:15px}.loop-step{gap:6px;font-size:13px}.loop-n{width:16px;height:16px;font-size:10px;line-height:14px}.loop-bar{gap:4px}}
+ @container (max-width:280px){.evidence-post{grid-template-columns:72px minmax(0,1fr)}.evidence-cover{width:72px}.loop-name>i{display:none}}
+ /* The loops. Each starts once its parts have landed (.6s) and runs while its panel is shown; roadmap.js rests
+    them all while the roadmap is off screen (data-still). Transform and opacity only. Without motion each figure
+    stands as drawn: wires empty, marks outlined, the cover's points all plotted, the bars full, the row of blocks
+    still. The plotter's stops are keyframes built from the points (roadmap-plot, in the inline sheet after the
+    section). */
+ @media(prefers-reduced-motion:no-preference){
+  .posts-run{animation:posts-run 8s linear .6s infinite backwards}
+  .evidence-post::after{animation:post-on-0 8s linear .6s infinite backwards}.evidence-post[data-post="1"]::after{animation-name:post-on-1}
+  .paper-dot{animation:paper-dot 9s linear calc(.7s + var(--d) * .22s) infinite backwards}
+  .paper-plot{animation:roadmap-plot 9s cubic-bezier(.3,0,.2,1) .6s infinite backwards}
+  .fork-wire b{animation:fork-yes 14s linear calc(.6s + var(--k) * .7s) infinite backwards}.fork-wire b.is-no{animation:fork-no 14s linear 6.8s infinite backwards}
+  .evidence-fork .evidence-bar>span{animation:fork-bar 14s linear .6s infinite backwards}.evidence-fork .is-no .evidence-bar>span{animation-name:fork-sliver}
+  .evidence-fork .evidence-stat>strong{animation:fork-count 14s linear .6s infinite backwards}
+  .loop-name{grid-area:1/1/2/2}
+  .loop-steps{grid-area:1/2/2/3;display:grid;grid-template-columns:none;gap:0;justify-self:end}
+  .loop-step{grid-area:1/1;color:var(--foreground);opacity:0;animation-name:roadmap-step-1}
+  .loop-step[data-step="1"]{opacity:1}
+  .loop-step[data-step="2"]{animation-name:roadmap-step-2}.loop-step[data-step="3"]{animation-name:roadmap-step-3}.loop-step[data-step="4"]{animation-name:roadmap-step-4}
+  .loop-n{border-color:transparent;background:var(--primary);color:var(--background)}
+  .loop-bar>i>span{animation-name:var(--move)}.loop-bar b::before{animation-name:var(--live)}.loop-bar b :global(.web-icon){animation-name:var(--ok)}
+  .loop-step,.loop-bar>i>span,.loop-bar b::before,.loop-bar b :global(.web-icon){animation-duration:var(--cycle);animation-timing-function:linear;animation-delay:.6s;animation-iteration-count:infinite;animation-fill-mode:backwards}
+  .gates-run{animation:gates-run 7s linear .6s infinite backwards}.gates-run b+b{animation:gates-ready 7s linear .6s infinite backwards}
+  .gate :global(.web-icon){animation:gate-0 7s linear .6s infinite backwards}.gate[data-gate="1"] :global(.web-icon){animation-name:gate-1}.gate[data-gate="2"] :global(.web-icon){animation-name:gate-2}
+  .app-ask{animation:app-ask 9s linear calc(.6s + var(--i) * 3s) infinite backwards}.app-answer{animation:app-answer 9s linear calc(.6s + var(--i) * 3s) infinite backwards}
+  .apps-drop .app-ask{animation:app-ask-down 3.6s linear .6s infinite backwards}.apps-drop .app-answer{animation:app-answer-up 3.6s linear .6s infinite backwards}
+ }
+ [data-roadmap][data-still] .roadmap-evidence :global(*),[data-roadmap][data-still] .roadmap-evidence :global(*)::before,[data-roadmap][data-still] .roadmap-evidence :global(*)::after{animation-play-state:paused}
+ @keyframes posts-run{0%{opacity:0;transform:none}4%{opacity:1;transform:none}40%{opacity:1;transform:none;animation-timing-function:cubic-bezier(.45,0,.55,1)}48%{opacity:1;transform:translateY(100%)}90%{opacity:1;transform:translateY(100%)}96%,100%{opacity:0;transform:translateY(100%)}}
+ @keyframes post-on-0{0%{opacity:0}4%{opacity:1}40%{opacity:1}46%,100%{opacity:0}}
+ @keyframes post-on-1{0%,44%{opacity:0}50%{opacity:1}90%{opacity:1}96%,100%{opacity:0}}
+ @keyframes paper-dot{0%{opacity:0;transform:scale(.2)}1.5%{opacity:var(--o);transform:none}62%{opacity:var(--o);transform:none}68%,100%{opacity:0;transform:none}}
+ @keyframes fork-yes{0%{opacity:0;transform:none}.7%{opacity:1;transform:none}1.6%{opacity:1;transform:translate(21px,0)}4.7%{opacity:1;transform:translate(21px,-41px)}6.7%{opacity:1;transform:translate(52px,-41px)}7%,100%{opacity:0;transform:translate(52px,-41px)}}
+ @keyframes fork-no{0%{opacity:0;transform:none}.7%{opacity:1;transform:none}1.6%{opacity:1;transform:translate(21px,0)}4.7%{opacity:1;transform:translate(21px,41px)}6.7%{opacity:1;transform:translate(52px,41px)}7%,100%{opacity:0;transform:translate(52px,41px)}}
+ @keyframes fork-bar{0%,7%{opacity:1;transform:scaleX(0);animation-timing-function:cubic-bezier(.25,.25,.5,1)}46%{opacity:1;transform:none}90%{opacity:1;transform:none}94%{opacity:0;transform:none}100%{opacity:0;transform:scaleX(0)}}
+ @keyframes fork-sliver{0%,51%{opacity:1;transform:scaleX(0);animation-timing-function:cubic-bezier(.25,.25,.5,1)}60%{opacity:1;transform:none}90%{opacity:1;transform:none}94%{opacity:0;transform:none}100%{opacity:0;transform:scaleX(0)}}
+ @keyframes fork-count{0%{opacity:0}1.5%{opacity:1}90%{opacity:1}94%,100%{opacity:0}}
+ @keyframes gates-run{0%{opacity:0;transform:none}2%{opacity:1;transform:none}42%{opacity:1;transform:translateX(100%)}52%{opacity:1;transform:translateX(100%)}57%,100%{opacity:0;transform:translateX(100%)}}
+ @keyframes gates-ready{0%,35.5%{opacity:0}38%,100%{opacity:1}}
+ @keyframes gate-0{0%,8%{opacity:0;transform:scale(.4)}10%{opacity:1;transform:none}80%{opacity:1;transform:none}86%,100%{opacity:0;transform:none}}
+ @keyframes gate-1{0%,22%{opacity:0;transform:scale(.4)}24%{opacity:1;transform:none}80%{opacity:1;transform:none}86%,100%{opacity:0;transform:none}}
+ @keyframes gate-2{0%,35.5%{opacity:0;transform:scale(.4)}37.5%{opacity:1;transform:none}80%{opacity:1;transform:none}86%,100%{opacity:0;transform:none}}
+ @keyframes app-ask-down{0%{opacity:0;transform:none}6%{opacity:1;transform:none;animation-timing-function:cubic-bezier(.45,0,.55,1)}34%{opacity:1;transform:translateY(100%)}40%,100%{opacity:0;transform:translateY(100%)}}
+ @keyframes app-answer-up{0%,46%{opacity:0;transform:translateY(100%)}52%{opacity:1;transform:translateY(100%);animation-timing-function:cubic-bezier(.45,0,.55,1)}80%{opacity:1;transform:none}88%,100%{opacity:0;transform:none}}
+ @keyframes app-ask{0%{opacity:0;transform:none}3%{opacity:1;transform:none;animation-timing-function:cubic-bezier(.45,0,.55,1)}14%{opacity:1;transform:translateX(100%)}16%,100%{opacity:0;transform:translateX(100%)}}
+ @keyframes app-answer{0%,17%{opacity:0;transform:translateX(100%)}19%{opacity:1;transform:translateX(100%);animation-timing-function:cubic-bezier(.45,0,.55,1)}30%{opacity:1;transform:none}33%,100%{opacity:0;transform:none}}
  /* Past milestones are done, not alive (owner feedback, 6 Oct 2026): their leg of the
     track turns Graphite, their stops become checked squares and their labels recede to
     Pewter until hovered or selected. Only the current leg and Now stay Green, and Now
@@ -57,8 +297,8 @@ const heading='roadmap' in copy?copy.roadmap.heading:undefined;
  .roadmap-status.is-now>span::after{content:'';position:absolute;inset:-5px;border:1px solid var(--primary);opacity:0}
  @media(prefers-reduced-motion:no-preference){.roadmap-status.is-now>span::after{animation:roadmap-live 2.4s cubic-bezier(.22,.61,.36,1) infinite}}
  @media(forced-colors:active){.roadmap-done{background:GrayText}.roadmap-live{background:Highlight}}
- @media(max-width:1279px){.roadmap-tabs button{padding-inline:12px}.roadmap-label{font-size:14px;white-space:normal}.roadmap-date{font-size:12px}.roadmap-plus{right:12px}.roadmap-panel{padding:36px;gap:40px}.roadmap-evidence{padding:24px}.roadmap-body{font-size:17px;line-height:27px}}
- @media(max-width:1023px){.roadmap-panel{grid-template-columns:1fr;gap:32px;min-height:630px}.roadmap-evidence{width:100%;max-width:560px}.roadmap-tabs button{height:155px}.roadmap-phases{font-size:12px}.roadmap-date{white-space:normal}.roadmap-plus{top:124px}.roadmap-label{padding-right:0}}
- @media(max-width:767px){.roadmap{padding-block:40px 64px}.roadmap>.site-container{padding-top:48px}.roadmap-phases{display:none}.roadmap-tabs{grid-template-columns:1fr;gap:8px}.roadmap-tabs button{height:auto;min-height:72px;padding:16px 48px 16px 44px;background:var(--web-quiet);border-left:2px solid transparent;display:block}.roadmap-tabs button[aria-selected="true"]{border-color:var(--primary);background:var(--web-tile)}.selected-tab,.roadmap-done,.roadmap-live,.roadmap-ahead{display:none}.roadmap-stop,.roadmap-stop.is-now{position:absolute;left:18px;top:30px;margin:0}.roadmap-stop.is-now{width:12px;height:12px;outline-offset:4px}.roadmap-date{display:block;font-size:13px}.roadmap-label{display:block;font-size:16px}.roadmap-plus{top:32px;right:20px}.roadmap-panel{padding:28px 24px;min-height:720px}.roadmap-panels{margin-top:24px}.roadmap-status{font-size:12px}.roadmap-evidence{padding:20px}.evidence-stat>strong{font-size:17px}.evidence-stat>span{font-size:13px}.roadmap-evidence blockquote{font-size:17px;line-height:27px}.evidence-post{align-items:flex-start;flex-direction:column;gap:4px}.paper-evidence{gap:16px}.paper-cover{width:80px}.paper-evidence strong{font-size:15px;line-height:22px}.paper-evidence p{font-size:11px;line-height:18px}}
+ @media(max-width:1279px){.roadmap-tabs button{padding-inline:12px}.roadmap-label{font-size:14px;white-space:normal}.roadmap-date{font-size:12px}.roadmap-plus{right:12px}.roadmap-phases>span{padding-inline:12px}.roadmap-story{padding:36px 40px 36px 36px}.roadmap-evidence{padding:32px}.roadmap-body{font-size:17px;line-height:27px}}
+ @media(max-width:1023px){.roadmap-panel{grid-template-columns:1fr;min-height:630px}.roadmap-story{padding:36px 36px 32px}.roadmap-evidence{padding:28px 36px 36px}.evidence-figure{flex:none;max-width:520px;padding-block:20px 0}.evidence-caption{margin-top:20px}.roadmap-tabs button{height:155px}.roadmap-phases{font-size:12px}.roadmap-date{white-space:normal}.roadmap-plus{top:124px}.roadmap-label{padding-right:0}}
+ @media(max-width:767px){.roadmap{padding-block:40px 64px}.roadmap>.site-container{padding-top:48px}.roadmap-phases{display:none}.roadmap-tabs{grid-template-columns:1fr;gap:8px}.roadmap-tabs button{height:auto;min-height:72px;padding:16px 48px 16px 44px;background:var(--web-quiet);border-left:2px solid transparent;display:block}.roadmap-tabs button[aria-selected="true"]{border-color:var(--primary);background:var(--web-tile)}.selected-tab,.roadmap-done,.roadmap-live,.roadmap-ahead{display:none}.roadmap-stop,.roadmap-stop.is-now{position:absolute;left:18px;top:30px;margin:0}.roadmap-stop.is-now{width:12px;height:12px;outline-offset:4px}.roadmap-date{display:block;font-size:13px}.roadmap-label{display:block;font-size:16px}.roadmap-plus{top:32px;right:20px}.roadmap-panel{min-height:720px}.roadmap-story{padding:28px 24px 24px}.roadmap-panels{margin-top:24px}.roadmap-status{font-size:12px}.roadmap-evidence{padding:24px}.evidence-stat>strong{font-size:17px}.evidence-stat>span{font-size:13px}}
  @media(prefers-reduced-motion:reduce){.selected-tab{transition:none}}
 </style>

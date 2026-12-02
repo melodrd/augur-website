@@ -13,14 +13,15 @@ import { links } from '../data/links';
 import { pages } from '../data/navigation';
 // `bare` drops the announcement, header and footer for one-off pages such as the newsletter
 // results. `footer={false}` keeps the announcement and header but drops the footer (the contact result pages).
-// `contactBand={false}` keeps the footer's directory but drops its contact band, for a page that ends with its
-// own contact block (the contact page, the FAQ, the blog index and the posts). `class` sets <main>'s class for the inner pages. `canonical={false}`
+// `contactBand={false}` keeps the footer's directory but drops its contact band (the contact page, which the band
+// links to). `contactCopy` words the band for the page, title and sentences only (the FAQ, the blog index and the
+// posts); the tile and its actions stay as they are everywhere. `class` sets <main>'s class for the inner pages. `canonical={false}`
 // drops the canonical link and og:url, for the 404 page, which answers every unknown path. `intro` arms the
 // first-visit veil (page-intro.js), the homepage only. `image` replaces the site's share image (blog posts pass their
 // cover); `article` marks the page as an article with its dates; `feed` adds the blog's RSS discovery link.
 interface ShareImage { path: string; width: number; height: number; alt: string }
-interface Props { title?: string; description?: string; noindex?: boolean; bare?: boolean; footer?: boolean; contactBand?: boolean; canonical?: boolean; intro?: boolean; class?: string; image?: ShareImage; article?: { published: Date; modified?: Date }; feed?: boolean }
-const { title = 'Augur | The frontier of decentralized truth', description = 'Real-world answers for onchain apps, controlled by no one.', noindex = false, bare = false, footer = true, contactBand = true, canonical = true, intro = false, class: className, image = site.shareImage, article, feed = false } = Astro.props;
+interface Props { title?: string; description?: string; noindex?: boolean; bare?: boolean; footer?: boolean; contactBand?: boolean; contactCopy?: { title: string; text: string[] }; canonical?: boolean; intro?: boolean; class?: string; image?: ShareImage; article?: { published: Date; modified?: Date }; feed?: boolean }
+const { title = 'Augur | The frontier of decentralized truth', description = 'Real-world answers for onchain apps, controlled by no one.', noindex = false, bare = false, footer = true, contactBand = true, contactCopy, canonical = true, intro = false, class: className, image = site.shareImage, article, feed = false } = Astro.props;
 // Canonical and share URLs use `site` in astro.config.mjs (https://www.augur.net) on every host, so a
 // workers.dev preview points search engines and share cards at the canonical page.
 const canonicalUrl = canonical ? new URL(Astro.url.pathname, Astro.site).href : undefined;
@@ -78,7 +79,7 @@ const markdown = !bare && !noindex && mdFiles.has(mdPath) ? mdPath : undefined;
   <a class="skip-link" href="#main">Skip to content</a>
   {!bare && <style is:inline set:html={chromeStyle}></style>}{!bare && <AnnouncementBar />}{!bare && <SiteHeader />}
   <main id="main" class={className} tabindex="-1"><slot /></main>
-  {!bare && footer && <SiteFooter band={contactBand} />}
+  {!bare && footer && <SiteFooter band={contactBand} copy={contactCopy} />}
   <div class="page-field" data-page-field aria-hidden="true"></div>
   <script>import {initPageField} from '../motion/page-field';initPageField();</script>
  </body>

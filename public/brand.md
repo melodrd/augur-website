@@ -1,6 +1,6 @@
 # Brand assets
 
-The Augur logo, colors and typefaces, ready to download. Use the supplied files as they are, so Augur looks the same wherever it appears.
+The Augur logo, ready to download, with the colors and typefaces that go with it. Use the supplied files as they are, so Augur looks the same wherever it appears.
 
 Review flag: this page's copy awaits owner approval, as do the public redistribution terms for the logo files.
 
@@ -25,7 +25,7 @@ Variants, for each composition (SVG and PNG):
 
 The canonical icon for the REP token. The navy circle belongs to the icon, so never crop it, recolor it or swap in the glyph. Available as SVG and PNG.
 
-### Space and size
+## Space and size
 
 The lowercase a of the wordmark sets the clearspace, so the rule scales with the logo. Below its minimum the gap in the glyph starts to close. Keep one a-width clear on the left and right, and one a-height above and below. Nothing enters the shaded band.
 
@@ -35,13 +35,13 @@ Minimum sizes: horizontal 150 × 50 px; vertical 94 × 93 px; glyph 50 px tall.
 
 Five fixed values make up the core palette. Navy grounds it, and Green marks the one thing to act on.
 
+- **Augur Green** #2AE7A8 (RGB 42 231 168): accent for the one thing to act on.
 - **Augur Navy** #0E0E21 (RGB 14 14 33): brand anchor and dark surface.
 - **Raised** #242438 (RGB 36 36 56): layered dark surfaces.
 - **Augur Pewter** #A1A1B8 (RGB 161 161 184): secondary text on dark.
 - **Augur Paper** #F5F5F8 (RGB 245 245 248): light surface.
-- **Augur Green** #2AE7A8 (RGB 42 231 168): accent for the one thing to act on.
 
-Contrast: Paper on Navy 17.49:1; Green on Navy 11.87:1; Pewter on Navy 7.53:1; Deep on Paper 7.17:1. Deep #095E42 replaces Green for text on light surfaces.
+Contrast: Paper on Navy 17.49:1; Green on Navy 11.87:1; Pewter on Navy 7.53:1; Deep on Paper 7.17:1.
 
 ## Typography
 
@@ -68,7 +68,3 @@ Don't:
 - Add shadows, glows, bevels or gradients.
 - Place it on photos or busy patterns.
 - Attach taglines or partner marks.
-
-## Need something else?
-
-For other formats, co-branding or questions about using the Augur name, [talk to the team](/contact.md).

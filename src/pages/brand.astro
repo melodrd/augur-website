@@ -13,16 +13,19 @@ const recolored = colorMaster.replace('#2AE7A8', '#A1A1B8').replaceAll('#0E0E21'
 const pad = 36;
 const view = `${-c.aWidth - pad} ${-c.aHeight - pad} ${c.width + 2 * (c.aWidth + pad)} ${c.height + 2 * (c.aHeight + pad)}`;
 ---
-<PageLayout title="Brand assets" description="Download the Augur logo, colors and typefaces, with the rules for using them.">
- <PageHero title="Brand assets" lead="The Augur logo, colors and typefaces, ready to download. Use the supplied files as they are, so Augur looks the same wherever it appears.">
-  <div class="hero-actions"><a class="button primary" href={brandKit.href} download><Icon name="download-simple" />Download all assets</a><span class="kit-meta">{brandKit.label}, SVG and PNG</span></div>
+<PageLayout title="Brand assets | Augur" description="Download the Augur logo, with its colors, typefaces and the rules for using them.">
+ <PageHero title="Brand assets" lead="The Augur logo, ready to download, with the colors and typefaces that go with it. Use the supplied files as they are, so Augur looks the same wherever it appears.">
+  <div slot="art" class="kit">
+   <dl class="kit-facts">{brandKit.facts.map(([term, value]) => <div><dt>{term}</dt><dd>{value}</dd></div>)}</dl>
+   <a class="button primary" href={brandKit.href} download><Icon name="download-simple" />Download all assets</a>
+  </div>
  </PageHero>
 
  <section class="section site-container ruled" aria-labelledby="logo-title">
   <div class="section-heading"><h2 id="logo-title">Logo</h2><p class="lead augur-type-editorial-lead">Three compositions, each in four variants. Choose the composition for the space, then the variant for the background.</p></div>
   {logoCompositions.map(composition => (
    <div class="composition">
-    <div class="composition-head"><h3>{composition.name}</h3><div class="composition-notes"><p>{composition.summary}</p><p class="minimum">{composition.minimum}</p></div></div>
+    <div class="composition-head"><h3>{composition.name}</h3><p>{composition.summary} {composition.minimum}.</p></div>
     <ul class="logo-grid" role="list">
      {logoVariants.map(variant => (
       <li class="logo-tile">
@@ -38,11 +41,12 @@ const view = `${-c.aWidth - pad} ${-c.aHeight - pad} ${c.width + 2 * (c.aWidth +
    </div>
   ))}
   <div class="composition token">
-   <div class="logo-tile token-tile">
+   <div class="token-card">
     <div class="logo-stage surface-raised"><img class="logo rep" src={tokenIcon.svg} alt="" width="96" height="96" loading="lazy" decoding="async" /></div>
-   </div>
-   <div class="token-copy"><h3>{tokenIcon.name}</h3><p>{tokenIcon.summary}</p>
-    <div class="downloads"><a href={tokenIcon.svg} download aria-label="Download REP token icon as SVG"><Icon name="download-simple" />SVG</a><a href={tokenIcon.png} download aria-label="Download REP token icon as PNG"><Icon name="download-simple" />PNG</a></div>
+    <div class="token-copy">
+     <div class="token-head"><h3>{tokenIcon.name}</h3><div class="downloads"><a href={tokenIcon.svg} download aria-label="Download REP token icon as SVG"><Icon name="download-simple" />SVG</a><a href={tokenIcon.png} download aria-label="Download REP token icon as PNG"><Icon name="download-simple" />PNG</a></div></div>
+     <p>{tokenIcon.summary}</p>
+    </div>
    </div>
   </div>
  </section>
@@ -68,9 +72,9 @@ const view = `${-c.aWidth - pad} ${-c.aHeight - pad} ${c.width + 2 * (c.aWidth +
    <div class="minimums">
     <h3>Minimum sizes, shown at actual size</h3>
     <ul role="list">
-     <li><div class="minimum-art"><img src={logoFile('horizontal', 'reversed', 'svg')} alt="" width="150" height="50" /><span class="dimension horizontal-dimension">150 px</span></div><p><strong>Horizontal</strong><span>150 × 50 px</span></p></li>
-     <li><div class="minimum-art"><img src={logoFile('vertical', 'reversed', 'svg')} alt="" width="94" height="93" /><span class="dimension vertical-dimension">93 px</span></div><p><strong>Vertical</strong><span>94 × 93 px</span></p></li>
-     <li><div class="minimum-art"><img src={logoFile('glyph', 'reversed', 'svg')} alt="" width="45" height="50" /><span class="dimension vertical-dimension">50 px</span></div><p><strong>Glyph</strong><span>50 px tall</span></p></li>
+     <li><p><strong>Horizontal</strong><span>150 × 50 px</span></p><div class="minimum-art is-wide"><img src={logoFile('horizontal', 'reversed', 'svg')} alt="" width="150" height="50" /><span class="dimension horizontal-dimension">150 px</span></div></li>
+     <li><p><strong>Vertical</strong><span>94 × 93 px</span></p><div class="minimum-art"><img src={logoFile('vertical', 'reversed', 'svg')} alt="" width="94" height="93" /><span class="dimension vertical-dimension">93 px</span></div></li>
+     <li><p><strong>Glyph</strong><span>50 px tall</span></p><div class="minimum-art"><img src={logoFile('glyph', 'reversed', 'svg')} alt="" width="45" height="50" /><span class="dimension vertical-dimension">50 px</span></div></li>
     </ul>
    </div>
   </div>
@@ -91,7 +95,7 @@ const view = `${-c.aWidth - pad} ${-c.aHeight - pad} ${c.width + 2 * (c.aWidth +
   <p class="sr-only" role="status" aria-live="polite" data-copy-status></p>
   <ul class="pairings" role="list">
    {pairings.map(pair => (
-    <li><span class="sample" style={`color:${pair.fg};background:${pair.bg}`} aria-hidden="true">Aa</span><p><strong>{pair.label}</strong><span>{pair.ratio} contrast</span>{'note' in pair && <span class="note">{pair.note}</span>}</p></li>
+    <li><span class="sample" style={`color:${pair.fg};background:${pair.bg}`} aria-hidden="true">Aa</span><p><strong>{pair.label}</strong><span>{pair.ratio} contrast</span></p></li>
    ))}
   </ul>
  </section>
@@ -124,8 +128,6 @@ const view = `${-c.aWidth - pad} ${-c.aHeight - pad} ${c.width + 2 * (c.aWidth +
    </div>
   </div>
  </section>
-
- <section class="section site-container"><div class="closing"><h2 class="heading-2">Need something else?</h2><p>For other formats, co-branding or questions about using the Augur name, talk to the team.</p><div class="actions"><a class="button primary" href="/contact/">Talk to us</a><a class="button outline" href={brandKit.href} download><Icon name="download-simple" />Download all assets</a></div></div></section>
 </PageLayout>
 <script>
  // Copy buttons appear only with JavaScript; the hex values stay selectable text.
@@ -154,12 +156,23 @@ const view = `${-c.aWidth - pad} ${-c.aHeight - pad} ${c.width + 2 * (c.aWidth +
 </script>
 <style>
  .ruled{padding-top:72px}.ruled .section-heading{margin-bottom:48px}
- .hero-actions{display:flex;flex-wrap:wrap;align-items:center;gap:16px 24px}.hero-actions :global(.web-icon),.closing :global(.web-icon){width:20px;height:20px}.kit-meta{font-size:14px;line-height:20px;color:var(--muted-foreground)}
+ /* The hero's kit card (melo, 29 Nov 2026: the hero "looks weird like all the floating text"). The download and
+    what it is stand together in one card beside the title: three labelled values over the one Green button. */
+ .kit{display:grid;gap:24px;width:100%;max-width:400px;padding:24px;border:1px solid var(--outline);background:var(--web-quiet)}
+ /* Beside the title the card's column takes its width, so it is given one; under the title it follows the page. */
+ @media(min-width:1024px){.kit{width:400px}}
+ .kit-facts{display:grid;grid-template-columns:repeat(3,auto);justify-content:space-between;gap:16px;margin:0}
+ .kit-facts dt{font-size:14px;line-height:20px;color:var(--muted-foreground)}
+ .kit-facts dd{margin:2px 0 0;font:600 16px/24px var(--font-heading)}
+ .kit .button{width:100%}.kit :global(.web-icon){width:20px;height:20px}
 
  /* Logo grid: each variant on its approved surface. */
  .composition+.composition{margin-top:56px}
- .composition-head{display:grid;grid-template-columns:minmax(0,500fr) minmax(0,668fr);gap:80px;align-items:baseline;padding-bottom:20px}
- .composition-notes{display:flex;justify-content:space-between;align-items:baseline;gap:8px 24px;flex-wrap:wrap}.composition-notes p{color:var(--muted-foreground);font-size:18px;line-height:28px}.composition-notes .minimum{font-size:14px;line-height:20px}
+ /* A composition's note stands under its name (melo, 29 Nov 2026), its minimum size as the note's last sentence,
+    as the text mirror writes it. Before, the note sat across the page from the name and the minimum floated at
+    the far edge. */
+ .composition-head{display:grid;gap:6px;padding-bottom:20px}
+ .composition-head p{color:var(--muted-foreground);font-size:18px;line-height:28px}
  .logo-grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
  .logo-tile{display:flex;flex-direction:column;border:1px solid var(--outline);background:var(--web-quiet)}
  .logo-stage{display:grid;place-items:center;height:208px;padding:24px}
@@ -171,8 +184,14 @@ const view = `${-c.aWidth - pad} ${-c.aHeight - pad} ${c.width + 2 * (c.aWidth +
  .downloads{display:flex;gap:8px;flex:none}
  .downloads a{display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:0 10px;border:1px solid var(--outline);font:600 14px/20px var(--font-heading);text-decoration:none;color:var(--foreground);transition:background-color 180ms ease-out,border-color 180ms ease-out}
  .downloads a:hover{background:var(--web-raised);border-color:var(--brand-hover-edge)}.downloads a:active{background:var(--web-tile)}.downloads :global(.web-icon),.downloads :global(.web-icon svg){width:14px;height:14px}
- .token{display:grid;grid-template-columns:minmax(0,500fr) minmax(0,668fr);gap:80px;align-items:center;padding-top:56px}
- .token-tile .logo-stage{height:240px}.token-copy h3{margin-bottom:12px}.token-copy p{color:var(--muted-foreground);font-size:18px;line-height:28px;max-width:560px;margin-bottom:24px}
+ /* The token icon: one box (melo, 29 Nov 2026: its name, note and downloads stood loose beside the tile). The
+    icon's stage is as wide as one logo tile, so its edge continues the grid above; the name, the two downloads
+    and the note stand beside it inside the same box. */
+ .token-card{display:grid;grid-template-columns:calc((100% + 2px - 48px) / 4 - 1px) minmax(0,1fr);border:1px solid var(--outline);background:var(--web-quiet)}
+ .token-card .logo-stage{height:auto;min-height:208px}
+ .token-copy{display:grid;align-content:center;gap:12px;padding:32px 40px}
+ .token-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 24px}
+ .token-copy p{color:var(--muted-foreground);font-size:18px;line-height:28px;max-width:640px}
 
  /* Clearspace and minimum sizes. */
  .space-grid{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:24px}
@@ -184,20 +203,32 @@ const view = `${-c.aWidth - pad} ${-c.aHeight - pad} ${c.width + 2 * (c.aWidth +
  .clearspace .unit{fill:none;stroke:var(--primary);stroke-width:1.5;vector-effect:non-scaling-stroke}
  .clearspace text{fill:var(--primary);font:600 14px var(--font-heading);text-anchor:middle;dominant-baseline:central}
  .clearspace figcaption{margin-top:32px;font-size:14px;line-height:20px;color:var(--muted-foreground);max-width:520px}
- .minimums h3{font-size:20px;line-height:26px;margin-bottom:8px}.minimums ul{list-style:none;margin:0;padding:0}
- .minimums li{display:grid;grid-template-columns:200px 1fr;align-items:center;gap:24px;padding-top:24px}
- .minimum-art{position:relative;display:flex;align-items:flex-start;gap:12px;min-height:93px}.minimum-art img{display:block;flex:none}
- .dimension{font:600 14px/20px var(--font-heading);color:var(--primary);position:relative;display:flex;align-items:center}
- .horizontal-dimension{position:absolute;left:0;top:58px;width:150px;justify-content:center;border-top:1px solid var(--primary);padding-top:6px}
+ /* Minimum sizes: a spec list (melo, 29 Nov 2026: the box was mostly empty, with the logos and their notes
+    bunched in one corner). One row per composition under a hairline, the three sharing the box's height: the name
+    and size on the left, the logo at its real size on one shared edge to the right, the dimension that sets its
+    minimum marked in Green (width for the horizontal lockup, height for the other two). */
+ .minimums{display:flex;flex-direction:column}
+ .minimums h3{font-size:20px;line-height:26px;margin-bottom:20px}
+ .minimums ul{flex:1;display:grid;grid-auto-rows:1fr;list-style:none;margin:0;padding:0}
+ .minimums li{display:grid;grid-template-columns:148px minmax(0,1fr);align-items:center;column-gap:24px;padding-block:16px;border-top:1px solid var(--outline)}
+ .minimum-art{display:flex;align-items:stretch;gap:12px}.minimum-art.is-wide{flex-direction:column;align-items:flex-start;gap:8px}
+ .minimum-art img{display:block;flex:none;max-width:none}
+ .dimension{position:relative;display:flex;align-items:center;font:600 14px/20px var(--font-heading);color:var(--primary)}
+ .horizontal-dimension{width:150px;justify-content:center;border-top:1px solid var(--primary);padding-top:6px}
  .horizontal-dimension::before,.horizontal-dimension::after{content:'';position:absolute;top:-5px;width:1px;height:9px;background:var(--primary)}.horizontal-dimension::before{left:0}.horizontal-dimension::after{right:0}
- .vertical-dimension{align-self:stretch;border-left:1px solid var(--primary);padding-left:8px}
+ .vertical-dimension{border-left:1px solid var(--primary);padding-left:8px}
  .vertical-dimension::before,.vertical-dimension::after{content:'';position:absolute;left:-5px;width:9px;height:1px;background:var(--primary)}.vertical-dimension::before{top:0}.vertical-dimension::after{bottom:0}
- .minimum-art:has(.vertical-dimension){min-height:0}
 
- /* Palette strip: Navy anchors it at twice the width of the others. */
+ /* Palette strip: the bands step down in width in the page's order, Green widest (melo, 29 Nov 2026: "It should
+    be decreasing size by size"; Navy at twice the others' width, second in the row, read as the wrong size). Each
+    band is 86% of the one before it from 1360 px up, 88% from 1200 and 94% from 1024, where the strip is narrower
+    and the last band must still hold its name and values on one line each. Stacked, below 1024, the bands are
+    equal. */
  .palette{list-style:none;margin:0;padding:0;display:flex;border:1px solid var(--outline)}
  .swatch{flex:1 1 0;min-width:0;min-height:360px;display:flex;flex-direction:column;justify-content:space-between;gap:24px;padding:24px;background:var(--swatch)}
- .swatch:first-child{flex-grow:2}
+ .swatch:nth-child(1){flex-grow:1.668}.swatch:nth-child(2){flex-grow:1.467}.swatch:nth-child(3){flex-grow:1.291}.swatch:nth-child(4){flex-grow:1.136}
+ @media(min-width:1360px){.swatch:nth-child(1){flex-grow:1.828}.swatch:nth-child(2){flex-grow:1.572}.swatch:nth-child(3){flex-grow:1.352}.swatch:nth-child(4){flex-grow:1.163}}
+ @media(min-width:1024px) and (max-width:1199px){.swatch:nth-child(1){flex-grow:1.281}.swatch:nth-child(2){flex-grow:1.204}.swatch:nth-child(3){flex-grow:1.132}.swatch:nth-child(4){flex-grow:1.064}}
  .ink-light{color:var(--augur-color-neutral)}.ink-dark{color:var(--augur-color-primary)}
  .swatch h3{font-size:20px;line-height:26px}.swatch p{margin-top:6px;font-size:14px;line-height:20px;opacity:.78}
  .swatch-values{display:flex;flex-direction:column;align-items:flex-start;gap:2px;font-size:14px;line-height:20px}
@@ -210,19 +241,20 @@ const view = `${-c.aWidth - pad} ${-c.aHeight - pad} ${c.width + 2 * (c.aWidth +
  .copy[data-copied] .copy-icon{opacity:0}.copy[data-copied] .copied-icon{opacity:1}
  .copy{position:relative}.copied-icon{left:12px}
  .pairings{list-style:none;margin:24px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
- .pairings li{display:flex;align-items:flex-start;gap:16px;padding:16px;border:1px solid var(--outline);background:var(--web-quiet)}
+ .pairings li{display:flex;align-items:center;gap:16px;padding:16px;border:1px solid var(--outline);background:var(--web-quiet)}
  .pairings .sample{display:grid;place-items:center;flex:none;width:64px;height:64px;font:600 24px/32px var(--font-heading);border:1px solid var(--outline)}
- .pairings .note{margin-top:6px}
  /* Hover edge (owner, 19 Oct 2026): specimen cards light their border in the shared hover Green. */
- @media(hover:hover) and (pointer:fine){.logo-tile:hover,.pairings li:hover,.typeface:hover,.misuse li:hover{border-color:var(--brand-hover-edge)}}
+ @media(hover:hover) and (pointer:fine){.logo-tile:hover,.token-card:hover,.pairings li:hover,.typeface:hover,.misuse li:hover{border-color:var(--brand-hover-edge)}}
 
  /* Typography specimens. */
  .typefaces{display:grid;grid-template-columns:minmax(0,668fr) minmax(0,500fr);gap:24px}
- .typeface{display:flex;flex-direction:column;border:1px solid var(--outline);background:var(--web-quiet);padding:40px;min-height:520px}
+ .typeface{display:flex;flex-direction:column;border:1px solid var(--outline);background:var(--web-quiet);padding:40px}
  .face-role{font:600 14px/20px var(--font-heading);color:var(--muted-foreground)}
  .specimen{margin:24px 0 48px}
  .face-heading .specimen{font:600 clamp(40px,5vw,72px)/1.083333 var(--font-heading);letter-spacing:-.02em;max-width:560px}
- .face-body .specimen{font:400 22px/33px var(--font-body)}
+ /* The body face's specimen is set large too, so it fills its card as the display face's does and the two
+    cards' notes start on one line (melo, 29 Nov 2026: at reading size it left the card half empty). */
+ .face-body .specimen{font:400 clamp(24px,2.1vw,30px)/1.4 var(--font-body);letter-spacing:-.005em}
  .face-meta{margin-top:auto;padding-top:24px}
  .face-meta h3{margin-bottom:8px}.face-meta>p{color:var(--muted-foreground);font-size:18px;line-height:28px;max-width:460px}
  .face-body .face-meta h3{font-family:var(--font-heading)}
@@ -231,45 +263,55 @@ const view = `${-c.aWidth - pad} ${-c.aHeight - pad} ${c.width + 2 * (c.aWidth +
  .typeface .button.text{align-self:flex-start;justify-content:flex-start}.typeface .button.text :global(.web-icon){width:16px;height:16px}
 
  /* Usage. */
- .usage{display:grid;grid-template-columns:minmax(0,500fr) minmax(0,668fr);gap:80px}
- .usage h3{font-size:20px;line-height:26px;margin-bottom:24px}
+ /* Two full-width blocks, one under the other (melo, 29 Nov 2026: with Do beside Don't, the short Do list left
+    the corner under it empty). Do is one box with its three rules side by side. Don't is four examples on the
+    logo grid's four columns, and the four rules that have no picture stand in the same columns under them, their
+    marks under the examples' marks. */
+ .usage{display:grid;gap:48px}
+ .usage h3{font-size:20px;line-height:26px;margin-bottom:20px}
  .do ul,.misuse,.more-misuse{list-style:none;margin:0;padding:0}
- .do ul{display:grid;gap:20px}
- .do li{display:flex;gap:14px;font-size:18px;line-height:28px}
+ .do ul{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid var(--outline);background:var(--web-quiet)}
+ .do li{display:flex;gap:14px;padding:24px 28px;font-size:18px;line-height:28px}
+ .do li+li{border-left:1px solid var(--outline)}
  .do :global(.web-icon){flex:none;width:20px;height:20px;margin-top:4px;color:var(--primary)}
- .misuse{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+ .misuse{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
  .misuse li{border:1px solid var(--outline);background:var(--web-quiet)}
  .misuse .logo-stage{height:168px;overflow:hidden}.misuse .logo{width:150px}
  .misuse p{display:flex;align-items:center;gap:10px;padding:14px 16px;font:600 16px/24px var(--font-heading)}
  .misuse :global(.web-icon),.more-misuse :global(.web-icon){flex:none;width:16px;height:16px;color:var(--muted-foreground)}
  .misuse-rotate{transform:rotate(-14deg)}.misuse-stretch{transform:scaleX(1.5) scaleY(.8)}.recolored :global(svg){display:block;width:100%;height:auto}
- .more-misuse{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 24px;margin-top:16px}
- .more-misuse li{display:flex;align-items:flex-start;gap:10px;padding-block:12px;font-size:16px;line-height:24px;color:var(--muted-foreground)}
+ .more-misuse{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 16px;margin-top:8px}
+ .more-misuse li{display:flex;align-items:flex-start;gap:10px;padding:12px 17px;font-size:16px;line-height:24px;color:var(--muted-foreground)}
  .more-misuse :global(.web-icon){margin-top:4px}
 
- .closing{padding:48px;background:var(--web-quiet);border:1px solid var(--outline)}.closing p{font-size:20px;line-height:30px;max-width:760px;color:var(--muted-foreground);margin:24px 0}
-
- @media(max-width:1200px){.composition-head,.token,.usage{gap:48px}}
+ /* The narrower desktop strip: the bands give up some padding and type size so each name stays on one line. */
+ @media(min-width:1024px) and (max-width:1199px){.swatch{padding:24px 20px}.swatch h3{font-size:18px;line-height:24px}}
  @media(max-width:1023px){
-  .composition-head{grid-template-columns:1fr;gap:8px}
-  .logo-grid,.pairings{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .token,.space-grid,.typefaces,.usage{grid-template-columns:1fr;gap:24px}.usage{gap:48px}
-  .palette{flex-direction:column}.swatch{flex:none;min-height:0;flex-direction:row;align-items:flex-end;padding:20px 24px}.swatch:first-child{min-height:160px}
+  .token-card{grid-template-columns:calc((100% + 2px - 16px) / 2 - 1px) minmax(0,1fr)}.token-copy{padding:24px}
+  .logo-grid,.pairings,.misuse,.more-misuse{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .do ul{grid-template-columns:minmax(0,1fr)}.do li+li{border-left:0;border-top:1px solid var(--outline)}
+  .space-grid,.typefaces{grid-template-columns:1fr;gap:24px}
+  .palette{flex-direction:column}.swatch{flex:none;min-height:0;flex-direction:row;align-items:flex-end;padding:20px 24px}
   .swatch-values{align-items:flex-end;text-align:right;flex:none}
   .typeface{min-height:0}
  }
+ @media(min-width:768px) and (max-width:1023px){
+  .minimums ul{grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:auto;column-gap:24px}
+  .minimums li{grid-template-columns:minmax(0,1fr);align-items:start;align-content:start;row-gap:20px;padding-block:20px 0}
+ }
  @media(max-width:767px){
   .ruled{padding-top:56px}.composition+.composition{margin-top:40px}
-  .logo-stage{height:176px}.clearspace,.minimums,.typeface{padding:24px}.closing{padding:24px}
+  .logo-stage{height:176px}.clearspace,.minimums,.typeface{padding:24px}
   .downloads a,.copy{min-height:44px}
-  .minimums li{grid-template-columns:1fr;gap:12px}
+  .minimums li{grid-template-columns:112px minmax(0,1fr);column-gap:16px}
   .clearspace text{font-size:20px}
-  .more-misuse{grid-template-columns:1fr}
+  .more-misuse{grid-template-columns:1fr}.do li{padding:20px 24px}
  }
+ @media(max-width:419px){.minimums ul{grid-auto-rows:auto}.minimums li{grid-template-columns:minmax(0,1fr);row-gap:16px;padding-block:20px}}
  @media(max-width:599px){
-  .logo-grid,.pairings,.misuse{grid-template-columns:1fr}
+  .logo-grid,.pairings,.misuse,.token-card{grid-template-columns:1fr}.token-card .logo-stage{min-height:176px}.token-copy{padding:16px}.token-copy p{font-size:16px;line-height:24px}
   .swatch{flex-direction:column;align-items:flex-start}.swatch-values{align-items:flex-start;text-align:left}
  }
  @media(forced-colors:active){.logo-stage{forced-color-adjust:none}.palette .swatch,.pairings .sample{forced-color-adjust:none}}
- @media print{.downloads,.copy,.hero-actions,.closing .actions{display:none}}
+ @media print{.downloads,.copy,.kit{display:none}}
 </style>

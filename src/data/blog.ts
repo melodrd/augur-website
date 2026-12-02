@@ -14,6 +14,12 @@ export async function getPosts(): Promise<Post[]> {
 
 export const postPath = (post: Post) => `/blog/${post.id}/`;
 
+/** The words of the closing contact tile on /blog/ and, with `post`, on a post page (PageLayout's `contactCopy`). */
+export const blogContact = (post = false) => ({
+  title: post ? 'Thoughts on this post?' : 'Thoughts on a post?',
+  text: ['The team is active on Discord and happy to take questions and feedback on anything published here.'],
+});
+
 /** What each `topic` frontmatter value is called. `label` names one post's topic; `heading` names the group. */
 export const topics: Record<Topic, { label: string; heading: string }> = {
   'progress-report': { label: 'Progress report', heading: 'Progress reports' },

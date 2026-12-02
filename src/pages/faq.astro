@@ -2,10 +2,7 @@
 import PageLayout from '../layouts/PageLayout.astro';
 import PageHero from '../components/pages/PageHero.astro';
 import FaqItem from '../components/content/FaqItem.astro';
-import Icon from '../components/primitives/Icon.astro';
 import { faqCategories, faqEntries, faqAliases } from '../data/faq';
-import { links } from '../data/links';
-import { pages } from '../data/navigation';
 import { renderFaqMarkdown } from '../markdown/faq';
 import { homeInline } from '../components/home/scripts/inline';
 // The FAQ (docs/reference/faq.md). Every question is a native disclosure, so the page reads, links and finds
@@ -15,8 +12,8 @@ import { homeInline } from '../components/home/scripts/inline';
 // The script opens a question from its link. Topics and questions settle in as the reader reaches them, with the
 // homepage's own section reveal (reveal.js: once per tab session, never on a reload or an arrival at a #question,
 // and not at all without JavaScript or with reduced motion). Each topic's name carries Augur's Green square.
-// The page ends with one contact block, "Still have a question?": the footer's own contact band is left out here.
-// Its heading carries the same square, on the topics' left edge, as the blog's closing call does (BlogContact.astro).
+// The page ends with the footer's contact tile, as every page does, worded for this page: "Still have a
+// question?" and its sentences (`contactCopy`). The tile and its actions are the footer's own (SiteFooter.astro).
 // FAQPage structured data repeats the visible questions and answers. Google shows FAQ rich results only for a
 // few authoritative sites, so this is for any reader of the markup, with no rich result expected.
 const structured = {
@@ -24,8 +21,9 @@ const structured = {
   mainEntity: await Promise.all(faqEntries.map(async entry => ({ '@type': 'Question', name: entry.question, acceptedAnswer: { '@type': 'Answer', text: await renderFaqMarkdown(entry.answer) } }))),
 };
 const structuredJson = JSON.stringify(structured).replaceAll('<', '\\u003c');
+const contactCopy = { title: 'Still have a question?', text: ['Come ask us on Discord. The team is active there and happy to take any question about Augur.', 'Building something? We’d love to hear about it.'] };
 ---
-<PageLayout title="Frequently asked questions | Augur" description="Answers to common questions about Augur, Augur Lituus and $REP." contactBand={false}>
+<PageLayout title="Frequently asked questions | Augur" description="Answers to common questions about Augur, Augur Lituus and $REP." contactCopy={contactCopy}>
  <script type="application/ld+json" slot="head" set:html={structuredJson} />
  <div class="faq-page" data-faq data-faq-aliases={JSON.stringify(faqAliases)}>
   <PageHero title="Frequently asked questions" lead="Short answers about Augur, $REP and Augur Lituus." />
@@ -34,16 +32,6 @@ const structuredJson = JSON.stringify(structured).replaceAll('<', '\\u003c');
     <header data-faq-flow><h2 id={`${category.id}-heading`} data-reveal><span class="faq-mark" aria-hidden="true"></span>{category.title}</h2></header>
     <div class="faq-list">{category.entries.map(entry => <FaqItem entry={entry} idPrefix="" name="faq-question" quiet reveal />)}</div>
    </section>)}
-   <section class="faq-more" aria-labelledby="faq-more-heading" data-faq-flow>
-    <div data-reveal>
-     <h2 id="faq-more-heading"><span class="faq-mark" aria-hidden="true"></span>Still have a question?</h2>
-     <p>Come ask us on Discord. The team is active there and happy to take any question about Augur. Building something? We'd love to hear about it.</p>
-    </div>
-    <div class="actions" data-reveal>
-     <a class="button" href={links.discord.url}><Icon name="discord-logo" /><span class="button-label">Ask on Discord</span><Icon name="arrow-up-right" /></a>
-     <a class="button outline" href={pages.contact}><span class="button-label">Talk to us</span></a>
-    </div>
-   </section>
   </div>
  </div>
  <script is:inline type="module" set:html={homeInline.scripts.reveal}></script>
@@ -79,10 +67,11 @@ const structuredJson = JSON.stringify(structured).replaceAll('<', '\\u003c');
  }
 </script>
 <style>
- /* Space alone separates the topics: no rules between them. */
- .faq-main{padding-bottom:96px}
- .faq-topic,.faq-more{display:grid;grid-template-columns:minmax(0,500fr) minmax(0,668fr);gap:80px}
- .faq-topic+.faq-topic,.faq-more{margin-top:96px}
+ /* Space alone separates the topics: no rules between them. The list ends as a section does, so the contact tile
+    sits as far under it as under any other page's last section. */
+ .faq-main{padding-bottom:var(--section-space)}
+ .faq-topic{display:grid;grid-template-columns:minmax(0,500fr) minmax(0,668fr);gap:80px}
+ .faq-topic+.faq-topic{margin-top:96px}
  .faq-topic{scroll-margin-top:32px}
  .faq-topic:focus{outline:0}
  /* The topic's name stays beside its questions while they scroll, in place of the old rail, and sits centred on
@@ -96,25 +85,15 @@ const structuredJson = JSON.stringify(structured).replaceAll('<', '\\u003c');
  @media print{:global(:is([data-armed],[data-reveal])){opacity:1!important;transform:none!important}}
  @media(forced-colors:active){:global([data-armed]){opacity:1!important}.faq-mark{background:Highlight}}
  .faq-list{display:grid;gap:8px}
- /* The ending: the question and its sentence on the left; on the right the two actions as equal halves of the
-    questions' column, so they line up under the boxes above. Where a half would be under 240px they stack. */
- .faq-more{align-items:center}
- .faq-more h2{display:flex;align-items:center;gap:.32em;font-size:28px;line-height:36px}
- .faq-more p{max-width:440px;margin-top:12px;font-size:18px;line-height:28px;color:var(--muted-foreground)}
- .faq-more .actions{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:8px}
- @media(max-width:1200px){.faq-topic,.faq-more{gap:48px}}
+ @media(max-width:1200px){.faq-topic{gap:48px}}
  @media(max-width:1023px){
-  .faq-topic,.faq-more{grid-template-columns:minmax(0,1fr);gap:20px}
-  .faq-more{row-gap:28px}
+  .faq-topic{grid-template-columns:minmax(0,1fr);gap:20px}
   .faq-topic header{position:static;min-height:0}
  }
  @media(max-width:767px){
-  .faq-main{padding-bottom:64px}
-  .faq-topic+.faq-topic,.faq-more{margin-top:64px}
-  .faq-topic,.faq-more{gap:16px}
-  .faq-more{row-gap:24px}
+  .faq-topic+.faq-topic{margin-top:64px}
+  .faq-topic{gap:16px}
   .faq-topic h2{font-size:30px}
-  .faq-more h2{font-size:24px;line-height:32px}
  }
- @media print{.faq-more .actions{display:none!important}.faq-topic,.faq-more{display:block}}
+ @media print{.faq-topic{display:block}}
 </style>
