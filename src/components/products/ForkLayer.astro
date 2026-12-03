@@ -1,12 +1,10 @@
 ---
-import PartName from './PartName.astro';
 import { fork } from '../../data/product-page';
 /** The fork layer, the page's second product, in two sections on a band of its own (owner, 27 November 2026: "we
  * dedicate the whole page to Augur Lituus, let's have at least two sections" for the fork layer; "why it is a
  * breaktru, great thing, helps the space, how it could be used"; "great visuals, great UI"; never by its code
- * name). It is told apart from Augur Lituus by starting the page a second time: the line that names it
- * (PartName.astro), a heading at the hero's size, and a band where the tiles are dark on a lighter ground, the
- * reverse of the rest of the page; its mark is Paper where Augur Lituus's is Green.
+ * name). It is told apart from Augur Lituus by starting the page a second time: a heading at the hero's size, and
+ * a band where the tiles are dark on a lighter ground, the reverse of the rest of the page.
  * First section, what a fork is: it picks up where the dispute above ends, and says first that a fork is the last
  * resort and rare (owner, 27 November 2026: "make it clear that forks are extremely rare"): in the lead, as the
  * first point, and as a tag on the picture. On the left three short points; on
@@ -26,7 +24,6 @@ const squares = (count: number) => Array.from({ length: count });
  <section class="fl-part" aria-labelledby="fl-title">
   <div class="site-container">
    <div class="fl-opening">
-    <div data-reveal><PartName id="fork" /></div>
     <h2 id="fl-title" class="fl-title" data-reveal>{fork.title}</h2>
     <p class="lead augur-type-editorial-lead fl-lead" data-reveal>{fork.lead}</p>
    </div>
@@ -158,7 +155,7 @@ const squares = (count: number) => Array.from({ length: count });
  .fl-part{padding-block:calc(var(--section-space,96px) + 24px) calc(var(--section-space,96px) / 2)}
  .fl-part+.fl-part{padding-block:calc(var(--section-space,96px) / 2 + 24px) var(--section-space,96px)}
  /* A second start: the measures of Augur Lituus's opening, for the heading and the space under it. */
- .fl-title{max-width:18em;margin-top:20px;font-size:clamp(2.25rem,3.9vw,3.5rem);line-height:1.125;letter-spacing:-.02em}
+ .fl-title{max-width:18em;margin:0;font-size:clamp(2.25rem,3.9vw,3.5rem);line-height:1.125;letter-spacing:-.02em}
  .fl-lead{max-width:36em;margin-top:24px;color:var(--muted-foreground);text-wrap:pretty}
  .lead{color:var(--muted-foreground)}
  .fl-opening+.fl-body{margin-top:56px}

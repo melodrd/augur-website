@@ -1,10 +1,9 @@
 ---
 import Icon from '../primitives/Icon.astro';
-import PartName from './PartName.astro';
 import StepScene from './StepScene.astro';
 import { how } from '../../data/product-page';
 /** Augur Lituus's part of the page: what it is, then how it works.
- * What it is. On the left, the line that names it (PartName.astro), a claim at the hero’s size, "Same question. No one
+ * What it is. On the left a claim at the hero’s size, "Same question. No one
  * has the final say.", and one sentence on how it answers: anyone can report or challenge, by public rules that
  * anyone can verify. On the right, a picture of its own (owner, 27 November 2026, of the bet replayed in Green that stood
  * here: "I definitely don't appreciate we havint two identical animations"; then, of its first form: "'who settles
@@ -45,7 +44,6 @@ const { steps, process, figure } = how;
 <section class="site-container lh" id="augur-lituus" aria-labelledby="lh-title">
  <div class="lh-inner">
   <div class="lh-copy">
-   <div data-reveal><PartName id="lituus" /></div>
    <h2 id="lh-title" class="lh-title" data-reveal>{how.claim.map(line => <span>{'stress' in line && <em>{line.stress}</em>}{line.text} </span>)}</h2>
    <p class="lead augur-type-editorial-lead lh-lead" data-reveal>{how.idea}</p>
   </div>
@@ -246,7 +244,7 @@ const { steps, process, figure } = how;
  /* What it is: the name, the claim and one sentence on the left; the reader's bet, settled here, on the right. */
  .lh{padding-block:calc(var(--section-space,96px) + 24px) 0}
  .lh-inner{display:grid;grid-template-columns:minmax(0,500fr) minmax(0,668fr);column-gap:80px;align-items:center}
- .lh-title{margin-top:20px;font-size:clamp(2.25rem,3.9vw,3.5rem);line-height:1.125;letter-spacing:-.02em}
+ .lh-title{margin:0;font-size:clamp(2.25rem,3.9vw,3.5rem);line-height:1.125;letter-spacing:-.02em}
  .lh-title span{display:block}
  .lh-title span:first-child{color:var(--muted-foreground)}
  .lh-lead{margin-top:24px;color:var(--muted-foreground);text-wrap:pretty}

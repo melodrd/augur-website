@@ -23,7 +23,7 @@ The next block stands under a red band, **Where resolution can go wrong**. Who h
 - **If you trade.** You can be right and still lose. (Picture: what happened stays Yes. The result turns over from Yes to No, and "You win" becomes "You lose". It turns once, the first time it is seen, and stays No.)
 - **If you run the market.** Your users have to trust whoever resolves the market. (Picture: the result as a switch between Yes and No. Someone can flip it. It goes on flipping; the first time it is flipped, the other picture's result turns over.)
 
-## Augur Lituus, the oracle: *Same* question. No one has the final say.
+## Augur Lituus: *Same* question. No one has the final say.
 
 Your app asks Augur Lituus what happened. Anyone can report or challenge an answer. Every dispute follows the same public rules, and anyone can verify the result.
 
@@ -73,7 +73,7 @@ A wire joins the two pictures: most of what is lost on the lie goes to whoever b
 
 Holding $REP never requires you to take part. [How $REP works](/rep.md).
 
-## The fork layer, the foundation: If no one backs down, $REP itself splits.
+## The fork layer: If no one backs down, $REP itself splits.
 
 That is a fork: the last resort, and built to be rare. The fork layer makes a copy of $REP for each answer, and every holder moves to the copy they believe.
 

@@ -1,5 +1,4 @@
 ---
-import PartName from './PartName.astro';
 import { overview } from '../../data/product-page';
 /** The hero: one title, one sentence, one picture, alone on the first screen (owner, 27 November 2026: "One
  * title, one subtext, one animation ... It should not allow other stuff to appear in the hero without the user
@@ -23,7 +22,6 @@ import { overview } from '../../data/product-page';
 <section class="po" aria-labelledby="po-title" data-overview>
  <div class="site-container po-inner">
   <div class="po-copy">
-   <div data-name><PartName id="lituus" /></div>
    <h1 id="po-title" class="po-title" data-title>{overview.title.map(line => <span>{line} </span>)}</h1>
    <p class="lead augur-type-editorial-lead" data-lead>{overview.text}</p>
   </div>
@@ -41,15 +39,14 @@ import { overview } from '../../data/product-page';
   // The picture looks after itself, reduced motion included.
   startOverviewArt(find('art'));
   if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
-   const name = find('name'), title = find('title'), lead = find('lead');
+   const title = find('title'), lead = find('lead');
    const ease = [.22, .61, .36, 1] as const;
    const clear = (...elements: HTMLElement[]) => requestAnimationFrame(() => elements.forEach(element => { element.style.transform = ''; element.style.opacity = ''; element.style.clipPath = ''; }));
    // The words: the headline comes up out of a mask, a line at a time, and the sentence follows it.
    const wide = matchMedia('(min-width:1024px)').matches;
    const lines = wide ? [...title.querySelectorAll<HTMLElement>('span')] : [title];
    lines.forEach(line => { line.style.clipPath = 'inset(0 0 100% 0)'; });
-   name.style.opacity = '0'; lead.style.opacity = '0';
-   animate(name, { opacity: [0, 1] }, { duration: .4, ease }).then(() => clear(name));
+   lead.style.opacity = '0';
    animate(lines, { clipPath: ['inset(0 0 100% 0)', 'inset(0 0 0% 0)'], y: wide ? ['100%', '0%'] : [28, 0] }, { duration: .55, delay: stagger(.08, { startDelay: .1 }), ease }).then(() => clear(...lines));
    animate(lead, { opacity: [0, 1], y: [16, 0] }, { duration: .5, delay: .4, ease }).then(() => clear(lead));
   }
@@ -59,7 +56,7 @@ import { overview } from '../../data/product-page';
  /* As tall as the screen under the announcement and the header: nothing else shows before a scroll. */
  .po{display:grid;align-items:center;min-height:calc(100svh - 96px - var(--announcement-height,0px));padding-block:40px 72px;overflow:clip}
  .po-inner{display:grid;grid-template-columns:minmax(0,500fr) minmax(0,668fr);column-gap:80px;align-items:center}
- .po-title{margin-top:24px;font-size:clamp(2.75rem,5.2vw,4.5rem);line-height:1.06;letter-spacing:-.03em;text-wrap:wrap}
+ .po-title{margin:0;font-size:clamp(2.75rem,5.2vw,4.5rem);line-height:1.06;letter-spacing:-.03em;text-wrap:wrap}
  .po-title span{display:block}
  .lead{max-width:28em;margin:28px 0 0;color:var(--muted-foreground);text-wrap:pretty}
  /* The picture: a square, with the still under the canvas that replaces it. */
@@ -71,6 +68,6 @@ import { overview } from '../../data/product-page';
  .po-art :global(.po-canvas){position:absolute;inset:0;width:100%;height:100%}
  @media(max-width:1200px){.po-inner{column-gap:48px}}
  @media(max-width:1023px){.po{padding-block:48px 64px}.po-inner{grid-template-columns:1fr;row-gap:24px}.po-title span{display:inline}.po-art{justify-self:start;max-width:440px}}
- @media(max-width:599px){.po{padding-block:32px 48px}.po-title{margin-top:20px}.lead{margin-top:20px}.po-art{max-width:none}}
+ @media(max-width:599px){.po{padding-block:32px 48px}.lead{margin-top:20px}.po-art{max-width:none}}
  @media print{.po{min-height:0;padding-top:0}.po-art :global(.po-canvas){display:none}.po-art[data-drawn] .po-still{visibility:visible}}
 </style>
