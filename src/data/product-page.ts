@@ -1,6 +1,5 @@
 import { rep } from './walkthrough';
 import { pages } from './navigation';
-import { forkLayer } from './products';
 
 /** The Products page (rebuilt 26 November 2026, owner: a plain explainer, each part answering one question a
  * visitor has; "organized, clean, clear, extremely high on signal noise"; visuals, motion and interaction
@@ -27,17 +26,10 @@ export const meta = {
   description: 'Augur Lituus is the oracle for questions a price feed can’t answer. See how it settles a question, what a lie costs, and the fork layer underneath.',
 };
 
-/** The two things on the page (owner, 27 November 2026: tell Augur Lituus and the fork layer apart). The overview
- * names both and links to each; each one's part of the page then begins with a line of its own name and kind. */
-export const parts = {
-  lituus: { name: 'Augur Lituus', kind: 'The oracle', href: '#augur-lituus' },
-  fork: { name: forkLayer.name, kind: 'The foundation', href: '#fork-layer' },
-} as const;
-
 /** The hero (owner, 27 November 2026: "One title, one subtext, one animation", alone on the first screen; then,
  * in the next review: "the hero should be abstract, something about aggregative truth. Use motion to create
  * something beautiful. Make Augur Lituus the focus on the copy as well. No need to mention the fork layer", which
- * is shown at the end of the page). So the hero is Augur Lituus's alone: the line that names it, a title about
+ * is shown at the end of the page). So the hero is Augur Lituus's alone: a title about
  * many people's knowledge becoming one answer, and one sentence that says what an oracle is and how this one
  * differs. The picture is abstract: scattered pieces gather into one square. Draft copy; the headline "An oracle,
  * and the foundation it stands on." is retired with the two-product hero. */
@@ -332,7 +324,7 @@ export const dispute = {
     ask: 'Now No needs {stake} $REP. Will anyone put it in?',
     final: 'No one puts {stake} $REP behind No, so the game ends. Yes is final, and the {lost} $REP behind No is lost.',
   },
-  fork: { before: 'And if no one ever backs down? Then it goes to', label: 'the fork layer', href: parts.fork.href, after: '.' },
+  fork: { before: 'And if no one ever backs down? Then it goes to', label: 'the fork layer', href: '#fork-layer', after: '.' },
 } as const;
 
 /** The cost to corrupt. 134% is the whitepaper's estimate of the cost of forcing a false outcome, as a share of
