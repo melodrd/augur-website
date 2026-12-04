@@ -14,6 +14,30 @@ Dated checks, newest first, with what each did and did not cover. A check is evi
 - The contact form against Proton's real SMTP server and a deployed `augur-forms` Worker; it has been checked only locally, with the `log` provider and a fake SMTP server (29 October 2026).
 - Live inspection of the Figma file, and a visual-conformity audit against it. Hover, focus, error, reduced-motion and responsive states need browser checks before conformity with the design is claimed.
 
+## 4 December 2026: the $REP hero without words, Green and red
+
+Checked the working tree of `feat/rep-hero-halftone` (from `next` at `9477f3de`) with the second build of the day, against the dev server, in headless Chromium filmed in real time over the DevTools protocol, and in the Claude desktop app's browser pane (Chromium). This build replaces the one in the next entry.
+
+- The loop at 1440 px (the picture 580 px), filmed for 16 s: five cubes and then ten drop in, both rows Paper; after the pause the wave turns the truth Green and the lie red; four cubes cross, red in the air and Green as they land; the fifth stays red and fades; the truth bounces, holds, fades, and the next round begins. No words or numbers are drawn.
+- At 375 px with a device scale of 2 (the picture 327 px), filmed for 13 s: the same sequence, each cube about eight cells to an edge with its seams whole, the truth's stack clear of the picture's edges.
+- Under reduced motion at 375 px, frames a second apart were identical and showed the four across in Green and the fifth red.
+- The still was rendered again from the same code (580 px, device scale 2) and seen: the same frame on Navy, 84,670 bytes.
+- The browser pane's console showed no error on loading `/rep/`.
+
+Not checked: `npm run build` and `astro check`; widths between 420 and 1024 px other than the pane's 460 px; the pointer, the drag and the click that replays the verdict, in any browser; scripts turned off and print (the still is in the markup and print shows it, by reading the code); Safari, Firefox, a real phone and a screen reader.
+
+## 4 December 2026: the $REP hero in squares
+
+Checked the working tree of `feat/rep-hero-halftone` (from `next` at `9477f3de`) against the dev server, in headless Chromium filmed in real time over the DevTools protocol, and in the Claude desktop app's browser pane (Chromium).
+
+- The loop at 1440 px (the picture 580 px), filmed for 13 s: "No" and its five cubes, "Yes" and its ten, the numbers counting (30 to 42, 15 to 0), four cubes crossing and the fifth fading, "No" sinking to a trace, the truth turning Green, the hold, the fade and the next round.
+- At 375 px with a device scale of 2 (the picture 327 px), filmed for 14 s: each cube about eight cells to an edge, its seams whole; "Yes" clear of the picture's top edge with three layers under it; both numbers whole inside the picture.
+- Under reduced motion at 375 px, four frames a second apart were identical, and showed the settled picture.
+- The still, rendered again from the same code at 580 px with a device scale of 2, was byte for byte the file in `public/images/rep/hero-stakes.webp`.
+- The browser pane's console showed no error on loading `/rep/`.
+
+Not checked: `npm run build`; widths between 420 and 1024 px other than the pane's 460 px; the pointer, drag and click on a real device; scripts turned off and print (the still is in the markup and print shows it, by reading the code); Safari, Firefox, a real phone and a screen reader.
+
 ## 28 November 2026: "Two ways to hold $REP." as two tiles, one over the other
 
 Checked the working tree of `feat/new-rep-page` at `388cdcc` with the day's changes applied, in the Claude desktop app's browser pane (Chromium) against the dev server. This build replaces the open figure in the next entry; the band under it is unchanged. The loop's timing was read by pausing its animations and setting them to chosen moments.
