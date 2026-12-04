@@ -16,6 +16,9 @@ import { pages } from './navigation';
  * its own. A closing section of the page's own ends it. Motion throughout (the motion package), including as the
  * page scrolls. The page leaves the tenets to About, and the four steps, the use cases and the roadmap to the
  * homepage.
+ * Augus's review of 3 December 2026 took out the dispute that played by itself, the cost to corrupt, "$REP does two
+ * jobs." and "Bring your own oracle.", ended "How it works" on Final and then the fork, and led it into the fork
+ * layer's section, which now asks what happens when most $REP backs the wrong answer.
  * Mechanism facts are the January 2026 whitepaper's proposed rules, as cited in walkthrough.ts, rep.ts and the FAQ
  * sources: anyone may ask for a fee in $REP, the first answer stakes the fee, a challenge stakes twice the stake
  * before it, the losing side forfeits (most of it to the side that was right), and a dispute that reaches the fork
@@ -23,7 +26,7 @@ import { pages } from './navigation';
  * oracle is named (owner, 15 November 2026), and no code name (owner, 23 and 27 November 2026). */
 export const meta = {
   title: 'Augur Lituus and the fork layer | Augur products',
-  description: 'Augur Lituus is the oracle for questions a price feed can’t answer. See how it settles a question, what a lie costs, and the fork layer underneath.',
+  description: 'Augur Lituus is the oracle for questions a price feed can’t answer. See how it settles a question, and the fork layer underneath.',
 };
 
 /** The hero (owner, 27 November 2026: "One title, one subtext, one animation", alone on the first screen; then,
@@ -35,7 +38,9 @@ export const meta = {
  * and the foundation it stands on." is retired with the two-product hero. */
 export const overview = {
   title: ['Many voices.', 'One answer.'],
-  text: 'Augur Lituus is an oracle: it tells apps what happened in the world. Anyone who knows can answer, anyone can challenge, and no one is in charge of the result.',
+  // Augus (3 December 2026): two sentences, and "Anyone can answer", which the protocol allows, for "Anyone who knows
+  // can answer".
+  text: 'Augur Lituus is an oracle. It tells apps what happened in the world. Anyone can answer, anyone can challenge, and no one is in charge of the result.',
 } as const;
 
 /** The page's one example query. It is invented and labelled as an example. It was a bet on a football final
@@ -60,8 +65,8 @@ export const hero = {
  * trades and one for whoever runs the market. The score and the $100 stakes are invented, as the example is. */
 export const problem = {
   label: 'The problem',
-  // The heading and the line under it are Augus's (1 December 2026). The line sets up the example the slip then
-  // tells; it took the place of a line that such markets have been settled wrong more than once.
+  // The heading and the line under it are Augus's (1 December 2026). The line sets up the example the figure
+  // beside it then tells; it took the place of a line that such markets have been settled wrong more than once.
   title: 'What if a market pays the wrong side?',
   lead: 'You put $100 on Yes in a prediction market about an antibiotic trial. The trial meets its goal. Under the market’s own rules, Yes wins.',
   // The answer to the heading's question, and what it means for each reader (owner, 27 November 2026: "more
@@ -86,56 +91,68 @@ export const problem = {
   // win" to "You lose". It turns at the moment the switch on the other card is flipped: cause on one card, effect
   // on the other. It turns once, the first time the cards are seen, and stays on No (owner, 29 November 2026:
   // "keep the 'If you trade' ... stuck on 'The result == No', make it the first animation then stuck it on 'No'").
+  // Since 4 December 2026 each picture is two rows, a name and its value: for whoever trades, what happened and
+  // the result; for whoever runs the market, the result and who can flip it. The names took the place of the
+  // signs for "is" and "is not", which were true of any Yes and any No.
+  // Later that day the two cards gave way to one row of three tiles (owner: the block "is occupying too much
+  // space. Figure out how to represent this with less space and cleanly ... specifically the 'If you trade' and
+  // 'If you run the market'. Less text, please."). One picture is left, the switch, under "Someone can flip it",
+  // and each reader has a name and one sentence. Taken out: the trader's picture and its words ("What happened",
+  // "The result", "You win", "You lose"), which the figure over the block already plays.
   why: {
     label: 'Where resolution can go wrong',
     answer: 'Who has the final say?',
     rule: 'The market follows its oracle. If one operator controls the answer, that operator picks the winner.',
+    flip: 'Someone can flip it',
     readers: [
-      { id: 'trade', who: 'If you trade', say: 'You can be right and still lose.', happened: 'What happened', result: 'The result', call: 'You lose', other: 'You win' },
-      { id: 'run', who: 'If you run the market', say: 'Your users have to trust whoever resolves the market.', happened: '', result: 'The result', call: 'Someone can flip it', other: '' },
+      { id: 'trade', who: 'If you trade', say: 'You can be right and still lose.' },
+      { id: 'run', who: 'If you run the market', say: 'Your users have to trust whoever resolves the market.' },
     ],
     marks: ['Yes', 'No'],
-  },
-  // The reader's own bet, told one event at a time (owner, 27 November 2026: "You put $100 on X happening", "The
-  // other puts $100 on Y", "The game ends and X happens, but you still don't get paid", "The possible causes are:
-  // whales colluding, someone corruping the answer", "The wrong side got paid! You didn't"; "Maybe show the PnL
-  // or something instead of 0"). `causes` gives the possible causes in About's own terms (a company that can be
-  // pressured, a committee that can be captured, a few whales who can collude). The score and the stakes are
-  // invented, as the example is.
-  // The bet as five events (owner, 27 November 2026: "'You bet $100 on Yes' is easier", "Remove the minus signal",
-  // "More emphasis" for the possible causes; then: the figure "is too slow", and "the empty space that is saved to
-  // show numbers, text later" bothers: "Can't we show them small then later expand?"). So every event is on the
-  // slip from the start as one short line, and the one that is happening is opened large; the ones before it
-  // close again to their short line. `short` is that line; `text` is what the open event says.
-  // The heading's lead tells the bet up to "Yes wins" (owner, 1 December 2026: "setup the graph nicely"), so the
-  // slip says that in the lead's own words and turns on "But" where the market resolves against it.
-  figure: {
-    label: 'Your stake',
-    question: hero.examples[0].question,
-    beats: [
-      { id: 'you', label: 'You', short: '$100 on Yes', text: 'You put $100 on Yes.' },
-      { id: 'them', label: 'Them', short: '$100 on No', text: 'The other side put $100 on No.' },
-      { id: 'fact', label: 'What happened', short: 'The trial succeeded', text: 'The trial succeeded.' },
-      { id: 'call', label: 'Resolution', short: 'Resolved No', text: 'But the market resolved No.' },
-      { id: 'paid', label: 'Payout', short: 'You lost $100', text: 'The wrong side got paid.' },
-    ],
-    // What could be behind a wrong settlement (owner, 27 November 2026: "add more problems next to 'colluding
+    // What could be behind a wrong resolution (owner, 27 November 2026: "add more problems next to 'colluding
     // whales' 'operator pressured' and display them nicer"). Possibilities, in About's terms and the Foundation's
     // (21 July 2026: accounts deciding outcomes "tied to bets in the very market they were ruling on"; "ambiguous
-    // wording"), not an account of any one case.
+    // wording"), not an account of any one case. They were six tiles in the slip's Resolution event. Since 4
+    // December 2026 they name the hand on the switch, one at a time.
     causes: { items: ['Colluding whales', 'A captured committee', 'A pressured operator', 'Voters with a stake', 'A bribed insider', 'A vague rule'], close: 'It only takes one.' },
-    stake: { sum: '$100', label: 'at stake' },
-    // Why the reader should have been paid (owner, 27 November 2026: "explaining that the trial was a success and
-    // why the user should get paid, like it matched description at right date"): the two things the question
-    // asked for, each ticked, and what follows from them. The description and the date are the example's own.
-    fact: { checks: ['It met its main goal', 'Published before the deadline'], rule: 'Under the market’s own rules, Yes wins.' },
-    right: 'You were right.',
-    // The payout, in the fewest words (owner: "like 'you lost $100. they won $100' focus on what matters"), under
-    // its own sentence, which is the largest thing in it (owner: "more mephasis on 'the wrong side got paid'").
+  },
+  // The reader's own bet (owner, 27 November 2026: "You put $100 on X happening", "The other puts $100 on Y", "The
+  // game ends and X happens, but you still don't get paid", "The wrong side got paid! You didn't"; "Maybe show
+  // the PnL or something instead of 0"). The trial's outcome and the stakes are invented, as the example is.
+  // It was told as five events, one open at a time. Since 4 December 2026 it is one sheet with every row open
+  // (owner, of the review that proposed it: "Do it. Make it polished, great, organized, clean."; Augus's mock of 3
+  // December is this sheet without its motion). So each row has one wording, not a short one and a long one,
+  // and "$100 at stake" is said by the pot in the payout's row. The possible causes of a wrong resolution moved
+  // to the readers' cards under the band that is about them (`why.causes`).
+  // The sheet lasted an afternoon (owner, 4 December 2026: it "is showing so much info at the same time that is
+  // crazy. I want CLEAN!"). Then the slip was the question, the two bets and one sentence at a time. Taken out of
+  // it: the two ticks ("It met its main goal", "Published before the deadline") and "Under the market’s own
+  // rules, Yes wins.", which the section's lead says beside it; the pot; and "You lost $100." and "They won
+  // $100.", which each bet now says as its result.
+  // That evening the owner narrowed the work to this figure alone ("less text", "a more signal animation instead
+  // of noise", "avoid having the user to wait too much to see the whole animation loop"). Of four sketches he
+  // took a score of two rows ("You · Right · −$100", "Other trader · Wrong · +$100") and asked for it "but like
+  // having some copy" and "showing the steps ... like the oracle reported no the trial succeed". Of four takes on
+  // that he passed the one that says one sentence at a time over the score ("A lgtm"). So the figure is a tile
+  // that says what happened, then the resolution, then the closing line, and two rows that fill as it speaks.
+  // Taken out: the label "Example · A prediction market", the question and the two bets ("$100 on Yes", "$100
+  // on No"), which the lead beside the figure says; "You were right.", which the row says in one word; and
+  // "Payout: The wrong side got paid.", which the two amounts show. New: "Right" and "Wrong".
+  figure: {
+    // Who was right, and what each was paid (owner, 27 November 2026: "Maybe show the PnL or something instead of
+    // 0"; "like 'you lost $100. they won $100' focus on what matters"). "Other trader" is Augus's (3 December
+    // 2026).
+    traders: [
+      { id: 'you', who: 'You', call: 'Right', paid: '−$100' },
+      { id: 'them', who: 'Other trader', call: 'Wrong', paid: '+$100' },
+    ],
+    // The two steps. It is the oracle that reports No (Augus, 3 December 2026), as the rule under the figure says
+    // ("The market follows its oracle").
+    fact: { label: 'What happened', text: 'The trial succeeded.' },
+    call: { label: 'Resolution', text: 'The oracle reported No.' },
     // `turn` ends the story and turns it toward the rest of the page (owner: "more storytelling! Like 'This could
     // be avoided'"). It promises nothing: the page makes its case further down. The sentence is Augus's (1
-    // December 2026), split at its comma so its second half takes the light the old turn's last line had.
-    sums: [{ text: 'You lost', sum: '$100' }, { text: 'They won', sum: '$100' }],
+    // December 2026), split at its comma so its second half takes the light.
     turn: ['To rig the payout,', 'you only have to rig the answer.'],
   },
 } as const;
@@ -149,8 +166,8 @@ export const problem = {
  * screen." So the steps share one stage, which shows a single step and moves on to the next by itself; the rail
  * of the whole process above it says where the step stands.
  * The steps tell the plain case, where the first answer is right and no one challenges it: ask, answer, the
- * chance to challenge, final. The wrong answer, the doubling and what a loser forfeits belong to the next
- * section, "What if someone lies?". Where the $REP goes is said at the last step: the stake comes back, and the
+ * chance to challenge, final. Since Augus's review (3 December 2026) there is no section after it on the wrong
+ * answer and the doubling, which the dispute and escalation steps show themselves. Where the $REP goes is said at the last step: the stake comes back, and the
  * fee rewards whoever answered, the rest burned (whitepaper §4.4.2; no split is given, since the reward grows
  * with time). Stakes follow the whitepaper's own example (§4.5): a 15 REP fee, so a 15 REP first stake, and 30
  * REP for a challenge (§4.1). "No vote": the whitepaper post of 29 January 2026. Draft copy. */
@@ -158,37 +175,27 @@ export const how = {
   // The opening of Augur Lituus's part. Its picture has been redone three times at the owner's word (27 November
   // 2026): a question going down and an answer coming up; a market in two parts; then the reader's bet replayed in
   // Green, of which: "I definitely don't appreciate we havint two identical animations! Even if it is to show
-  // that our application is great! Figure out a better way". So the bet is not played again. The picture asks the
-  // one thing that differs, who settles it, and answers it: the four who could are struck out (the fourth, "A few
-  // whales", is the owner's, 27 November 2026, and About's: "a few whales who can collude"), and an open protocol
-  // is left. "No company, committee or vote" is the Foundation's own claim (29 January and 21 July 2026). The
-  // claim, the lead and "An open protocol" are Augus's (1 December 2026); the claim answers the problem's "Who
-  // has the final say?". "Same" is set in italics (owner, 1 December 2026); Sora has no italic, so the browser
-  // slants it.
+  // that our application is great! Figure out a better way". So the bet is not played again. The picture shows
+  // the one thing that differs, who settles it. The claim and the lead are Augus's (1 December 2026); the claim
+  // answers the problem's "Who has the final say?". "Same" is set in italics (owner, 1 December 2026); Sora has
+  // no italic, so the browser slants it.
   claim: [{ stress: 'Same', text: ' question.' }, { text: 'No one has the final say.' }],
   idea: 'Your app asks Augur Lituus what happened. Anyone can report or challenge an answer. Every dispute follows the same public rules, and anyone can verify the result.',
-  // The picture is three rows, each under its own name, so each answer sits beside its own question (owner, 27
-  // November 2026: "'who settles is' super small lol it lookks like 'no one' is the answer to the question
-  // asked"): the question, small; who settles it, the row the picture is about; and the result.
-  // The next review (27 November 2026): the result "looks amateur and weird", and "The small 'On Augur Lituus'
-  // isn't enough" to say whose answer it is. So Augur Lituus has a part of its own, the one Green part of the
-  // picture, with its name set on it as the red band names where resolution can go wrong; and the result
-  // is drawn, an answer in a Green square as the page draws answers elsewhere, beside one sentence.
-  // Then (29 November 2026): the question's row and the result's "look weird and amateur", and a second try,
-  // each with a square mark, did no better ("I still don't like ... something clear, clean, better"); nor did
-  // a third with no boxes at all ("The floating text is pretty ugly, maybe try to use some elements?"). So each
-  // is now one row of cells, as the four struck out under "Elsewhere" are: a tab with the row's name, then what
-  // it holds; for the result, the answer in a Green cell and what it means beside it.
+  // The picture has been through rows (27 to 29 November 2026: "'who settles is' super small lol it lookks like
+  // 'no one' is the answer to the question asked"; the result "looks amateur and weird"; "The floating text is
+  // pretty ugly, maybe try to use some elements?") and a seat, one square that four names took in turn (4 December
+  // 2026: "A white square representing the 'company' 'commitee' etc? This sucks! I see too much text ... let's not
+  // try to present too much text!"). Now it is a crowd, and its words are the question, one line at a time, and
+  // the answer. What anyone can do is the earlier picture's; "Final answer" is Augus's name for the result (3
+  // December 2026). Taken out with the seat: "Who resolves it?", "Elsewhere" and its four names ("A company", "A
+  // committee", "A vote", "A few whales"), "With Augur Lituus", "An open protocol", and "You were right, and you are
+  // paid.".
   figure: {
-    rows: { question: 'The question', who: 'Who settles it?', result: 'The result' },
     question: hero.examples[0].question,
-    elsewhere: 'Elsewhere',
-    options: ['A company', 'A committee', 'A vote', 'A few whales'],
-    here: 'With Augur Lituus',
-    answer: 'An open protocol',
-    how: ['Anyone can answer', 'Anyone can challenge'],
-    result: hero.examples[0].final,
-    paid: 'You were right, and you are paid.',
+    says: ['Anyone can answer', 'Anyone can challenge', 'Final answer'],
+    // The first answer in the picture is the wrong one, the No the oracle reported in the problem's figure, so that the challenge has
+    // something to put right. It is an example of the design at work, not a promise about any market.
+    answers: { wrong: 'No', final: hero.examples[0].final },
   },
   // The whole process, as one line (owner, 27 November 2026: "We should mention the whole process of the oracle!",
   // and of the dispute: "this is the escalation game, mention it!"). Every question goes ask, answer, challenge,
@@ -196,6 +203,12 @@ export const how = {
   // when (owner, 27 November 2026: "make it clear that the challenge only happens if someone disagrees, the
   // escalation only if challenged, the fork is rare and only happens if the escalation gets to an end"). Each stage links to the
   // part of the page that shows it.
+  // Since Augus's review (3 December 2026) the plain case ends first, at Final, and the fork comes after it, as the
+  // answer to "But what if Bob kept going?", leading into the fork layer's section. The fork keeps its number, 5,
+  // and Final its tick. Augus called the challenge a dispute (§2.1); it is a challenge again (suggestion C, 4 December
+  // 2026), the word of the homepage, the $REP page, the FAQ and Augus's own $REP mock. The fork's tag names what
+  // starts it (suggestion G, after Augus's "Fork threshold reached"): the escalation becomes a fork when the next
+  // stake would pass the Fork Threshold (§4.1).
   process: {
     label: 'The whole process',
     stages: [
@@ -203,12 +216,14 @@ export const how = {
       { id: 'answer', name: 'Answer', when: '' },
       { id: 'challenge', name: 'Challenge', when: 'Only if someone disagrees' },
       { id: 'escalation', name: 'Escalation game', when: 'Only if challenged again' },
-      { id: 'fork', name: 'Fork', when: 'Only if no one ever backs down' },
       { id: 'final', name: 'Final', when: '' },
+      { id: 'fork', name: 'Fork', when: 'Only at the fork threshold' },
     ],
   },
   title: 'How it works.',
-  lead: ['No company, committee or vote decides. Anyone can answer and anyone can challenge, with', ', Augur’s token, behind every answer.'],
+  // The lead is Augus's (3 December 2026). "Augur’s token" stays from the lead it replaced: with "$REP does two jobs."
+  // gone, it is the one place left that says what $REP is, and the link to the $REP page stays on it.
+  lead: ['Follow one question from the query fee to the final answer. Each green square represents 15', ', Augur’s token.'],
   rep: { label: '$REP', href: pages.rep },
   example: { question: hero.examples[0].question, answer: hero.examples[0].final, other: 'No' },
   fee: rep.fee,
@@ -225,12 +240,22 @@ export const how = {
   // the rule). The fork says, in words and with a mark, that it is extremely rare and may never happen (owner:
   // "put some emphasis that the fork is extremely rare and it might not ever happen").
   steps: [
-    { id: 'ask', title: 'Ask', text: 'An app asks a question and pays a fee.', more: 'An app asks whether the antibiotic passed its trial, and pays a fee of 15 $REP. The fee rewards whoever gives the answer that stands.' },
-    { id: 'answer', title: 'Answer', text: 'Anyone can answer, by putting $REP behind it.', more: 'Alice backs Yes, the outcome she believes is true, with 15 $REP. If she is wrong, she loses it. If no one disagrees, Yes is final.' },
-    { id: 'challenge', title: 'Challenge', text: 'If someone disagrees, they can challenge, with twice as much.', more: 'Bob disagrees. He backs No with 30 $REP, and now No is the answer that stands.' },
-    { id: 'escalation', title: 'Escalation game', text: 'If the challenge is challenged in turn, each new one takes twice the stake before it.', more: 'Alice backs Yes again, with 60 $REP. Whoever is wrong at the end loses everything they put in.' },
-    { id: 'fork', title: 'Fork', text: 'If no one ever backs down, $REP splits into a copy for each answer, and holders move to the one that is true.', more: 'The last resort, reached only when the escalation game runs to its very end. It is extremely rare, and may never happen.' },
-    { id: 'final', title: 'Final', text: 'When no one challenges any more, the answer is final.', more: 'Bob does not challenge again, so Yes is final. The app gets its answer. Alice gets her stakes back, most of Bob’s, and a reward.' },
+  // The six steps' words are Augus's (3 December 2026), checked against the whitepaper and corrected in four places:
+  // only part of the fee rewards the reporter and the rest is burned (§4.4.2-4.4.4), so "Part of the fee"; a winner
+  // gets 80% of a losing stake, 20% is destroyed, and the reporter's reward goes to the first to back the final
+  // answer (§4.3.1), so Bob gets "most of" Alice's stake and "the" reward, not hers; "the answer that stands" for
+  // "in the lead" (house rule, homepage.ts: nothing may suggest that money buys the answer); and the stakes already
+  // in the game split into every branch, so that each branch can pay its own winner (§4.2.2), where Augus had them
+  // moving to their own answer's branch. The other holders "are forced to choose": the whitepaper's own word (§2.2).
+  // Then four suggestions of 4 December 2026: "challenge" again (C); "the question and its rules" for the
+  // whitepaper's "a valid set of parameters" (E); and the Answer step's last sentence, from the card under Augus's
+  // rising-reward picture (F): the stake behind an answer that stands comes back with the reward (§4.3.1, §4.4.3).
+    { id: 'ask', title: 'Ask', text: 'Anyone can ask a question by paying a fee.', more: 'An app submits the question and its rules along with 15 $REP. Part of the fee rewards whoever gives the answer that stands.' },
+    { id: 'answer', title: 'Answer', text: 'Anyone can stake $REP on an answer for a reward.', more: 'Alice stakes $REP equal to the full query fee on an answer. The reward starts at zero and rises toward that fee over time. If Yes stands, she gets her stake back and the reward offered when she reported.' },
+    { id: 'challenge', title: 'Challenge', text: 'Anyone can challenge an answer by staking twice as much.', more: 'Bob backs No with 30 $REP. If no one challenges it in time, No will be the final answer and Bob gets most of Alice’s stake and the reward.' },
+    { id: 'escalation', title: 'Escalation game', text: 'Each new round doubles the stake.', more: 'Alice stakes 60 $REP to make Yes the answer that stands again. Anyone who sees that Bob is wrong can back Yes and earn a share of his stake if Yes stands.' },
+    { id: 'final', title: 'Final', text: 'The challenge window closes. Yes is final.', more: 'In this example Bob stops after Alice’s 60 $REP challenge. The app receives Yes and pays the winning side. But what if Bob kept going?' },
+    { id: 'fork', title: 'Fork', text: 'If nobody backs down, eventually $REP splits into one branch for each outcome.', more: 'Alice’s and Bob’s stakes go into every branch, and each branch pays whoever backed its answer. All other $REP holders are forced to choose where to migrate.' },
   ],
   rare: 'Extremely rare',
   // The pictures (owner, 27 November 2026: "Show the money going around, show the fee, the stuff the $REP
@@ -270,184 +295,60 @@ export const how = {
     key: '= 15 $REP',
     keySaid: 'One green square',
     feeSum: '15 $REP',
+    // The rising reward, in the Answer step (Augus, 3 December 2026: "we need new graphic section in the 'how it
+    // works' to outline the clock auction"). The reporter's reward starts at 0 and rises in a straight line to the
+    // whole fee "a configurable amount of time later"; whatever is not paid to the reporter is burned (§4.4.3-4.4.4).
+    // In the whitepaper's example a reporter takes a sixth of the 15 $REP fee after 12 hours, 2.5 $REP, and 12.5 $REP
+    // is burned (§4.5), so in this example the line reaches the whole fee at 72 hours; the paper fixes no time.
+    // The names are Augus's card's.
+    clock: { name: 'Rising reward', reward: 'Reporter reward', burn: 'Protocol burn', hours: ['0 h', '12 h', '72 h'], paid: rep.reward0, fee: rep.fee },
     holds: { alice: 8, bob: 4 },
-    fork: { all: 'All $REP', copies: ['Yes', 'No', 'Invalid'], moved: 7, stayed: 1 },
+    // The Fork step's split is the ordinary case: nearly every holder moves to the branch that is true. It is
+    // drawn by the fork section's own component (4 December 2026), whose numbers are the other way round.
+    fork: { all: 'All $REP', sides: [{ side: 'truth', name: 'Yes', holders: 7 }, { side: 'wrong', name: 'No', holders: 1 }, { side: 'other', name: 'Invalid', holders: 0 }] },
   },
 } as const;
 
-/** What if someone lies: the question a newcomer asks next (owner, 27 November 2026: the first telling, "Now try to
- * buy this answer.", assumed the reader knew what is wrong with today's resolution and how this one works; and no
- * figure may depend on a click). So it comes after "How it works", asks the plain question, and plays by itself:
- * the same example, with someone backing No against the result. Each round someone else backs Yes with twice as
- * much (a challenge stakes twice the stake before it, §4.1), every bar is drawn to one scale, and after six rounds no one backs No again: Yes is final and what was behind No is lost, most of it to the Yes
- * side and the rest burned (§4.3.1). It plays again and again while it is in view (owner, 27 November 2026: "a
- * great example why all animations should be in a loop"). One sentence then points to the fork layer, for a dispute where no one backs down (§4.2).
- * House rule (homepage.ts): nothing may suggest that money buys the answer. Here the larger stake never wins
- * anything: the answer that stands is the one no one will challenge. Draft copy. */
-export const dispute = {
-  title: 'What if someone lies?',
-  // The heading stands alone (owner, 29 November 2026: "Remove the tiny '4 The escalation game' since it doesn't
-  // make sense since we do not have the other numbers! Keep only the 'What if someone lies?' and something about
-  // incentives truth people have in the copy"). So the lead names the escalation game (owner, 27 November 2026:
-  // "this is the escalation game, mention it!") and says why people tell the truth in it: whoever backed the
-  // answer that stands takes most of what was staked against it (80% of a losing stake, whitepaper §4.3.1), and
-  // a lie costs twice as much each round (§4.1).
-  // When it ends (owner, 27 November 2026: it "doesn't really explain when it ends. It looks like the amount of
-  // rounds the way it is!"). There is no set number of rounds: it ends when a round finds no one to pay for it.
-  // So the lead says so; no round is counted "of" a total; rounds that have not come are drawn open, as the
-  // stages that happen "only if" are; and after the last stake the figure asks for the next one, twice as much
-  // again, and no one puts it in. Draft.
-  lead: 'Then the escalation game begins. Anyone can challenge, with twice the $REP, and whoever backs the truth takes most of what was staked on the lie. So the truth pays, a lie costs double every round, and it ends when no one challenges again.',
-  // The example, as a card of its own (owner, 29 November 2026: "Improve the 'Example' tiny section"): the
-  // question, and under it the two answers the figure is about, each drawn as the page draws answers, the true
-  // one in Green and the false one in the red of a loss, with what it is. These are the colours of the two
-  // sides in the chart beside it. Draft.
-  example: {
-    label: 'Example',
-    question: how.example.question,
-    answers: [
-      { side: 'truth', answer: how.example.answer, label: 'What happened', text: 'The trial met its main goal.' },
-      { side: 'wrong', answer: how.example.other, label: 'The lie', text: 'Someone backs it anyway.' },
-    ],
-  },
-  stakes: Array.from({ length: 6 }, (_, round) => rep.bond * 2 ** round),
-  totals: { wrong: 'Behind No', truth: 'Behind Yes', lost: 'Lost', final: 'Final' },
-  next: rep.bond * 2 ** 6,
-  round: 'Round {n}',
-  end: 'The end',
-  none: 'No one',
-  twice: '2×',
-  notes: {
-    wrong: 'Someone backs No, the wrong answer, with {stake} $REP.',
-    truth: 'Someone else backs Yes. It takes twice as much: {stake} $REP.',
-    again: 'To keep No standing takes twice as much again: {stake} $REP.',
-    ask: 'Now No needs {stake} $REP. Will anyone put it in?',
-    final: 'No one puts {stake} $REP behind No, so the game ends. Yes is final, and the {lost} $REP behind No is lost.',
-  },
-  fork: { before: 'And if no one ever backs down? Then it goes to', label: 'the fork layer', href: '#fork-layer', after: '.' },
-} as const;
-
-/** The cost to corrupt. 134% is the whitepaper's estimate of the cost of forcing a false outcome, as a share of
- * $REP's fully diluted valuation, under its most likely inputs (§3, §6.4, §7.0.1); the cost moves with $REP's
- * value (§4.4.4), which is what the slider shows (owner, 26 November 2026: interactive, between $10M and $1B). The
- * slider's values are the reader's own what-ifs on a logarithmic scale and say nothing about $REP's price. The
- * example sets the most an attacker could win at a tenth of $REP's value, as an illustration: an attack is
- * rational only when more than its cost depends on the outcome (§4.6). The attacker's loss is the figure that
- * matters, so it leads, in a soft red (owner, 27 November 2026: "a more soft tone of red", "make it clear the info
- * that matters"); what the attack costs and the most it could win are the two small figures it comes from. The
- * section does not mention or link the whitepaper (owner, 27 November 2026; a plain "Read the whitepaper" link
- * stood under the lead for two days and was removed at the owner's word on 29 November 2026), so the figure
- * stands here without the qualifier the FAQ's approved answer gives it ("under its stated assumptions"). The lead's second sentence
- * came from the comparison section when the redesign retired it: the Foundation's own summary of the estimate
- * (Augur blog, 21 July 2026: "buying up and destroying more than half the token supply"). */
-export const cost = {
-  // The title (owner, 27 November 2026: "What it costs to corrupt." "gives the impression that corruption is a
-  // good thing"; more "How do we make the lie expensive"). Draft.
-  title: 'A lie costs more than it can win.',
-  lead: 'Forcing a false answer means buying more than half of all $REP, and losing it. That costs more than all the $REP in existence is worth.',
-  share: 134,
-  prize: 10,
-  // The measure is named as the whitepaper names it, FDV, the fully diluted value (owner, 29 November 2026: "is
-  // this the right wording? Shouldn't it be FDV? maybe explain what fdv is under a '?' button"). The page said
-  // "market cap" from 27 November, on the owner's word; for $REP the two are the same sum, since all of it is in
-  // circulation (public/api/supply/meta.json). What FDV means is said behind a "?" beside the label. Draft.
-  slider: { label: 'If $REP’s FDV were', from: 10_000_000, to: 1_000_000_000, start: 100_000_000, steps: 40, ticks: ['$10M', '$100M', '$1B'] },
-  fdv: { ask: 'What is FDV?', text: 'FDV is short for fully diluted value: what all the $REP in existence is worth at its current price.' },
-  loss: 'The attacker loses',
-  sums: [
-    { kind: 'cost', label: 'Forcing a false answer costs' },
-    { kind: 'prize', label: 'The most it could win back' },
-  ],
-  bar: { back: 'Won back', lost: 'Lost', all: 'FDV' },
-  note: 'In this example, a tenth of that value is riding on the answers.',
-} as const;
-
-/** What $REP is for, said once and plainly, with the way on to its own page (owner, 27 November 2026: "emphasize
- * the role of REP somewhere and possible redirect users to the REP pages that talks in details. By role of REP I
- * mean users can earn by backing truth and REP protects the oracle. Simple!"; then, of the part proposed: "Yes,
- * built it"). It stands after the cost section, where the reader has just seen both things happen: in "How it
- * works" Alice is paid for backing the answer that stood, and in the cost section a lie has to buy $REP and lose
- * it. So this part only names the two jobs, each with one sentence and one small picture, and sends the reader
- * on. It also ends Augur Lituus's story on people rather than on an attacker, and leads into the fork layer,
- * whose heading is about $REP.
- * Facts, as rep.ts has them from the whitepaper: every answer has $REP staked behind it; whoever backs an answer
- * that is overturned loses the whole stake (§4.3.1); whoever backed the answer that stands gets the stake back
- * with a reward, most of the losing stakes or a share of the fee (§4.3.1, §4.4.3). The $REP page promises no
- * rate or yield and says holding never requires taking part (AGENTS.md: "Do not imply that holding REP requires
- * reporting or challenging"), so this part says "can", ties being paid to the answer standing, and says so in
- * its last line. Draft copy. */
-export const token = {
-  title: '$REP does two jobs.',
-  lead: '$REP is Augur’s token. Every answer on Augur Lituus has $REP staked behind it.',
-  // Each job's picture names its case and shows one number (owner, 29 November 2026: "new animations, please.
-  // keep it simple. the current ones doesn't make sense at all"). The numbers are one event in the whitepaper's
-  // own example (§4.5, §4.3.1; walkthrough.ts): a 15 $REP stake behind a lie is lost, and 80% of it, 12 $REP,
-  // goes to the side that was right. The $REP page's two roles show the same two amounts. "A lie" and "The
-  // truth" are draft.
-  jobs: [
-    { id: 'protect', title: 'It protects the oracle.', text: 'A lie has to be backed with $REP. When it falls, that $REP is lost.', name: 'A lie', sum: -rep.bond },
-    { id: 'pay', title: 'It pays whoever backs the truth.', text: 'Anyone with $REP can back an answer. If it stands, they get it back with a reward.', name: 'The truth', sum: rep.share },
-  ],
-  unit: '$REP',
-  action: { label: 'How $REP works', href: pages.rep },
-  note: 'Holding $REP never requires you to take part.',
-} as const;
-
-/** The fork layer: the page's second thing, a first look and no more (owner, 27 November 2026: the page will also
- * explain it; tell it apart from Augur Lituus; "we obviously can't say much about it yet but let's give a tease",
- * what it is, what it does, why, how other oracles can use it; hint at how foundational it is; never by its code
- * name). The owner's own view of it: "a bring-your-own-oracle immutable truth primitive" that "allows multiple
- * oracle designs to share the same token as long as they can handle forking".
- * Sources: the site's catalogue entry (products.ts: "A forkable oracle ledger. It records questions, universes,
- * REP and forks, and never judges which answer is true." "Different oracle designs can share the same REP, as
- * long as they handle forking."), which still needs maintainer review, and the public repository's README (it
- * registers questions and their outcomes, tracks universes and REP, forks a universe around a question into one
- * child universe for each outcome, and REP is migrated into them). "Every $REP holder moves to the one they
- * believe" follows the FAQ's approved answer (an outcome is set "by where $REP holders migrate"). That Augur
- * Lituus stands on it is the heading the owner accepted on 26 November 2026. The page says "copy" where the
- * design says "universe". Nothing is said about its status, its builder or a date. */
+/** The fork layer: what happens when most $REP backs the wrong answer (Augus, 3 December 2026: "it's about Augur
+ * not being a KBC oracle", one where the Schelling point is "what do i think the majority will do" rather than "what do
+ * I think the truth is"; "we need people to migrate based on their interpretation of truth ... This allows us to
+ * force a cost against an attacker while also keeping those that 'vote' into a minority from taking punishment").
+ * It follows "How it works", whose last step asks "But what if Bob kept going?". The heading, lead, three points,
+ * the words in the picture and the closing line are Augus's. Checked against the whitepaper: shareholder voting moves
+ * value from minority to majority voters, who align to "the most common prediction of others' anticipated choices"
+ * (§5.1); in a fork every holder must migrate or lose their REP, and loses it in full only by choosing a fork with no
+ * customers, with "no loss otherwise" (§4.2.2); "even if the attacker wins and becomes the majority, economic value
+ * will still only reside in the honest universe" (§2.2), and payoffs in a false universe are worthless "even if an
+ * attacker causes the false universe to win" (§4.3.2). Two of Augus's words are corrected: the fork with the most
+ * REP migrated wins the forking game and the original oracle forwards to it (§4.2.4, §4.3.3), so the lead says the
+ * oracle's Yes branch keeps running, not the oracle itself; and every holder moves their $REP (§4.2.2), so "Your
+ * $REP moves to" the truthful branch, not "stays on" it. The picture is the attacker's case: more holders move to No
+ * than to Yes, and No's branch is then emptied of its value. No oracle is named (owner, 15 November 2026). With
+ * "Bring your own oracle." gone, the page no longer says what the fork layer offers other oracle builders. */
 export const fork = {
-  // First section: what a fork is, for a reader who has never seen one (owner, 27 November 2026: "let's have at
-  // least two sections" for the fork layer, "explains why it is a breaktru, great thing, helps the space, how it
-  // could be used"). The three points: it never judges (catalogue entry); holders choose by where they move (the
-  // FAQ's approved answer); and "even a dishonest majority can't stop the honest side from carrying on" (About, on
-  // feat/new-about-page). In the picture most holders move to Yes and one stays with No (rep.ts: "most REP moves
-  // to the YES universe and a little to NO"); a fork makes a copy for each answer, Invalid included.
-  title: 'If no one backs down, $REP itself splits.',
-  // A fork is rare, and the page says so first (owner, 27 November 2026: "make it clear that forks are extremely
-  // rare and it won't happen frequently"). "The last resort": rep.ts and the whitepaper (§4.2). Why it is rare:
-  // a dispute forks only when the next stake would pass the fork threshold, a share of all REP (§4.2.1). The
-  // first live run of Augur's fork was the Moon Fork of 2026 (the homepage's roadmap; About).
-  lead: 'That is a fork: the last resort, and built to be rare. The fork layer makes a copy of $REP for each answer, and every holder moves to the copy they believe.',
+  title: 'What if most $REP backs the wrong answer?',
+  lead: 'The trial succeeded. Everyone knows Yes is the truth. Even if an attacker moves most of the $REP to No, the oracle’s Yes branch keeps running. Apps can still ask questions there, and reporters can still earn fees.',
   tag: 'Stage 5 · The last resort',
   split: {
     all: 'All $REP',
-    holders: 12,
+    holders: 8,
     sides: [
-      { side: 'truth', name: 'Yes', text: 'Everyone else moves here.', holders: 11 },
-      { side: 'wrong', name: 'No', text: 'Left alone. Worth nothing.', holders: 1 },
+      // Each branch says its share of all $REP (4 December 2026). The shares are the example's, as its eight
+      // squares are: two of eight and six of eight. The lead says only "most of the $REP".
+      { side: 'truth', name: 'Yes', share: '25% of $REP', text: 'Your $REP moves to the truthful branch.', holders: 2 },
+      { side: 'wrong', name: 'No', share: '75% of $REP', text: 'The attacker moved more $REP here, giving up its claim on Yes.', holders: 6 },
       { side: 'other', name: 'Invalid', text: '', holders: 0 },
     ],
   },
   points: [
-    { label: 'Rare by design', text: 'A dispute only forks once its stake has doubled all the way to a set share of all $REP. Augur v2’s fork ran live for the first time in 2026.' },
-    { label: 'No one judges', text: 'The fork layer holds $REP and records questions. It never picks an answer.' },
-    { label: 'Every holder chooses', text: 'Each moves their $REP to the copy they believe is true.' },
+    { label: 'The flaw in rewarding the majority', text: 'Some oracles punish you for disagreeing with the crowd. You know Yes is true, yet saying No can pay if you expect No to win. In an Augur fork, you can back Yes and keep your $REP even if most holders choose No.' },
+    { label: 'You can follow the evidence', text: 'Move your $REP to Yes and you can keep using the oracle there. Even if most $REP goes to No, you keep yours. There’s no protocol penalty for being in the minority.' },
+    { label: 'A majority still needs a buyer', text: 'To force No, the attacker must move their $REP there for good. If everyone uses Yes and nobody will buy the No tokens, the attacker loses their full value, even with a majority.' },
   ],
-  // Second section: why it matters to anyone building an oracle. Its lead is About's own sentence ("Building an
-  // oracle usually means building a token and a way to settle disputes from scratch. The fork layer takes care of
-  // both."). "Bring your own oracle." is the heading the owner accepted on 27 November 2026.
-  build: {
-    title: 'Bring your own oracle.',
-    lead: 'Building an oracle usually means building a token and a way to end disputes from scratch. The fork layer takes care of both.',
-    points: [
-      { label: 'You bring', text: 'Your own rules for asking, answering and challenging.' },
-      { label: 'You get', text: '$REP, shared with every oracle on it, and the fork as the last resort.' },
-      { label: 'Who can build', text: 'Any oracle design that can handle a fork.' },
-    ],
-    figure: { base: 'The fork layer', token: '$REP', oracles: ['Augur Lituus', 'Another oracle', 'Yours'], shared: 'One token, shared' },
-  },
-  soon: 'More on the fork layer soon.',
+  // The second sentence is suggestion A (4 December 2026): with "Bring your own oracle." gone, it is the one place
+  // that names the fork layer and says what it offers other oracles (its catalogue entry: "Different oracle designs
+  // can share the same REP, as long as they handle forking").
+  note: 'Two holders can reach the same answer just by checking the trial results. Neither needs to guess what the other will do. This is the fork layer: any oracle that can handle a fork can build on it and share $REP.',
 } as const;
 
 /** The page's own closing, in place of the footer's contact call (owner, 27 November 2026: like the page's other

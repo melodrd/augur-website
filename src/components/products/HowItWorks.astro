@@ -1,36 +1,27 @@
 ---
 import Icon from '../primitives/Icon.astro';
 import StepScene from './StepScene.astro';
+import OpenAnswer from './OpenAnswer.astro';
 import { how } from '../../data/product-page';
 /** Augur Lituus's part of the page: what it is, then how it works.
- * What it is. On the left a claim at the hero’s size, "Same question. No one
- * has the final say.", and one sentence on how it answers: anyone can report or challenge, by public rules that
- * anyone can verify. On the right, a picture of its own (owner, 27 November 2026, of the bet replayed in Green that stood
- * here: "I definitely don't appreciate we havint two identical animations"; then, of its first form: "'who settles
- * is' super small ... it lookks like 'no one' is the answer to the question asked"; then: the result "looks
- * amateur and weird", and "The small 'On Augur Lituus' isn't enough"). It is three parts. First "Who settles
- * it?": over it the example question, and under it those who settle it elsewhere, a company, a committee, a
- * vote, a few whales, each struck out in turn. Then Augur Lituus's own part, the one Green part of the picture,
- * with its name on it as the problem’s red band carries its own: "An open protocol", the largest words
- * in the picture, and how: anyone can answer, anyone can challenge. Then the result.
- * The question and the result are each one row of cells, built as the four struck out under "Elsewhere" are (56px
- * high, 4px apart): a tab that names the row, then what it holds. For the question that is one cell; for the
- * result, the answer in a cell of its own, Green, and beside it what it means. They took four tries (owner, 29
- * November 2026): a label beside loose words ("weird and amateur"), a square mark with a label and a line beside
- * it ("I still don't like"), and one quiet line and a large "Yes" with nothing around them ("The floating text is
- * pretty ugly, maybe try to use some elements? Keep it clean"). So no word in them stands loose now.
- * Nothing in the picture waits in an empty place: every part is there from the start, open, and is lit in its
- * turn.
+ * What it is. On the left a claim at the hero’s size, "Same question. No one has the final say.", and one
+ * sentence on how it answers. On the right, one tile with one picture in it: a crowd in which anyone answers and
+ * anyone challenges (OpenAnswer.astro, which has its history).
  * How it works, one step at a time (owner: "should show one step at the time! Not everything at the screen").
  * One stage. Along its top, the whole process on a rail: six stages, of which two, the escalation game and the
  * fork, are drawn open and say when they happen. Under the rail, a single step: on the left its number, its name
  * and one sentence, large, and under them, quieter, what is happening in the picture; on the right its picture,
  * the same scene at every step, with the $REP travelling through it (StepScene.astro). The fork carries a mark,
- * "Extremely rare".
+ * "Extremely rare". Since Augus's review (3 December 2026) Final comes before the fork, which keeps the number 5
+ * and asks to be read on into the fork layer's section; and the Answer step's picture carries the rising reward,
+ * two amounts that count (`data-count`) while the fee, drawn as one square, fills.
  * The stage turns by itself through all six, in order, and round again; a line along its top fills until the
- * next step. Picking a stage on the rail shows it at once, and the turning goes on from there (owner: "should
- * keep looping, even if the user clicks one section"). Nothing on the rail moves the page (owner: "Do not move
- * the page down"). It rests off-screen, in a hidden tab, and while the keyboard is inside it.
+ * next step. A step stays eight and a half seconds; Answer stays twelve and Final ten, since their pictures have
+ * more to say (4 December 2026). The step that leaves fades out while the next is carried in, so the two are
+ * never read at once and the stage is never empty. Picking a stage on the rail shows it at once, and the turning
+ * goes on from there (owner: "should keep looping, even if the user clicks one section"). Nothing on the rail
+ * moves the page (owner: "Do not move the page down"). It rests off-screen, in a hidden tab, and while the
+ * keyboard is inside it.
  * The first step waits to be seen: the stage starts when its picture is on screen, and the fee leaves the app
  * two seconds after that, slowly (owner, 27 November 2026: "Show the fee going to the augur lituus a few moments
  * later the user scrolls otherwise he misses it"). Every step now waits those two seconds before any $REP is
@@ -39,7 +30,9 @@ import { how } from '../../data/product-page';
  * The motion package carries each step and each travelling square in. Under reduced motion and without
  * JavaScript the six steps stand one under the other, each in its end state, and the rail's stages are plain
  * links to them: that is the markup. */
-const { steps, process, figure } = how;
+const { steps, process } = how;
+// Each stage's number. Final has a tick in place of one, so the fork after it is 5 (Augus, 3 December 2026).
+const number = (id: string) => process.stages.filter(stage => stage.id !== 'final').findIndex(stage => stage.id === id) + 1;
 ---
 <section class="site-container lh" id="augur-lituus" aria-labelledby="lh-title">
  <div class="lh-inner">
@@ -47,25 +40,7 @@ const { steps, process, figure } = how;
    <h2 id="lh-title" class="lh-title" data-reveal>{how.claim.map(line => <span>{'stress' in line && <em>{line.stress}</em>}{line.text} </span>)}</h2>
    <p class="lead augur-type-editorial-lead lh-lead" data-reveal>{how.idea}</p>
   </div>
-  <figure class="wd" data-who data-reveal>
-   <div class="wd-part is-main">
-    <p class="wd-row"><span class="wd-tab">{figure.rows.question}</span><span class="wd-cell">{figure.question}</span></p>
-    <figcaption class="wd-ask">{figure.rows.who}</figcaption>
-    <div class="wd-line">
-     <p class="wd-where">{figure.elsewhere}</p>
-     <ul class="wd-options" role="list">
-      {figure.options.map(option => <li class="is-out" data-option>{option}</li>)}
-     </ul>
-    </div>
-   </div>
-   <div class="wd-here is-on" data-answer>
-    <p class="wd-brand"><i aria-hidden="true"></i>{figure.here}</p>
-    <p class="wd-answer"><b>{figure.answer}</b><span>{figure.how.map(item => <em>{item}</em>)}</span></p>
-   </div>
-   <div class="wd-part is-result is-on" data-result>
-    <p class="wd-row"><span class="wd-tab">{figure.rows.result}</span><b class="wd-yes">{figure.result}</b><span class="wd-cell">{figure.paid}</span></p>
-   </div>
-  </figure>
+  <OpenAnswer />
  </div>
 </section>
 <section class="section site-container hw" id="how-it-works" aria-labelledby="hw-title" data-how>
@@ -79,7 +54,7 @@ const { steps, process, figure } = how;
     {process.stages.map((stage, index) => (
      <li class:list={{ 'is-if': Boolean(stage.when), 'is-end': stage.id === 'final' }}>
       <a href={`#step-${stage.id}`} data-go={stage.id}>
-       <span class="hw-dot">{stage.id === 'final' ? <Icon name="check" /> : index + 1}</span>
+       <span class="hw-dot">{stage.id === 'final' ? <Icon name="check" /> : number(stage.id)}</span>
        <b>{stage.name}</b>
        {stage.when && <span class="hw-when">{stage.when}</span>}
       </a>
@@ -93,7 +68,7 @@ const { steps, process, figure } = how;
     <li class:list={['hw-step', { 'is-if': Boolean(process.stages[index]!.when) }]} id={`step-${step.id}`} data-step={step.id}>
      <div class="hw-words" data-words>
       <p class="hw-head">
-       <span class="hw-n" aria-hidden="true">{step.id === 'final' ? <Icon name="check" /> : index + 1}</span>
+       <span class="hw-n" aria-hidden="true">{step.id === 'final' ? <Icon name="check" /> : number(step.id)}</span>
        {process.stages[index]!.when && <span class="hw-if">{process.stages[index]!.when}</span>}
        {step.id === 'fork' && <b class="hw-rare">{how.rare}</b>}
       </p>
@@ -109,28 +84,6 @@ const { steps, process, figure } = how;
 </section>
 <script>
  import { animate, inView } from 'motion';
- // Who settles it: the four who could are struck out, one after the other; "No one" is left, and the result
- // follows. It holds, and plays again while it is in view.
- const who = document.querySelector<HTMLElement>('[data-who]');
- if (who && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-  const options = [...who.querySelectorAll<HTMLElement>('[data-option]')];
-  const answer = who.querySelector<HTMLElement>('[data-answer]')!, result = who.querySelector<HTMLElement>('[data-result]')!;
-  let timers: number[] = [];
-  const later = (ms: number, run: () => void) => { timers.push(window.setTimeout(run, ms)); };
-  const stop = () => { timers.forEach(clearTimeout); timers = []; };
-  const start = () => { stop(); options.forEach(option => option.classList.remove('is-out')); answer.classList.remove('is-on'); result.classList.remove('is-on'); };
-  const play = () => {
-   start();
-   options.forEach((option, at) => later(900 + at * 650, () => option.classList.add('is-out')));
-   later(900 + options.length * 650 + 250, () => answer.classList.add('is-on'));
-   later(900 + options.length * 650 + 1150, () => result.classList.add('is-on'));
-   later(900 + options.length * 650 + 8200, play);
-  };
-  start();
-  inView(who, () => { if (!document.hidden) play(); return start; }, { amount: .6 });
-  document.addEventListener('visibilitychange', () => { if (document.hidden) stop(); });
-  window.addEventListener('pagehide', () => { stop(); options.forEach(option => option.classList.add('is-out')); answer.classList.add('is-on'); result.classList.add('is-on'); });
- }
 
  // How it works: one step on the stage at a time, turning through all six and round again.
  const section = document.querySelector<HTMLElement>('[data-how]');
@@ -140,10 +93,14 @@ const { steps, process, figure } = how;
   const links = [...section.querySelectorAll<HTMLAnchorElement>('[data-go]')];
   const bar = section.querySelector<HTMLElement>('[data-timer]')!;
   const ease = [.22, .61, .36, 1] as const;
-  // How long a step stays; how the fork's holders are carried; and how long $REP is shown where it is held before
-  // it is carried across (StepScene.astro gives each piece its start and its landing).
-  const HOLD = 8.5, carry = { type: 'spring', visualDuration: .7, bounce: .12 } as const, PICK = 450, SHOWN = 220;
+  // How long a step stays, in seconds. Two have more to take in and stay longer: Answer, where the reward rises
+  // before the stake goes in, and Final, where three amounts are paid one after the other. Then: how the fork's
+  // holders are carried; how long $REP is shown where it is held before it is carried across (StepScene.astro
+  // gives each piece its start and its landing); and how long the step before stays while the next comes in.
+  const HOLD = 8.5, HOLDS: Record<string, number> = { answer: 12, final: 10 };
+  const carry = { type: 'spring', visualDuration: .7, bounce: .12 } as const, PICK = 450, SHOWN = 220, LEAVE = .32;
   let index = 0, visible = false, inside = false, run = 0, pieces: number[] = [], moves: ReturnType<typeof animate>[] = [], scene = 0;
+  let leaving: { step: HTMLElement; fade: ReturnType<typeof animate> } | undefined;
   let timer: ReturnType<typeof animate> | undefined;
   const clear = (element: HTMLElement) => { element.style.opacity = ''; element.style.transform = ''; };
   const part = (step: HTMLElement, name: string) => step.querySelector<HTMLElement>(`[data-${name}]`)!;
@@ -158,7 +115,10 @@ const { steps, process, figure } = how;
    moves.forEach(move => move.stop()); moves = [];
    for (const token of each(step, 'token')) { clear(token); token.classList.remove('is-moving'); }
    for (const element of each(step, 'then')) element.classList.add(then(element).name);
+   for (const element of each(step, 'count')) element.textContent = count(element).to.toFixed(1);
   };
+  // A figure that counts part-way through a step, written "from,to,startMs,endMs" (the rising reward).
+  const count = (element: HTMLElement) => { const [from, to, at, end] = element.dataset.count!.split(',').map(Number); return { from: from!, to: to!, at: at!, end: end! }; };
   // What a step adds, played from its start: each square leaves the place it comes from and is carried to
   // where it now belongs, one after the other, and each class arrives at its moment.
   const arrive = (step: HTMLElement) => {
@@ -169,6 +129,11 @@ const { steps, process, figure } = how;
     const { name, at } = then(element);
     element.classList.remove(name);
     pieces.push(window.setTimeout(() => element.classList.add(name), at));
+   }
+   for (const element of each(step, 'count')) {
+    const { from, to, at, end } = count(element);
+    element.textContent = from.toFixed(1);
+    pieces.push(window.setTimeout(() => { if (mine === scene) moves.push(animate(from, to, { duration: (end - at) / 1000, ease: 'linear', onUpdate: value => { element.textContent = value.toFixed(1); } })); }, at));
    }
    for (const token of each(step, 'token')) {
     token.style.opacity = '0';
@@ -189,12 +154,25 @@ const { steps, process, figure } = how;
     }, Number(token.dataset.at)));
    }
   };
+  // The step before does not vanish: it stays in place and fades while the next comes in over it, so the stage
+  // is never empty. If the stage moves on again before it has gone, it is taken away at once.
+  const gone = () => { if (!leaving) return; leaving.fade.stop(); leaving.step.classList.remove('is-leaving'); for (const name of ['words', 'pic']) clear(part(leaving.step, name)); leaving = undefined; };
   const show = (next: number, moved = true) => {
    const from = steps[index]!, to = steps[next]!;
+   gone();
    if (from !== to) rest(from);
    index = next;
    from.classList.remove('is-now');
    to.classList.add('is-now');
+   if (moved && from !== to) {
+    from.classList.add('is-leaving');
+    // Its words go quickly, so two texts are not read through each other; its picture, which is the same scene,
+    // goes at the pace the next one comes.
+    animate(part(from, 'words'), { opacity: [1, 0] }, { duration: LEAVE / 2, ease: 'easeOut' });
+    const fade = animate(part(from, 'pic'), { opacity: [1, 0] }, { duration: LEAVE, ease: 'easeOut' });
+    leaving = { step: from, fade };
+    fade.then(() => { if (leaving?.fade === fade) gone(); });
+   }
    links.forEach((link, at) => {
     link.parentElement!.classList.toggle('is-now', at === next);
     link.parentElement!.classList.toggle('is-done', at < next);
@@ -219,7 +197,7 @@ const { steps, process, figure } = how;
   const turn = () => {
    const mine = ++run;
    timer?.stop();
-   timer = animate(bar, { scaleX: [0, 1] }, { duration: HOLD, ease: 'linear' });
+   timer = animate(bar, { scaleX: [0, 1] }, { duration: HOLDS[steps[index]!.dataset.step!] ?? HOLD, ease: 'linear' });
    timer.then(() => { if (mine !== run) return; show((index + 1) % steps.length); turn(); });
    pace();
   };
@@ -236,57 +214,18 @@ const { steps, process, figure } = how;
   inView(part(steps[0]!, 'pic'), () => { if (started) return; started = true; show(0); turn(); }, { amount: .7 });
   inView(stage, () => { visible = true; pace(); return () => { visible = false; pace(); }; }, { amount: .5 });
   document.addEventListener('visibilitychange', pace);
-  window.addEventListener('pagehide', () => steps.forEach(rest));
+  window.addEventListener('pagehide', () => { gone(); steps.forEach(rest); });
  }
 </script>
 <style>
  p{margin:0}
- /* What it is: the name, the claim and one sentence on the left; the reader's bet, settled here, on the right. */
+ /* What it is: the claim and one sentence on the left; its picture on the right. */
  .lh{padding-block:calc(var(--section-space,96px) + 24px) 0}
  .lh-inner{display:grid;grid-template-columns:minmax(0,500fr) minmax(0,668fr);column-gap:80px;align-items:center}
  .lh-title{margin:0;font-size:clamp(2.25rem,3.9vw,3.5rem);line-height:1.125;letter-spacing:-.02em}
  .lh-title span{display:block}
  .lh-title span:first-child{color:var(--muted-foreground)}
  .lh-lead{margin-top:24px;color:var(--muted-foreground);text-wrap:pretty}
- /* Who settles it. Three parts, each under its own name, so each answer sits beside its own question: the
-    question, small; who settles it, which is what the picture is about; and the result. */
- .wd{--loss:#f2898f;display:grid;gap:4px;margin:0}
- .wd-part{padding:24px 40px;background:var(--web-tile)}
- .wd-where{font:600 14px/20px var(--font-heading);color:var(--muted-foreground)}
- /* The question and the result are each a row of cells, 56px high and 4px apart as the four below "Elsewhere"
-    are, so no words stand loose: a tab that names the row, then what it holds. A tab is as wide as one of those
-    four, so the three rows stand on one grid: what follows the tab starts where the second of the four does. */
- .wd-row{--tab:max(128px,calc((100% - 12px) / 4));display:grid;grid-template-columns:var(--tab) minmax(0,1fr);gap:4px;min-height:56px}
- .wd-tab{display:flex;align-items:center;padding:8px 20px;background:var(--web-raised);font:600 14px/20px var(--font-heading);white-space:nowrap}
- .wd-cell{display:flex;align-items:center;padding:12px 20px;background:var(--web-well);font:600 17px/24px var(--font-heading);letter-spacing:-.005em;text-wrap:balance;transition:color 460ms var(--augur-ease-reveal)}
- .wd-part.is-main .wd-row{margin-bottom:8px}
- /* The part the picture is about: its question is the largest thing in it. */
- .wd-part.is-main{display:grid;gap:20px;padding-block:32px 36px}
- .wd-ask{margin-bottom:4px;font:600 clamp(28px,2.6vw,36px)/1.15 var(--font-heading);letter-spacing:-.02em}
- /* Each line has its name over it, so the four who could have the picture's whole width. */
- .wd-line{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
- /* Elsewhere: the four who could, each struck out in its turn. */
- .wd-options{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;margin:0;padding:0;list-style:none}
- .wd-options li{display:grid;place-items:center;min-height:56px;padding:8px 10px;background:var(--web-well);font:600 16px/22px var(--font-heading);text-align:center;text-decoration:line-through transparent 2px;transition:color 380ms var(--augur-ease-reveal),text-decoration-color 380ms var(--augur-ease-reveal),box-shadow 380ms var(--augur-ease-reveal)}
- .wd-options li.is-out{box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--loss) 60%,transparent);color:var(--muted-foreground);text-decoration-color:var(--loss)}
- /* With Augur Lituus: a part of its own, with its name on it. Open until the others are out, then the one Green
-    part of the picture. */
- .wd-here{display:grid;gap:14px;padding:22px 40px 28px;box-shadow:inset 0 0 0 1.5px var(--outline);color:var(--muted-foreground);transition:background-color 460ms var(--augur-ease-reveal),color 460ms var(--augur-ease-reveal),box-shadow 460ms var(--augur-ease-reveal)}
- .wd-here.is-on{background:var(--color-signal);box-shadow:none;color:var(--color-navy)}
- .wd-brand{display:flex;align-items:center;gap:12px;font:600 20px/28px var(--font-heading);letter-spacing:-.005em}
- .wd-brand i{flex:none;width:10px;height:10px;background:currentColor}
- .wd-answer{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:10px 24px}
- .wd-answer b{font:600 clamp(40px,3.9vw,56px)/1 var(--font-heading);letter-spacing:-.03em}
- .wd-answer span{display:grid;font:600 16px/24px var(--font-heading)}
- .wd-answer em{font-style:normal}
- /* The result: its tab, the answer in a cell of its own, open until its turn and then Green as the page draws a
-    true answer, and what it means. */
- .wd-part.is-result{padding-block:28px}
- .is-result .wd-row{grid-template-columns:var(--tab) 72px minmax(0,1fr)}
- .wd-yes{display:grid;place-items:center;box-shadow:inset 0 0 0 1.5px var(--outline);color:var(--muted-foreground);font:600 18px/24px var(--font-heading);transition:background-color 460ms var(--augur-ease-reveal),color 460ms var(--augur-ease-reveal),box-shadow 460ms var(--augur-ease-reveal)}
- .is-result .wd-cell{color:var(--muted-foreground)}
- .is-result.is-on .wd-yes{background:var(--color-signal);box-shadow:none;color:var(--color-navy)}
- .is-result.is-on .wd-cell{color:var(--color-paper)}
  .section-heading .lead{color:var(--muted-foreground)}
  .lead a{color:var(--color-paper)}
  /* The stage: the whole process along its top, and under it one step. */
@@ -329,6 +268,8 @@ const { steps, process, figure } = how;
  /* With the script, the steps share one place, and only the one being shown is there. */
  .hw.is-ready .hw-step{grid-area:1/1;box-shadow:none}
  .hw.is-ready .hw-step:not(.is-now){visibility:hidden}
+ /* The step before, while the next comes in over it: still there, and out of reach. */
+ .hw.is-ready .hw-step.is-leaving{visibility:visible;pointer-events:none}
  .hw-words{display:grid;justify-items:start;gap:16px;min-width:0}
  .hw-head{display:flex;align-items:center;gap:14px;margin-bottom:8px}
  .hw-n{display:grid;place-items:center;width:44px;height:44px;background:var(--color-paper);color:var(--color-navy);font:600 18px/1 var(--font-heading)}
@@ -345,8 +286,8 @@ const { steps, process, figure } = how;
  .hw-rare{padding:2px 10px;background:var(--color-paper);color:var(--color-navy);font:600 14px/22px var(--font-heading);white-space:nowrap}
  .hw-head{flex-wrap:wrap}
  .hw-pic{min-width:0;margin:0}
- @media(prefers-reduced-motion:reduce){.hw-dot,.wd *{transition:none}.hw-timer{display:none}}
- @media(max-width:1200px){.lh-inner{column-gap:48px}.wd-part,.wd-here{padding-inline:32px}.wd-tab{padding-inline:16px}.wd-options li{padding-inline:4px;font-size:15px}.hw-step{grid-template-columns:minmax(0,340fr) minmax(0,640fr);column-gap:40px;padding:40px 32px}.hw-map{padding:24px 32px 20px}}
+ @media(prefers-reduced-motion:reduce){.hw-dot{transition:none}.hw-timer{display:none}}
+ @media(max-width:1200px){.lh-inner{column-gap:48px}.hw-step{grid-template-columns:minmax(0,340fr) minmax(0,640fr);column-gap:40px;padding:40px 32px}.hw-map{padding:24px 32px 20px}}
  @media(max-width:1099px){
   /* The rail no longer fits in a row: it scrolls sideways inside the stage, and the page does not. */
   .hw-map{padding-inline:0}
@@ -356,8 +297,7 @@ const { steps, process, figure } = how;
   .hw-step{grid-template-columns:minmax(0,1fr);row-gap:32px;min-height:0;align-content:start}
   .hw-s{max-width:none}
  }
- @media(min-width:1024px) and (max-width:1099px){.wd-options li{font-size:14px}}
  @media(max-width:1023px){.lh-inner{grid-template-columns:1fr;row-gap:36px}}
- @media(max-width:599px){.wd-part{padding:20px}.wd-row{grid-template-columns:minmax(0,1fr)}.is-result .wd-row{grid-template-columns:64px minmax(0,1fr)}.is-result .wd-tab{grid-column:1/-1}.wd-tab{min-height:36px;padding:6px 16px}.wd-cell{padding:12px 16px;font-size:16px}.wd-options{grid-template-columns:repeat(2,minmax(0,1fr))}.wd-options li{min-height:44px;font-size:15px}.wd-here{padding:18px 20px 22px}.wd-brand{font-size:18px}.hw-more{font-size:15px;line-height:24px}.hw-map ol{padding-inline:20px}.hw-map li{width:140px}.hw-step{padding:32px 20px}.hw-n{width:36px;height:36px;font-size:15px}.hw-s{font-size:18px;line-height:28px}}
+ @media(max-width:599px){.hw-more{font-size:15px;line-height:24px}.hw-map ol{padding-inline:20px}.hw-map li{width:140px}.hw-step{padding:32px 20px}.hw-n{width:36px;height:36px;font-size:15px}.hw-s{font-size:18px;line-height:28px}}
  @media print{.hw-timer{display:none}}
 </style>

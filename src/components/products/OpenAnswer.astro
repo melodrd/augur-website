@@ -1,0 +1,145 @@
+---
+import { how } from '../../data/product-page';
+/** The picture beside "Same question. No one has the final say." (owner, 4 December 2026, of the seat that stood
+ * here, a white square that four names took in turn: "A white square representing the 'company' 'commitee' etc?
+ * This sucks! I see too much text ... let's not try to present too much text!").
+ * It no longer shows who settles it elsewhere, which the problem's part has just done. It shows who does here:
+ * anyone. So the picture is a crowd, each person drawn as a person, a small square over a wider one, and no one
+ * of them larger or set apart. Three things happen in it, one line at a time:
+ *   "Anyone can answer": one of them answers, and here the answer is the wrong one, the No the oracle reported in the problem's figure.
+ *   They turn the soft red of a loss, and the answer's cell says No in that red;
+ *   "Anyone can challenge": the others look, one of them turns Green, and the cell says Yes;
+ *   "Final answer": the cell fills Green, as the page draws a true answer.
+ * Then it starts again, with two others: whoever answers and whoever challenges is never the same pair.
+ * Over the crowd the question, the same one, in a cell; under it one row of two cells, the line and the answer
+ * (owner, 29 November 2026, of words set loose in this picture: "The floating text is pretty ugly, maybe try to
+ * use some elements?"). The four names struck out, "Elsewhere", "With Augur Lituus", "An open protocol" and "You
+ * were right, and you are paid." are gone with the seat.
+ * It is not the problem's figure played again (owner, 27 November 2026: "I definitely don't appreciate we havint two
+ * identical animations!"), and its answer is one cell, not the switch the problem's part flips.
+ * Every state is a class or an attribute set by the script, and every change a CSS transition or a short
+ * keyframe. The markup is the finished picture: one person in red, one in Green, the answer final, and all three
+ * lines in the cell. That is what no JavaScript, reduced motion and print show. */
+const { figure } = how;
+// The crowd: three rows, the middle one a person shorter and set half a step in, so no one stands behind another.
+const ROWS = [11, 10, 11];
+// In the finished picture: who answered wrongly and who challenged, as [row, place]. Both stand among the first
+// seven of their rows, which is all a narrow screen shows.
+const WRONG = [0, 2], RIGHT = [2, 5];
+const is = (pair: number[], row: number, at: number) => pair[0] === row && pair[1] === at;
+---
+<figure class="oa" data-reveal data-open data-answer="final">
+ <figcaption class="oa-cell oa-question">{figure.question}</figcaption>
+ <div class="oa-crowd" aria-hidden="true">
+  {ROWS.map((count, row) => <span class="oa-line">{Array.from({ length: count }, (_, at) => <i class:list={{ 'is-wrong': is(WRONG, row, at), 'is-lost': is(WRONG, row, at), 'is-right': is(RIGHT, row, at) }} data-person></i>)}</span>)}
+ </div>
+ <p class="oa-end">
+  <span class="oa-cell oa-say">{figure.says.map(line => <span data-say>{line}</span>)}</span>
+  <span class="oa-answer"><b aria-hidden="true">{figure.answers.wrong}</b><b>{figure.answers.final}</b></span>
+ </p>
+</figure>
+<script>
+ import { inView } from 'motion';
+ // When each thing happens, in ms from the start of a round: the first line, the wrong answer and the cell that
+ // takes it; the second line, the others looking, the challenge and the cell that takes it; the last line with the
+ // answer made final; then everything is put back, and the next round starts with two others.
+ const AT = { ask: 500, wrong: 1300, no: 1600, challenge: 3700, look: 4000, right: 5200, yes: 5500, final: 7600, dim: 11000, again: 11600 };
+ // Who answers and who challenges in each round, as places along the crowd from its first person (0) to its last (1).
+ const PAIRS = [[.08, .82], [.66, .18], [.92, .45], [.3, .97], [.55, .03], [.74, .37]];
+ const open = document.querySelector<HTMLElement>('[data-open]');
+ if (open) {
+  const calm = matchMedia('(prefers-reduced-motion: reduce)');
+  const people = [...open.querySelectorAll<HTMLElement>('[data-person]')], says = [...open.querySelectorAll<HTMLElement>('[data-say]')];
+  // The finished picture's two, as the markup marks them.
+  const ends = { wrong: open.querySelector<HTMLElement>('.is-wrong')!, right: open.querySelector<HTMLElement>('.is-right')! };
+  let timers: number[] = [], seen = false, round = 0;
+  const later = (ms: number, run: () => void) => { timers.push(window.setTimeout(run, ms)); };
+  const stop = () => { timers.forEach(clearTimeout); timers = []; };
+  const clear = () => people.forEach(person => { person.classList.remove('is-wrong', 'is-right', 'is-lost', 'is-pop', 'is-look'); person.style.removeProperty('--wait'); });
+  // One line has the cell, or none. The one before it leaves upward.
+  const say = (now = -1) => says.forEach((line, at) => { line.classList.toggle('is-off', at !== now && line.classList.contains('is-on')); line.classList.toggle('is-on', at === now); });
+  // The finished picture, which is the markup.
+  const still = () => { stop(); open.classList.remove('is-live'); clear(); ends.wrong.classList.add('is-wrong', 'is-lost'); ends.right.classList.add('is-right'); says.forEach(line => line.classList.remove('is-on', 'is-off')); open.dataset.answer = 'final'; };
+  // The start: a crowd in which no one has spoken, no line, no answer.
+  const start = () => { stop(); open.classList.add('is-live'); clear(); says.forEach(line => line.classList.remove('is-on', 'is-off')); open.dataset.answer = ''; };
+  const play = () => {
+   start();
+   // Only those on screen take part: a narrow screen shows fewer.
+   const there = people.filter(person => person.offsetParent !== null);
+   const [a, b] = PAIRS[round++ % PAIRS.length]!.map(place => there[Math.round(place * (there.length - 1))]!) as [HTMLElement, HTMLElement];
+   const middle = (person: HTMLElement) => { const box = person.getBoundingClientRect(); return [box.left + box.width / 2, box.top + box.height / 2] as const; };
+   const from = middle(a);
+   later(AT.ask, () => say(0));
+   later(AT.wrong, () => a.classList.add('is-wrong', 'is-pop'));
+   later(AT.no, () => { open.dataset.answer = 'no'; });
+   later(AT.challenge, () => say(1));
+   // The others look: a glance that spreads from the one who answered, a little later the further away they stand.
+   later(AT.look, () => there.forEach(person => { if (person === a) return; const at = middle(person); person.style.setProperty('--wait', `${Math.round(Math.hypot(at[0] - from[0], at[1] - from[1]) * 1.5)}ms`); person.classList.add('is-look'); }));
+   later(AT.right, () => { b.classList.remove('is-look'); b.classList.add('is-right', 'is-pop'); });
+   later(AT.yes, () => { open.dataset.answer = 'yes'; a.classList.add('is-lost'); });
+   later(AT.final, () => { say(2); open.dataset.answer = 'final'; });
+   later(AT.dim, () => { say(); clear(); open.dataset.answer = ''; });
+   later(AT.again, play);
+  };
+  // In view and wanted, it plays; out of view it waits at its start; under reduced motion it is the finished picture.
+  const run = () => { if (calm.matches) still(); else if (seen && !document.hidden) play(); else start(); };
+  inView(open, () => { seen = true; run(); return () => { seen = false; run(); }; }, { amount: .6 });
+  document.addEventListener('visibilitychange', run);
+  calm.addEventListener('change', run);
+  window.addEventListener('pagehide', still);
+  run();
+ }
+</script>
+<style>
+ p{margin:0}
+ /* One tile: the question in a cell, the crowd on the tile's own ground, and a row of two cells. */
+ .oa{--loss:#f2898f;display:grid;row-gap:40px;margin:0;padding:40px;background:var(--web-tile)}
+ .oa-cell{display:flex;align-items:center;min-height:56px;padding:12px 20px;background:var(--web-well);font:600 17px/24px var(--font-heading);letter-spacing:-.005em}
+ /* A person: a head over shoulders, both squares of the one colour, quiet until they speak. */
+ .oa-crowd{--wide:36px;--head:14px;--body:17px;display:grid;row-gap:20px}
+ .oa-line{display:flex;justify-content:space-between}
+ /* The middle row stands half a step in: a step is the room left by one person, shared between ten gaps. */
+ .oa-line:nth-child(2){padding-inline:calc((100% - var(--wide)) / 20)}
+ .oa-crowd i{position:relative;flex:none;width:var(--wide);height:calc(var(--head) + 4px + var(--body));color:var(--color-paper);opacity:.24;transition:color 320ms var(--augur-ease-reveal),opacity 320ms var(--augur-ease-reveal)}
+ .oa-crowd i::before,.oa-crowd i::after{content:'';position:absolute;background:currentColor}
+ .oa-crowd i::before{top:0;left:calc(50% - var(--head) / 2);width:var(--head);height:var(--head)}
+ .oa-crowd i::after{inset:auto 0 0;height:var(--body)}
+ .oa-crowd .is-wrong{color:var(--loss);opacity:1}
+ .oa-crowd .is-wrong.is-lost{opacity:.5}
+ .oa-crowd .is-right{color:var(--color-signal);opacity:1}
+ /* Whoever speaks grows for a moment; the others' glance is a little light that passes over them. */
+ .oa-crowd .is-pop{animation:oa-pop 480ms var(--augur-ease-draw)}
+ .oa-crowd .is-look{animation:oa-look 720ms ease-out var(--wait,0ms)}
+ @keyframes oa-pop{40%{transform:scale(1.4)}}
+ @keyframes oa-look{35%{opacity:.62}}
+ /* The row under the crowd: the line, and the answer in a cell of its own. */
+ .oa-end{display:grid;grid-template-columns:minmax(0,1fr) 96px;gap:4px}
+ /* At rest all three lines are in the cell: the two things anyone can do, small, over the last. */
+ .oa-say{display:block;align-content:center;font-size:20px;line-height:28px;letter-spacing:-.01em}
+ .oa-say span:not(:last-child){font-size:14px;line-height:20px;letter-spacing:0;color:var(--muted-foreground)}
+ .oa-say span:first-child::after{content:' · '}
+ .oa-say span:last-child{display:block}
+ /* With the script (it sets is-live) the cell holds one line at a time, each in the same place. */
+ .is-live .oa-say{display:grid}
+ .is-live .oa-say span{grid-area:1/1;font-size:20px;line-height:28px;letter-spacing:-.01em;color:var(--color-paper);opacity:0;transform:translateY(8px);transition:opacity 320ms var(--augur-ease-reveal),transform 320ms var(--augur-ease-reveal)}
+ .is-live .oa-say span::after{content:none}
+ .is-live .oa-say .is-on{opacity:1;transform:none}
+ .is-live .oa-say .is-off{transform:translateY(-8px);transition-duration:200ms}
+ /* The answer: open until someone answers; No in the red of a loss; Yes once it is challenged; Green when final. */
+ .oa-answer{display:grid;place-items:center;box-shadow:inset 0 0 0 1.5px var(--outline);font:600 20px/28px var(--font-heading);transition:background-color 420ms var(--augur-ease-reveal),box-shadow 320ms var(--augur-ease-reveal),color 320ms var(--augur-ease-reveal)}
+ .oa-answer b{grid-area:1/1;font-weight:600;opacity:0;transition:opacity 260ms var(--augur-ease-reveal)}
+ [data-answer=no] .oa-answer{box-shadow:inset 0 0 0 2px var(--loss);color:var(--loss)}
+ [data-answer=no] .oa-answer b:first-child{opacity:1}
+ [data-answer=yes] .oa-answer{box-shadow:inset 0 0 0 2px var(--color-paper)}
+ [data-answer=final] .oa-answer{background:var(--color-signal);box-shadow:none;color:var(--color-navy)}
+ :is([data-answer=yes],[data-answer=final]) .oa-answer b:last-child{opacity:1}
+ @media(prefers-reduced-motion:reduce){.oa *{transition:none!important;animation:none!important}}
+ @media(max-width:1200px){.oa{row-gap:32px;padding:32px}.oa-crowd{--wide:30px;--head:12px;--body:14px;row-gap:16px}}
+ /* A narrow screen shows seven to a row, and six in the middle one. */
+ @media(max-width:699px){
+  .oa-line i:nth-child(n+8),.oa-line:nth-child(2) i:nth-child(n+7){display:none}
+  .oa-line:nth-child(2){padding-inline:calc((100% - var(--wide)) / 12)}
+ }
+ @media(max-width:374px){.oa-crowd{--wide:24px;--head:10px;--body:11px}}
+ @media(max-width:599px){.oa{row-gap:24px;padding:20px}.oa-cell{padding:12px 16px;font-size:16px}.oa-end{grid-template-columns:minmax(0,1fr) 80px}.oa-say,.is-live .oa-say span{font-size:18px;line-height:24px}.oa-answer{font-size:18px}}
+</style>

@@ -1,6 +1,8 @@
 ---
 import Icon from '../primitives/Icon.astro';
+import ForkSplit from './ForkSplit.astro';
 import { how } from '../../data/product-page';
+import { rep } from '../../data/walkthrough';
 /** The picture of one step of "How it works" (owner, 27 November 2026: "Show the money going around, show the
  * fee, the stuff the $REP represent them"; name the people, "Bob" and "Alice"; a ladder, with "the previous
  * answers being faded"; "show the fork rep migrating to truthful universe"; then: "alice and bob are taking
@@ -20,12 +22,18 @@ import { how } from '../../data/product-page';
  * Green border and its amount. What has left a wallet stays there as an open square, so the picture at rest
  * still says who put in what.
  *   ask: the app's fee goes in, and sits as a mark beside Augur Lituus's name, apart from the answers;
- *   answer: Alice puts one square behind Yes;
+ *   answer: the rising reward runs. The fee is drawn as one large square, the scene's own unit enlarged, hatched
+ *   as burned $REP is on the $REP page. It fills with Green from the bottom at a steady rate while the reporter's
+ *   share counts up and the burned share counts down, until Alice reports at 12 h; then Alice puts one square
+ *   behind Yes. (It was a line 6px high: the step's new idea had its smallest picture.)
  *   challenge: Bob puts two behind No, and Yes, now challenged, fades;
  *   escalation game: Alice puts four behind Yes, and No fades in its turn;
- *   fork: all $REP, a copy for each answer, and the holders moving to the copy that is true;
+ *   fork: all $REP, a branch for each answer, and the holders moving to the branch that is true: the fork
+ *   section's own drawing (ForkSplit.astro), smaller, with the numbers of the ordinary case;
  *   final: Yes is final and goes out to the app; Alice gets her stakes back, most of Bob's, and a reward out of
- *   the fee.
+ *   the fee. Each amount is drawn to the scene's scale, one square for 15 $REP, with its number beside it: 75
+ *   $REP as five squares, 24 $REP as one and three fifths, 2.5 $REP as a sixth of one, the same sixth the Answer
+ *   step showed. (Two whole squares and one whole square stood there, which said 30 and 15.)
  * The answers stand as a ladder, each rung twice the last. The one that stands now has a Green border.
  * Whoever a step is about is lit and the others step back; an arrow in each lane shows which way it runs.
  * The markup is each step's end state. A piece that arrives is marked `data-token`, with where it comes from
@@ -69,24 +77,24 @@ const acting: Record<string, string[]> = { ask: ['app'], answer: ['alice'], chal
 const lit = (who: string) => (acting[step] ?? []).includes(who);
 const left = step === 'ask' ? 'in' : step === 'final' ? 'out' : '';
 const right = step === 'final' ? 'out' : step === 'ask' ? '' : 'in';
-const keyed = step !== 'fork' && step !== 'final';
-const { fork } = scene;
+const keyed = step !== 'fork';
+const { fork, clock } = scene;
+// The rising reward (Answer step; Augus, 3 December 2026): the clock runs from soon after the step starts until
+// Alice picks up her stake, which is when she reports. Then the reward she will get if Yes stands is fixed, and the
+// rest of the fee is what is burned (whitepaper §4.4.3-4.4.5).
+const CLOCK = 300, burned = clock.fee - clock.paid;
+// What Alice is paid at the last step, each to the scene's scale. Her own stakes come back, 15 and 60 $REP; a
+// winner gets four fifths of the losing stake, here Bob's 30 $REP (whitepaper §4.3.1); and the reward is what
+// was offered when she reported (§4.4.3, §4.5). An amount is drawn as whole squares and, last, a part of one.
+const paid = (sum: number) => ({ sum: `${sum} $REP`, parts: [...squares(Math.floor(sum / how.fee)).map(() => 1), ...(sum % how.fee ? [sum % how.fee / how.fee] : [])] });
+const pays = [
+ { name: scene.back, ...paid((1 + 4) * how.fee) },
+ { name: scene.won, ...paid(rep.challenge * rep.share / rep.bond) },
+ { name: scene.reward, ...paid(clock.paid) },
+];
 ---
 {step === 'fork' ? (
- <div class="fs is-fork">
-  <p class="fs-all" data-place="all"><b>{fork.all}</b><span class="fs-coins is-small" data-origin>{squares(fork.moved + fork.stayed).map((_, at) => <i class="is-gone" data-then={`is-gone@${2100 + at * 140}`}></i>)}</span></p>
-  <ul class="fs-copies" role="list">
-   {fork.copies.map((copy, index) => (
-    <li class:list={{ 'is-true': index === 0 }} data-token data-from="fade" data-at={500 + index * 300}>
-     <b>{copy}</b>
-     <span class="fs-coins is-small">
-      {index === 0 && squares(fork.moved).map((_, at) => <i data-token data-from="all" data-at={2100 + at * 140}></i>)}
-      {index === 1 && squares(fork.stayed).map((_, at) => <i data-token data-from="all" data-at={2100 + (fork.moved + at) * 140}></i>)}
-     </span>
-    </li>
-   ))}
-  </ul>
- </div>
+ <div class="fs is-fork"><ForkSplit step all={fork.all} sides={fork.sides} /></div>
 ) : (
  <div class="fs">
   <div class:list={['fs-place', { 'is-idle': !lit('app') }]} data-place="app">
@@ -105,11 +113,22 @@ const { fork } = scene;
      : step === 'final' ? <i class="is-gone" data-then={`is-gone@${PAY + GAP * 2}`}></i> : <i></i>}</span>{step !== 'final' && <span class="fs-sum is-in" data-then={step === 'ask' ? `is-in@${LAND}` : undefined}>{scene.feeSum}</span>}</span>
    </p>
    <p class="fs-q">{example.question}</p>
+   {step === 'answer' && (
+    <div class="fs-clock" style={`--share:${clock.paid / clock.fee};--run:${GO - CLOCK}ms`}>
+     <p class="fs-clock-name">{clock.name}</p>
+     <span class="fs-pot" aria-hidden="true"><i class="is-on" data-then={`is-on@${CLOCK}`}></i></span>
+     <span class="fs-hours"><span>{clock.hours[2]}</span><b class="is-in" data-then={`is-in@${GO}`}>{clock.hours[1]}</b><span>{clock.hours[0]}</span></span>
+     <p class="fs-cuts">
+      <span class="is-burn"><em>{clock.burn}</em><b><span data-count={`${clock.fee},${burned},${CLOCK},${GO}`}>{burned.toFixed(1)}</span> $REP</b></span>
+      <span class="is-reward"><em>{clock.reward}</em><b><span data-count={`0,${clock.paid},${CLOCK},${GO}`}>{clock.paid.toFixed(1)}</span> $REP</b></span>
+     </p>
+    </div>
+   )}
    <div class="fs-rows" data-origin>
     {step === 'final' ? <>
      <p class="fs-row is-now is-final" data-then="is-final@500"><b class="fs-chip">{yes}</b><span class="fs-coins"></span><span class="fs-amt is-tag">{scene.final}</span></p>
      <p class="fs-row is-old"><b class="fs-chip">{no}</b><span class="fs-coins"></span><span class="fs-amt">{scene.lost}</span></p>
-     <p class="fs-note">{scene.burned}</p>
+     <p class="fs-note"><span>{scene.burned}</span><span class="fs-amt">{burned} $REP</span></p>
     </> : ladder.map(rung => (
      rung.state === 'new'
       ? <p class="fs-row is-now" data-then={`is-now@${LAND}`} data-token data-from="fade" data-at={ROW}><b class="fs-chip">{rung.side}</b><span class="fs-coins" data-token data-from={rung.from} data-at={GO} data-land={LAND} data-sum={amount(rung.coins)}>{squares(rung.coins).map(() => <i></i>)}</span><span class="fs-amt is-in" data-then={`is-in@${LAND}`}>{amount(rung.coins)}</span></p>
@@ -124,25 +143,28 @@ const { fork } = scene;
      <p class="fs-name">{scene[who]}</p>
      <div class="fs-body">
       <span class="fs-coins is-small">{squares(held(who).before).map(() => <i class="is-gone"></i>)}{held(who).leaving > 0 && <span class="fs-out" data-origin>{squares(held(who).leaving).map(() => <i class="is-gone" data-then={`is-gone@${GO}`}></i>)}</span>}{squares(held(who).remain).map(() => <i></i>)}</span>
-      {step === 'final' && who === 'alice' && <>
-       <p class="fs-get" data-token data-from="oracle" data-at={PAY} data-land={PAY + TRIP}><span class="fs-coins is-small">{squares(5).map(() => <i></i>)}</span>{scene.back}</p>
-       <p class="fs-get" data-token data-from="oracle" data-at={PAY + GAP} data-land={PAY + GAP + TRIP}><span class="fs-coins is-small">{squares(2).map(() => <i></i>)}</span>{scene.won}</p>
-       <p class="fs-get" data-token data-from="oracle" data-at={PAY + GAP * 2} data-land={PAY + GAP * 2 + TRIP}><span class="fs-coins is-small"><i></i></span>{scene.reward}</p>
-      </>}
+      {step === 'final' && who === 'alice' && pays.map((pay, at) => (
+       <p class="fs-get" data-token data-from="oracle" data-at={PAY + GAP * at} data-land={PAY + GAP * at + TRIP}>
+        <span class="fs-get-name">{pay.name}</span>
+        <span class="fs-coins is-small">{pay.parts.map(part => <i class:list={{ 'is-part': part < 1 }} style={part < 1 ? `--part:${part}` : undefined}></i>)}</span>
+        <b>{pay.sum}</b>
+       </p>
+      ))}
      </div>
     </div>
    ))}
   </div>
  </div>
 )}
-{/* The key holds only where the squares are stakes. In the fork, all $REP is drawn as a few squares, and the
- payout draws Bob's 80% and the reward as whole squares, so a 15 $REP square would state wrong amounts there
- (whitepaper §4.2.1, §4.3.1, §4.4.3). It keeps its line on those steps, hidden, so the stage keeps its height. */}
+{/* The key holds wherever a square is 15 $REP: the stakes, and the payout, whose amounts are drawn to that scale.
+ In the fork, all $REP is drawn as a few squares, so a 15 $REP square would state a wrong amount there (whitepaper
+ §4.2.1). It keeps its line on that step, hidden, so the stage keeps its height. */}
 <p class:list={['fs-key', { 'is-off': !keyed }]} aria-hidden={keyed ? undefined : 'true'}><i aria-hidden="true"></i><span class="fs-said">{scene.keySaid} </span>{scene.key}</p>
 <style>
  p{margin:0}
  /* Three places in a row, with a lane between each pair; the people's place holds two. */
- .fs{display:grid;grid-template-columns:132px 32px minmax(0,1fr) 32px 188px;align-items:stretch;min-height:300px}
+ /* As tall as the Answer step's scene, the tallest, with its rising reward: every step's picture is one size. */
+ .fs{display:grid;grid-template-columns:132px 32px minmax(0,1fr) 32px 188px;align-items:stretch;min-height:328px}
  .fs-people{display:grid;grid-template-rows:minmax(0,1fr) auto;gap:4px;min-width:0}
  .fs-place{display:grid;grid-template-rows:auto 1fr;gap:12px;min-width:0;padding:20px;background:var(--web-well);transition:opacity 420ms var(--augur-ease-reveal)}
  .fs-place.is-oracle{grid-template-rows:auto auto 1fr}
@@ -157,6 +179,39 @@ const { fork } = scene;
  /* At the step that is about the fee, it is marked as the answers are when they stand. */
  .fs-fee.is-now{box-shadow:inset 0 0 0 2px var(--color-signal);color:var(--color-paper)}
  .fs-q{font:600 18px/24px var(--font-heading);letter-spacing:-.005em;text-wrap:balance}
+ /* The rising reward, in the Answer step. The fee is one square, the scene's unit enlarged. It is hatched, as
+    burned $REP is on the $REP page, and fills with Green from the bottom while no one has reported; when Alice
+    does, at 12 h, it stops. The hours are marks up its side; what is burned is named beside the hatched part,
+    and what the reporter gets beside the filled one. */
+ .fs-place.is-oracle:has(.fs-clock){grid-template-rows:auto auto 1fr auto}
+ .fs-clock{--pot:96px;display:grid;grid-template-columns:var(--pot) auto minmax(0,1fr);column-gap:0;row-gap:8px;align-self:end;margin-bottom:4px}
+ .fs-clock-name{grid-column:1/-1;font:600 14px/20px var(--font-heading);color:var(--muted-foreground)}
+ .fs-pot{position:relative;display:block;width:var(--pot);height:var(--pot);background:repeating-linear-gradient(135deg,color-mix(in srgb,var(--color-mist) 80%,transparent) 0 1.5px,transparent 1.5px 9px);box-shadow:inset 0 0 0 1.5px var(--color-mist)}
+ .fs-pot i{position:absolute;inset:0;background:var(--color-signal);transform:scaleY(0);transform-origin:bottom}
+ .fs-pot i.is-on{transform:scaleY(var(--share));transition:transform var(--run) linear}
+ /* The hours: each on its own level of the square, with a short mark that reaches it. */
+ .fs-hours{position:relative;width:56px;height:var(--pot);font:600 12px/16px var(--font-heading);font-variant-numeric:tabular-nums;color:var(--muted-foreground)}
+ .fs-hours>*{position:absolute;left:0;display:flex;align-items:center;gap:6px;transform:translateY(50%);white-space:nowrap}
+ .fs-hours>*::before{content:'';width:8px;height:1.5px;background:currentColor}
+ .fs-hours>:nth-child(1){bottom:100%}
+ .fs-hours>:nth-child(2){bottom:calc(var(--share) * 100%);color:var(--color-paper);transition:opacity 320ms var(--augur-ease-reveal)}
+ .fs-hours>:nth-child(3){bottom:0}
+ .fs-hours b[data-then]:not(.is-in){opacity:0}
+ .fs-cuts{display:grid;align-content:space-between;height:var(--pot)}
+ .fs-cuts>span{display:grid;gap:2px}
+ .fs-cuts em{font:400 13px/18px var(--font-body);font-style:normal;color:var(--muted-foreground)}
+ .fs-cuts b{font:600 18px/24px var(--font-heading);font-variant-numeric:tabular-nums;white-space:nowrap}
+ .fs-cuts .is-reward b{color:var(--color-signal)}
+ /* Where the stage is two columns on a small screen, Augur Lituus's place is too narrow for the two amounts
+    beside the square. They stand under it then, each on one line, its name on the left and its amount on the
+    right. The place is measured, not the screen: the stage decides how wide it is. */
+ .fs-place.is-oracle{container-type:inline-size}
+ @container (max-width:248px){
+  .fs-clock{--pot:84px;grid-template-columns:var(--pot) minmax(0,1fr)}
+  .fs-cuts{grid-column:1/-1;height:auto;gap:2px}
+  .fs-cuts>span{grid-template-columns:minmax(0,1fr) auto;align-items:baseline;gap:8px}
+  .fs-cuts b{font-size:14px;line-height:20px}
+ }
  /* What a side place holds: its $REP, and what it receives. */
  .fs-body{display:grid;align-content:start;justify-items:start;gap:8px;min-height:24px}
  /* The answers, as a ladder: each rung twice the last. */
@@ -172,6 +227,8 @@ const { fork } = scene;
  .fs-coins i{width:20px;height:20px;background:var(--color-signal);transition:background-color 320ms var(--augur-ease-reveal),box-shadow 320ms var(--augur-ease-reveal),outline-color 320ms var(--augur-ease-reveal)}
  .fs-coins.is-small i{width:12px;height:12px}
  .fs-coins i.is-gone{background-color:transparent;box-shadow:inset 0 0 0 1.5px var(--outline)}
+ /* A part of a square: filled from the bottom as far as it goes, as the fee's square is, and open above. */
+ .fs-coins i.is-part{background:linear-gradient(to top,var(--color-signal) calc(var(--part) * 100%),transparent 0);box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--color-signal) 55%,transparent)}
  /* On its way. $REP is carried on a Paper plate with its amount beside it, so it is seen leaving the place that
     held it and seen landing, without being drawn any larger (owner, 29 November 2026: "We barely can see it
     moving ... I don't mean to make stuff bigger"). The plate and the amount go when it lands. */
@@ -192,11 +249,15 @@ const { fork } = scene;
  .fs-amt.is-tag{font:600 14px/20px var(--font-heading);opacity:0}
  .fs-row.is-final .is-tag{opacity:1;color:var(--color-signal)}
  .fs-chip.is-answer{height:38px;padding:0 16px;font-size:16px}
- .fs-note{margin-top:6px;font-size:13px;line-height:20px;color:var(--muted-foreground)}
- /* What Alice receives. */
- .fs-get{display:flex;align-items:center;gap:8px;font:600 13px/18px var(--font-heading);white-space:nowrap}
- .fs-get .fs-coins{flex:none;flex-wrap:nowrap}
- .fs-get .fs-coins i{width:10px;height:10px}
+ /* What is left of the fee, under the answers, on their own edges. */
+ .fs-note{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 12px;margin-top:6px;padding:0 14px 0 10px;font-size:14px;line-height:20px;color:var(--muted-foreground)}
+ /* What Alice receives: its name, and under it the amount, drawn to scale and written. The amounts stand in
+    one column, after the room of five squares. */
+ .fs-get{display:grid;grid-template-columns:72px auto;column-gap:8px;row-gap:2px;align-items:center;font:600 13px/18px var(--font-heading);white-space:nowrap}
+ .fs-get-name{grid-column:1/-1;color:var(--muted-foreground);transition:color 320ms var(--augur-ease-reveal)}
+ .fs-get b{font-weight:600;font-variant-numeric:tabular-nums}
+ .fs-get .fs-coins{flex-wrap:nowrap}
+ .fs-get.is-moving .fs-get-name{color:inherit}
  /* A lane, and the way it runs. */
  .fs-lane{display:grid;place-items:center;color:var(--color-paper);opacity:.18}
  .fs-lane :global(.web-icon),.fs-lane :global(.web-icon>span),.fs-lane :global(.web-icon svg){width:16px;height:16px}
@@ -207,19 +268,9 @@ const { fork } = scene;
  .fs-key i{flex:none;width:14px;height:14px;background:var(--color-signal)}
  .fs-key.is-off{visibility:hidden}
  .fs-said{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
- /* The fork: all $REP, and under it a copy for each answer, each on a leg. The holders move to the copy that is
-    true. */
+ /* The fork: the fork section's own drawing (ForkSplit.astro), at the middle of the scene. */
  .fs.is-fork{grid-template-columns:minmax(0,1fr);align-content:center}
- .fs-all{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:76px;padding:0 24px;background:var(--color-paper);color:var(--color-navy);font:600 20px/28px var(--font-heading)}
- .fs-all .fs-coins i{background:color-mix(in srgb,var(--color-signal) 72%,var(--color-navy))}
- .fs-all .fs-coins i.is-gone{background-color:transparent;box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--color-navy) 28%,transparent)}
- .fs-copies{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(0,1fr);gap:8px;margin:0;padding:0;list-style:none}
- .fs-copies li{position:relative;display:grid;align-content:center;gap:10px;min-height:96px;margin-top:28px;padding:16px 20px;box-shadow:inset 0 0 0 1.5px var(--outline);font:600 18px/24px var(--font-heading);color:var(--muted-foreground)}
- .fs-copies li::before{content:'';position:absolute;left:24px;bottom:100%;width:4px;height:28px;background:var(--color-paper)}
- .fs-copies li.is-true{box-shadow:inset 0 0 0 2px var(--color-signal);color:var(--color-paper)}
- .fs-copies li:not(.is-true) .fs-coins{opacity:.45}
- .fs-copies .fs-coins{min-height:12px}
- @media(prefers-reduced-motion:reduce){.fs-place,.fs-row,.fs-chip,.fs-amt,.fs-sum,.fs-coins i{transition:none}}
+ @media(prefers-reduced-motion:reduce){.fs-place,.fs-row,.fs-chip,.fs-amt,.fs-sum,.fs-coins i,.fs-pot i,.fs-hours b,.fs-get-name{transition:none}}
  /* On a narrow screen the places stand one over the other, and the lanes run down and up. */
  @media(max-width:699px){
   .fs{grid-template-columns:minmax(0,1fr);min-height:0}
@@ -230,9 +281,5 @@ const { fork } = scene;
   .fs-lane{height:28px}
   .fs-lane :global(.web-icon){transform:rotate(90deg)}
   .fs-lane:is(.is-left.is-out,.is-right.is-in) :global(.web-icon){transform:rotate(-90deg)}
-  .fs-copies{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr) minmax(0,1fr);gap:4px}
-  .fs-copies li{min-height:84px;padding:12px;font-size:16px}
-  .fs-copies li::before{left:16px}
-  .fs-all{min-height:60px;padding:0 16px;font-size:18px}
  }
 </style>
