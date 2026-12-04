@@ -17,9 +17,9 @@ The two amounts are one dispute's, the one at the top of the page: the 15 $REP b
 
 Augur Lituus is in development. Under its proposed rules, anyone who spots a wrong answer can put $REP behind a correction.
 
-- **Stake at risk · 100%.** Back the losing answer and you lose your stake. Winners share 80% of it in proportion to their stakes. The other 20% is burned.
+- **Stake at risk · 100%.** Back the losing answer and you lose your stake.
 - **Next challenge · 2×.** Each challenge backs a different answer with twice the previous stake, up to the threshold that triggers a fork.
-- **Estimated attack cost · 134%** of $REP’s fully diluted valuation (FDV). The whitepaper models the cost of forcing a false answer relative to the value of the full supply before an attack.
+- **Earned by a correction · 40%.** In this example, 80% of the losing 15 $REP stake goes to the challenger. That’s 12 $REP earned on 30 $REP staked. The protocol burns the remaining 3 $REP.
 
 ## Every question pays in $REP.
 
@@ -29,12 +29,14 @@ Whoever asks the question pays a fee. The first person to report the answer that
 
 The figure shows the fee as six squares. One is green, the reward, and five are outlines ruled with slanting lines, the part that is burned. One more square turns green at a time and the reward steps with it (5, 7.5, 10, 12.5, 15 $REP) until the whole fee is the reward. Then the squares burn back one by one, from the last to the second, and the reward steps down with them to 2.5 $REP.
 
+Burned $REP is gone for good. Each burn reduces the supply, so the same balance is a larger share of all $REP.
+
 ## Earn $REP by backing the truth.
 
 Once Augur Lituus is live, anyone can report or challenge. If your answer loses, you forfeit everything you staked on it.
 
 - **Report · +17% on the stake.** Be the first to report the answer that stands, and earn part of the fee. Stake: 15 $REP. Reward: +2.5 $REP.
-- **Challenge · +40% on the stake.** Correct a wrong answer, and win 80% of the stake behind it. Stake: 30 $REP. Reward: +12 $REP.
+- **Challenge · +40% on the stake.** Correct a wrong answer. If it stands, your stake comes back with a reward. Stake: 30 $REP. Reward: +12 $REP.
 
 From the whitepaper’s example: a 15 $REP fee, first reported after 12 hours.
 
@@ -43,7 +45,7 @@ From the whitepaper’s example: a 15 $REP fee, first reported after 12 hours.
 Taking part is always your choice. Rewards go to those who help keep the oracle honest.
 
 - **Take part.** Report and challenge answers, and earn $REP when you are right.
-- **Just hold.** Keep your $REP and do nothing. Holding alone earns no reward.
+- **Just hold.** Keep your $REP without taking part. Holding alone earns no reward.
 
 Each way has a picture of five turns side by side, the holder's $REP as a white square at the foot of each. For taking part, the rewards so far stand on it in green, one more each turn, so the picture climbs. For just holding, those places are empty, so it stays level.
 

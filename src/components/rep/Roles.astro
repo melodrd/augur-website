@@ -19,10 +19,13 @@ import { roles } from '../../data/rep';
  * pulled left by their own side bearing so that their ink stands on that edge too.
  * The figure is one signed amount, set large in the colour of a loss or of $REP, with its unit beside it and
  * what it is for under it, in Paper at half the amount's size. Nothing is drawn.
- * One loop, ten seconds (loops.ts): the loss counts down from nothing, and when it has landed the gain counts
- * up, as the $REP that left one answer reaches the other. Each begins and ends as its finished amount, which is
- * what the markup holds and what no JavaScript, reduced motion and print show. The steps on the way are drawn by
- * CSS from `data-n`, so the page's text holds one amount. */
+ * One loop, ten seconds (loops.ts): the loss counts down, and when it has landed the gain counts up, as the $REP
+ * that left one answer reaches the other. Each begins and ends as its finished amount, which is what the markup
+ * holds and what no JavaScript, reduced motion and print show. The steps on the way are drawn by CSS from
+ * `data-n`, so the page's text holds one amount.
+ * A count starts at its first step, not at nothing, and its unit stands right after whatever number is showing
+ * (4 December 2026). It used to wait on "0 $REP for lying" for more than half a second, a sentence the page does
+ * not mean, and the unit kept the place of the widest number, so "−3" stood apart from its "$REP". */
 const STEP = 3;
 const signed = (amount: number) => amount === 0 ? '0' : `${amount < 0 ? '−' : '+'}${Math.abs(amount)}`;
 ---
@@ -33,7 +36,7 @@ const signed = (amount: number) => amount === 0 ? '0' : `${amount < 0 ? '−' : 
  <div class="ro-tiles" data-loop data-reveal>
   {roles.list.map(role => {
    const { amount } = role.figure;
-   const way = Array.from({ length: Math.abs(amount) / STEP }, (_, i) => Math.sign(amount) * STEP * i);
+   const way = Array.from({ length: Math.abs(amount) / STEP - 1 }, (_, i) => Math.sign(amount) * STEP * (i + 1));
    return (
     <article class="rf ro-role" data-role={role.id} style={`--steps:${way.length}`}>
      <h3>{role.word}</h3>
@@ -41,10 +44,9 @@ const signed = (amount: number) => amount === 0 ? '0' : `${amount < 0 ? '−' : 
      <p class="ro-fig">
       <span class="ro-amount">
        <span class="ro-out">
-        <b class="ro-end">{signed(amount)}</b>
-        {way.map((value, k) => <span class="ro-step" data-k={k} data-n={signed(value)} aria-hidden="true"></span>)}
+        <span class="ro-end"><b>{signed(amount)}</b><span class="ro-unit">{roles.unit}</span></span>
+        {way.map((value, k) => <span class="ro-step" data-k={k} data-n={signed(value)} data-unit={roles.unit} aria-hidden="true"></span>)}
        </span>
-       <span class="ro-unit">{roles.unit}</span>
       </span>
       <span class="ro-for">{role.figure.text}</span>
      </p>
@@ -68,36 +70,36 @@ const signed = (amount: number) => amount === 0 ? '0' : `${amount < 0 ? '−' : 
  .ro-fig{display:grid;justify-items:start;row-gap:14px;margin-top:36px;color:var(--color-paper)}
  .ro-amount{display:flex;align-items:baseline;gap:12px}
  .ro-for{font:600 clamp(22px,2.1vw,30px)/1.15 var(--font-heading);letter-spacing:-.02em}
- .ro-end,.ro-step::before{font:600 clamp(44px,4.4vw,64px)/1 var(--font-heading);letter-spacing:-.03em;font-variant-numeric:tabular-nums;color:var(--tone)}
- .ro-unit{font:600 clamp(18px,1.7vw,24px)/1 var(--font-heading)}
- /* The amount, and over it the steps on the way there, each in the same place. The sign's own side bearing is
-    (0.047em for the minus and for the plus, measured) is taken off, like the word's. */
+ .ro-end b,.ro-step::before{font:600 clamp(44px,4.4vw,64px)/1 var(--font-heading);letter-spacing:-.03em;font-variant-numeric:tabular-nums;color:var(--tone)}
+ .ro-unit,.ro-step::after{font:600 clamp(18px,1.7vw,24px)/1 var(--font-heading);letter-spacing:0}
+ /* The amount, and over it the steps on the way there, each in the same place and each with the unit right after
+    it. The sign's own side bearing (0.047em for the minus and for the plus, measured) is taken off, like the
+    word's. */
  .ro-out{display:inline-grid;margin-left:-.047em;font-size:clamp(44px,4.4vw,64px);line-height:1}
  .ro-out > *{grid-area:1/1;justify-self:start}
+ .ro-end,.ro-step{display:flex;align-items:baseline;gap:12px}
  .ro-step{opacity:0}
  .ro-step::before{content:attr(data-n)}
- .ro-step[data-k='0']::before{color:var(--color-paper)}
+ .ro-step::after{content:attr(data-unit)}
 
  @media(prefers-reduced-motion:no-preference){
-  .is-live .ro-end{animation:ro-end5 10s linear infinite both}
-  .is-live [style*='--steps:4'] .ro-end{animation-name:ro-end4}
+  .is-live .ro-end{animation:ro-end4 10s linear infinite both}
+  .is-live [style*='--steps:3'] .ro-end{animation-name:ro-end3}
   .is-live .ro-step[data-k='0']{animation:ro-s0 10s linear infinite both}
   .is-live .ro-step[data-k='1']{animation:ro-s1 10s linear infinite both}
   .is-live .ro-step[data-k='2']{animation:ro-s2 10s linear infinite both}
   .is-live .ro-step[data-k='3']{animation:ro-s3 10s linear infinite both}
-  .is-live .ro-step[data-k='4']{animation:ro-s4 10s linear infinite both}
   /* The gain starts as the loss lands. */
-  .is-live [data-role='pays'] :is(.ro-end,.ro-step){animation-delay:1.6s}
+  .is-live [data-role='pays'] :is(.ro-end,.ro-step){animation-delay:.8s}
  }
- /* The amount goes back to nothing, waits, then steps to where it ends, a step every 0.2 s: five steps for the
-    loss, four for the gain. */
- @keyframes ro-end5{0%,4%{opacity:1}5%,18.9%{opacity:0}19%,100%{opacity:1}}
- @keyframes ro-end4{0%,4%{opacity:1}5%,16.9%{opacity:0}17%,100%{opacity:1}}
- @keyframes ro-s0{0%,4.9%{opacity:0}5%,10.9%{opacity:1}11%,100%{opacity:0}}
- @keyframes ro-s1{0%,10.9%{opacity:0}11%,12.9%{opacity:1}13%,100%{opacity:0}}
- @keyframes ro-s2{0%,12.9%{opacity:0}13%,14.9%{opacity:1}15%,100%{opacity:0}}
- @keyframes ro-s3{0%,14.9%{opacity:0}15%,16.9%{opacity:1}17%,100%{opacity:0}}
- @keyframes ro-s4{0%,16.9%{opacity:0}17%,18.9%{opacity:1}19%,100%{opacity:0}}
+ /* The finished amount gives way to its first step, and the count goes on to where it ends, a step every 0.2 s:
+    four steps and the amount for the loss, three and the amount for the gain. */
+ @keyframes ro-end4{0%,4.9%{opacity:1}5%,12.9%{opacity:0}13%,100%{opacity:1}}
+ @keyframes ro-end3{0%,4.9%{opacity:1}5%,10.9%{opacity:0}11%,100%{opacity:1}}
+ @keyframes ro-s0{0%,4.9%{opacity:0}5%,6.9%{opacity:1}7%,100%{opacity:0}}
+ @keyframes ro-s1{0%,6.9%{opacity:0}7%,8.9%{opacity:1}9%,100%{opacity:0}}
+ @keyframes ro-s2{0%,8.9%{opacity:0}9%,10.9%{opacity:1}11%,100%{opacity:0}}
+ @keyframes ro-s3{0%,10.9%{opacity:0}11%,12.9%{opacity:1}13%,100%{opacity:0}}
 
  @media(max-width:767px){
   .ro-tiles{grid-template-columns:1fr;gap:8px}
@@ -105,5 +107,5 @@ const signed = (amount: number) => amount === 0 ? '0' : `${amount < 0 ? '−' : 
   .ro-text{margin-top:14px}
   .ro-fig{margin-top:28px}
  }
- @media(forced-colors:active){.ro-end,.ro-step::before{color:Highlight}}
+ @media(forced-colors:active){.ro-end b,.ro-step::before{color:Highlight}}
 </style>

@@ -90,16 +90,24 @@ export const roles = {
   ],
 } as const;
 
-/** §§4.1, 4.3.1 and 3. The 134% estimate uses pre-attack FDV and the paper's model parameters (§7.0.1). */
+/** §§4.1 and 4.3.1. Augus's review (4 December 2026) put the profit in a correction where the modeled attack cost
+ * was: the whitepaper calls its 134% "highly sensitive to our underlying predictions" (§5.3), and the FAQ keeps it
+ * with its assumptions. A challenge stakes twice the stake behind the answer it corrects (§4.1) and wins 80% of that
+ * stake (§4.3.1), so one winning challenge always earns 40% of what it staked, plus the Reporter Pay it is owed as
+ * the first to back the answer that stands (§4.3.1), which the page leaves out. The 80% split leaves the first
+ * tile for the third ("focus on +40% ROI instead of 80% share back"). His label said "Return"; the page says
+ * what is earned, as his own text does, since holding $REP pays no yield (the FAQ). */
+const earned = Math.round(example.share / example.challenge * 100);
 export const protect = {
   // The introduction above names the role ("It keeps the oracle honest."), so this part's heading says what its
   // three numbers are: what a lie costs.
   title: 'What a lie costs.',
   lead: 'Augur Lituus is in development. Under its proposed rules, anyone who spots a wrong answer can put $REP behind a correction.',
   stats: [
-    { id: 'lost', label: 'Stake at risk', figure: '100%', text: 'Back the losing answer and you lose your stake. Winners share 80% of it in proportion to their stakes. The other 20% is burned.' },
+    { id: 'lost', label: 'Stake at risk', figure: '100%', text: 'Back the losing answer and you lose your stake.' },
     { id: 'double', label: 'Next challenge', figure: '2×', text: 'Each challenge backs a different answer with twice the previous stake, up to the threshold that triggers a fork.' },
-    { id: 'cost', label: 'Estimated attack cost', figure: '134%', text: 'of $REP’s fully diluted valuation (FDV). The whitepaper models the cost of forcing a false answer relative to the value of the full supply before an attack.' },
+    // The picture: the challenger's stake in Paper and what it earns in Green, one square to 3 $REP as in the hero.
+    { id: 'earned', label: 'Earned by a correction', figure: `${earned}%`, text: `In this example, 80% of the losing ${example.bond} $REP stake goes to the challenger. That’s ${example.share} $REP earned on ${example.challenge} $REP staked. The protocol burns the remaining ${example.bond - example.share} $REP.`, squares: { stake: squares(example.challenge), earned: squares(example.share) } },
   ],
 } as const;
 
@@ -116,6 +124,12 @@ export const fee = {
   figure: {
     label: 'Reward', of: `of a ${example.fee} $REP fee`,
     grows: 'The longer a question waits, the larger the reward.',
+    // What the burn does for holders (Augus, 4 December 2026: "Highlighted the fact that the burn is beneficial for
+    // holders (reduces total supply)"): "Burning REP reduces total supply" (§4.4.4). After a fork new REP is minted
+    // only to bring the supply back to its size before the fork (§2.2), so a burn is not undone. His label, "What
+    // holders gain.", is left out: the FAQ's approved answer says holding pays "no yield, dividend or share of
+    // fees", and the whitepaper calls this burn "a dividend" (§4.5). The sentence says it as arithmetic.
+    burn: 'Burned $REP is gone for good. Each burn reduces the supply, so the same balance is a larger share of all $REP.',
     key: { reward: 'Reward', burned: 'Burned' },
   },
 } as const;
@@ -131,7 +145,8 @@ export const earn = {
   lead: 'Once Augur Lituus is live, anyone can report or challenge. If your answer loses, you forfeit everything you staked on it.',
   ways: [
     { title: 'Report', text: 'Be the first to report the answer that stands, and earn part of the fee.', stake: example.bond, back: example.bond + example.reward0 },
-    { title: 'Challenge', text: 'Correct a wrong answer, and win 80% of the stake behind it.', stake: example.challenge, back: example.challenge + example.share },
+    // Augus (4 December 2026): the stake back with a reward, not 80% of someone else's stake; the numbers are the tile's.
+    { title: 'Challenge', text: 'Correct a wrong answer. If it stands, your stake comes back with a reward.', stake: example.challenge, back: example.challenge + example.share },
   ],
   // Under each bar, what its two colours are (owner, 28 November 2026: "make it clear ... The white bar is the
   // stake. The green is the earn/reward").
@@ -161,7 +176,9 @@ export const ways = {
   gains: [0, 1, 2, 3, 4],
   list: [
     { id: 'active', word: 'Take part.', text: 'Report and challenge answers, and earn $REP when you are right.' },
-    { id: 'hold', word: 'Just hold.', text: 'Keep your $REP and do nothing. Holding alone earns no reward.' },
+    // "without taking part" (after Augus, 4 December 2026, "without reporting"): "do nothing" clashed with "$REP is
+    // not a passive asset." after it. His "no reporting reward" is not taken: it hints at another reward for holding.
+    { id: 'hold', word: 'Just hold.', text: 'Keep your $REP without taking part. Holding alone earns no reward.' },
   ],
 } as const;
 
