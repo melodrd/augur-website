@@ -689,3 +689,11 @@ Not checked: the switch's later causes and the crowd's later rounds on film; wid
 
 - `npm run build` passes (38 pages).
 - Not checked: the figure has not been seen playing on the page, and no widths, reduced-motion or no-JavaScript states were measured. Only the standalone sketch was filmed, at 1440px and 375px.
+
+## 4 December 2026 — $REP, Augus's review
+
+On `feat/rep-augus-review` (from `next` at 9477f3de), uncommitted, on the dev server at port 4329 in the desktop app's browser pane. At 1440px and 1024px "What a lie costs." has three tiles whose labels each keep one line ("Earned by a correction" included) and whose numbers and pictures stand on the same lines; the earned tile's four Green squares stand over ten Paper ones, the same rows as the doubling tile's. The burn sentence under the fee tile starts at the same left edge as the lead and the fee's squares (670px at 1440px), 24px under the tile. The Earn tile and "Just hold." show their new sentences. At 375px nothing is wider than the page and the burn sentence takes the full column. The whitepaper passages quoted in [decisions](decisions.md#4-december-2026) were read again in the PDF (§2.2, §4.1, §4.3.1, §4.4.4, §4.5, §5.3). Not built; not checked: the tiles' motion (the pane was hidden), keyboard, no JavaScript, reduced motion, print, Safari, Firefox, real phones and screen readers.
+
+## 4 December 2026 — $REP, three corrections to the figures
+
+On `feat/rep-augus-review`, uncommitted, on the dev server at port 4329. `npm run build` completes with 38 pages. Filmed in headless Chromium over CDP, in real time, at 1440px wide: in "One token, two roles." the amounts count −3 to −15 and +3 to +12 with "$REP" beside the number in every frame and no zero; in "What a lie costs." the lost stake is four squares in the soft red beside one open square; in the timeline the REPv2_Yes_1 card is lit in every frame while the years take the light in turn. Not checked: these three at phone widths, no JavaScript, reduced motion, keyboard, print, Safari, Firefox, real phones and screen readers.
