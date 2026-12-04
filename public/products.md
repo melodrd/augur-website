@@ -2,7 +2,7 @@
 
 ## Augur Lituus: Many voices. One answer.
 
-Augur Lituus is an oracle: it tells apps what happened in the world. Anyone who knows can answer, anyone can challenge, and no one is in charge of the result.
+Augur Lituus is an oracle. It tells apps what happened in the world. Anyone can answer, anyone can challenge, and no one is in charge of the result.
 
 The picture is abstract, drawn in squares like the blog covers: small cubes in three tones come in from all round, each along a straight line, and come together into one block, which turns Green. It sways slowly, and can be turned by hand.
 
@@ -10,90 +10,53 @@ The picture is abstract, drawn in squares like the blog covers: small cubes in t
 
 You put $100 on Yes in a prediction market about an antibiotic trial. The trial meets its goal. Under the market’s own rules, Yes wins.
 
-The picture is your stake on an example question, "Did the new antibiotic pass its final trial?", told one event at a time. Every event is on the slip from the start as one short line, the one that is happening is opened large, to the height of what it says, and any of them can be picked. Each stays about as long as its words take to read.
+The picture is a score of that bet with one sentence over it at a time. It plays in about eight seconds and starts again.
 
-- **You.** You put $100 on Yes.
-- **Them.** The other side put $100 on No.
-- **What happened.** The trial succeeded. It met its main goal, and the result was published before the deadline. Under the market’s own rules, Yes wins. You were right.
-- **Resolution.** But the market resolved No. What could be behind it: colluding whales, a captured committee, a pressured operator, voters with a stake, a bribed insider, a vague rule. It only takes one.
-- **Payout.** The wrong side got paid. You lost $100. They won $100. To rig the payout, you only have to rig the answer.
+- **What happened.** The trial succeeded.
+- **Resolution.** The oracle reported No.
+- **You.** Right. −$100.
+- **Other trader.** Wrong. +$100.
+
+To rig the payout, you only have to rig the answer.
 
 The next block stands under a red band, **Where resolution can go wrong**. Who has the final say? **The market follows its oracle. If one operator controls the answer, that operator picks the winner.**
 
-- **If you trade.** You can be right and still lose. (Picture: what happened stays Yes. The result turns over from Yes to No, and "You win" becomes "You lose". It turns once, the first time it is seen, and stays No.)
-- **If you run the market.** Your users have to trust whoever resolves the market. (Picture: the result as a switch between Yes and No. Someone can flip it. It goes on flipping; the first time it is flipped, the other picture's result turns over.)
+- **Someone can flip it.** (Picture: the result as a switch between Yes and No. Colluding whales, a captured committee, a pressured operator, voters with a stake, a bribed insider, a vague rule are named one at a time, and the switch flips to No at each.) It only takes one.
+- **If you trade.** You can be right and still lose.
+- **If you run the market.** Your users have to trust whoever resolves the market.
 
 ## Augur Lituus: *Same* question. No one has the final say.
 
 Your app asks Augur Lituus what happened. Anyone can report or challenge an answer. Every dispute follows the same public rules, and anyone can verify the result.
 
-The picture has three parts. First, under a row that gives the question, "Did the new antibiotic pass its final trial?": who settles it? Elsewhere: a company, a committee, a vote, a few whales, each struck out. With Augur Lituus, the one Green part of the picture: an open protocol; anyone can answer, and anyone can challenge. Then a row that gives the result: Yes. You were right, and you are paid.
+The picture is a crowd under the question, "Did the new antibiotic pass its final trial?": three rows of people drawn in squares, and no seat over them. Anyone can answer: one of the crowd answers No, which is wrong. Anyone can challenge: another one answers Yes, and the first fades. Final answer: Yes.
 
 ## How it works.
 
-No company, committee or vote decides. Anyone can answer and anyone can challenge, with [$REP](/rep.md), Augur’s token, behind every answer.
+Follow one question from the query fee to the final answer. Each green square represents 15 [$REP](/rep.md), Augur’s token.
 
-The whole process has six stages. Every question goes through three of them: ask, answer, final. The other three come between only when they are needed, and each says when. On the page one stage shows a single step at a time and turns through all six; on the line of stages above it, only the one being shown is at full strength. One example runs through them: Alice answers, Bob challenges.
+The whole process has six stages. Every question goes through three of them: ask, answer, final. A challenge and the escalation game come between only when they are needed, and the fork comes after, only at the fork threshold; each of those says when. On the page one stage shows a single step at a time and turns through all six, the one that leaves fading as the next comes in; on the line of stages above it, only the one being shown is at full strength. Final is marked with a tick, so the fork is stage 5. One example runs through them: Alice answers, Bob challenges.
 
-1. **Ask.** An app asks a question and pays a fee. An app asks whether the antibiotic passed its trial, and pays a fee of 15 $REP. The fee rewards whoever gives the answer that stands.
-2. **Answer.** Anyone can answer, by putting $REP behind it. Alice backs Yes, the outcome she believes is true, with 15 $REP. If she is wrong, she loses it. If no one disagrees, Yes is final.
-3. **Challenge** (only if someone disagrees). If someone disagrees, they can challenge, with twice as much. Bob disagrees. He backs No with 30 $REP, and now No is the answer that stands.
-4. **Escalation game** (only if challenged again). If the challenge is challenged in turn, each new one takes twice the stake before it. Alice backs Yes again, with 60 $REP. Whoever is wrong at the end loses everything they put in.
-5. **Fork** (only if no one ever backs down; extremely rare). If no one ever backs down, $REP splits into a copy for each answer (Yes, No, Invalid), and holders move to the one that is true. It is the last resort, reached only when the escalation game runs to its very end. It is extremely rare, and may never happen.
-6. **Final.** When no one challenges any more, the answer is final. Bob does not challenge again, so Yes is final. The app gets its answer. Alice gets her stakes back, most of Bob’s, and a reward. The rest of the fee is burned.
+- **1 · Ask.** Anyone can ask a question by paying a fee. An app submits the question and its rules along with 15 $REP. Part of the fee rewards whoever gives the answer that stands.
+- **2 · Answer.** Anyone can stake $REP on an answer for a reward. Alice stakes $REP equal to the full query fee on an answer. The reward starts at zero and rises toward that fee over time. If Yes stands, she gets her stake back and the reward offered when she reported. (Picture: the rising reward. The fee is one large square that fills with Green from the bottom, against a scale from 0 to 72 hours, while the reporter reward counts up from 0 $REP and the protocol burn counts down from 15 $REP. When Alice reports, at 12 hours, they stop: a reporter reward of 2.5 $REP and a protocol burn of 12.5 $REP.)
+- **3 · Challenge** (only if someone disagrees). Anyone can challenge an answer by staking twice as much. Bob backs No with 30 $REP. If no one challenges it in time, No will be the final answer and Bob gets most of Alice’s stake and the reward.
+- **4 · Escalation game** (only if challenged again). Each new round doubles the stake. Alice stakes 60 $REP to make Yes the answer that stands again. Anyone who sees that Bob is wrong can back Yes and earn a share of his stake if Yes stands.
+- **✓ · Final.** The challenge window closes. Yes is final. In this example Bob stops after Alice’s 60 $REP challenge. The app receives Yes and pays the winning side. But what if Bob kept going? (Picture: Alice gets her stakes back, 75 $REP; most of Bob’s, 24 $REP; and a reward, 2.5 $REP, each drawn in squares to the scene’s scale. The rest of the fee is burned: 12.5 $REP.)
+- **5 · Fork** (only at the fork threshold; extremely rare). If nobody backs down, eventually $REP splits into one branch for each outcome (Yes, No, Invalid). Alice’s and Bob’s stakes go into every branch, and each branch pays whoever backed its answer. All other $REP holders are forced to choose where to migrate. (Picture: all $REP, a branch for each answer, and the holders moving: seven of eight to Yes, one to No. The fork layer’s section draws the same picture with the numbers turned round.)
 
-Each step's picture is the same scene: the app on the left, Augur Lituus in the middle, Alice and Bob on the right. One green square is 15 $REP. Alice and Bob each hold some from the start, and what they stake leaves what they hold. The fee, 15 $REP, is a mark on Augur Lituus, apart from the answers; in the first step it is seen leaving the app. The answer that stands has a Green border, and one that has been challenged fades. In each step nothing is put in for two seconds; then the $REP is carried across slowly, on a plate with its amount written beside it, and what has left a wallet stays there as an open square.
+Each step's picture is the same scene: the app on the left, Augur Lituus in the middle, Alice and Bob on the right. One green square is 15 $REP. Alice and Bob each hold some from the start, and what they stake leaves what they hold. The fee, 15 $REP, is a mark on Augur Lituus, apart from the answers; in the first step it is seen leaving the app. The answer that stands has a Green border, and one that has been disputed fades. In each step nothing is put in for two seconds; then the $REP is carried across slowly, on a plate with its amount written beside it, and what has left a wallet stays there as an open square.
 
-## What if someone lies?
+## The fork layer: What if most $REP backs the wrong answer?
 
-Then the escalation game begins. Anyone can challenge, with twice the $REP, and whoever backs the truth takes most of what was staked on the lie. So the truth pays, a lie costs double every round, and it ends when no one challenges again.
+The trial succeeded. Everyone knows Yes is the truth. Even if an attacker moves most of the $REP to No, the oracle’s Yes branch keeps running. Apps can still ask questions there, and reporters can still earn fees.
 
-The example is the same question, with its two answers: Yes, what happened (the trial met its main goal), and No, the lie (someone backs it anyway). The picture plays it one round at a time. There is no set number of rounds: a round happens only if someone pays for it. Someone backs No, the wrong answer, with 15 $REP. Someone else backs Yes, which takes twice as much: 30. To keep No standing takes twice as much again: 60. And so on: 120, 240, 480. Now No needs 960 $REP. No one puts it in, so the game ends. Yes is final, and the 315 $REP behind No is lost. The picture then plays again.
+- **The flaw in rewarding the majority.** Some oracles punish you for disagreeing with the crowd. You know Yes is true, yet saying No can pay if you expect No to win. In an Augur fork, you can back Yes and keep your $REP even if most holders choose No.
+- **You can follow the evidence.** Move your $REP to Yes and you can keep using the oracle there. Even if most $REP goes to No, you keep yours. There’s no protocol penalty for being in the minority.
+- **A majority still needs a buyer.** To force No, the attacker must move their $REP there for good. If everyone uses Yes and nobody will buy the No tokens, the attacker loses their full value, even with a majority.
 
-And if no one ever backs down? Then it goes to the fork layer.
+The picture, tagged “Stage 5 · The last resort”, is the Fork step’s own drawing, larger: all $REP, with a branch under it for each answer (Yes, No, Invalid). Of eight holders, two move to Yes (25% of $REP) and six to No (75% of $REP). It plays the three points in order, lighting each in turn. First all $REP divides. Then Yes: your $REP moves to the truthful branch. Then No: the attacker moved more $REP here, giving up its claim on Yes, and the branch behind No empties of its value.
 
-## A lie costs more than it can win.
-
-Forcing a false answer means buying more than half of all $REP, and losing it. That costs more than all the $REP in existence is worth.
-
-On the page a slider sets $REP’s FDV, from $10M to $1B, as the reader’s own what-if. FDV is short for fully diluted value: what all the $REP in existence is worth at its current price. In this example, a tenth of that value is riding on the answers. At $100M:
-
-- The attacker loses: $124M.
-- Forcing a false answer costs: $134M.
-- The most it could win back: $10M.
-
-## $REP does two jobs.
-
-$REP is Augur’s token. Every answer on Augur Lituus has $REP staked behind it.
-
-1. **It protects the oracle.** A lie has to be backed with $REP. When it falls, that $REP is lost. (Picture: a lie, −15 $REP.)
-2. **It pays whoever backs the truth.** Anyone with $REP can back an answer. If it stands, they get it back with a reward. (Picture: the truth, +12 $REP.)
-
-A wire joins the two pictures: most of what is lost on the lie goes to whoever backed the truth.
-
-Holding $REP never requires you to take part. [How $REP works](/rep.md).
-
-## The fork layer: If no one backs down, $REP itself splits.
-
-That is a fork: the last resort, and built to be rare. The fork layer makes a copy of $REP for each answer, and every holder moves to the copy they believe.
-
-- **Rare by design.** A dispute only forks once its stake has doubled all the way to a set share of all $REP. Augur v2’s fork ran live for the first time in 2026.
-- **No one judges.** The fork layer holds $REP and records questions. It never picks an answer.
-- **Every holder chooses.** Each moves their $REP to the copy they believe is true.
-
-The picture: all $REP, with a copy under it for each answer (Yes, No, Invalid). Everyone else moves to Yes. The copy behind No is left alone, worth nothing.
-
-## Bring your own oracle.
-
-Building an oracle usually means building a token and a way to end disputes from scratch. The fork layer takes care of both.
-
-- **You bring.** Your own rules for asking, answering and challenging.
-- **You get.** $REP, shared with every oracle on it, and the fork as the last resort.
-- **Who can build.** Any oracle design that can handle a fork.
-
-The picture: one base, the fork layer, holding $REP, one token, shared. On it stand Augur Lituus and two open places, “Another oracle” and “Yours”.
-
-More on the fork layer soon.
+Two holders can reach the same answer just by checking the trial results. Neither needs to guess what the other will do. This is the fork layer: any oracle that can handle a fork can build on it and share $REP.
 
 ## Talk to the Augur team.
 
@@ -101,4 +64,4 @@ Augur Lituus is in development, with mainnet planned for 2027. Building somethin
 
 [Talk to us](/contact.md) · [Read the FAQ](/faq.md) · [How $REP works](/rep.md)
 
-Review flag: the product descriptions and development status in the site’s product data still need maintainer review. The example query (a drug trial), its description, its answer, its result and the $100 stakes are illustrative. The slider’s dollar figures are what-ifs and say nothing about $REP’s price. The cost of forcing a false answer is the Augur Lituus whitepaper’s estimate, 134% of $REP’s value under its stated assumptions; the page gives the figure without that qualifier and does not link the whitepaper. The stakes and the fee follow the whitepaper’s own example, and the rules described are the proposed ones. The dispute plays six rounds and a seventh that no one takes; the whitepaper gives the fork threshold as a share of all $REP and fixes no number of rounds. The whitepaper measures the cost against $REP’s fully diluted valuation, which the page calls FDV; for $REP that is the same sum as its market cap, since the site’s supply feed gives circulating supply as equal to total supply. The fork layer’s description follows the site’s product data, which is unreviewed, its public repository and the About page; that Augur Lituus stands on it, and that any oracle able to handle a fork can build on it and share $REP, are the owner’s statements. The page names no platform or oracle. The six possible causes named in the figure are possibilities, not an account of any one case. That the bet is settled as Yes and the reader paid when no one decides is an example of the design working as intended, not a promise about any market. That a fork is extremely rare and may never happen is the owner’s statement of the design’s intent. What $REP is for follows the $REP page and the whitepaper (a stake behind an overturned answer is lost; whoever backed the answer that stands gets the stake back with a reward); it promises no rate or yield. The −15 and +12 $REP beside the two jobs are one event in the whitepaper’s own example: a 15 $REP stake behind a lie is lost, and 80% of it goes to the side that was right. The headings and sentences of the hero (“Many voices. One answer.”), the problem, Augur Lituus’s claim (“Same question. No one has the final say.”), “How it works”, “What if someone lies?” (its lead and the labels of its example), the cost section (the explanation of FDV included), the labels “A lie” and “The truth” and the fork layer’s two sections are drafts, not yet reviewed.
+Review flag: the product descriptions and development status in the site’s product data still need maintainer review. The example query (a drug trial), its description, its answer, its result and the $100 stakes are illustrative. The stakes and the fee follow the Augur Lituus whitepaper’s own example, and the rules described are the proposed ones. The whitepaper leaves the time the rising reward takes to reach the whole fee configurable; the 72 hours follow from its example, where a reporter takes a sixth of the fee after 12 hours. The fork layer’s description follows the site’s product data, which is unreviewed, its public repository and the About page; that Augur Lituus stands on it is the owner’s statement. The page names no platform or oracle. The six possible causes named in the figure are possibilities, not an account of any one case. The amounts in the Final step’s picture are the whitepaper’s rules applied to the example: 75 $REP is Alice’s two stakes, 15 and 60; 24 $REP is the 80% of Bob’s 30 $REP stake that goes to the winning side, the rest of it burned (§4.3.1); 2.5 $REP is the reward offered at 12 hours, and 12.5 $REP is the part of the fee that is burned (§4.5). The fork section’s shares, 25% and 75%, are its example’s own: two and six of its eight squares. That the question is answered Yes and the app pays the winning side when no one decides is an example of the design working as intended, not a promise about any market. So is the crowd’s picture, where a wrong first answer is challenged and put right. That a fork is extremely rare and may never happen is the owner’s statement of the design’s intent. The lead of “How it works”, the six steps’ words, the rising reward’s labels, the fork layer’s section (its heading, lead, three points, the words in its picture and its closing line), the slip’s label, “Other trader”, “The oracle reported No.”, “Final answer” and the hero’s sentence are Augus’s copy of 3 December 2026, checked against the whitepaper and corrected where it differed. The hero’s heading (“Many voices. One answer.”), the problem, and Augur Lituus’s claim (“Same question. No one has the final say.”) are drafts, not yet reviewed.

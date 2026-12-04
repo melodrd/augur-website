@@ -1,0 +1,106 @@
+---
+/** The fork, drawn once for the two places that show it (owner, 4 December 2026, of the review that proposed it:
+ * "Do it. Make it polished, great, organized, clean."). The last step of "How it works" drew it one way, seven
+ * squares to Yes and one to No, and the fork layer's section under it another, two to Yes and six to No, at
+ * another size and in another style. Now both are this drawing, so the section reads as the step's picture with
+ * its numbers turned round, which is what its heading asks: "What if most $REP backs the wrong answer?"
+ * All $REP is one Paper bar holding its holders as small squares. A branch comes off it for each answer, each on a
+ * leg: the true one filled Green, the false one in the soft red of a loss, any other an outline. The holders
+ * leave the bar, where an open square stays for each, as it does in a wallet of the step scene, and stand in the
+ * branch they moved to. A branch may say its share of all $REP and carry a line under it.
+ * The component is the drawing only, in its finished state. Whoever shows it moves it:
+ *   in the step (`step`), the stage's script, through the marks every step uses (`data-token`, `data-then`);
+ *   in the section, ForkLayer.astro's script, through `data-slot`, `data-holder`, `data-copy`, `data-share` and
+ *   `data-cap`, and through `data-beat` on the drawing: at beat 2 the true branch has the light and the rest
+ *   steps back, at beat 3 the false one.
+ * Its sizes are custom properties, so the step sets it smaller, and they follow the room the drawing is given, not
+ * the screen: its box is a size container, and each narrower room has its own set, chosen so that a branch's
+ * holders always stand in one row and no branch is narrower than its name. The false branch is filled until it
+ * loses its value (`is-empty`); the step draws it emptied from the start, since its words do not speak of value. */
+interface Side { side: 'truth' | 'wrong' | 'other'; name: string; holders: number; share?: string; text?: string }
+interface Props { all: string; sides: readonly Side[]; step?: boolean }
+const { all, sides, step = false } = Astro.props;
+const total = sides.reduce((sum, side) => sum + side.holders, 0);
+// In the step: when the branches appear, and when each holder leaves the bar, in ms from the step's start.
+const COPY = 500, NEXT = 300, GO = 2100, EACH = 140;
+const first = sides.map((_, index) => sides.slice(0, index).reduce((sum, side) => sum + side.holders, 0));
+---
+<div class="fk-box">
+<div class:list={['fk', { 'is-step': step }]} data-split={step ? undefined : ''}>
+ <p class="fk-all" data-place={step ? 'all' : undefined}>
+  <b>{all}</b>
+  <span class="fk-holders" data-origin aria-hidden="true">{Array.from({ length: total }, (_, at) => <i class="is-gone" data-slot data-then={step ? `is-gone@${GO + at * EACH}` : undefined}></i>)}</span>
+ </p>
+ <ul class="fk-copies" role="list">
+  {sides.map((side, index) => (
+   <li class:list={{ 'is-empty': side.side === 'wrong' }} data-side={side.side} data-copy data-token={step ? '' : undefined} data-from={step ? 'fade' : undefined} data-at={step ? COPY + index * NEXT : undefined}>
+    <p class="fk-bar">
+     {side.side === 'wrong' && <i class="fk-fill" aria-hidden="true"></i>}
+     <span class="fk-name"><b>{side.name}</b>{side.share && <span class="fk-share" data-share>{side.share}</span>}</span>
+     <span class="fk-holders" aria-hidden="true">{Array.from({ length: side.holders }, (_, at) => <i data-holder data-token={step ? '' : undefined} data-from={step ? 'all' : undefined} data-at={step ? GO + (first[index]! + at) * EACH : undefined}></i>)}</span>
+    </p>
+    {side.text && <p class="fk-cap" data-cap>{side.text}</p>}
+   </li>
+  ))}
+ </ul>
+</div>
+</div>
+<style>
+ p{margin:0}
+ /* The box measures the room the drawing has; the sizes below follow it. */
+ .fk-box{container-type:inline-size;display:grid;min-width:0}
+ /* The sizes: the bar, a leg, a branch at its least, a holder, and the two sizes of type. */
+ .fk{--loss:#f2898f;--fk-all:88px;--fk-leg:36px;--fk-bar:128px;--fk-coin:22px;--fk-gap:4px;--fk-pad:20px;--fk-big:22px;--fk-name:20px;--fk-col:8px;--fk-air:16px;display:grid;grid-template-rows:auto minmax(0,1fr);min-width:0}
+ .fk.is-step{--fk-all:76px;--fk-leg:28px;--fk-bar:104px;--fk-coin:14px;--fk-gap:3px;--fk-big:20px;--fk-name:18px}
+ /* All $REP, with its holders. One that has left stays as an open square. */
+ .fk-all{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:var(--fk-all);padding:0 var(--fk-pad);background:var(--color-paper);color:var(--color-navy);font:600 var(--fk-big)/28px var(--font-heading);transition:opacity 420ms var(--augur-ease-reveal)}
+ .fk-holders{display:flex;flex-wrap:wrap;gap:var(--fk-gap);min-height:var(--fk-coin)}
+ .fk-holders i{width:var(--fk-coin);height:var(--fk-coin);background:var(--color-navy);transition:background-color 320ms var(--augur-ease-reveal),box-shadow 320ms var(--augur-ease-reveal)}
+ .fk-holders i.is-gone{background-color:transparent;box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--color-navy) 30%,transparent)}
+ /* The branches: one row of bars of one height, each on a leg, and under them one row for their lines. The last
+    branch is never narrower than its name. */
+ .fk-copies{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,2fr) minmax(min-content,1fr);grid-template-rows:minmax(var(--fk-bar),1fr) auto;column-gap:var(--fk-col);margin:var(--fk-leg) 0 0;padding:0;list-style:none}
+ .fk-copies li{position:relative;display:grid;grid-row:span 2;grid-template-rows:subgrid;min-width:0;transition:opacity 420ms var(--augur-ease-reveal)}
+ .fk-copies li::before{content:'';position:absolute;left:calc(var(--fk-pad) + 4px);bottom:100%;width:4px;height:var(--fk-leg);background:var(--color-paper)}
+ .fk-bar{position:relative;isolation:isolate;display:grid;align-content:space-between;gap:12px;padding:var(--fk-air) var(--fk-pad) calc(var(--fk-air) + 4px);font:600 var(--fk-name)/24px var(--font-heading)}
+ .fk-name{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:0 12px}
+ /* The names share one least width, so the shares of two branches wrap under them at the same moment. */
+ .fk-name b{min-width:2.2em;font-weight:600}
+ .fk-share{font-size:14px;line-height:20px;font-variant-numeric:tabular-nums;white-space:nowrap;opacity:.76}
+ [data-side=truth] .fk-bar{background:var(--color-signal);color:var(--color-navy)}
+ /* The false branch: filled while it is thought to be worth something, an outline once it is not. */
+ [data-side=wrong] .fk-bar{box-shadow:inset 0 0 0 1.5px var(--loss);color:var(--color-navy);transition:color 420ms var(--augur-ease-reveal)}
+ .fk-fill{position:absolute;inset:0;z-index:-1;background:var(--loss);transition:opacity 500ms var(--augur-ease-reveal)}
+ [data-side=wrong].is-empty .fk-bar{color:var(--loss)}
+ [data-side=wrong].is-empty .fk-holders i{background:var(--loss)}
+ [data-side=wrong].is-empty .fk-fill{opacity:0}
+ [data-side=other] .fk-bar{box-shadow:inset 0 0 0 1.5px var(--outline);color:var(--muted-foreground)}
+ [data-side=other]::before{background:var(--outline)}
+ .fk-cap{margin-top:12px;font-size:15px;line-height:22px;color:var(--muted-foreground);text-wrap:pretty;transition:opacity 420ms var(--augur-ease-reveal)}
+ /* The beats of the section: the branch a beat is about keeps the light, and the rest steps back. */
+ .fk[data-beat='2'] :is(.fk-all,li:not([data-side=truth])),.fk[data-beat='3'] :is(.fk-all,li:not([data-side=wrong])){opacity:.42}
+ /* In the step the first branch is the wider one, as it holds nearly everyone. */
+ .fk.is-step .fk-copies{grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(min-content,1fr)}
+ .fk.is-step .fk-bar{padding:14px var(--fk-pad) 16px}
+ @media(prefers-reduced-motion:reduce){.fk *{transition:none}}
+ /* The sizes for narrower rooms, widest first. Each set is measured: six holders in one row of the section's
+    false branch, seven in the step's true one. */
+ /* The section's tile beside its points on a small desktop screen. */
+ @container (min-width:437px) and (max-width:519px){.fk:not(.is-step){--fk-coin:18px;--fk-gap:3px;--fk-pad:16px}}
+ /* A small tablet: one size for both drawings. */
+ @container (max-width:436px){.fk,.fk.is-step{--fk-all:72px;--fk-leg:28px;--fk-bar:104px;--fk-coin:14px;--fk-gap:3px;--fk-pad:12px;--fk-big:20px;--fk-name:17px}}
+ /* A phone: everything a size smaller, and the last branch only as wide as its name. */
+ @container (max-width:351px){
+  .fk,.fk.is-step{--fk-all:64px;--fk-leg:24px;--fk-bar:96px;--fk-coin:11px;--fk-pad:8px;--fk-big:18px;--fk-name:15px;--fk-col:4px;--fk-air:12px}
+  .fk.is-step{--fk-all:60px;--fk-bar:84px}
+  .fk-copies{grid-template-columns:minmax(0,1fr) minmax(0,1fr) min-content}
+  .fk.is-step .fk-copies{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) minmax(min-content,1fr)}
+  .fk-bar,.fk.is-step .fk-bar{padding:var(--fk-air) var(--fk-pad)}
+  .fk-share{font-size:13px}
+  .fk-cap{font-size:14px;line-height:20px}
+ }
+ /* A narrow phone. */
+ @container (max-width:279px){.fk,.fk.is-step{--fk-coin:10px}.fk-share{font-size:12px}}
+ /* The narrowest: the share may take two lines. */
+ @container (max-width:263px){.fk,.fk.is-step{--fk-coin:8px;--fk-gap:2px}.fk-share{white-space:normal}}
+</style>

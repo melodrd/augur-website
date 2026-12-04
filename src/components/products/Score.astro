@@ -1,0 +1,137 @@
+---
+import { problem } from '../../data/product-page';
+/** The reader's own bet as a score, with one line over it (owner, 4 December 2026: of four sketches for this
+ * place he took the score, asked for it "but like having some copy" and "showing the steps", and of four takes on
+ * that passed this one: "A lgtm". He had asked for "less text", "a more signal animation instead of noise", and
+ * to "avoid having the user to wait too much to see the whole animation loop").
+ * Two parts, 4px apart:
+ *   one tile that says one sentence at a time, each under its name: what happened ("The trial succeeded."), then
+ *   the resolution ("The oracle reported No."), for which the tile turns the soft red of a loss, then the line the
+ *   story ends on;
+ *   two rows of three tiles that read as sentences: who, whether they were right, what they were paid. Each
+ *   sentence over them fills its column: the first says who was right, the second what each was paid, and the
+ *   reader's amount stands on the same red.
+ * The bet itself, $100 on Yes, is said by the section's lead beside the figure.
+ * A round takes about eight seconds while the figure is in view, and everything is said after five. Nothing
+ * changes its size or its place, and nothing needs a click.
+ * Every state is a class set by the script. The markup is the whole story at reading size: the three sentences as
+ * a list, each beside its name, and both rows filled. That is what no JavaScript, reduced motion and print show.
+ * The sizes follow the figure's own width, so it holds in the section's column and on a phone. */
+const { fact, call, turn, traders } = problem.figure;
+---
+<figure class="sc" data-reveal data-score>
+ <div class="sc-say" data-say>
+  <p data-beat="fact"><span class="sc-label">{fact.label}</span><b>{fact.text}</b></p>
+  <p data-beat="call"><span class="sc-label">{call.label}</span><b>{call.text}</b></p>
+  <p data-beat="turn"><b><span>{turn[0]}</span> {turn[1]}</b></p>
+ </div>
+ <ul class="sc-rows" role="list">
+  {traders.map(trader => (
+   <li data-side={trader.id}>
+    <span class="sc-who"><i aria-hidden="true"></i>{trader.who}</span>
+    <span class="sc-call is-on" data-call><b>{trader.call}</b></span>
+    <span class="sc-paid is-on" data-paid><b>{trader.paid}</b></span>
+   </li>
+  ))}
+ </ul>
+</figure>
+<script>
+ import { inView } from 'motion';
+ // The score plays while it is in view. When each thing happens, in ms from the start: the first sentence, and who
+ // was right, row by row; the resolution, and what each was paid; the closing line. Then what the round brought
+ // fades and it starts again.
+ const AT = { fact: 300, calls: [900, 1200], call: 2300, paid: [2950, 3400], turn: 4600, dim: 7900, again: 8400 };
+ const score = document.querySelector<HTMLElement>('[data-score]');
+ if (score) {
+  const calm = matchMedia('(prefers-reduced-motion: reduce)');
+  const all = (name: string) => [...score.querySelectorAll<HTMLElement>(`[data-${name}]`)];
+  const say = all('say')[0]!, beats = all('beat'), calls = all('call'), paid = all('paid');
+  let timers: number[] = [], seen = false;
+  const later = (ms: number, run: () => void) => { timers.push(window.setTimeout(run, ms)); };
+  const stop = () => { timers.forEach(clearTimeout); timers = []; };
+  const light = (parts: HTMLElement[], lit: boolean) => parts.forEach(part => part.classList.toggle('is-on', lit));
+  const hush = () => beats.forEach(beat => beat.classList.remove('is-on', 'is-off'));
+  // One sentence has the tile, or none. The one before it leaves upward. The tile takes the beat's name, which is
+  // how it turns red at the resolution.
+  const tell = (name = '') => {
+   beats.forEach(beat => { const now = beat.dataset.beat === name; beat.classList.toggle('is-off', !now && beat.classList.contains('is-on')); beat.classList.toggle('is-on', now); });
+   say.dataset.now = name;
+  };
+  // The finished picture, which is the markup.
+  const still = () => { stop(); score.classList.remove('is-live', 'is-out'); light([...calls, ...paid], true); hush(); delete say.dataset.now; };
+  // The start: both traders named, no sentence, nothing known yet.
+  const start = () => { stop(); score.classList.add('is-live'); score.classList.remove('is-out'); light([...calls, ...paid], false); hush(); say.dataset.now = ''; };
+  const play = () => {
+   start();
+   later(AT.fact, () => tell('fact'));
+   calls.forEach((part, index) => later(AT.calls[index]!, () => part.classList.add('is-on')));
+   later(AT.call, () => tell('call'));
+   paid.forEach((part, index) => later(AT.paid[index]!, () => part.classList.add('is-on')));
+   later(AT.turn, () => tell('turn'));
+   later(AT.dim, () => { score.classList.add('is-out'); tell(); light([...calls, ...paid], false); });
+   later(AT.again, play);
+  };
+  // In view and wanted, it plays; out of view it waits at its start; under reduced motion it is the finished picture.
+  const run = () => { if (calm.matches) still(); else if (seen && !document.hidden) play(); else start(); };
+  inView(score, () => { seen = true; run(); return () => { seen = false; run(); }; }, { amount: .5 });
+  document.addEventListener('visibilitychange', run);
+  calm.addEventListener('change', run);
+  window.addEventListener('pagehide', still);
+  run();
+ }
+</script>
+<style>
+ p{margin:0}
+ /* Tiles 4px apart. Every size follows the figure's own width (cqi), between a phone's and the column's 668px. */
+ .sc{--loss:#f2898f;--inset:clamp(12px,4.2cqi,28px);container-type:inline-size;display:grid;gap:4px;margin:0}
+ /* The tile over the score. At rest, which is the markup, it is a list: each sentence beside its name, and the
+    closing line under them. */
+ .sc-say{position:relative;isolation:isolate;display:grid;gap:10px;padding:20px var(--inset) 22px;background:var(--web-tile)}
+ .sc-say p{display:grid;grid-template-columns:132px minmax(0,1fr);column-gap:16px;align-items:baseline}
+ .sc-label{font:600 14px/20px var(--font-heading);color:var(--muted-foreground)}
+ .sc-say b{font:600 17px/24px var(--font-heading);letter-spacing:-.005em}
+ [data-beat=call] b{color:var(--loss)}
+ [data-beat=turn]{margin-top:6px}
+ [data-beat=turn] b{grid-column:1/-1}
+ [data-beat=turn] span{color:var(--muted-foreground)}
+ /* The score: who, whether they were right, what they were paid. The reader's amount stands on the red of a loss. */
+ .sc-rows{display:grid;gap:4px;margin:0;padding:0;list-style:none}
+ .sc-rows li{display:grid;grid-template-columns:minmax(0,1.3fr) repeat(2,minmax(0,1fr));gap:4px}
+ .sc-rows li>span{display:flex;align-items:center;min-height:clamp(72px,15cqi,100px);padding:0 var(--inset);background:var(--web-tile);font:600 clamp(17px,5.1cqi,34px)/1.15 var(--font-heading);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+ .sc-rows b{font-weight:600}
+ .sc-rows .sc-who{gap:clamp(8px,1.8cqi,12px);font-size:clamp(14px,3.3cqi,22px);letter-spacing:-.01em}
+ .sc-who i{flex:none;width:clamp(7px,1.5cqi,10px);height:clamp(7px,1.5cqi,10px);background:var(--color-paper)}
+ [data-side=you] .sc-who i{background:var(--color-signal)}
+ [data-side=you] .sc-call{color:var(--color-signal)}
+ [data-side=them] .sc-call{color:var(--muted-foreground)}
+ .sc-paid{position:relative;isolation:isolate}
+ [data-side=you] .sc-paid{color:var(--color-navy)}
+ [data-side=you] .sc-paid::before{content:'';position:absolute;inset:0;z-index:-1;background:var(--loss);transform-origin:left;transition:transform 460ms var(--augur-ease-draw)}
+ /* With the script (it sets is-live) the tile holds one sentence at a time, large: its name, then the sentence. It
+    has room for two lines, and whatever it holds stands in its middle. One comes up from under, and the one
+    before it leaves upward. */
+ .is-live .sc-say{gap:0;align-items:center;min-height:clamp(84px,15.6cqi,104px);padding-block:clamp(12px,2.6cqi,18px)}
+ .is-live .sc-say p{grid-area:1/1;grid-template-columns:minmax(0,1fr);row-gap:4px;margin:0;opacity:0;transform:translateY(8px);transition:opacity 300ms var(--augur-ease-reveal),transform 300ms var(--augur-ease-reveal)}
+ .is-live .sc-say p.is-on{opacity:1;transform:none}
+ .is-live .sc-say p.is-off{transform:translateY(-8px);transition-duration:200ms}
+ .is-live .sc-label{font-size:clamp(11px,2.1cqi,14px);line-height:1.4}
+ .is-live .sc-say b{font-size:clamp(17px,3.6cqi,24px);line-height:1.25;letter-spacing:-.015em}
+ .is-live [data-beat=turn] span{display:block}
+ /* The resolution: the red of a loss wipes across the tile from its left edge, and its words are set on it. The
+    sentence follows the red by a moment, and the closing line follows the red's leaving. */
+ .sc-say::before{content:'';position:absolute;inset:0;z-index:-1;background:var(--loss);transform:scaleX(0);transform-origin:left;transition:transform 460ms var(--augur-ease-draw)}
+ .is-live .sc-say[data-now=call]::before{transform:none}
+ .is-live [data-beat=call] :is(b,.sc-label){color:var(--color-navy)}
+ .is-live .sc-say p[data-beat=call].is-on{transition-delay:100ms}
+ .is-live .sc-say p[data-beat=turn].is-on{transition-delay:150ms}
+ /* A cell of the score is empty until its sentence has been said. The reader's amount follows its red. */
+ .is-live :is(.sc-call,.sc-paid) b{opacity:0;transform:translateY(8px);transition:opacity 320ms var(--augur-ease-reveal),transform 320ms var(--augur-ease-reveal)}
+ .is-live :is(.sc-call,.sc-paid).is-on b{opacity:1;transform:none}
+ .is-live [data-side=you] .sc-paid.is-on b{transition-delay:150ms}
+ .is-live [data-side=you] .sc-paid:not(.is-on)::before{transform:scaleX(0)}
+ /* The end of a round: what it brought fades where it stands. */
+ .is-out :is(.sc-call,.sc-paid) b{transform:none}
+ @media(prefers-reduced-motion:reduce){.sc *,.sc ::before{transition:none!important}}
+ /* In a narrow room the list at rest sets each sentence under its name. */
+ @container (max-width:479px){.sc-say p{grid-template-columns:minmax(0,1fr);row-gap:2px}}
+</style>
