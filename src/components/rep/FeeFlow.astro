@@ -18,7 +18,8 @@ import { fee } from '../../data/rep';
  * the picture burns back to the example: from the last square to the second, each one's Green is eaten away
  * upwards, the lines are left, and the amount steps down with them. The markup is the example, which is what no
  * JavaScript, reduced motion and print show. The later amounts are drawn by CSS from `data-n`, so the page's text
- * holds one amount. */
+ * holds one amount.
+ * Under the tile, in the lead's column, what the burn does for holders (Augus, 4 December 2026). */
 const [, ...later] = fee.steps;
 ---
 <section class="section site-container" id="how-rep-works" aria-labelledby="ff-title">
@@ -41,6 +42,7 @@ const [, ...later] = fee.steps;
    <p class="ff-key" aria-hidden="true"><span><i></i>{fee.figure.key.reward}</span><span><i class="ff-burned"></i>{fee.figure.key.burned}</span></p>
   </div>
  </div>
+ <p class="ff-burn" data-reveal>{fee.figure.burn}</p>
 </section>
 <style>
  .lead{color:var(--muted-foreground);text-wrap:pretty}
@@ -96,13 +98,16 @@ const [, ...later] = fee.steps;
  @keyframes ff-s5{0%,46%{opacity:0;scale:.7;clip-path:inset(0)}49%,85.5%{opacity:1;scale:1;clip-path:inset(0)}88.2%{opacity:1;scale:1;clip-path:inset(0 0 100%)}88.3%,100%{opacity:0;scale:1;clip-path:inset(0)}}
  @keyframes ff-s6{0%,57%{opacity:0;scale:.7;clip-path:inset(0)}60%,84%{opacity:1;scale:1;clip-path:inset(0)}86.7%{opacity:1;scale:1;clip-path:inset(0 0 100%)}86.8%,100%{opacity:0;scale:1;clip-path:inset(0)}}
 
- @media(max-width:1200px){.ff{--hg:48px}}
+ /* The heading's split again, so the sentence starts where the lead and the squares do. */
+ .ff-burn{--hg:80px;max-width:36em;margin:24px 0 0 calc((100% - var(--hg)) * 500 / 1168 + var(--hg));font-size:17px;line-height:26px;color:var(--muted-foreground);text-wrap:pretty}
+ @media(max-width:1200px){.ff,.ff-burn{--hg:48px}}
  /* Narrow: the reward, then the fee under it. */
  @media(max-width:1023px){
   .ff{grid-template-columns:1fr;grid-template-rows:none;row-gap:32px}
   .ff-col{display:block}
   .ff-amount{display:grid;margin-top:12px}
   .ff-of{margin-top:12px}
+  .ff-burn{margin-left:0}
  }
  @media(max-width:599px){.ff-amount{font-size:clamp(56px,19vw,72px)}.ff-amount small,.ff-later::after{font-size:18px}.ff-squares{gap:6px}}
  @media(forced-colors:active){.ff-squares i::after,.ff-key i{background:Highlight;forced-color-adjust:none}.ff-squares i,.ff-key .ff-burned{box-shadow:inset 0 0 0 1.5px CanvasText}.ff-squares i::before,.ff-key .ff-burned{background:repeating-linear-gradient(135deg,CanvasText 0 1px,transparent 1px 6px);forced-color-adjust:none}}

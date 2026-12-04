@@ -1,6 +1,11 @@
 ---
 import { protect } from '../../data/rep';
-/** The three figures show the losing stake, the next bond and the modeled attack cost. */
+/** The three figures show the losing stake, the next bond and what a correction earns (Augus, 4 December 2026: in
+ * place of the modeled attack cost). Each draws $REP as squares, one to 3 $REP: the earned tile is the challenger's
+ * stake in Paper and, over it, what it earns in Green, which comes in on the tile's turn.
+ * The losing stake is drawn in the soft red of a loss (4 December 2026), as the amount lost is in the two roles
+ * above it: its five squares were Green, the colour of $REP earned, under "Stake at risk 100%". Four stay
+ * filled, the part that goes to whoever was right, and the fifth is open, the part that is burned. */
 const squares = (count: number) => Array.from({ length: count }, (_, i) => i);
 ---
 <section class="section site-container pt" id="protects" aria-labelledby="pt-title">
@@ -16,7 +21,7 @@ const squares = (count: number) => Array.from({ length: count }, (_, i) => i);
     <div class="pt-vis" aria-hidden="true">
      {stat.id === 'double' && <><span class="pt-row pt-first">{squares(5).map(() => <i></i>)}</span><span class="pt-row pt-second">{squares(10).map(i => <i style={`--i:${i}`}></i>)}</span></>}
      {stat.id === 'lost' && <span class="pt-row">{squares(4).map(i => <i class="pt-kept" style={`--i:${i}`}></i>)}<i class="pt-burned"></i></span>}
-     {stat.id === 'cost' && <><span class="pt-bar pt-all"></span><span class="pt-bar pt-cost"></span></>}
+     {stat.id === 'earned' && 'squares' in stat && <><span class="pt-row pt-gain">{squares(stat.squares.earned).map(i => <i style={`--i:${i}`}></i>)}</span><span class="pt-row pt-first">{squares(stat.squares.stake).map(() => <i></i>)}</span></>}
     </div>
     <p class="pt-text">{stat.text}</p>
    </li>
@@ -35,23 +40,20 @@ const squares = (count: number) => Array.from({ length: count }, (_, i) => i);
  .pt-row{display:flex;gap:4px}
  .pt-row i{flex:none;width:var(--sq);height:var(--sq);background:var(--color-signal)}
  .pt-first i{background:var(--color-paper)}
+ .pt-row .pt-kept{background:var(--loss)}
  .pt-row .pt-burned{background:none;box-shadow:inset 0 0 0 1.5px var(--color-mist)}
- .pt-bar{display:block;height:var(--sq);transform-origin:left}
- /* To scale: all the $REP is 100, the cost 134. */
- .pt-all{width:calc(100% * 100 / 134);background:var(--color-paper)}
- .pt-cost{background:var(--loss)}
  .pt-text{margin-top:20px;font-size:17px;line-height:26px;color:var(--muted-foreground);text-wrap:pretty}
  @media(prefers-reduced-motion:no-preference){
   .is-live .pt-second i{animation:pt-double 12s var(--augur-ease-reveal) calc(var(--i) * 60ms) infinite both}
   .is-live .pt-kept{animation:pt-kept 12s var(--augur-ease-reveal) calc(var(--i) * 60ms) infinite both}
   .is-live .pt-row .pt-burned{animation:pt-burned 12s var(--augur-ease-reveal) infinite both}
-  .is-live .pt-cost{animation:pt-cost 12s var(--augur-ease-draw) infinite both}
+  .is-live .pt-gain i{animation:pt-gain 12s var(--augur-ease-reveal) calc(var(--i) * 60ms) infinite both}
  }
  /* Each picture stays finished until its own turn, then clears and is made again. */
  @keyframes pt-kept{0%,5%{opacity:1;scale:1}8%,9%{opacity:0;scale:.5}13%,100%{opacity:1;scale:1}}
  @keyframes pt-double{0%,33%{opacity:1;scale:1}36%,37%{opacity:0;scale:.5}41%,100%{opacity:1;scale:1}}
- @keyframes pt-burned{0%,5%{opacity:1;background-color:transparent;box-shadow:inset 0 0 0 1.5px var(--color-mist)}8%{opacity:0;background-color:transparent;box-shadow:inset 0 0 0 1.5px var(--color-mist)}9%,16%{opacity:0;background-color:var(--color-signal);box-shadow:inset 0 0 0 1.5px transparent}20%,23%{opacity:1;background-color:var(--color-signal);box-shadow:inset 0 0 0 1.5px transparent}29%,100%{opacity:1;background-color:transparent;box-shadow:inset 0 0 0 1.5px var(--color-mist)}}
- @keyframes pt-cost{0%,63%{scale:1 1;opacity:1}65%{scale:1 1;opacity:0}66%{scale:0 1;opacity:1}80%,100%{scale:1 1;opacity:1}}
+ @keyframes pt-burned{0%,5%{opacity:1;background-color:transparent;box-shadow:inset 0 0 0 1.5px var(--color-mist)}8%{opacity:0;background-color:transparent;box-shadow:inset 0 0 0 1.5px var(--color-mist)}9%,16%{opacity:0;background-color:var(--loss);box-shadow:inset 0 0 0 1.5px transparent}20%,23%{opacity:1;background-color:var(--loss);box-shadow:inset 0 0 0 1.5px transparent}29%,100%{opacity:1;background-color:transparent;box-shadow:inset 0 0 0 1.5px var(--color-mist)}}
+ @keyframes pt-gain{0%,63%{opacity:1;scale:1}66%,67%{opacity:0;scale:.5}71%,100%{opacity:1;scale:1}}
  @media(max-width:1200px){.pt-tiles{--sq:14px}}
  @media (max-width: 1023px) {
    .pt-tiles { --sq: 14px; grid-template-columns: 1fr; gap: 8px; }
@@ -75,5 +77,5 @@ const squares = (count: number) => Array.from({ length: count }, (_, i) => i);
    .pt-row { gap: 2px; }
    .pt-text { grid-column: 1 / -1; grid-row: 3; font-size: 16px; line-height: 24px; margin: 4px 0 0; }
  }
- @media(forced-colors:active){.pt-row i,.pt-bar{background:Highlight;forced-color-adjust:none}.pt-row .pt-burned{background:none;box-shadow:inset 0 0 0 1.5px CanvasText}}
+ @media(forced-colors:active){.pt-row i{background:Highlight;forced-color-adjust:none}.pt-row .pt-burned{background:none;box-shadow:inset 0 0 0 1.5px CanvasText}}
 </style>
