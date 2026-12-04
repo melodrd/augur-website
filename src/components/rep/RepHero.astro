@@ -1,66 +1,57 @@
 ---
 import { hero } from '../../data/rep';
 /** The hero: one title, one sentence, one picture, alone on the first screen, as on the Products page (owner,
- * 27 November 2026). The picture is flat and simple (owner, of a first one in three dimensions: "Let's go with a
- * 2D one, simple"), and it plays the sentence beside it (owner, of a second, a field of squares around one
- * answer: "new animation pls one that sort of makes sense the hero one doesn't"; of this one: "I love the new
- * hero animation! Can u polish it a little bit to look more professional?").
- *   Two answers stand side by side, the truth and a lie, each a card: what it is and its verdict along the top,
- *   the answer, and under a rule the $REP behind it, as a number and as Green squares, the page's sign for $REP.
- *   The lie has one line of five squares and the truth two, because the answer that challenges another has to
- *   put twice as much behind it (the next parts say so in numbers). Then the lie falls: it is marked, four of
- *   its five squares slide across and stand at the end of the truth's lines, the fifth empties where it is (four
- *   fifths to the truth, the rest burned), the two numbers run to what is left, and its card tips over and goes
- *   faint. The truth is left standing, with a Green edge and more $REP than it began with. "Stands" and "falls"
- *   are the page's own words for an answer. The amounts are the whitepaper's example, one square to 3 $REP
- *   (rep.ts).
- * The four squares that cross belong to the truth's card, where they end; while both answers stand they are
- * held over the lie's line, and the lie's own squares under them are the outlines left behind. Every length is a
- * share of the picture's width, so the lines meet at any size. The numbers run in CSS, on a registered custom
- * property; where that is not supported they change in one step.
- * One loop, twelve seconds, one thing at a time (loops.ts). It begins and ends as the finished picture, so it
- * starts from what is already on the page. The markup is the finished picture, which is what no JavaScript,
- * reduced motion and print show. The picture is hidden from assistive technology: the title and the sentence say
- * what it shows. */
+ * 27 November 2026). The picture plays the sentence beside it (owner, of an earlier field of squares: "new animation
+ * pls one that sort of makes sense the hero one doesn't"): two answers, each with its $REP behind it, and the lie's
+ * $REP crossing to the truth. Until 4 December 2026 it was drawn as two flat cards in CSS ("I love the new hero
+ * animation!", 27 November); since then it is drawn as the homepage hero and the Products hero are, screened into
+ * squares on a canvas (owner, 4 December 2026: "I'd like for the REP page animation to follow a similar design
+ * choice of the homepage and products"), without words, the truth in Green and the lie in red ("just remove the
+ * texts and polish a little bit or find a better way of representing truth and lie", the same day). The drawing,
+ * its timing and what the reader can do with it are in hero-art.ts; the amounts are the whitepaper's example, one
+ * cube to 3 $REP (rep.ts).
+ * The words come in as the Products hero's do: the headline rises out of a mask a line at a time, and the sentence
+ * follows. Nothing on the page says the picture can be handled; the pointer over it is a hand.
+ * The markup is a still of the picture just after the payout, rendered from the same code at twice the picture's size
+ * (/images/rep/hero-stakes.webp, on Navy), which no JavaScript and print show; the canvas hides it once it has
+ * drawn. Re-render the still whenever the drawing changes. The picture is hidden from assistive technology: the
+ * title and the sentence say what it shows. */
 const { art } = hero;
-const COLS = 5;
-const count = (n: number) => Array.from({ length: n }, (_, i) => i);
-// The truth's own squares fill lines of five from the bottom; what it wins stands in two columns at their end.
-const lines = Math.ceil(art.truth.stake / COLS);
-const own = count(art.truth.stake).map(k => ({ row: lines - Math.floor(k / COLS), col: k % COLS + 1 }));
-const won = count(art.won).map(j => ({ j, up: Math.floor(j / 2), row: lines - Math.floor(j / 2), col: COLS + 2 + j % 2 }));
 ---
-<section class="rh" aria-labelledby="rh-title">
+<section class="rh" aria-labelledby="rh-title" data-rep-hero>
  <div class="site-container rh-inner">
   <div class="rh-copy">
-   <h1 id="rh-title" class="rh-title">{hero.title.map(line => <span>{line} </span>)}</h1>
-   <p class="lead augur-type-editorial-lead">{hero.lead}</p>
+   <h1 id="rh-title" class="rh-title" data-title>{hero.title.map(line => <span>{line} </span>)}</h1>
+   <p class="lead augur-type-editorial-lead" data-lead>{hero.lead}</p>
   </div>
-  <div class="rh-art" data-loop aria-hidden="true">
-   <div class="rh-stage" style={`--lines:${lines}`}>
-    <div class="rh-card rh-truth">
-     <p class="rh-head"><span class="rh-label">{art.truth.label}</span><span class="rh-verdict">{art.truth.verdict}</span></p>
-     <b class="rh-answer">{art.truth.answer}</b>
-     <div class="rh-foot">
-      <p class="rh-sum"><span>{art.behind}</span><b style={`--from:${art.truth.from};--to:${art.truth.to}`}></b></p>
-      <span class="rh-stake">
-       {own.map(at => <i style={`grid-area:${at.row}/${at.col}`}></i>)}
-       {won.map(at => <i class="rh-won" style={`grid-area:${at.row}/${at.col};--i:${at.j};--up:${at.up}`}></i>)}
-      </span>
-     </div>
-    </div>
-    <div class="rh-card rh-lie">
-     <p class="rh-head"><span class="rh-label">{art.lie.label}</span><span class="rh-verdict">{art.lie.verdict}</span></p>
-     <b class="rh-answer">{art.lie.answer}</b>
-     <div class="rh-foot">
-      <p class="rh-sum"><span>{art.behind}</span><b style={`--from:${art.lie.from};--to:${art.lie.to}`}></b></p>
-      <span class="rh-stake">{count(art.lie.stake).map(i => <i class:list={['rh-lost', { 'rh-burned': i >= art.won }]} style={`grid-area:${lines}/${i + 1}`}></i>)}</span>
-     </div>
-    </div>
-   </div>
+  <div class="rh-art" data-art data-scene={JSON.stringify(art)} aria-hidden="true">
+   <img class="rh-still" src="/images/rep/hero-stakes.webp" alt="" width="1160" height="1160" decoding="async" />
   </div>
  </div>
 </section>
+<script>
+ import { animate, stagger } from 'motion';
+ import { startRepHeroArt, type Scene } from './hero-art';
+ const section = document.querySelector<HTMLElement>('[data-rep-hero]');
+ if (section) {
+  const find = (name: string) => section.querySelector<HTMLElement>(`[data-${name}]`)!;
+  const art = find('art');
+  // The picture looks after itself, reduced motion included.
+  startRepHeroArt(art, JSON.parse(art.dataset.scene!) as Scene);
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+   const title = find('title'), lead = find('lead');
+   const ease = [.22, .61, .36, 1] as const;
+   const clear = (...elements: HTMLElement[]) => requestAnimationFrame(() => elements.forEach(element => { element.style.transform = ''; element.style.opacity = ''; element.style.clipPath = ''; }));
+   // The words: the headline comes up out of a mask, a line at a time, and the sentence follows it.
+   const wide = matchMedia('(min-width:1024px)').matches;
+   const lines = wide ? [...title.querySelectorAll<HTMLElement>('span')] : [title];
+   lines.forEach(line => { line.style.clipPath = 'inset(0 0 100% 0)'; });
+   lead.style.opacity = '0';
+   animate(lines, { clipPath: ['inset(0 0 100% 0)', 'inset(0 0 0% 0)'], y: wide ? ['100%', '0%'] : [28, 0] }, { duration: .55, delay: stagger(.08, { startDelay: .1 }), ease }).then(() => clear(...lines));
+   animate(lead, { opacity: [0, 1], y: [16, 0] }, { duration: .5, delay: .4, ease }).then(() => clear(lead));
+  }
+ }
+</script>
 <style>
  /* As tall as the screen under the header, like the Products hero: words on the left, the picture on the right. */
  .rh{display:grid;align-items:center;min-height:calc(100svh - 96px - var(--announcement-height,0px));padding-block:40px 72px;overflow:clip}
@@ -68,75 +59,15 @@ const won = count(art.won).map(j => ({ j, up: Math.floor(j / 2), row: lines - Ma
  .rh-title{font-size:clamp(2.5rem,4.3vw,3.75rem);line-height:1.08;letter-spacing:-.03em;text-wrap:wrap}
  .rh-title span{display:block}
  .lead{max-width:27em;margin-top:28px;color:var(--muted-foreground);text-wrap:pretty}
-
- /* The picture: two cards on one line. Its lengths are shares of its own width, so it is the same picture at
-    any size. The room on the right is where the fallen card's corner swings to, so the picture ends on the
-    page's own right edge. */
- .rh-art{justify-self:end;width:100%;max-width:580px;container-type:inline-size}
- .rh-stage{--room:5cqw;--gap:4cqw;--pad:5cqw;--sq:3.6cqw;--sq-gap:.9cqw;--step:calc(var(--sq) + var(--sq-gap));--card:calc((100cqw - var(--room) - var(--gap)) / 2);--edge:max(2px,.4cqw);--rule:color-mix(in srgb,var(--color-paper) 11%,transparent);
-  /* From a square's place on the lie's line to the first column of what the truth wins, on the same line. */
-  --fly:calc(var(--card) + var(--gap) - 5 * var(--sq) - 6 * var(--sq-gap));
-  display:grid;grid-template-columns:repeat(2,var(--card));gap:var(--gap)}
- /* A card: a fine edge, a little light at its top, and three parts down it. */
- .rh-card{display:grid;grid-template-rows:auto auto 1fr;aspect-ratio:1 / 1.2;padding:var(--pad);background:linear-gradient(color-mix(in srgb,var(--color-paper) 4%,var(--web-tile)),var(--web-tile) 55%);box-shadow:inset 0 0 0 1px var(--rule);transform-origin:left bottom}
- .rh-head{display:flex;align-items:center;justify-content:space-between;gap:1cqw;min-height:4.6cqw}
- .rh-label{font:600 max(13px,2.9cqw)/1.3 var(--font-heading);color:var(--muted-foreground);white-space:nowrap}
- .rh-verdict{padding:max(3px,.9cqw) max(5px,1.5cqw);font:600 max(10px,2.3cqw)/1 var(--font-heading);white-space:nowrap}
- .rh-truth .rh-verdict{background:color-mix(in srgb,var(--color-signal) 16%,transparent);color:var(--color-signal)}
- .rh-lie .rh-verdict{background:color-mix(in srgb,var(--loss) 16%,transparent);color:var(--loss)}
- .rh-answer{margin-top:4cqw;font:600 17cqw/.9 var(--font-heading);letter-spacing:-.04em}
- /* Under a rule, the $REP behind the answer: its number, then its squares. */
- .rh-foot{align-self:end;display:grid;gap:1.8cqw;padding-top:3cqw;border-top:1px solid var(--rule)}
- .rh-sum{display:flex;align-items:baseline;justify-content:space-between;gap:2cqw;font:max(12px,2.5cqw)/1.2 var(--font-sans);color:var(--muted-foreground)}
- .rh-sum b{--rh-n:var(--to);counter-reset:rh-n var(--rh-n);font:600 max(13px,3.1cqw)/1 var(--font-heading);font-variant-numeric:tabular-nums;color:var(--color-paper)}
- .rh-sum b::after{content:counter(rh-n)}
- /* Lines of five, and after an empty track (so twice the space) two columns for what is won. Both cards have the
-    same lines, so the lie's one line is level with the truth's lowest. */
- .rh-stake{display:grid;grid-template-columns:repeat(5,var(--sq)) 0 repeat(2,var(--sq));grid-template-rows:repeat(var(--lines),var(--sq));gap:var(--sq-gap)}
- .rh-stake i{background:var(--color-signal)}
- /* The truth, standing: a Green edge, and over the lie, which its squares cross. The lie, fallen: tipped, faint,
-    and its $REP an outline where it was. */
- .rh-truth{position:relative;z-index:1;box-shadow:inset 0 0 0 var(--edge) var(--color-signal);transform-origin:center}
- .rh-lie{box-shadow:inset 0 0 0 var(--edge) var(--loss);rotate:5deg;translate:0 5%;opacity:.45}
- .rh-lie .rh-stake i{background:none;box-shadow:inset 0 0 0 1.5px var(--color-mist)}
-
- /* One loop, twelve seconds. Both answers stand, each with its $REP; the lie is marked; four of its squares
-    slide across to the truth, the fifth empties and the two numbers run; the lie's card tips over; and it
-    stays. */
- @media(prefers-reduced-motion:no-preference){
-  .is-live .rh-truth{animation:rh-truth 12s var(--augur-ease-reveal) infinite both}
-  .is-live .rh-lie{animation:rh-lie 12s var(--augur-ease-reveal) infinite both}
-  .is-live .rh-truth .rh-verdict{animation:rh-stands 12s var(--augur-ease-reveal) infinite both}
-  .is-live .rh-lie .rh-verdict{animation:rh-falls 12s var(--augur-ease-reveal) infinite both}
-  .is-live .rh-truth .rh-sum b{animation:rh-gain 12s linear infinite both}
-  .is-live .rh-lie .rh-sum b{animation:rh-loss 12s linear infinite both}
-  .is-live .rh-lost{animation:rh-lost 12s var(--augur-ease-reveal) infinite both}
-  .is-live .rh-burned{animation-name:rh-burned}
-  /* Where a square the truth wins stands while the lie stands: on the lie's line, as far along it as it is
-     counted (two columns further for the upper pair, and one line down). */
-  .is-live .rh-won{--x:calc(var(--fly) + var(--up) * 2 * var(--step));--y:calc(var(--up) * var(--step));animation:rh-won 12s var(--augur-ease-reveal) calc(var(--i) * 120ms) infinite both}
- }
- @keyframes rh-truth{0%,3%{box-shadow:inset 0 0 0 var(--edge) var(--color-signal);scale:1}7%,58%{box-shadow:inset 0 0 0 1px var(--rule);scale:1}64%{box-shadow:inset 0 0 0 var(--edge) var(--color-signal);scale:1.018}69%,100%{box-shadow:inset 0 0 0 var(--edge) var(--color-signal);scale:1}}
- /* The lie: upright while it stands, marked, then it tips a little past where it comes to rest. */
- @keyframes rh-lie{0%,3%{rotate:5deg;translate:0 5%;opacity:.45;box-shadow:inset 0 0 0 var(--edge) var(--loss)}7%,30%{rotate:0deg;translate:0 0;opacity:1;box-shadow:inset 0 0 0 1px var(--rule)}35%,58%{rotate:0deg;translate:0 0;opacity:1;box-shadow:inset 0 0 0 var(--edge) var(--loss);animation-timing-function:cubic-bezier(.5,0,.9,.5)}63%{rotate:6.6deg;translate:0 6%;opacity:.5;box-shadow:inset 0 0 0 var(--edge) var(--loss)}67%,100%{rotate:5deg;translate:0 5%;opacity:.45;box-shadow:inset 0 0 0 var(--edge) var(--loss)}}
- @keyframes rh-stands{0%,3%{opacity:1;translate:0 0}6%,60%{opacity:0;translate:0 30%}66%,100%{opacity:1;translate:0 0}}
- @keyframes rh-falls{0%,3%{opacity:1;translate:0 0}6%,31%{opacity:0;translate:0 30%}36%,100%{opacity:1;translate:0 0}}
- @keyframes rh-gain{0%,3%{--rh-n:var(--to)}6%,41%{--rh-n:var(--from)}51%,100%{--rh-n:var(--to)}}
- @keyframes rh-loss{0%,3%{--rh-n:var(--to)}6%,40%{--rh-n:var(--from)}49%,100%{--rh-n:var(--to)}}
- /* A square the truth wins: it leaves its place unseen, stands on the lie's line, slides home and settles. */
- @keyframes rh-won{0%,3%{translate:0 0;scale:1;opacity:1}5%{translate:0 0;scale:1;opacity:0}5.1%,7.5%{translate:var(--x) var(--y);scale:1;opacity:0}10%,40%{translate:var(--x) var(--y);scale:1;opacity:1;animation-timing-function:cubic-bezier(.65,0,.3,1)}47.5%{translate:0 0;scale:1.28;opacity:1}50.5%,100%{translate:0 0;scale:1;opacity:1}}
- /* The outline a square leaves behind: unseen while a Green square stands on it. */
- @keyframes rh-lost{0%,3%{box-shadow:inset 0 0 0 1.5px var(--color-mist)}7%,38%{box-shadow:inset 0 0 0 1.5px transparent}41%,100%{box-shadow:inset 0 0 0 1.5px var(--color-mist)}}
- /* The square that is burned: Green while the lie stands, then empty where it is. */
- @keyframes rh-burned{0%,3%{background-color:transparent;box-shadow:inset 0 0 0 1.5px var(--color-mist)}7%{background-color:transparent;box-shadow:inset 0 0 0 1.5px transparent}10%,41%{background-color:var(--color-signal);box-shadow:inset 0 0 0 1.5px transparent}49%,100%{background-color:transparent;box-shadow:inset 0 0 0 1.5px var(--color-mist)}}
-
+ /* The picture: a square, with the still under the canvas that replaces it. */
+ .rh-art{position:relative;justify-self:end;width:100%;max-width:580px;aspect-ratio:1;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+ .rh-art[data-state='running']{cursor:grab}
+ .rh-art.is-held{cursor:grabbing}
+ .rh-still{display:block;width:100%;height:100%}
+ .rh-art[data-drawn] .rh-still{visibility:hidden}
+ .rh-art :global(.rh-canvas){position:absolute;inset:0;width:100%;height:100%}
  @media(max-width:1200px){.rh-inner{column-gap:48px}}
- @media(max-width:1023px){.rh{padding-block:48px 64px}.rh-inner{grid-template-columns:1fr;row-gap:40px}.rh-title span{display:inline}.rh-art{justify-self:start;max-width:460px}}
+ @media(max-width:1023px){.rh{padding-block:48px 64px}.rh-inner{grid-template-columns:1fr;row-gap:24px}.rh-title span{display:inline}.rh-art{justify-self:start;max-width:460px}}
  @media(max-width:599px){.rh{padding-block:32px 48px}.lead{margin-top:20px}.rh-art{max-width:none}}
- @media print{.rh{min-height:0;padding-top:0}}
- @media(forced-colors:active){.rh-card{border:1px solid CanvasText}.rh-stake i{background:Highlight;forced-color-adjust:none}.rh-lie .rh-stake i{background:none;box-shadow:inset 0 0 0 1.5px CanvasText}}
-</style>
-<style is:global>
- /* The hero's numbers run on this, so it has to be a number the browser can count through. */
- @property --rh-n{syntax:'<integer>';inherits:false;initial-value:0}
+ @media print{.rh{min-height:0;padding-top:0}.rh-art :global(.rh-canvas){display:none}.rh-art[data-drawn] .rh-still{visibility:visible}}
 </style>

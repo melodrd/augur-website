@@ -39,22 +39,18 @@ export const meta = {
  * holds here). Outcomes are backed by staked REP, and a stake behind an outcome that does not stand is forfeited,
  * 80% of it to those who backed the outcome that stands and 20% destroyed (§4.1, §4.3.1); the stake behind the
  * outcome that stands comes back (§4.3.1, §4.4.3). The picture plays the sentence with the whitepaper's own
- * example (§4.5), one square to 3 REP: a lie is answered with 15 REP behind it; the truth challenges it, which
+ * example (§4.5), one cube to 3 REP: a lie is answered with 15 REP behind it; the truth challenges it, which
  * takes twice that, 30 (§4.1: each stake is "twice the amount of the previous stake", so two answers in one
- * dispute never have the same stake behind them); the lie falls, 12 of its 15 go to the truth and 3 are gone. */
+ * dispute never have the same stake behind them); the lie falls, 12 of its 15 go to the truth and 3 are gone.
+ * Since 4 December 2026 the picture is screened into squares on a canvas (hero-art.ts), which takes `art` as it is. */
 const square = example.bond / 5;
-const squares = (amount: number) => { const count = amount / square; if (!Number.isInteger(count)) throw new Error('the hero draws whole squares'); return count; };
+const squares = (amount: number) => { const count = amount / square; if (!Number.isInteger(count)) throw new Error('the hero draws whole cubes'); return count; };
 export const hero = {
   title: ['The stake behind', 'every answer.'],
   lead: '$REP is Augur’s token. Anyone who answers a question on Augur Lituus puts $REP behind the answer: back the truth and it comes back with a reward, back a lie and it is gone.',
-  // Each card: what the answer is, its verdict in the page's own words (an answer stands or falls), the answer,
-  // and the $REP behind it, as squares and as a number that runs from what was staked to what is left.
-  art: {
-    behind: '$REP behind it',
-    truth: { label: 'The truth', answer: 'Yes', verdict: 'Stands', stake: squares(example.challenge), from: example.challenge, to: example.challenge + example.share },
-    lie: { label: 'A lie', answer: 'No', verdict: 'Falls', stake: squares(example.bond), from: example.bond, to: 0 },
-    won: squares(example.share),
-  },
+  // How many cubes of $REP stand behind each answer, and how many cross from the lie to the truth (the rest of the
+  // lie's are burned). The picture has no words: the truth is Green and the lie red.
+  art: { truth: squares(example.challenge), lie: squares(example.bond), won: squares(example.share) },
 };
 
 /** The page's introduction, first under the hero (owner, 28 November 2026: "a first section that explains
