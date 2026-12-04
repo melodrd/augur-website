@@ -4,7 +4,7 @@
 
 $REP is Augur's token. Anyone who answers a question on Augur Lituus puts $REP behind the answer: back the truth and it comes back with a reward, back a lie and it is gone.
 
-The hero shows only the staked $REP. Two answers stand side by side, each with its stake shown as a number and as green squares. "A lie: No" has 15 $REP, five squares. "The truth: Yes" has 30, ten squares, because the answer that challenges another has to put twice as much behind it. Then the lie falls: four of its five squares cross over to the truth, the fifth empties, and its card tips over, marked "Falls", with 0 behind it. The truth is left standing, marked "Stands", with 42.
+The hero shows only the staked $REP, as cubes of 3 $REP each, and has no words. Five cubes stand behind one answer: 15 $REP. Ten stand behind the other, 30 $REP, because the answer that challenges another has to put twice as much behind it. Then the verdict: the truth turns Green and the lie red. Four of the lie's five cubes cross over to the truth and turn Green, and the fifth fades away. The truth is left with 42 $REP, the lie with nothing.
 
 ## One token, two roles.
 
