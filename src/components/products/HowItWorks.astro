@@ -290,7 +290,10 @@ const sentences = (id: string, text: string) => text.split(/(?<=[.?!])\s+(?=[A-Z
  @media(min-width:1100px){
   .lh-inner{align-items:stretch}
   .lh-copy{display:flex;flex-direction:column;justify-content:space-between;padding-bottom:40px}
-  .lh-title{margin-top:-.1725em}
+  /* One line shorter since "Same question." went, the claim is set larger so that it and the sentence fill the
+     tile's height with about one line of the sentence's own space between them, not a hole (owner, 5 December
+     2026: "no huge spaces between"). */
+  .lh-title{margin-top:-.1725em;font-size:clamp(4rem,5vw,4.5rem)}
   .lh-lead{margin-bottom:-.39em}
  }
  @media(min-width:1100px) and (max-width:1200px){.lh-copy{padding-bottom:32px}}
