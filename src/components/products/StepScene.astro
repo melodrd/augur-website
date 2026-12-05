@@ -3,6 +3,7 @@ import Icon from '../primitives/Icon.astro';
 import ForkSplit from './ForkSplit.astro';
 import { how } from '../../data/product-page';
 import { rep } from '../../data/walkthrough';
+import { ROW, GO, LAND, PICK, TYPE, TYPED, CLOCK, OUT, PAY, GAP, TRIP } from './step-times';
 /** The picture of one step of "How it works" (owner, 27 November 2026: "Show the money going around, show the
  * fee, the stuff the $REP represent them"; name the people, "Bob" and "Alice"; a ladder, with "the previous
  * answers being faded"; "show the fork rep migrating to truthful universe"; then: "alice and bob are taking
@@ -19,9 +20,11 @@ import { rep } from '../../data/walkthrough';
  * solve this"). So in every step nothing is put in for two seconds, while the words beside the picture are
  * read. Then the $REP shows where it is held, on a Paper plate with its amount written beside it, stays there a
  * moment, and is carried across slowly; the plate goes when it lands, and only then does the answer take its
- * Green border and its amount. What has left a wallet stays there as an open square, so the picture at rest
- * still says who put in what.
- *   ask: the app's fee goes in, and sits as a mark beside Augur Lituus's name, apart from the answers;
+ * Green border and its amount. What leaves a wallet is gone from it: its squares fade under the plate and their
+ * room closes as the plate sets off (owner, 5 December 2026: "do not make alice or bob squares empty just remove
+ * the squares lol"); they stood there as open squares before.
+ *   ask: the question is typed in the app and sent, with the fee, to Augur Lituus; the question takes its place
+ *   there, and the fee sits as a mark beside Augur Lituus's name, apart from the answers;
  *   answer: the rising reward runs. The fee is drawn as one large square, the scene's own unit enlarged, hatched
  *   as burned $REP is on the $REP page. It fills with Green from the bottom at a steady rate while the reporter's
  *   share counts up and the burned share counts down, until Alice reports at 12 h; then Alice puts one square
@@ -64,25 +67,49 @@ const wallets: Record<string, Record<'alice' | 'bob', [number, number]>> = {
  final: { alice: [holds.alice - 5, 0], bob: [holds.bob - 2, 0] },
 };
 const wallet = wallets[step] ?? wallets.ask!;
-// What each wallet shows, from the side nearest Augur Lituus: open squares for what was put in at earlier steps,
-// then what leaves at this step, then what is still held.
-const held = (who: 'alice' | 'bob') => { const [remain, leaving] = wallet[who]; return { before: holds[who] - remain - leaving, leaving, remain }; };
-// When a step's parts arrive, in ms from its start. The words beside the picture are read first, so nothing is
-// put in for two seconds. Then the answer's row appears, the $REP is picked up where it is held, and it lands.
-const ROW = 1500, GO = 2200, LAND = GO + 1950;
-// The last step pays out: the answer goes to the app, then Alice's three amounts follow one another.
-const OUT = 1300, PAY = 3000, GAP = 900, TRIP = 1450;
+// What each wallet shows, from the side nearest Augur Lituus: what leaves at this step, then what is still held.
+const held = (who: 'alice' | 'bob') => { const [remain, leaving] = wallet[who]; return { leaving, remain }; };
+// When a step's parts arrive (ROW, GO, LAND; OUT, PAY, GAP, TRIP for the payout; CLOCK for the rising reward) is
+// in step-times.ts, which the sentences beside the picture follow too.
 // Who the step is about, and which way each lane runs: in is toward Augur Lituus, out is away from it.
 const acting: Record<string, string[]> = { ask: ['app'], answer: ['alice'], challenge: ['bob'], escalation: ['alice'], final: ['app', 'alice'] };
 const lit = (who: string) => (acting[step] ?? []).includes(who);
-const left = step === 'ask' ? 'in' : step === 'final' ? 'out' : '';
-const right = step === 'final' ? 'out' : step === 'ask' ? '' : 'in';
+// Continuity (owner, 5 December 2026: "the should be continuous btw you notice how from 'escalation game' to
+// 'final' is changes without animation"). From Answer to Final each step begins exactly as the step before it
+// ended, so the stage puts it in that one's place without a cut, and what differs changes in the step, in motion:
+// a place lights up or steps back, a lane turns, the rising reward closes, room opens where something comes. A
+// `data-then` entry written "-class@ms" is the other way round from "class@ms": the class is there at the start
+// and goes at ms.
+const order = ['ask', 'answer', 'challenge', 'escalation', 'final'];
+const before = order[order.indexOf(step) - 1];
+const CUE = 100;
+const idle = (who: string) => {
+ if (!before) return undefined;
+ const was = !(acting[before] ?? []).includes(who), now = !lit(who);
+ return was === now ? undefined : now ? `is-idle@${CUE}` : `-is-idle@${CUE}`;
+};
+// Which way each lane runs, left and right; at the last step the left turns as Yes goes out to the app, the
+// right as the payout starts.
+const lanes: Record<string, [string, string]> = { ask: ['in', ''], answer: ['', 'in'], challenge: ['', 'in'], escalation: ['', 'in'], final: ['out', 'out'] };
+const laneAt = step === 'final' ? [OUT, PAY] : [CUE, CUE];
+const lane = (side: 0 | 1) => {
+ const now = lanes[step]?.[side] ?? '', was = before ? lanes[before]![side] : now;
+ const then = now === was ? '' : [was && `-is-${was}@${laneAt[side]}`, now && `is-${now}@${laneAt[side]}`].filter(Boolean).join(' ');
+ return { cls: now && `is-${now}`, then: then || undefined };
+};
+const [left, right] = [lane(0), lane(1)];
+// The rising reward is drawn in Answer, where it runs, and again in Challenge, where it starts as Answer left it
+// and closes.
+const run = step === 'answer';
+// Where each payout leaves from at the last step: Alice's stakes from the Yes she backed, most of Bob's from his
+// No, the reward from the fee.
+const origins = ['yes', 'no', 'fee'];
 const keyed = step !== 'fork';
 const { fork, clock } = scene;
 // The rising reward (Answer step; Augus, 3 December 2026): the clock runs from soon after the step starts until
 // Alice picks up her stake, which is when she reports. Then the reward she will get if Yes stands is fixed, and the
 // rest of the fee is what is burned (whitepaper §4.4.3-4.4.5).
-const CLOCK = 300, burned = clock.fee - clock.paid;
+const burned = clock.fee - clock.paid;
 // What Alice is paid at the last step, each to the scene's scale. Her own stakes come back, 15 and 60 $REP; a
 // winner gets four fifths of the losing stake, here Bob's 30 $REP (whitepaper §4.3.1); and the reward is what
 // was offered when she reported (§4.4.3, §4.5). An amount is drawn as whole squares and, last, a part of one.
@@ -96,59 +123,78 @@ const pays = [
 {step === 'fork' ? (
  <div class="fs is-fork"><ForkSplit step all={fork.all} sides={fork.sides} /></div>
 ) : (
- <div class="fs">
-  <div class:list={['fs-place', { 'is-idle': !lit('app') }]} data-place="app">
+ <div class="fs" style={`--pick:${PICK}ms`}>
+  <div class:list={['fs-place', { 'is-idle': !lit('app') }]} data-place="app" data-then={idle('app')}>
    <p class="fs-name">{scene.app}</p>
    <div class="fs-body">
-    <span class="fs-coins is-small" data-origin>{step === 'ask' ? <i class="is-gone" data-then={`is-gone@${GO}`}></i> : <i class="is-gone"></i>}</span>
-    {step === 'final' && <b class="fs-chip is-answer" data-token data-from="oracle" data-at={OUT} data-land={OUT + TRIP}>{yes}</b>}
+    {step === 'ask' && <>
+     {/* The question, as the app's user types it: a caret alone for a moment, then the words. It is sent with
+      the fee, carried to its place in Augur Lituus, and its room here closes after it. Said once, in Augur
+      Lituus, to a screen reader. */}
+     <div class="fs-grow is-wide" data-then={`-is-open@${LAND + 400}`}><div>
+      <p class="fs-msg is-plate is-sent" aria-hidden="true" data-type={`${TYPE},${TYPED}`} data-text={example.question} data-send="q" data-at={GO} data-land={LAND} data-then={`-is-typing@${GO} is-plate@${GO} is-sent@${LAND}`}><span>{example.question}</span><span class="fs-caret"></span><span class="fs-untyped"></span></p>
+      <span class="fs-coins is-small"><span class="fs-out is-spent" style="--n:1" data-origin data-then={`is-spent@${GO}`}><i></i></span></span>
+     </div></div>
+    </>}
+    {step === 'final' && <div class="fs-grow is-open" data-then={`is-open@${OUT - 450}`}><div><b class="fs-chip is-answer" data-token data-from="yes-chip" data-at={OUT} data-land={OUT + TRIP}>{yes}</b></div></div>}
    </div>
   </div>
-  <span class:list={['fs-lane is-left', left && `is-${left}`]} aria-hidden="true"><Icon name="arrow-right" /></span>
+  <span class:list={['fs-lane is-left', left.cls]} data-then={left.then} aria-hidden="true"><Icon name="arrow-right" /></span>
   <div class="fs-place is-oracle" data-place="oracle">
    <p class="fs-name">
     <i aria-hidden="true"></i>{scene.oracle}
-    <span class:list={['fs-fee', { 'is-now': step === 'ask' }]} data-then={step === 'ask' ? `is-now@${LAND}` : undefined}>{scene.fee}<span class="fs-coins is-small">{step === 'ask'
+    <span class:list={['fs-fee', { 'is-now': step === 'ask' }]} data-then={step === 'ask' ? `is-now@${LAND}` : step === 'answer' ? `-is-now@${CUE}` : undefined}>{scene.fee}<span class="fs-coins is-small" data-place={step === 'final' ? 'fee' : undefined} data-origin={step === 'final' ? '' : undefined}>{step === 'ask'
      ? <i data-token data-from="app" data-at={GO} data-land={LAND} data-sum={scene.feeSum}></i>
-     : step === 'final' ? <i class="is-gone" data-then={`is-gone@${PAY + GAP * 2}`}></i> : <i></i>}</span>{step !== 'final' && <span class="fs-sum is-in" data-then={step === 'ask' ? `is-in@${LAND}` : undefined}>{scene.feeSum}</span>}</span>
+     : step === 'final' ? <i class="is-gone" data-then={`is-gone@${PAY + GAP * 2}`}></i> : <i></i>}</span><span class:list={['fs-sum', { 'is-in': step !== 'final' }]} data-then={step === 'ask' ? `is-in@${LAND}` : step === 'final' ? `-is-in@${PAY + GAP * 2}` : undefined}>{scene.feeSum}</span></span>
    </p>
-   <p class="fs-q">{example.question}</p>
-   {step === 'answer' && (
-    <div class="fs-clock" style={`--share:${clock.paid / clock.fee};--run:${GO - CLOCK}ms`}>
-     <p class="fs-clock-name">{clock.name}</p>
-     <span class="fs-pot" aria-hidden="true"><i class="is-on" data-then={`is-on@${CLOCK}`}></i></span>
-     <span class="fs-hours"><span>{clock.hours[2]}</span><b class="is-in" data-then={`is-in@${GO}`}>{clock.hours[1]}</b><span>{clock.hours[0]}</span></span>
-     <p class="fs-cuts">
-      <span class="is-burn"><em>{clock.burn}</em><b><span data-count={`${clock.fee},${burned},${CLOCK},${GO}`}>{burned.toFixed(1)}</span> $REP</b></span>
-      <span class="is-reward"><em>{clock.reward}</em><b><span data-count={`0,${clock.paid},${CLOCK},${GO}`}>{clock.paid.toFixed(1)}</span> $REP</b></span>
-     </p>
+   {step === 'ask'
+    ? <div class="fs-grow is-open" data-then={`is-open@${GO}`}><div><p class="fs-q is-in" data-receive="q" data-then={`is-in@${LAND}`}>{example.question}</p></div></div>
+    : <p class="fs-q">{example.question}</p>}
+   {(step === 'answer' || step === 'challenge') && (
+    <div class:list={['fs-grow is-clip', { 'is-open': run }]} data-then={run ? `is-open@${CUE}` : `-is-open@${CUE + 150}`}>
+     <div>
+      <div class:list={['fs-clock', { 'is-in': run }]} style={`--share:${clock.paid / clock.fee};--run:${GO - CLOCK}ms`} data-then={run ? `is-in@${CUE + 100}` : `-is-in@${CUE}`}>
+       <p class="fs-clock-name">{clock.name}</p>
+       <span class="fs-pot" aria-hidden="true"><i class="is-on" data-then={run ? `is-on@${CLOCK}` : undefined}></i></span>
+       <span class="fs-hours"><span>{clock.hours[2]}</span><b class="is-in" data-then={run ? `is-in@${GO}` : undefined}>{clock.hours[1]}</b><span>{clock.hours[0]}</span></span>
+       <p class="fs-cuts">
+        <span class="is-burn"><em>{clock.burn}</em><b><span data-count={run ? `${clock.fee},${burned},${CLOCK},${GO}` : undefined}>{burned.toFixed(1)}</span> $REP</b></span>
+        <span class="is-reward"><em>{clock.reward}</em><b><span data-count={run ? `0,${clock.paid},${CLOCK},${GO}` : undefined}>{clock.paid.toFixed(1)}</span> $REP</b></span>
+       </p>
+      </div>
+     </div>
     </div>
    )}
    <div class="fs-rows" data-origin>
     {step === 'final' ? <>
-     <p class="fs-row is-now is-final" data-then="is-final@500"><b class="fs-chip">{yes}</b><span class="fs-coins"></span><span class="fs-amt is-tag">{scene.final}</span></p>
-     <p class="fs-row is-old"><b class="fs-chip">{no}</b><span class="fs-coins"></span><span class="fs-amt">{scene.lost}</span></p>
-     <p class="fs-note"><span>{scene.burned}</span><span class="fs-amt">{burned} $REP</span></p>
+     {/* The ladder as Escalation game left it. Yes is final where it stands, No is lost, and the payout takes
+      the squares out of the rungs, which keep them as open squares; what is left of the fee is named under them. */}
+     <p class="fs-row is-old"><b class="fs-chip">{yes}</b><span class="fs-coins"><i class="is-gone" data-then={`is-gone@${PAY}`}></i></span><span class="fs-amt">{amount(1)}</span></p>
+     <p class="fs-row is-old is-lost" data-then="is-lost@500"><b class="fs-chip">{no}</b><span class="fs-coins" data-place="no" data-origin>{squares(2).map(() => <i class="is-gone" data-then={`is-gone@${PAY + GAP}`}></i>)}</span><span class="fs-tags"><span class="fs-amt">{amount(2)}</span><span class="fs-amt is-tag">{scene.lost}</span></span></p>
+     <p class="fs-row is-now is-final" data-then="is-final@500"><b class="fs-chip" data-place="yes-chip" data-origin>{yes}</b><span class="fs-coins" data-place="yes" data-origin>{squares(4).map(() => <i class="is-gone" data-then={`is-gone@${PAY}`}></i>)}</span><span class="fs-tags"><span class="fs-amt">{amount(4)}</span><span class="fs-amt is-tag">{scene.final}</span></span></p>
+     <div class="fs-grow is-open" data-then={`is-open@${PAY + GAP * 2}`}><div><p class="fs-note is-in" data-then={`is-in@${PAY + GAP * 2 + 400}`}><span>{scene.burned}</span><span class="fs-amt">{burned} $REP</span></p></div></div>
     </> : ladder.map(rung => (
      rung.state === 'new'
-      ? <p class="fs-row is-now" data-then={`is-now@${LAND}`} data-token data-from="fade" data-at={ROW}><b class="fs-chip">{rung.side}</b><span class="fs-coins" data-token data-from={rung.from} data-at={GO} data-land={LAND} data-sum={amount(rung.coins)}>{squares(rung.coins).map(() => <i></i>)}</span><span class="fs-amt is-in" data-then={`is-in@${LAND}`}>{amount(rung.coins)}</span></p>
+      ? <div class="fs-grow is-open" data-then={`is-open@${ROW - 450}`}><div><p class="fs-row is-now" data-then={`is-now@${LAND}`} data-token data-from="fade" data-at={ROW}><b class="fs-chip">{rung.side}</b><span class="fs-coins" data-token data-from={rung.from} data-at={GO} data-land={LAND} data-sum={amount(rung.coins)}>{squares(rung.coins).map(() => <i></i>)}</span><span class="fs-amt is-in" data-then={`is-in@${LAND}`}>{amount(rung.coins)}</span></p></div></div>
       : <p class:list={['fs-row is-old', { 'is-now': rung.state === 'fading' }]} data-then={rung.state === 'fading' ? `is-old@${LAND}` : undefined}><b class="fs-chip">{rung.side}</b><span class="fs-coins">{squares(rung.coins).map(() => <i></i>)}</span><span class="fs-amt">{amount(rung.coins)}</span></p>
     ))}
    </div>
   </div>
-  <span class:list={['fs-lane is-right', right && `is-${right}`]} aria-hidden="true"><Icon name="arrow-right" /></span>
+  <span class:list={['fs-lane is-right', right.cls]} data-then={right.then} aria-hidden="true"><Icon name="arrow-right" /></span>
   <div class="fs-people">
    {(['alice', 'bob'] as const).map(who => (
-    <div class:list={['fs-place', { 'is-idle': !lit(who) }]} data-place={who}>
+    <div class:list={['fs-place', { 'is-idle': !lit(who) }]} data-place={who} data-then={idle(who)}>
      <p class="fs-name">{scene[who]}</p>
      <div class="fs-body">
-      <span class="fs-coins is-small">{squares(held(who).before).map(() => <i class="is-gone"></i>)}{held(who).leaving > 0 && <span class="fs-out" data-origin>{squares(held(who).leaving).map(() => <i class="is-gone" data-then={`is-gone@${GO}`}></i>)}</span>}{squares(held(who).remain).map(() => <i></i>)}</span>
+      <span class="fs-coins is-small">{held(who).leaving > 0 && <span class="fs-out is-spent" style={`--n:${held(who).leaving}`} data-origin data-then={`is-spent@${GO}`}>{squares(held(who).leaving).map(() => <i></i>)}</span>}{squares(held(who).remain).map(() => <i></i>)}</span>
       {step === 'final' && who === 'alice' && pays.map((pay, at) => (
-       <p class="fs-get" data-token data-from="oracle" data-at={PAY + GAP * at} data-land={PAY + GAP * at + TRIP}>
-        <span class="fs-get-name">{pay.name}</span>
-        <span class="fs-coins is-small">{pay.parts.map(part => <i class:list={{ 'is-part': part < 1 }} style={part < 1 ? `--part:${part}` : undefined}></i>)}</span>
-        <b>{pay.sum}</b>
-       </p>
+       <div class="fs-grow is-open" data-then={`is-open@${PAY + GAP * at - 450}`}><div>
+        <p class="fs-get" data-token data-from={origins[at]} data-at={PAY + GAP * at} data-land={PAY + GAP * at + TRIP}>
+         <span class="fs-get-name">{pay.name}</span>
+         <span class="fs-coins is-small">{pay.parts.map(part => <i class:list={{ 'is-part': part < 1 }} style={part < 1 ? `--part:${part}` : undefined}></i>)}</span>
+         <b>{pay.sum}</b>
+        </p>
+       </div></div>
       ))}
      </div>
     </div>
@@ -162,35 +208,66 @@ const pays = [
 <p class:list={['fs-key', { 'is-off': !keyed }]} aria-hidden={keyed ? undefined : 'true'}><i aria-hidden="true"></i><span class="fs-said">{scene.keySaid} </span>{scene.key}</p>
 <style>
  p{margin:0}
- /* Three places in a row, with a lane between each pair; the people's place holds two. */
- /* As tall as the Answer step's scene, the tallest, with its rising reward: every step's picture is one size. */
- .fs{display:grid;grid-template-columns:132px 32px minmax(0,1fr) 32px 188px;align-items:stretch;min-height:328px}
- .fs-people{display:grid;grid-template-rows:minmax(0,1fr) auto;gap:4px;min-width:0}
- .fs-place{display:grid;grid-template-rows:auto 1fr;gap:12px;min-width:0;padding:20px;background:var(--web-well);transition:opacity 420ms var(--augur-ease-reveal)}
- .fs-place.is-oracle{grid-template-rows:auto auto 1fr}
+ /* Every size in the scene is a number of --u, one pixel times the stage's --k (HowItWorks.astro). It was a
+    quarter larger on wide screens (owner, 5 December 2026: "Yes, build it"), which crowded the places' words
+    against their insets ("the font is so big that looks weird"), so --k is 1 at every width again; the unit
+    stays, so the scene can be scaled as one. */
+ .fs,.fs-key{--u:calc(1px * var(--k, 1))}
+ /* Three places in a row, with a lane between each pair; the people's place holds two. Each place is as tall as
+    what it holds, from the top, so no place stands empty (owner, 5 December 2026: "now it looks ugly lol polish
+    this"); where something comes, its room opens first (fs-grow), so a place grows as the story goes. */
+ .fs{display:grid;grid-template-columns:132px 32px minmax(0,1fr) 32px calc(188 * var(--u));align-items:start}
+ /* Where there is room, the app's place is a little wider, so the question typed in it takes three lines. */
+ @media(min-width:1280px){.fs{grid-template-columns:156px 32px minmax(0,1fr) 32px calc(188 * var(--u))}}
+ .fs-people{display:grid;gap:4px;min-width:0}
+ .fs-place{display:grid;gap:12px;min-width:0;padding:20px;background:var(--web-well);transition:opacity 420ms var(--augur-ease-reveal)}
+ /* Room that opens for what comes, or closes after what goes: it takes its height from nothing to all of it, and
+    the gap before it with it, so nothing beside it jumps. What it holds is out of sight while it moves. The boxes
+    that hold such room are columns (flex), where a closed room's negative margin takes back the gap before it;
+    in a grid a row cannot be less than nothing, so the gap would stay. --room is the gap of the box it is in. */
+ .fs-place.is-oracle,.fs-body,.fs-rows{display:flex;flex-direction:column;gap:var(--room)}
+ .fs-place.is-oracle{--place-room:12px;--room:var(--place-room)}
+ .fs-grow{display:grid;grid-template-rows:0fr;min-height:0;margin-top:calc(-1 * var(--room));transition:grid-template-rows 450ms var(--augur-ease-draw),margin-top 450ms var(--augur-ease-draw)}
+ .fs-grow.is-open{grid-template-rows:1fr;margin-top:0}
+ .fs-grow>div{min-height:0}
+ /* The rising reward is shown as its room opens, and goes as it closes: the room's edge cuts it, so the box is
+    never empty while it moves. Nothing is carried into this room, so nothing is cut on its way. */
+ .fs-grow.is-clip>div{overflow:hidden}
  .fs-place.is-idle{opacity:.38}
- .fs-name{display:flex;align-items:center;gap:8px;font:600 15px/20px var(--font-heading);color:var(--color-paper)}
- .fs-name>i{flex:none;width:8px;height:8px;background:var(--color-paper)}
+ .fs-name{display:flex;flex-wrap:wrap;align-items:center;gap:8px;white-space:nowrap;font:600 calc(15 * var(--u))/calc(20 * var(--u)) var(--font-heading);color:var(--color-paper)}
+ .fs-name>i{flex:none;width:calc(8 * var(--u));height:calc(8 * var(--u));background:var(--color-paper)}
  /* The fee: a mark beside Augur Lituus's name, apart from the answers. */
- .fs-fee{display:flex;align-items:center;gap:8px;margin:-6px -8px -6px auto;padding:6px 10px;font:600 14px/20px var(--font-heading);color:var(--muted-foreground);transition:box-shadow 420ms var(--augur-ease-reveal),color 420ms var(--augur-ease-reveal)}
+ .fs-fee{display:flex;align-items:center;gap:8px;margin:-6px -8px -6px auto;padding:6px 10px;font:600 calc(14 * var(--u))/calc(20 * var(--u)) var(--font-heading);color:var(--muted-foreground);transition:box-shadow 420ms var(--augur-ease-reveal),color 420ms var(--augur-ease-reveal)}
  .fs-sum{font-weight:400;font-variant-numeric:tabular-nums;transition:opacity 320ms var(--augur-ease-reveal)}
  /* An amount that is on its way is not yet there. */
- :is(.fs-sum,.fs-amt)[data-then]:not(.is-in){opacity:0}
+ :is(.fs-sum,.fs-amt,.fs-note,.fs-clock,.fs-q)[data-then]:not(.is-in){opacity:0}
+ .fs-note,.fs-clock,.fs-q{transition:opacity 320ms var(--augur-ease-reveal)}
  /* At the step that is about the fee, it is marked as the answers are when they stand. */
  .fs-fee.is-now{box-shadow:inset 0 0 0 2px var(--color-signal);color:var(--color-paper)}
- .fs-q{font:600 18px/24px var(--font-heading);letter-spacing:-.005em;text-wrap:balance}
+ .fs-q{font:600 calc(18 * var(--u))/calc(24 * var(--u)) var(--font-heading);letter-spacing:-.005em;text-wrap:balance}
+ /* The question in the app, as typed: a field in the app's place, as wide as it. What is not typed yet holds its
+    room, so the field does not change size as the words come. Sent, it is carried on a Paper plate, as $REP is,
+    and goes as the question appears in its place. */
+ .fs-body>.fs-grow.is-wide{align-self:stretch}
+ .fs-msg+.fs-coins{margin-top:8px}
+ .fs-msg{position:relative;padding:8px 10px;background:var(--web-quiet);outline:5px solid transparent;font:400 calc(13 * var(--u))/calc(18 * var(--u)) var(--font-body);color:var(--color-paper);text-wrap:pretty;transition:opacity 320ms var(--augur-ease-reveal),background-color 320ms var(--augur-ease-reveal),color 320ms var(--augur-ease-reveal),outline-color 320ms var(--augur-ease-reveal)}
+ .fs-msg.is-plate{z-index:3;background:var(--color-paper);outline-color:var(--color-paper);color:var(--color-navy)}
+ .fs-msg.is-sent{opacity:0}
+ .fs-untyped{visibility:hidden}
+ .fs-caret{display:none;height:1.1em;margin-right:-1.5px;border-left:1.5px solid currentColor;vertical-align:-.2em}
+ .fs-msg.is-typing .fs-caret{display:inline-block;animation:fs-blink 1s steps(1) infinite}
+ @keyframes fs-blink{50%{opacity:0}}
  /* The rising reward, in the Answer step. The fee is one square, the scene's unit enlarged. It is hatched, as
     burned $REP is on the $REP page, and fills with Green from the bottom while no one has reported; when Alice
     does, at 12 h, it stops. The hours are marks up its side; what is burned is named beside the hatched part,
     and what the reporter gets beside the filled one. */
- .fs-place.is-oracle:has(.fs-clock){grid-template-rows:auto auto 1fr auto}
- .fs-clock{--pot:96px;display:grid;grid-template-columns:var(--pot) auto minmax(0,1fr);column-gap:0;row-gap:8px;align-self:end;margin-bottom:4px}
- .fs-clock-name{grid-column:1/-1;font:600 14px/20px var(--font-heading);color:var(--muted-foreground)}
+ .fs-clock{--pot:calc(96 * var(--u));display:grid;grid-template-columns:var(--pot) auto minmax(0,1fr);column-gap:0;row-gap:8px;padding-bottom:calc(8 * var(--u))}
+ .fs-clock-name{grid-column:1/-1;font:600 calc(14 * var(--u))/calc(20 * var(--u)) var(--font-heading);color:var(--muted-foreground)}
  .fs-pot{position:relative;display:block;width:var(--pot);height:var(--pot);background:repeating-linear-gradient(135deg,color-mix(in srgb,var(--color-mist) 80%,transparent) 0 1.5px,transparent 1.5px 9px);box-shadow:inset 0 0 0 1.5px var(--color-mist)}
  .fs-pot i{position:absolute;inset:0;background:var(--color-signal);transform:scaleY(0);transform-origin:bottom}
  .fs-pot i.is-on{transform:scaleY(var(--share));transition:transform var(--run) linear}
  /* The hours: each on its own level of the square, with a short mark that reaches it. */
- .fs-hours{position:relative;width:56px;height:var(--pot);font:600 12px/16px var(--font-heading);font-variant-numeric:tabular-nums;color:var(--muted-foreground)}
+ .fs-hours{position:relative;width:calc(56 * var(--u));height:var(--pot);font:600 calc(12 * var(--u))/calc(16 * var(--u)) var(--font-heading);font-variant-numeric:tabular-nums;color:var(--muted-foreground)}
  .fs-hours>*{position:absolute;left:0;display:flex;align-items:center;gap:6px;transform:translateY(50%);white-space:nowrap}
  .fs-hours>*::before{content:'';width:8px;height:1.5px;background:currentColor}
  .fs-hours>:nth-child(1){bottom:100%}
@@ -199,8 +276,8 @@ const pays = [
  .fs-hours b[data-then]:not(.is-in){opacity:0}
  .fs-cuts{display:grid;align-content:space-between;height:var(--pot)}
  .fs-cuts>span{display:grid;gap:2px}
- .fs-cuts em{font:400 13px/18px var(--font-body);font-style:normal;color:var(--muted-foreground)}
- .fs-cuts b{font:600 18px/24px var(--font-heading);font-variant-numeric:tabular-nums;white-space:nowrap}
+ .fs-cuts em{font:400 calc(13 * var(--u))/calc(18 * var(--u)) var(--font-body);font-style:normal;color:var(--muted-foreground)}
+ .fs-cuts b{font:600 calc(18 * var(--u))/calc(24 * var(--u)) var(--font-heading);font-variant-numeric:tabular-nums;white-space:nowrap}
  .fs-cuts .is-reward b{color:var(--color-signal)}
  /* Where the stage is two columns on a small screen, Augur Lituus's place is too narrow for the two amounts
     beside the square. They stand under it then, each on one line, its name on the left and its amount on the
@@ -213,19 +290,35 @@ const pays = [
   .fs-cuts b{font-size:14px;line-height:20px}
  }
  /* What a side place holds: its $REP, and what it receives. */
- .fs-body{display:grid;align-content:start;justify-items:start;gap:8px;min-height:24px}
+ .fs-body{--room:8px;align-items:flex-start;min-height:24px;transition:margin-top 450ms var(--augur-ease-draw),min-height 450ms var(--augur-ease-draw)}
+ /* Beside the places, a place is a column too, and a body that holds nothing (the app's, between the question
+    leaving and the answer coming) takes no room and no gap, so the place is only its name; it opens with what
+    comes into it. */
+ @media(min-width:700px){
+  .fs-place:not(.is-oracle){display:flex;flex-direction:column;gap:12px}
+  .fs-body:not(:has(>:not(.fs-grow:not(.is-open)))){min-height:0;margin-top:-12px}
+ }
  /* The answers, as a ladder: each rung twice the last. */
- .fs-rows{display:grid;align-content:end;gap:4px}
- .fs-row{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;column-gap:12px;min-height:48px;padding:6px 14px 6px 10px;background:var(--web-quiet);transition:opacity 420ms var(--augur-ease-reveal),box-shadow 420ms var(--augur-ease-reveal)}
+ .fs-rows{--room:4px;transition:margin-top 450ms var(--augur-ease-draw)}
+ /* Before the first answer (Ask), the ladder holds nothing yet and takes no gap either, so the question has the
+    place's inset under it as above it; the gap opens with the first answer's room. */
+ .fs-rows:not(:has(>.fs-row,>.fs-grow.is-open)){margin-top:calc(-1 * var(--place-room))}
+ .fs-row{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;column-gap:12px;min-height:calc(48 * var(--u));padding:6px 14px 6px 10px;background:var(--web-quiet);transition:opacity 420ms var(--augur-ease-reveal),box-shadow 420ms var(--augur-ease-reveal)}
  /* The answer that stands now has a Green border; one that has been challenged fades. */
  .fs-row.is-now:not(.is-old){box-shadow:inset 0 0 0 2px var(--color-signal)}
  .fs-row.is-old{opacity:.38}
- .fs-chip{display:grid;place-items:center;min-width:46px;height:30px;padding:0 10px;background:var(--web-raised);font:600 14px/20px var(--font-heading);white-space:nowrap;transition:background-color 360ms var(--augur-ease-reveal),color 360ms var(--augur-ease-reveal),outline-color 320ms var(--augur-ease-reveal)}
- /* $REP: a Green square, one for 15. One that has left stays as an open square where it was held, so what was
-    put in can still be counted against what is left. */
+ .fs-chip{display:grid;place-items:center;min-width:calc(46 * var(--u));height:calc(30 * var(--u));padding:0 10px;background:var(--web-raised);font:600 calc(14 * var(--u))/calc(20 * var(--u)) var(--font-heading);white-space:nowrap;transition:background-color 360ms var(--augur-ease-reveal),color 360ms var(--augur-ease-reveal),outline-color 320ms var(--augur-ease-reveal)}
+ /* $REP: a Green square, one for 15. In the answers, one that has been paid out stays as an open square, so
+    what was put in can still be counted against what is left. */
  .fs-coins,.fs-out{display:flex;flex-wrap:wrap;gap:3px}
- .fs-coins i{width:20px;height:20px;background:var(--color-signal);transition:background-color 320ms var(--augur-ease-reveal),box-shadow 320ms var(--augur-ease-reveal),outline-color 320ms var(--augur-ease-reveal)}
- .fs-coins.is-small i{width:12px;height:12px}
+ /* What leaves a wallet: its squares fade under the plate that carries them, and their room closes, with the gap
+    after it, as the plate sets off, so what is still held moves up. */
+ .fs-out{flex:none;flex-wrap:nowrap;width:calc(var(--n) * 12 * var(--u) + (var(--n) - 1) * 3px);overflow:hidden;transition:width 450ms var(--augur-ease-draw) var(--pick),margin-right 450ms var(--augur-ease-draw) var(--pick)}
+ .fs-out.is-spent{width:0;margin-right:-3px}
+ .fs-out i{flex:none;transition:opacity 320ms var(--augur-ease-reveal)}
+ .fs-out.is-spent i{opacity:0}
+ .fs-coins i{width:calc(20 * var(--u));height:calc(20 * var(--u));background:var(--color-signal);transition:background-color 320ms var(--augur-ease-reveal),box-shadow 320ms var(--augur-ease-reveal),outline-color 320ms var(--augur-ease-reveal)}
+ .fs-coins.is-small i{width:calc(12 * var(--u));height:calc(12 * var(--u))}
  .fs-coins i.is-gone{background-color:transparent;box-shadow:inset 0 0 0 1.5px var(--outline)}
  /* A part of a square: filled from the bottom as far as it goes, as the fee's square is, and open above. */
  .fs-coins i.is-part{background:linear-gradient(to top,var(--color-signal) calc(var(--part) * 100%),transparent 0);box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--color-signal) 55%,transparent)}
@@ -241,31 +334,41 @@ const pays = [
  .fs-coins[data-token].is-moving,.fs-get.is-moving{outline-color:var(--color-paper);background-color:var(--color-paper)}
  .fs-get.is-moving{color:var(--color-navy)}
  .fs-fee i[data-token].is-moving,.fs-chip.is-answer.is-moving{outline-color:var(--color-paper)}
- [data-sum]::after{content:attr(data-sum);content:attr(data-sum) / '';position:absolute;left:calc(100% + 5px);top:-5px;bottom:-5px;display:grid;place-items:center;padding:0 10px 0 5px;background:var(--color-paper);color:var(--color-navy);font:600 13px/1 var(--font-heading);font-variant-numeric:tabular-nums;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity 320ms var(--augur-ease-reveal)}
+ [data-sum]::after{content:attr(data-sum);content:attr(data-sum) / '';position:absolute;left:calc(100% + 5px);top:-5px;bottom:-5px;display:grid;place-items:center;padding:0 10px 0 5px;background:var(--color-paper);color:var(--color-navy);font:600 calc(13 * var(--u))/1 var(--font-heading);font-variant-numeric:tabular-nums;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity 320ms var(--augur-ease-reveal)}
  .is-moving[data-sum]::after{opacity:1}
- .fs-amt{font-size:14px;line-height:20px;font-variant-numeric:tabular-nums;color:var(--muted-foreground);white-space:nowrap;transition:opacity 320ms var(--augur-ease-reveal),color 320ms var(--augur-ease-reveal)}
+ .fs-amt{font-size:calc(14 * var(--u));line-height:calc(20 * var(--u));font-variant-numeric:tabular-nums;color:var(--muted-foreground);white-space:nowrap;transition:opacity 320ms var(--augur-ease-reveal),color 320ms var(--augur-ease-reveal)}
  /* Final: Green, on the answer and on the copy of it the app receives. */
  .fs-row.is-final .fs-chip,.fs-chip.is-answer{background:var(--color-signal);color:var(--color-navy)}
- .fs-amt.is-tag{font:600 14px/20px var(--font-heading);opacity:0}
+ .fs-amt.is-tag{font:600 calc(14 * var(--u))/calc(20 * var(--u)) var(--font-heading);opacity:0}
  .fs-row.is-final .is-tag{opacity:1;color:var(--color-signal)}
- .fs-chip.is-answer{height:38px;padding:0 16px;font-size:16px}
+ /* At the last step a rung's amount gives way to what became of it, in the same place. */
+ .fs-tags{display:grid;justify-items:end}
+ .fs-tags>*{grid-area:1/1}
+ .fs-row:is(.is-final,.is-lost) .fs-tags>:not(.is-tag){opacity:0}
+ .fs-row.is-lost .fs-tags .is-tag{opacity:1;font-weight:400}
+ .fs-chip.is-answer{height:calc(38 * var(--u));padding:0 16px;font-size:calc(16 * var(--u))}
  /* What is left of the fee, under the answers, on their own edges. */
- .fs-note{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 12px;margin-top:6px;padding:0 14px 0 10px;font-size:14px;line-height:20px;color:var(--muted-foreground)}
+ .fs-note{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 12px;margin-top:6px;padding:0 14px 0 10px;font-size:calc(14 * var(--u));line-height:calc(20 * var(--u));color:var(--muted-foreground)}
+ /* Its amount has a decimal point, which tabular figures in the body face set a figure wide. */
+ .fs-note .fs-amt{font-variant-numeric:normal}
  /* What Alice receives: its name, and under it the amount, drawn to scale and written. The amounts stand in
     one column, after the room of five squares. */
- .fs-get{display:grid;grid-template-columns:72px auto;column-gap:8px;row-gap:2px;align-items:center;font:600 13px/18px var(--font-heading);white-space:nowrap}
+ .fs-get{display:grid;grid-template-columns:calc(72 * var(--u)) auto;column-gap:8px;row-gap:2px;align-items:center;font:600 calc(13 * var(--u))/calc(18 * var(--u)) var(--font-heading);white-space:nowrap}
  .fs-get-name{grid-column:1/-1;color:var(--muted-foreground);transition:color 320ms var(--augur-ease-reveal)}
  .fs-get b{font-weight:600;font-variant-numeric:tabular-nums}
  .fs-get .fs-coins{flex-wrap:nowrap}
  .fs-get.is-moving .fs-get-name{color:inherit}
  /* A lane, and the way it runs. */
- .fs-lane{display:grid;place-items:center;color:var(--color-paper);opacity:.18}
- .fs-lane :global(.web-icon),.fs-lane :global(.web-icon>span),.fs-lane :global(.web-icon svg){width:16px;height:16px}
+ .fs-lane{display:grid;place-items:center;color:var(--color-paper);opacity:.18;transition:opacity 320ms var(--augur-ease-reveal)}
+ .fs-lane :global(.web-icon){transition:transform 420ms var(--augur-ease-draw)}
+ /* Beside the places, a lane's arrow stands on the line of their names. */
+ @media(min-width:700px){.fs-lane{height:calc(20 * var(--u));margin-top:20px}}
+ .fs-lane :global(.web-icon),.fs-lane :global(.web-icon>span),.fs-lane :global(.web-icon svg){width:calc(16 * var(--u));height:calc(16 * var(--u))}
  .fs-lane:is(.is-in,.is-out){opacity:1}
  .fs-lane:is(.is-left.is-out,.is-right.is-in) :global(.web-icon){transform:rotate(180deg)}
  /* What a square is: drawn once, under the scene, with what it stands for. Its words are only spoken. */
- .fs-key{position:relative;display:flex;align-items:center;justify-content:flex-end;gap:8px;margin-top:12px;font:600 14px/20px var(--font-heading);font-variant-numeric:tabular-nums;color:var(--muted-foreground)}
- .fs-key i{flex:none;width:14px;height:14px;background:var(--color-signal)}
+ .fs-key{position:relative;align-self:end;display:flex;align-items:center;justify-content:flex-end;gap:8px;margin-top:12px;font:600 calc(14 * var(--u))/calc(20 * var(--u)) var(--font-heading);font-variant-numeric:tabular-nums;color:var(--muted-foreground)}
+ .fs-key i{flex:none;width:calc(14 * var(--u));height:calc(14 * var(--u));background:var(--color-signal)}
  .fs-key.is-off{visibility:hidden}
  .fs-said{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
  /* The fork: the fork section's own drawing (ForkSplit.astro), at the middle of the scene. */
@@ -274,10 +377,9 @@ const pays = [
  /* On a narrow screen the places stand one over the other, and the lanes run down and up. */
  @media(max-width:699px){
   .fs{grid-template-columns:minmax(0,1fr);min-height:0}
-  .fs-place{grid-template-rows:none;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:8px 16px;padding:12px 16px}
-  .fs-place.is-oracle{grid-template-columns:minmax(0,1fr);grid-template-rows:none;padding:16px}
-  .fs-people{grid-template-rows:none}
-  .fs-body{min-width:0;justify-items:end;gap:6px}
+  .fs-place{grid-template-columns:auto minmax(0,1fr);align-items:center;gap:8px 16px;padding:12px 16px}
+  .fs-place.is-oracle{--place-room:8px;align-items:stretch;padding:16px}
+  .fs-body{--room:6px;min-width:0;align-items:flex-end}
   .fs-lane{height:28px}
   .fs-lane :global(.web-icon){transform:rotate(90deg)}
   .fs-lane:is(.is-left.is-out,.is-right.is-in) :global(.web-icon){transform:rotate(-90deg)}

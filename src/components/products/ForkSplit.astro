@@ -17,12 +17,13 @@
  * the screen: its box is a size container, and each narrower room has its own set, chosen so that a branch's
  * holders always stand in one row and no branch is narrower than its name. The false branch is filled until it
  * loses its value (`is-empty`); the step draws it emptied from the start, since its words do not speak of value. */
+import { FORK } from './step-times';
 interface Side { side: 'truth' | 'wrong' | 'other'; name: string; holders: number; share?: string; text?: string }
 interface Props { all: string; sides: readonly Side[]; step?: boolean }
 const { all, sides, step = false } = Astro.props;
 const total = sides.reduce((sum, side) => sum + side.holders, 0);
 // In the step: when the branches appear, and when each holder leaves the bar, in ms from the step's start.
-const COPY = 500, NEXT = 300, GO = 2100, EACH = 140;
+const { COPY, NEXT, GO, EACH } = FORK;
 const first = sides.map((_, index) => sides.slice(0, index).reduce((sum, side) => sum + side.holders, 0));
 ---
 <div class="fk-box">

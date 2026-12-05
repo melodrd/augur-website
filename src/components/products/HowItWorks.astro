@@ -3,10 +3,14 @@ import Icon from '../primitives/Icon.astro';
 import StepScene from './StepScene.astro';
 import OpenAnswer from './OpenAnswer.astro';
 import { how } from '../../data/product-page';
+import { said } from './step-times';
 /** Augur Lituus's part of the page: what it is, then how it works.
- * What it is. On the left a claim at the hero’s size, "Same question. No one has the final say.", and one
- * sentence on how it answers. On the right, one tile with one picture in it: a crowd in which anyone answers and
- * anyone challenges (OpenAnswer.astro, which has its history).
+ * What it is. On the left a claim, "Same question. No one has the final say.", and one sentence on how it
+ * answers, standing on the picture's lines: the claim's capitals start on the tile's top edge and the sentence's
+ * last line sits on the line of the card's foot (owner, 5 December 2026: "could be better structured aligned size
+ * font placement"). On the right, one tile with one picture in it: large words that roll through what
+ * anyone can do, "In Augur Lituus, anyone can ask." to "no one can veto it.", over the question and its answer
+ * (OpenAnswer.astro, which has its history).
  * How it works, one step at a time (owner: "should show one step at the time! Not everything at the screen").
  * One stage. Along its top, the whole process on a rail: six stages, of which two, the escalation game and the
  * fork, are drawn open and say when they happen. Under the rail, a single step: on the left its number, its name
@@ -33,11 +37,13 @@ import { how } from '../../data/product-page';
 const { steps, process } = how;
 // Each stage's number. Final has a tick in place of one, so the fork after it is 5 (Augus, 3 December 2026).
 const number = (id: string) => process.stages.filter(stage => stage.id !== 'final').findIndex(stage => stage.id === id) + 1;
+// A step's longer text, sentence by sentence, each with the moment it comes in (step-times.ts).
+const sentences = (id: string, text: string) => text.split(/(?<=[.?!])\s+(?=[A-Z])/).map((line, at) => ({ line, at: said[id]?.[at] ?? 0 }));
 ---
 <section class="site-container lh" id="augur-lituus" aria-labelledby="lh-title">
  <div class="lh-inner">
   <div class="lh-copy">
-   <h2 id="lh-title" class="lh-title" data-reveal>{how.claim.map(line => <span>{'stress' in line && <em>{line.stress}</em>}{line.text} </span>)}</h2>
+   <h2 id="lh-title" class="lh-title" data-reveal>{how.claim.map(line => <span>{line} </span>)}</h2>
    <p class="lead augur-type-editorial-lead lh-lead" data-reveal>{how.idea}</p>
   </div>
   <OpenAnswer />
@@ -70,11 +76,10 @@ const number = (id: string) => process.stages.filter(stage => stage.id !== 'fina
       <p class="hw-head">
        <span class="hw-n" aria-hidden="true">{step.id === 'final' ? <Icon name="check" /> : number(step.id)}</span>
        {process.stages[index]!.when && <span class="hw-if">{process.stages[index]!.when}</span>}
-       {step.id === 'fork' && <b class="hw-rare">{how.rare}</b>}
       </p>
-      <h3>{step.title}</h3>
+      <div class="hw-title"><h3>{step.title}</h3>{step.id === 'fork' && <b class="hw-rare">{how.rare}</b>}</div>
       <p class="hw-s">{step.text}</p>
-      <p class="hw-more">{step.more}</p>
+      <p class="hw-more">{sentences(step.id, step.more).map(({ line, at }) => <><span class="hw-said" data-then={`is-said@${at}`}>{line}</span>{' '}</>)}</p>
      </div>
      <figure class="hw-pic" data-pic><StepScene step={step.id} /></figure>
     </li>
@@ -84,6 +89,7 @@ const number = (id: string) => process.stages.filter(stage => stage.id !== 'fina
 </section>
 <script>
  import { animate, inView } from 'motion';
+ import { PICK } from './step-times';
 
  // How it works: one step on the stage at a time, turning through all six and round again.
  const section = document.querySelector<HTMLElement>('[data-how]');
@@ -98,25 +104,39 @@ const number = (id: string) => process.stages.filter(stage => stage.id !== 'fina
   // holders are carried; how long $REP is shown where it is held before it is carried across (StepScene.astro
   // gives each piece its start and its landing); and how long the step before stays while the next comes in.
   const HOLD = 8.5, HOLDS: Record<string, number> = { answer: 12, final: 10 };
-  const carry = { type: 'spring', visualDuration: .7, bounce: .12 } as const, PICK = 450, SHOWN = 220, LEAVE = .32;
+  const carry = { type: 'spring', visualDuration: .7, bounce: .12 } as const, SHOWN = 220, LEAVE = .32;
   let index = 0, visible = false, inside = false, run = 0, pieces: number[] = [], moves: ReturnType<typeof animate>[] = [], scene = 0;
+  // When the step being played has put in its last piece (performance.now()), and whether the stage has started.
+  let ends = 0, started = false;
   let leaving: { step: HTMLElement; fade: ReturnType<typeof animate> } | undefined;
   let timer: ReturnType<typeof animate> | undefined;
   const clear = (element: HTMLElement) => { element.style.opacity = ''; element.style.transform = ''; };
   const part = (step: HTMLElement, name: string) => step.querySelector<HTMLElement>(`[data-${name}]`)!;
   const each = (step: HTMLElement, name: string) => [...step.querySelectorAll<HTMLElement>(`[data-${name}]`)];
-  // A class a step adds part-way through, written "class@ms".
-  const then = (element: HTMLElement) => { const [name, at] = element.dataset.then!.split('@'); return { name: name!, at: Number(at) }; };
-  // A step at rest is its end state: every square where it ends up, every class in place.
-  // Whatever was still on its way is stopped where it is, and then put in its place.
-  const rest = (step: HTMLElement) => {
+  // The classes a step changes part-way through: "class@ms" arrives at ms, "-class@ms" is there from the start
+  // and goes at ms (StepScene.astro). An element may carry several, apart by spaces.
+  const then = (element: HTMLElement) => element.dataset.then!.split(' ').map(entry => { const [name, at] = entry.split('@'); const off = name!.startsWith('-'); return { name: off ? name!.slice(1) : name!, at: Number(at), off }; });
+  // Whatever is still on its way is stopped where it is.
+  const halt = () => {
    scene += 1;
    pieces.forEach(clearTimeout); pieces = [];
    moves.forEach(move => move.stop()); moves = [];
-   for (const token of each(step, 'token')) { clear(token); token.classList.remove('is-moving'); }
-   for (const element of each(step, 'then')) element.classList.add(then(element).name);
-   for (const element of each(step, 'count')) element.textContent = count(element).to.toFixed(1);
   };
+  // A step at rest is its end state: every square where it ends up, every class in place.
+  const settle = (step: HTMLElement) => {
+   for (const token of each(step, 'token')) { clear(token); token.classList.remove('is-moving'); }
+   for (const element of each(step, 'then')) for (const { name, off } of then(element)) element.classList.toggle(name, !off);
+   for (const element of each(step, 'count')) element.textContent = count(element).to.toFixed(1);
+   for (const element of each(step, 'type')) type(element, element.dataset.text!.length);
+   for (const element of each(step, 'send')) clear(element);
+  };
+  // Words typed part-way, written "startMs,endMs" with the words in data-text (the app's question, at Ask): what
+  // is typed, then the caret, then what is still to come, which holds its room.
+  const type = (element: HTMLElement, upTo: number) => {
+   const text = element.dataset.text!, [typed, , coming] = element.children;
+   typed!.textContent = text.slice(0, upTo); coming!.textContent = text.slice(upTo);
+  };
+  const rest = (step: HTMLElement) => { halt(); settle(step); ends = 0; };
   // A figure that counts part-way through a step, written "from,to,startMs,endMs" (the rising reward).
   const count = (element: HTMLElement) => { const [from, to, at, end] = element.dataset.count!.split(',').map(Number); return { from: from!, to: to!, at: at!, end: end! }; };
   // What a step adds, played from its start: each square leaves the place it comes from and is carried to
@@ -124,19 +144,47 @@ const number = (id: string) => process.stages.filter(stage => stage.id !== 'fina
   const arrive = (step: HTMLElement) => {
    rest(step);
    const mine = scene;
+   // Its last piece: the latest class, landing or count.
+   const last = Math.max(0, ...each(step, 'then').flatMap(element => then(element).map(({ at }) => at)),
+    ...each(step, 'token').map(token => Number(token.dataset.land ?? Number(token.dataset.at) + 900)),
+    ...each(step, 'count').map(element => count(element).end),
+    ...each(step, 'send').map(element => Number(element.dataset.land)));
+   ends = performance.now() + last;
    const settle = (token: HTMLElement, move: ReturnType<typeof animate>) => { moves.push(move); move.then(() => { if (mine !== scene) return; token.classList.remove('is-moving'); requestAnimationFrame(() => { if (mine === scene) clear(token); }); }); };
+   // The step's start is put in place at once, without its transitions, so it is exactly where the step before
+   // ended; only what changes from there moves.
+   step.classList.add('is-setting');
    for (const element of each(step, 'then')) {
-    const { name, at } = then(element);
-    element.classList.remove(name);
-    pieces.push(window.setTimeout(() => element.classList.add(name), at));
+    for (const { name, at, off } of then(element)) {
+     element.classList.toggle(name, off);
+     pieces.push(window.setTimeout(() => element.classList.toggle(name, !off), at));
+    }
    }
    for (const element of each(step, 'count')) {
     const { from, to, at, end } = count(element);
     element.textContent = from.toFixed(1);
     pieces.push(window.setTimeout(() => { if (mine === scene) moves.push(animate(from, to, { duration: (end - at) / 1000, ease: 'linear', onUpdate: value => { element.textContent = value.toFixed(1); } })); }, at));
    }
+   // A piece that is still to come is out of sight from the start, not faded out.
+   for (const token of each(step, 'token')) token.style.opacity = '0';
+   for (const element of each(step, 'type')) {
+    const [at, end] = element.dataset.type!.split(',').map(Number), length = element.dataset.text!.length;
+    type(element, 0);
+    pieces.push(window.setTimeout(() => { if (mine === scene) moves.push(animate(0, length, { duration: (end! - at!) / 1000, ease: 'linear', onUpdate: value => type(element, Math.round(value)) })); }, at));
+   }
+   // Words that are sent (the question): shown on their plate where they are, then carried to the place that
+   // receives them, landing at their time, where they go as what they stand for appears.
+   for (const element of each(step, 'send')) {
+    const at = Number(element.dataset.at) + PICK, land = Number(element.dataset.land);
+    pieces.push(window.setTimeout(() => {
+     const target = step.querySelector<HTMLElement>(`[data-receive="${element.dataset.send}"]`)!;
+     const from = element.getBoundingClientRect(), to = target.getBoundingClientRect();
+     moves.push(animate(element, { x: [0, to.left - from.left], y: [0, to.top - from.top] }, { duration: (land - at) / 1000, ease: [.5, 0, .2, 1] }));
+    }, at));
+   }
+   void step.offsetWidth;
+   step.classList.remove('is-setting');
    for (const token of each(step, 'token')) {
-    token.style.opacity = '0';
     pieces.push(window.setTimeout(() => {
      const from = token.dataset.from!;
      // A piece that comes from nowhere simply appears, in place, so what it holds can be measured against it.
@@ -156,20 +204,28 @@ const number = (id: string) => process.stages.filter(stage => stage.id !== 'fina
   };
   // The step before does not vanish: it stays in place and fades while the next comes in over it, so the stage
   // is never empty. If the stage moves on again before it has gone, it is taken away at once.
-  const gone = () => { if (!leaving) return; leaving.fade.stop(); leaving.step.classList.remove('is-leaving'); for (const name of ['words', 'pic']) clear(part(leaving.step, name)); leaving = undefined; };
+  const gone = () => { if (!leaving) return; leaving.fade.stop(); leaving.step.classList.remove('is-leaving'); for (const name of ['words', 'pic']) clear(part(leaving.step, name)); settle(leaving.step); leaving = undefined; };
   const show = (next: number, moved = true) => {
    const from = steps[index]!, to = steps[next]!;
+   // From Answer to Final a step starts as the one before it ended, so going on to it is one picture carrying
+   // on: the picture is not faded, only the words (owner, 5 December 2026: "the should be continuous"). That
+   // holds once the step before has played to its end; picked part-way through (a click on the rail), it would
+   // jump to its end first, so it fades out where it stands instead and is put at its end once it is out of
+   // sight (owner, 5 December 2026: "if i click directly on 'answer' then it glitches").
+   const ids = [from.dataset.step, to.dataset.step];
+   const onward = next === index + 1 && !ids.includes('fork') && performance.now() >= ends;
    gone();
-   if (from !== to) rest(from);
+   halt();
+   if (from !== to && onward) settle(from);
    index = next;
    from.classList.remove('is-now');
    to.classList.add('is-now');
    if (moved && from !== to) {
     from.classList.add('is-leaving');
     // Its words go quickly, so two texts are not read through each other; its picture, which is the same scene,
-    // goes at the pace the next one comes.
+    // goes at the pace the next one comes, or at once where the next carries it on.
     animate(part(from, 'words'), { opacity: [1, 0] }, { duration: LEAVE / 2, ease: 'easeOut' });
-    const fade = animate(part(from, 'pic'), { opacity: [1, 0] }, { duration: LEAVE, ease: 'easeOut' });
+    const fade = animate(part(from, 'pic'), { opacity: onward ? [0, 0] : [1, 0] }, { duration: onward ? 0 : LEAVE, ease: 'easeOut' });
     leaving = { step: from, fade };
     fade.then(() => { if (leaving?.fade === fade) gone(); });
    }
@@ -183,7 +239,7 @@ const number = (id: string) => process.stages.filter(stage => stage.id !== 'fina
    if (rail.scrollWidth > rail.clientWidth) rail.scrollTo({ left: rail.scrollLeft + item.getBoundingClientRect().left - rail.getBoundingClientRect().left - parseFloat(getComputedStyle(rail).paddingLeft), behavior: moved ? 'smooth' : 'instant' });
    if (moved) {
     animate(part(to, 'words'), { opacity: [0, 1], y: [14, 0] }, { duration: .45, ease }).then(() => requestAnimationFrame(() => clear(part(to, 'words'))));
-    animate(part(to, 'pic'), { opacity: [0, 1] }, { duration: .4, ease }).then(() => requestAnimationFrame(() => clear(part(to, 'pic'))));
+    if (!onward) animate(part(to, 'pic'), { opacity: [0, 1] }, { duration: .4, ease }).then(() => requestAnimationFrame(() => clear(part(to, 'pic'))));
    }
    // A step that is shown without being seen stands in its end state; one that is seen plays.
    if (moved) arrive(to); else rest(to);
@@ -203,14 +259,13 @@ const number = (id: string) => process.stages.filter(stage => stage.id !== 'fina
   };
   // Picking a stage shows it at once, in the stage, and the turning goes on from there. Nothing here moves the
   // page.
-  links.forEach((link, at) => link.addEventListener('click', event => { event.preventDefault(); show(at); turn(); }));
+  links.forEach((link, at) => link.addEventListener('click', event => { event.preventDefault(); started = true; show(at); turn(); }));
   stage.addEventListener('focusin', () => { inside = stage.querySelector(':focus-visible') !== null; pace(); });
   stage.addEventListener('focusout', () => { inside = false; pace(); });
   section.classList.add('is-ready');
   show(0, false);
   // It starts from the first step the first time that step's picture is on screen, so what the picture does is
   // seen; after that it carries on from where it was, while the stage is in view.
-  let started = false;
   inView(part(steps[0]!, 'pic'), () => { if (started) return; started = true; show(0); turn(); }, { amount: .7 });
   inView(stage, () => { visible = true; pace(); return () => { visible = false; pace(); }; }, { amount: .5 });
   document.addEventListener('visibilitychange', pace);
@@ -222,10 +277,25 @@ const number = (id: string) => process.stages.filter(stage => stage.id !== 'fina
  /* What it is: the claim and one sentence on the left; its picture on the right. */
  .lh{padding-block:calc(var(--section-space,96px) + 24px) 0}
  .lh-inner{display:grid;grid-template-columns:minmax(0,500fr) minmax(0,668fr);column-gap:80px;align-items:center}
- .lh-title{margin:0;font-size:clamp(2.25rem,3.9vw,3.5rem);line-height:1.125;letter-spacing:-.02em}
+ .lh-title{margin:0;font-size:clamp(2.25rem,3.35vw,3rem);line-height:1.125;letter-spacing:-.02em}
  .lh-title span{display:block}
  .lh-title span:first-child{color:var(--muted-foreground)}
  .lh-lead{margin-top:24px;color:var(--muted-foreground);text-wrap:pretty}
+ /* Beside the tile, the words take its lines: the column is the tile's height, the claim at its top with its
+    capitals on the tile's edge (in Sora they start .1725em into a line 1.125 high), and the sentence at its foot,
+    its last baseline on the line of the card's foot, which is the tile's padding above the tile's own (in
+    Schibsted Grotesk a line 1.5 high ends .39em under its baseline). The claim and the sentence are sized so they
+    fit in that height from 1100px up; at 1440px the sentence is as tall as the card beside it. Below 1100px the
+    picture takes its narrow form, shorter than the words, so they stand centred beside it. */
+ @media(min-width:1024px){.lh-lead{font-size:18px;line-height:1.5}}
+ @media(min-width:1201px){.lh-lead{font-size:20px}}
+ @media(min-width:1100px){
+  .lh-inner{align-items:stretch}
+  .lh-copy{display:flex;flex-direction:column;justify-content:space-between;padding-bottom:40px}
+  .lh-title{margin-top:-.1725em}
+  .lh-lead{margin-bottom:-.39em}
+ }
+ @media(min-width:1100px) and (max-width:1200px){.lh-copy{padding-bottom:32px}}
  .section-heading .lead{color:var(--muted-foreground)}
  .lead a{color:var(--color-paper)}
  /* The stage: the whole process along its top, and under it one step. */
@@ -248,7 +318,9 @@ const number = (id: string) => process.stages.filter(stage => stage.id !== 'fina
  .hw-map li.is-now a{color:var(--color-paper)}
  .hw-map li.is-now .hw-dot{background:var(--color-paper);box-shadow:none;color:var(--color-navy)}
  .hw-map li.is-now.is-end .hw-dot{background:var(--color-signal)}
- .hw-map li.is-done:not(:has(+.is-if)):not(.is-if)::before{background:var(--color-paper)}
+ /* The way the story has come is drawn solid and white, through the stages only some reach too (owner,
+    5 December 2026: "the line also stays traced instead of white if i click on it"). */
+ .hw-map li.is-done::before{background:var(--color-paper)}
  /* With the script, only the stage being shown is at full strength (owner, 27 November 2026: "fade a little bit
     the other steps ... and keep only the one in focus", "visual cognitive overload"). The others step back, and
     come forward under the pointer or the keyboard. */
@@ -256,14 +328,16 @@ const number = (id: string) => process.stages.filter(stage => stage.id !== 'fina
  .hw.is-ready .hw-map a{transition:opacity 320ms var(--augur-ease-reveal),color 240ms}
  .hw.is-ready .hw-map li:not(.is-now) a{opacity:.5}
  .hw.is-ready .hw-map li:not(.is-now) a:is(:hover,:focus-visible){opacity:1}
- .hw.is-ready .hw-map li:not(.is-now)::before{opacity:.5}
+ .hw.is-ready .hw-map li:not(.is-done)::before{opacity:.5}
  /* The line that fills until the next step. */
  .hw-timer{height:3px;background:var(--web-raised)}
  .hw-timer i{display:block;height:100%;background:var(--color-signal);transform:scaleX(0);transform-origin:left}
  .hw:not(.is-ready) .hw-timer{visibility:hidden}
  /* One step: its number, its name and one sentence on the left; its picture on the right. */
  .hw-steps{display:grid;grid-template-columns:minmax(0,1fr);margin:0;padding:0;list-style:none}
- .hw-step{display:grid;grid-template-columns:minmax(0,372fr) minmax(0,740fr);column-gap:56px;align-items:center;min-height:456px;padding:48px 40px;scroll-margin-top:120px}
+ .hw-step{display:grid;grid-template-columns:minmax(0,372fr) minmax(0,740fr);column-gap:56px;align-items:start;padding:48px 40px;scroll-margin-top:120px}
+ /* A step's start is put in place without its transitions (the script's arrive). */
+ .hw-step.is-setting,.hw-step.is-setting :global(*){transition:none !important}
  .hw-step+.hw-step{box-shadow:inset 0 4px 0 var(--web-well)}
  /* With the script, the steps share one place, and only the one being shown is there. */
  .hw.is-ready .hw-step{grid-area:1/1;box-shadow:none}
@@ -272,21 +346,41 @@ const number = (id: string) => process.stages.filter(stage => stage.id !== 'fina
  .hw.is-ready .hw-step.is-leaving{visibility:visible;pointer-events:none}
  .hw-words{display:grid;justify-items:start;gap:16px;min-width:0}
  .hw-head{display:flex;align-items:center;gap:14px;margin-bottom:8px}
+ /* On the stage the rail over it already says the step's number and when it happens, so the step says only its
+    name (owner, 5 December 2026, "Yes, build it", of saying each thing once). Where the steps stand one under the
+    other, each keeps its number and when. */
+ .hw.is-ready .hw-head{display:none}
+ .hw-title{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px}
+ /* On the stage the step's name starts on the line of the picture's top: in Sora its capitals start .15em into a
+    line 1.08 high. */
+ .hw.is-ready .hw-title h3{margin-top:-.15em}
+ /* The longer text comes in a sentence at a time, each when the picture does what it says (step-times.ts), and
+    stays; its room is kept from the start, so nothing moves. */
+ .hw.is-ready .hw-said{transition:opacity 450ms var(--augur-ease-reveal)}
+ .hw.is-ready .hw-said:not(.is-said){opacity:0}
  .hw-n{display:grid;place-items:center;width:44px;height:44px;background:var(--color-paper);color:var(--color-navy);font:600 18px/1 var(--font-heading)}
  .hw-n :global(.web-icon),.hw-n :global(.web-icon>span),.hw-n :global(.web-icon svg){width:20px;height:20px}
  [data-step=final] .hw-n{background:var(--color-signal)}
  /* A stage only some questions reach says when, beside its number, and its number is drawn open. */
  .hw-step.is-if .hw-n{background:none;box-shadow:inset 0 0 0 1.5px var(--color-mist);color:var(--color-paper)}
  .hw-if{font:600 15px/24px var(--font-heading);color:var(--muted-foreground)}
- h3{font:600 clamp(34px,3.6vw,52px)/1.08 var(--font-heading);letter-spacing:-.025em}
- .hw-s{max-width:18em;font-size:21px;line-height:32px;text-wrap:pretty}
+ /* The step's name, its sentence and its longer text are set a step down from the section's own sizes, so the
+    picture beside them, which does the explaining, is not outweighed (same message). */
+ h3{font:600 clamp(28px,2.6vw,38px)/1.08 var(--font-heading);letter-spacing:-.02em}
+ .hw-s{max-width:18em;font-size:18px;line-height:28px;text-wrap:pretty}
  /* What is happening in the picture beside it. */
- .hw-more{max-width:26em;padding-left:16px;box-shadow:inset 2px 0 0 var(--color-signal);font-size:16px;line-height:26px;color:var(--muted-foreground);text-wrap:pretty}
+ .hw-more{max-width:26em;padding-left:16px;box-shadow:inset 2px 0 0 var(--color-signal);font-size:15px;line-height:24px;color:var(--muted-foreground);text-wrap:pretty}
  /* The fork is said to be rare where its name is. */
  .hw-rare{padding:2px 10px;background:var(--color-paper);color:var(--color-navy);font:600 14px/22px var(--font-heading);white-space:nowrap}
  .hw-head{flex-wrap:wrap}
- .hw-pic{min-width:0;margin:0}
+ /* The picture fills the stage's height, its places from the top and the square's key at the foot, where it
+    stays from step to step. */
+ .hw-pic{display:grid;grid-template-rows:auto 1fr;align-self:stretch;min-width:0;margin:0}
  @media(prefers-reduced-motion:reduce){.hw-dot{transition:none}.hw-timer{display:none}}
+ /* Where the stage has the room, the picture takes more of it. It is drawn at its own size (--k stays 1,
+    StepScene.astro), so its places have air around their words (owner, 5 December 2026: "the letters and stuff
+    are too grouped and weird like the font is so big"). */
+ @media(min-width:1280px){.hw-step{grid-template-columns:minmax(0,330fr) minmax(0,790fr);column-gap:48px}}
  @media(max-width:1200px){.lh-inner{column-gap:48px}.hw-step{grid-template-columns:minmax(0,340fr) minmax(0,640fr);column-gap:40px;padding:40px 32px}.hw-map{padding:24px 32px 20px}}
  @media(max-width:1099px){
   /* The rail no longer fits in a row: it scrolls sideways inside the stage, and the page does not. */
@@ -296,8 +390,12 @@ const number = (id: string) => process.stages.filter(stage => stage.id !== 'fina
   .hw-map li{flex:none;width:156px}
   .hw-step{grid-template-columns:minmax(0,1fr);row-gap:32px;min-height:0;align-content:start}
   .hw-s{max-width:none}
+  /* The words stand over the picture here. They share one row in every step, as tall as the longest, so the
+     picture starts on the same line in each and carries on from one step to the next without a jump. */
+  .hw.is-ready .hw-steps{grid-template-rows:auto auto}
+  .hw.is-ready .hw-step{grid-row:1/span 2;grid-template-rows:subgrid}
  }
  @media(max-width:1023px){.lh-inner{grid-template-columns:1fr;row-gap:36px}}
- @media(max-width:599px){.hw-more{font-size:15px;line-height:24px}.hw-map ol{padding-inline:20px}.hw-map li{width:140px}.hw-step{padding:32px 20px}.hw-n{width:36px;height:36px;font-size:15px}.hw-s{font-size:18px;line-height:28px}}
+ @media(max-width:599px){.hw-map ol{padding-inline:20px}.hw-map li{width:140px}.hw-step{padding:32px 20px}.hw-n{width:36px;height:36px;font-size:15px}}
  @media print{.hw-timer{display:none}}
 </style>

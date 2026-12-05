@@ -223,9 +223,9 @@ export const how = {
   // Green, of which: "I definitely don't appreciate we havint two identical animations! Even if it is to show
   // that our application is great! Figure out a better way". So the bet is not played again. The picture shows
   // the one thing that differs, who settles it. The claim and the lead are Augus's (1 December 2026); the claim
-  // answers the problem's "Who has the final say?". "Same" is set in italics (owner, 1 December 2026); Sora has
-  // no italic, so the browser slants it.
-  claim: [{ stress: 'Same', text: ' question.' }, { text: 'No one has the final say.' }],
+  // answers the problem's "Who has the final say?". "Same" was set in italics (owner, 1 December 2026) until "remove
+  // the 'Same' italic lol" (5 December 2026).
+  claim: ['Same question.', 'No one has the final say.'],
   idea: 'Your app asks Augur Lituus what happened. Anyone can report or challenge an answer. Every dispute follows the same public rules, and anyone can verify the result.',
   // The picture has been through rows (27 to 29 November 2026: "'who settles is' super small lol it lookks like
   // 'no one' is the answer to the question asked"; the result "looks amateur and weird"; "The floating text is
@@ -236,12 +236,42 @@ export const how = {
   // December 2026). Taken out with the seat: "Who resolves it?", "Elsewhere" and its four names ("A company", "A
   // committee", "A vote", "A few whales"), "With Augur Lituus", "An open protocol", and "You were right, and you are
   // paid.".
+  // The crowd gave way on 5 December 2026. Of three rounds of four figures (the first "too clean and doesn't present
+  // enough useful information", the second "Too much text in all of them"), the owner took the third round's A,
+  // large words that roll one verb at a time over the question, and asked for it to say that Augur Lituus is open
+  // to anyone and for the question's card to be polished. So the words open on "Augur Lituus is open." and go
+  // through what anyone can do, each verb done in the card under it, to "No one can veto it." (no centralized
+  // vetoes or backstops: whitepaper §2). Each line is who, then what, and the who rolls only when it changes.
+  // Of the build: "lgtm add the period being a green squares in the 'veto it.' blabla more focus on 'Augur Lituus'
+  // please idk maybe keep it static there?", then, of a still line over the rolling ones: "i meant like 'in Augur
+  // Lituus [changing stuff] or 'With Augur Lituus' or idk figure out how to display this better". So the name is
+  // part of the sentence that rolls, and stands still in it: "In Augur Lituus, anyone can ask.", the name in Paper.
+  // "Augur Lituus is open." went with the still line; "anyone can" says it. Every period in these words is a
+  // Green square.
+  // The answer took four more rounds that day. In the tile's upper right, beside the verb, it was "this weird
+  // square", and then, above the question, "a clear mistake. Eyes are going to the 'Yes' or 'No' first. The
+  // Yes/No looks like a part of the Augur Lituus thing, not a reply of the question." So it sits after the question,
+  // in the question's card, and of four kinds of answer ("figure out something that makes it clear that it is the
+  // answer of that question") the owner took a form's field: named Answer, empty until someone answers, its name
+  // turning to Final answer once no one can veto it.
   figure: {
     question: hero.examples[0].question,
-    says: ['Anyone can answer', 'Anyone can challenge', 'Final answer'],
+    lead: { before: 'In ', name: 'Augur Lituus', after: ',' },
+    lines: [
+      { who: 'anyone can', what: 'ask.' },
+      { who: 'anyone can', what: 'answer.' },
+      { who: 'anyone can', what: 'challenge.' },
+      { who: 'anyone can', what: 'check.' },
+      { who: 'no one can', what: 'veto it.' },
+    ],
+    // What a screen reader hears in place of the rolling words.
+    said: 'In Augur Lituus, anyone can ask, answer, challenge and check, and no one can veto it.',
     // The first answer in the picture is the wrong one, the No the oracle reported in the problem's figure, so that the challenge has
     // something to put right. It is an example of the design at work, not a promise about any market.
     answers: { wrong: 'No', final: hero.examples[0].final },
+    // The field's name, before and once the answer is final.
+    field: 'Answer',
+    final: 'Final answer',
   },
   // The whole process, as one line (owner, 27 November 2026: "We should mention the whole process of the oracle!",
   // and of the dispute: "this is the escalation game, mention it!"). Every question goes ask, answer, challenge,
