@@ -8,7 +8,8 @@
  * and plays the loop from that same frame, so nothing jumps when the motion starts.
  *
  * One hand for all four: square marks on a 12-unit grid in a 240 x 150 window, outlined tiles for things,
- * hairlines for links, a dashed outline for an empty place, and Green only for the answer, with a soft glow.
+ * hairlines for links, a dashed outline for an empty place, and Green only for the answer, flat, with no glow
+ * around it (owner, 5 December 2026). The story and proof scenes still draw theirs with `glow`.
  */
 export type TenetKind = 'decentralized' | 'trustless' | 'permissionless' | 'censorship-resistant';
 
@@ -144,7 +145,7 @@ const SCENES: Record<TenetKind, Scene> = {
   // No one is in charge. Twelve equal squares in a mesh with nothing at its middle. Three lights go round
   // them all on one fixed route, a third of the way apart, one moving at a time: each square holds a light
   // in its turn and hands it on.
-  decentralized: { P: 14.4, build({ set, to, jump, box, mover, path, glow, ring, fire, streak }) {
+  decentralized: { P: 14.4, build({ set, to, jump, box, mover, path, ring, fire, streak }) {
     const N: Point[] = [[30, 30], [86, 20], [146, 32], [206, 24], [52, 78], [104, 64], [162, 86], [214, 78], [28, 124], [88, 128], [148, 122], [204, 130]];
     const tour = [0, 1, 2, 3, 7, 11, 10, 6, 5, 9, 8, 4], more: Point[] = [[1, 5], [2, 5], [2, 6], [3, 6], [6, 7], [4, 5], [4, 9], [9, 10], [5, 10]];
     const n = tour.length, step = 1.2, move = .44, starts = [0, 4, 8];
@@ -152,7 +153,7 @@ const SCENES: Record<TenetKind, Scene> = {
     const legs = tour.map((a, i) => [a, tour[(i + 1) % n]!] as const);
     [...legs, ...more].forEach(([a, b]) => path(seg(a, b), 't-link'));
     const edges = legs.map(([a, b], i) => { const after = path(seg(a, b), 't-after'); set(after, { opacity: 0 }); return { b, after, comet: streak(seg(a, b), 't-comet', ['t-stop0', 't-stop1'], `leg${i}`, N[a]!, N[b]!) }; });
-    const nodes = N.map(([x, y]) => { const halo = glow(x, y, 56), rg = ring(x, y, 14); box(x, y, 14, 14, 't-node'); const lit = box(x, y, 14, 14, 't-lit'); set(lit, { opacity: 0, scale: .6 }); return { halo, rg, lit }; });
+    const nodes = N.map(([x, y]) => { const rg = ring(x, y, 14); box(x, y, 14, 14, 't-node'); const lit = box(x, y, 14, 14, 't-lit'); set(lit, { opacity: 0, scale: .6 }); return { rg, lit }; });
     const heads = starts.map(s => { const head = mover(6, 6, 't-lit', ...N[tour[s]!]!); set(head, { opacity: 0 }); return head; });
     const runs: number[][] = edges.map(() => []), arrivals: number[][] = N.map(() => []);
     starts.forEach((s, j) => { for (let i = 0; i < n; i++) {
@@ -162,10 +163,10 @@ const SCENES: Record<TenetKind, Scene> = {
     } });
     runs.forEach((list, e) => list.sort(rising).forEach(T => { const { comet, after } = edges[e]!; comet.run(T, move); jump(after, 'opacity', T + .25, .55); to(after, 'opacity', T + .25, 1.3, 0, SOFT); }));
     arrivals.forEach((list, i) => list.sort(rising).forEach(A => {
-      const { lit, halo, rg } = nodes[i]!, D = A + step - move + .13;
+      const { lit, rg } = nodes[i]!, D = A + step - move + .13;
       to(lit, 'opacity', A, .12, 1, LIN); jump(lit, 'scale', A, .6); to(lit, 'scale', A, .4, 1, OUT);
-      to(halo, 'opacity', A, .18, 1, LIN); to(halo, 'opacity', A + .18, .5, .6, SOFT); fire(rg, A + .04, 2.3, .8);
-      to(lit, 'opacity', D, .55, 0, SOFT); to(halo, 'opacity', D, .6, 0, SOFT);
+      fire(rg, A + .04, 2.3, .8);
+      to(lit, 'opacity', D, .55, 0, SOFT);
     }));
   } },
 
@@ -173,7 +174,7 @@ const SCENES: Record<TenetKind, Scene> = {
   // holds the question. Then it cracks and falls apart, the question goes through, and the answer comes
   // straight back along a line with nothing in it. Whenever another is lowered in, the same thing happens.
   // The loop opens on the break, so that is the picture shown when nothing moves.
-  trustless: { P: 9, start: 2.62, build({ S, id, set, to, jump, rect, box, mover, path, group, glow, ring, fire, streak }) {
+  trustless: { P: 9, start: 2.62, build({ S, set, to, jump, rect, box, mover, path, group, ring, fire, streak }) {
     const y = 84, mid = 120;
     path(`M47 ${y}H193`, 't-link');
     const direct = path(`M47 ${y}H193`, 't-after'); set(direct, { opacity: 0 });
@@ -181,11 +182,11 @@ const SCENES: Record<TenetKind, Scene> = {
     const askIn = streak(`M47 ${y}H94`, 't-comet', ['t-pale0', 't-pale1'], 'ask-in', [47, y], [94, y], .6);
     const askOn = streak(`M94 ${y}H193`, 't-comet', ['t-pale0', 't-pale1'], 'ask-on', [94, y], [193, y], .4);
     const answer = streak(`M193 ${y}H47`, 't-comet', ['t-stop0', 't-stop1'], 'answer', [193, y], [47, y], .34);
-    const haloA = glow(34, y, 64), asker = group(); set(asker, { scale: 1 }); box(34, y, 26, 26, 't-tile', asker); box(34, y, 10, 10, 't-inner', asker);
+    const asker = group(); set(asker, { scale: 1 }); box(34, y, 26, 26, 't-tile', asker); box(34, y, 10, 10, 't-inner', asker);
     const held = box(34, y, 10, 10, 't-lit'); set(held, { opacity: 0, scale: .5 }); const ringA = ring(34, y, 26);
-    const haloB = glow(206, y, 64); set(haloB, { opacity: .6 }); box(206, y, 26, 26, 't-tile'); const core = box(206, y, 10, 10, 't-lit'); set(core, { scale: 1 }); const ringB = ring(206, y, 26);
+    box(206, y, 26, 26, 't-tile'); const core = box(206, y, 10, 10, 't-lit'); set(core, { scale: 1 }); const ringB = ring(206, y, 26);
     const askHead = mover(6, 6, 't-pale', 50, y); set(askHead, { opacity: 0 });
-    const reply = group(); set(reply, { translate: px(190, y), opacity: 0 }); S('rect', { x: -18, y: -18, width: 36, height: 36, fill: `url(#${id('glow')})` }, reply); rect(-4, -4, 8, 8, 't-lit', reply);
+    const reply = group(); set(reply, { translate: px(190, y), opacity: 0 }); rect(-4, -4, 8, 8, 't-lit', reply);
     // The middleman: a tile with a figure on it, plugged into the line. Its two halves wait under it for the break.
     const left = group(), right = group();
     [left, right].forEach(half => set(half, { translate: px(mid, y), rotate: '0deg', opacity: 0 }));
@@ -219,13 +220,13 @@ const SCENES: Record<TenetKind, Scene> = {
     // The question goes through, and the answer comes straight back.
     to(askHead, 'translate', broke + .15, .75, px(190, y), IO); askOn.run(broke + .15, .75); to(askHead, 'opacity', broke + .82, .08, 0, LIN); jump(askHead, 'translate', broke + 1.2, px(50, y));
     const reach = broke + .9, back = reach + .45, got = back + .98;
-    to(core, 'scale', reach, .14, 1.5, OUT); to(core, 'scale', reach + .14, .4, 1, SOFT); to(haloB, 'opacity', reach, .14, 1, LIN); to(haloB, 'opacity', reach + .14, .5, .6, SOFT); fire(ringB, reach, 1.9, .8);
+    to(core, 'scale', reach, .14, 1.5, OUT); to(core, 'scale', reach + .14, .4, 1, SOFT); fire(ringB, reach, 1.9, .8);
     jump(reply, 'opacity', back, 1); to(reply, 'translate', back, 1, px(50, y), IO); to(reply, 'opacity', back + .92, .08, 0, LIN); jump(reply, 'translate', back + 1.3, px(190, y)); answer.run(back, 1);
     to(direct, 'opacity', back + .2, .4, .55, LIN); to(direct, 'opacity', back + 1.6, 1.4, 0, SOFT);
     to(held, 'opacity', got, .12, 1, LIN); jump(held, 'scale', got, .5); to(held, 'scale', got, .4, 1, OUT);
-    to(haloA, 'opacity', got, .15, 1, LIN); to(haloA, 'opacity', got + .15, .6, .6, SOFT); fire(ringA, got + .02, 1.9, .8);
+    fire(ringA, got + .02, 1.9, .8);
     // The asker holds the answer for a while. Then another middleman is lowered into the line.
-    to(held, 'opacity', 6.3, .6, 0, SOFT); to(haloA, 'opacity', 6.3, .6, 0, SOFT);
+    to(held, 'opacity', 6.3, .6, 0, SOFT);
     jump(crack, 'strokeDashoffset', 6.6, 1); jump(whole, 'translate', 6.6, px(mid, -34)); jump(whole, 'opacity', 6.6, 1); to(whole, 'translate', 6.7, .85, px(mid, y), OUT);
     to(gone, 'opacity', 6.9, .4, 0, SOFT);
   } },
@@ -233,7 +234,7 @@ const SCENES: Record<TenetKind, Scene> = {
   // No one needs permission. A room with a doorway and no door. Newcomers walk straight in down the aisle,
   // turn into a free place and have their say; after a while each walks out the far side and the place is
   // free again. Everyone moves the same way, so no two ever meet in the aisle.
-  permissionless: { P: 8.4, build({ S, set, pin, to, jump, along, rect, box, path, group, glow, ring, fire, streak }) {
+  permissionless: { P: 8.4, build({ S, set, pin, to, jump, along, rect, box, path, group, ring, fire, streak }) {
     const x1 = 84, x2 = 208, top = 11, bottom = 139, aisle = 75, beat = 1.4;
     rect(x1, top, x2 - x1, bottom - top, 't-floor');
     path(`M6 ${aisle}H76M216 ${aisle}H236`, 't-way');
@@ -251,8 +252,7 @@ const SCENES: Record<TenetKind, Scene> = {
       // The half second is so that the loop opens on someone walking in, not on a mark half-way through a change.
       const T = i * beat + .5, { turn, way, tail } = routes[i]!, place = places[i]!, lit = look === 'lit';
       const walker = group(); set(walker, { translate: px(-14, aisle) });
-      const halo = lit ? glow(0, 0, 54, walker) : null, rg = lit ? ring(0, 0, 16, 16, walker) : null;
-      if (halo) set(halo, { opacity: .6 });
+      const rg = lit ? ring(0, 0, 16, 16, walker) : null;
       const body = group(walker); set(body, { scale: 1 });
       box(0, 0, 16, 16, look === 'solid' ? 't-ink' : look === 'mist' ? 't-mist' : lit ? 't-lit' : 't-hollow', body);
       along(walker, T, 1.45, way, APP); tail.run(T, 1.45, APP, .16);
@@ -274,7 +274,7 @@ const SCENES: Record<TenetKind, Scene> = {
   // No one can stop it. The answer keeps going and barriers keep coming: a wall of bricks, a striped bar,
   // a slab. It goes straight through each one, which flies apart, and it never slows. The loop opens just
   // after a wall has been hit.
-  'censorship-resistant': { P: 4, start: 2.14, build({ S, id, defs, set, to, jump, rect, box, mover, path, group, glow, ring, fire, streak }) {
+  'censorship-resistant': { P: 4, start: 2.14, build({ S, id, defs, set, to, jump, rect, box, mover, path, group, ring, fire, streak }) {
     const P = 4, speed = 84, x0 = 92, y0 = 107, front = x0 + 12, ground = 120;
     S('rect', { width: 2, height: 5, class: 't-hatch' }, S('pattern', { id: id('hatch'), width: 5, height: 5, patternUnits: 'userSpaceOnUse', patternTransform: 'rotate(45)' }, defs));
     // Far posts drift by slowly, the floor quickly: that is all the speed there is.
@@ -303,7 +303,7 @@ const SCENES: Record<TenetKind, Scene> = {
       return { wall, pieces, half: kind.cols[kind.cols.length - 1]! + kind.w / 2 };
     });
     // The answer.
-    const halo = glow(x0, y0, 76); set(halo, { opacity: .6 }); const rg = ring(x0, y0, 24);
+    const rg = ring(x0, y0, 24);
     const body = box(x0, y0, 24, 24, 't-lit'); set(body, { scale: '1 1' }); path(`M${x0 - 16} ${ground}H${x0 + 16}`, 't-shine');
     const sparks = [0, 1, 2, 3, 4, 5, 6].map(() => { const spark = mover(3, 3, 't-lit', front, y0); set(spark, { opacity: 0 }); return spark; });
     const hits = walls.map(({ wall, pieces, half }, i) => {
@@ -322,7 +322,7 @@ const SCENES: Record<TenetKind, Scene> = {
     hits.forEach((hit, i) => {
       sparks.forEach((spark, j) => { const a = chance(i * 5 + j * 3 + 9), b = chance(i * 13 + j * 7 + 4); jump(spark, 'translate', hit, px(front, y0 - 2)); jump(spark, 'opacity', hit, 1); to(spark, 'translate', hit, .4, px(front + 12 + 36 * a, y0 - 30 + 42 * b), OUT); to(spark, 'opacity', hit + .16, .26, 0, LIN); });
       to(body, 'scale', hit, .07, '.92 1.06', OUT); to(body, 'scale', hit + .07, .3, '1 1', SOFT);
-      to(halo, 'opacity', hit, .1, 1, LIN); to(halo, 'opacity', hit + .1, .6, .6, SOFT); fire(rg, hit + .02, 2, .6);
+      fire(rg, hit + .02, 2, .6);
     });
   } },
 };
