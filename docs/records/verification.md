@@ -918,3 +918,9 @@ On `next` at `ea84b2d5` with the change uncommitted, on the dev server at port 4
 - At 1024px the words stand centred beside the picture, 24px between claim and sentence; below that they are one column.
 
 Not checked: no JavaScript, reduced motion, print, keyboard, Firefox and Safari, real phones and screen readers. The space between the claim and the sentence before the change was not measured; it is taken as one line of the claim less.
+
+## 5 December 2026 — Products, Augur Lituus's claim set larger
+
+On `next` at `1eb6f0a0` with the change uncommitted, on the dev server at port 4332, in the app's browser pane at 1100, 1200, 1280, 1366, 1440 and 1920px: the claim is 64px, 64px, 64px, 68.3px, 72px and 72px, on two lines and inside its column; between it and the sentence there is 41px, 50px, 48px, 42px, 37px and 38px; its top is 11px to 12px above the tile's (its capitals on the tile's edge) and the sentence's box ends 25px or 32px above the tile's foot, as before.
+
+Not checked: `npm run build` after this change, widths below 1100px (the rule does not apply there), no JavaScript, reduced motion, print, Firefox and Safari, and real phones.
