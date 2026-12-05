@@ -721,3 +721,179 @@ On `feat/rep-augus-review` (from `next` at 9477f3de), uncommitted, on the dev se
 ## 4 December 2026 — $REP, three corrections to the figures
 
 On `feat/rep-augus-review`, uncommitted, on the dev server at port 4329. `npm run build` completes with 38 pages. Filmed in headless Chromium over CDP, in real time, at 1440px wide: in "One token, two roles." the amounts count −3 to −15 and +3 to +12 with "$REP" beside the number in every frame and no zero; in "What a lie costs." the lost stake is four squares in the soft red beside one open square; in the timeline the REPv2_Yes_1 card is lit in every frame while the years take the light in turn. Not checked: these three at phone widths, no JavaScript, reduced motion, keyboard, print, Safari, Firefox, real phones and screen readers.
+
+## 4 December 2026 — Products, the problem's figure as a phone
+
+On `feat/products-phone-figure` (from `next` at b94a8568), uncommitted, on the dev server at port 4331. `npm run build` completes with 38 pages. Filmed on `/products/` in headless Chromium over CDP, in real time, at 1440px, 1024px and 390px wide: the screen wakes with the bet, the news and the resolution land in turn and push the older ones down, the ages change, the phone drops and dims and the line comes up, and the screen sleeps before the next round; no console errors; no sideways scroll at any of the three widths. At 1440px each notification's text stays on one line; at 390px "The oracle reported No." takes two. Reduced motion (emulated) shows the line over the phone with all three notifications at full strength, with the time and date. With scripts disabled the figure is the same picture without the time, the date and the wallpaper. The time and date were seen only in the headless browser's own locale (en-US, 12-hour clock) and time zone.
+
+Later the same night the page was measured at 320, 340, 360, 390, 414, 480, 600, 768, 900, 1023, 1024, 1100, 1280 and 1440px wide: no sideways scroll and no element overflowing the figure at any of them. At 320px "The oracle reported No." first took four lines beside "−$100", so below a 340px-wide figure the frame and the tiles give up some padding; after that it takes two lines at 320px, and the notifications take at most two lines at every width measured.
+
+Not checked: other locales and 24-hour clocks in a real browser, print, keyboard and screen readers, and the figure seen by the owner.
+
+## 4 December 2026 — Products, the phone polished, with the new market first
+
+On `feat/products-phone-figure`, uncommitted, on the dev server at port 4331. `npm run build` completes with 38 pages. Filmed on `/products/` in headless Chromium over CDP, in real time, at 1440px and 390px wide: the screen wakes with the new market, then the bet, the news and the resolution land in turn and push the older ones down, the ages change, the phone drops and dims and the line comes up; no console errors. Measured at 320, 340, 360, 390, 414, 480, 600, 768, 900, 1023, 1024, 1100, 1280 and 1440px wide: no sideways scroll and no element overflowing the figure. The phone is 296 × 588px from 390px up and 232 × 461px at 320px; the figure is 752px tall at 1440px (557px before, with three notifications and the square phone). "New market: Will the trial succeed? Bet on it." takes two lines at every width, "The oracle reported No." takes two at 320px and 340px, and every other notification one. Reduced motion (emulated) shows the line over the phone with all four notifications and the time and date; with scripts disabled the same picture without the time and date, the wallpaper still there.
+
+Not checked: other locales and 24-hour clocks in a real browser, browsers without backdrop-filter, print, keyboard and screen readers, and the figure seen by the owner.
+
+## 4 December 2026 — Products, the phone flat and without its tile
+
+On `feat/products-phone-figure`, uncommitted, on the dev server at port 4331. `npm run build` completes with 38 pages. Filmed on `/products/` in headless Chromium over CDP, in real time, at 1440px and 390px wide: the same round as before (the new market wakes the screen, then the bet, the news and the resolution, then the line); no console errors; the figure has no tile and the wallpaper's light lies under the notifications. Measured at 320, 340, 360, 390, 414, 480, 600, 768, 900, 1023, 1024, 1100, 1280 and 1440px wide: no sideways scroll and no element overflowing the figure. The phone is 296 × 578px from 360px up and 272 × 531px at 320px; the figure is 678px tall at 1440px. "New market: Will the trial succeed? Bet on it." takes two lines at every width and every other notification one.
+
+Not checked: other locales and 24-hour clocks in a real browser, print, keyboard and screen readers, and the figure seen by the owner.
+
+## 4 December 2026 — Products, the phone's words larger and its round slower
+
+On `feat/products-phone-figure`, uncommitted, on the dev server at port 4331. `npm run build` completes with 38 pages. Filmed on `/products/` in headless Chromium over CDP, in real time, at 1440px and 390px wide, with frames at 2, 4.5, 7, 9.5, 12.5 and 16.3 seconds: one, two, three and four notifications on the screen in turn, then the line; no console errors. Measured at 320, 340, 360, 390, 414, 480, 600, 768, 900, 1023, 1024, 1100, 1280 and 1440px wide: no sideways scroll and no element overflowing the figure; the message is 15.7px from 390px up and 13.3px at 320px; "New market: Will the trial succeed? Bet on it." takes two lines and every other message one, at every width. With reduced motion (all four on the screen) the lowest notification ends 87px above the foot of the screen at 320px and 106px above it at 1440px. The figure is 691px tall at 1440px.
+
+Not checked: other locales and 24-hour clocks in a real browser, print, keyboard and screen readers, and the figure seen by the owner.
+
+## 4 December 2026 — Products, the phone's loss as a sentence
+
+On `feat/products-phone-figure`, uncommitted, on the dev server at port 4331. `npm run build` completes with 38 pages. Filmed on `/products/` at 1440px and 390px wide: "The oracle reported No." on one line and "You lost $100." under it in the red of a loss; no console errors. Measured at 320, 360, 768, 1024 and 1440px wide: no sideways scroll and no element overflowing the figure; with all four notifications on the screen the lowest ends 90px above the screen's foot at 320px and 109px above it at 1440px.
+
+Not checked: other locales and 24-hour clocks in a real browser, print, keyboard and screen readers, and the figure seen by the owner.
+
+## 4 December 2026 — Products, the phone shows time passing
+
+On `feat/products-phone-figure`, uncommitted, on the dev server at port 4331. `npm run build` completes with 38 pages. Logged in headless Chromium over CDP through one round in real time at 1440px wide, with the visitor's time at 10:05 on Friday 4 December: the screen wakes on "Friday, November 13", 9:16, with the new market "now"; at 3.1 s the clock rolls to 9:22 and the new market says "6m ago", and the bet lands "now"; at 5.9 s the date and clock roll to "Thursday, December 3", 5:54, and both say "2w ago", and the news lands; at 8.4 s they roll to "Friday, December 4", 10:05, the three say "3w ago", "3w ago", "1d ago", and the result lands "now"; the line comes at 11.6 s; while the screen sleeps before the next round it goes back to 13 November. Frames filmed during two rolls show the old date and time leaving upward and the new coming up. No console errors. With reduced motion (emulated) at 320px and 1440px the screen shows the visitor's date and time with "3w ago", "3w ago", "1d ago", "now".
+
+Not checked: other locales and 24-hour clocks in a real browser, a visitor whose time is just after midnight (the news's date is then two days back while it says "1d ago"), print, keyboard and screen readers, and the figure seen by the owner.
+
+## 4 December 2026 — Products, the phone's notifications named and the last held longer
+
+On `feat/products-phone-figure`, uncommitted, on the dev server at port 4331. `npm run build` completes with 38 pages. Logged through one round at 1440px: the settlement lands at 8.8 s and the line comes at 13.3 s, and the next round starts at 19 s; no console errors. Measured at 320, 340, 360, 390, 414, 480, 600, 768, 900, 1023, 1024, 1100, 1280 and 1440px wide: no sideways scroll and no element overflowing the figure. Every top line takes one line, except "Will the trial succeed?" over the bet at 320px, which takes two; "Will the trial succeed? Bet on it." breaks after the question at 1440px and 320px (filmed); "The antibiotic trial succeeded." and the settlement take two lines, "Bet placed: $100 on Yes." one. With reduced motion and all four on the screen, the lowest notification ends 56px above the screen's foot at 320px and 88px above it at 1440px.
+
+Not checked: other locales and 24-hour clocks in a real browser, print, keyboard and screen readers, and the figure seen by the owner.
+
+## 4 December 2026 — Products, the closing line in the phone's place
+
+On `feat/products-phone-figure`, uncommitted, on the dev server at port 4331. `npm run build` completes with 38 pages. Filmed on `/products/` in headless Chromium over CDP at 1440px and 390px wide, at 12.6, 13.7, 14.2 and 15.1 s into a round: the phone with all four notifications; the phone gone and "To rig the payout," come up; the second half coming; the whole line, centred where the phone stood (at 1440px on the heading's middle). No console errors. The playing figure is 591px tall at both widths. Measured at 320, 360, 414, 768, 1024, 1280 and 1440px: no sideways scroll and no element overflowing the figure.
+
+Not checked: the round in a real browser, other locales and 24-hour clocks, print, keyboard and screen readers, and the figure seen by the owner.
+
+## 5 December 2026 — Products, where resolution can go wrong as six pictures
+
+On `feat/products-phone-figure`, uncommitted, on the dev server at port 4331. `npm run build` completes with 38 pages. Measured on `/products/` in headless Chromium over CDP: at 1440px the block is 1248px wide and 683px tall, the heading 36px over three lines, the six tiles 413 × 132px, 4px apart, and the close and the two readers start on the tiles' column edges (0, 417, 835px); at 390px it is 342px wide and 1080px tall, the heading 26px, one column of tiles 92px tall. No sideways scroll, no element overflowing, no console errors at either width. The animations' own clocks, read 1, 3 and 5 s after the block came into view at 1440px, follow the set delays: the question at 0.3 s, the rule's sentences at 1.4 and 2.5 s, "Someone can flip it" at 4.5 s, the tiles from 5.3 s 0.65 s apart, the close at 9.05 s and the readers at 9.99 and 11.73 s; once all have played, every piece is fully shown. Filmed at both widths: one piece comes at a time and each stays.
+
+Not checked: a real browser, print, keyboard and screen readers, reduced motion (the markup is the finished block and the script leaves it as it is), and the block seen by the owner.
+
+## 5 December 2026 — Products, where resolution can go wrong in one looping tile
+
+On `feat/products-phone-figure`, uncommitted, on the dev server at port 4331. Measured on `/products/` in headless Chromium over CDP. At 1440px the block is 1248 × 294px: the tile 500px wide on the left, the words from 580px, the phone section's own columns; "Who has the final say?" 36px on one line, the rule 24px on two; the readers start 208px down and end with the tile's foot. At 1024px it is 311px tall, the heading 28px, the rule 20px on three lines. At 768px (one column) 586px; at 390px 613px, the tile 342 × 230px. Every cause name takes one or two lines beside its picture at 1440, 1024 and 390px. Filmed at 1440px: the whales, then 2.6 s later the committee, the step square moving with it. With reduced motion emulated the tile is the list of six with small pictures, each name on one line at 390px (block 803px) and on one or two at 1440px (323px). No sideways scroll, no element overflowing and no console errors at any width checked.
+
+Not checked: a real browser, print, keyboard and screen readers, and the block seen by the owner.
+
+## 5 December 2026 — Products, where resolution can go wrong in tiles under a band
+
+On `feat/products-phone-figure`, uncommitted, on the dev server at port 4331. Measured on `/products/` in headless Chromium over CDP. At 1440px the block is 1248 × 386px: the band 48px tall; the causes' tile 477 × 334px; the question's tile 767 × 180px ("Who has the final say?" 36px on one line, the rule 24px on two); the readers' tiles 382 × 150px each, their sentences on one and two lines. The band's square and every tile's name square start 40px in. At 1024px 395px tall; at 768px 650px; at 390px 754px, one tile under another, the band 44px. Cause names take one or two lines at every width. No sideways scroll, no element overflowing and no console errors at any width checked.
+
+Not checked: a real browser, print, keyboard and screen readers, reduced motion since the tiles (the list in the causes' tile was checked before them), and the block seen by the owner.
+
+## 5 December 2026 — Products, the words that roll over the question
+
+On `feat/products-phone-figure`, uncommitted, on the dev server at port 4331. Filmed on `/products/` in headless Chromium over CDP, in real time. At 1440px the tile is 668 × 417px; the card 588 × 136px, the answer's cell 136 × 136px; every line and every state of the answer shows at its time (open with the caret, the question, No, Yes, the check's line, Final answer), and the round starts again on "Augur Lituus is open.". At 390px the tile is 342 × 248px, the card 302 × 98px and the cell 96 × 98px; "challenge." fits at 48px. At 1024px the tile is 503 × 302px and takes the phone's sizes (its inside is under 460px), the card 439 × 120px. The large words' left edges sit within 2px of the card's. No overflow and no script errors at either width. With reduced motion the tile shows "No one can veto it." over the final answer.
+
+Not checked: a real browser, print, keyboard and screen readers, widths between 1025px and 1439px, and the picture seen by the owner.
+
+## 5 December 2026 — Products, "Augur Lituus is open." standing still
+
+Same branch and server. Filmed on `/products/` in real time at 1440px and 390px. At 1440px the tile is 668 × 432px, the card unchanged at 588 × 136px; at 390px the tile is 342 × 286px. "Augur Lituus is open." stays in place through the round and the fade between rounds; the Green squares sit on the baseline after "ask", "answer", "challenge", "check", "veto it" and "open". No overflow and no script errors.
+
+Not checked: a real browser, print, keyboard and screen readers, and the picture seen by the owner.
+
+## 5 December 2026 — Products, the answers in an L of wells
+
+Same branch and server, filmed on `/products/` in real time. Tile sizes: 668 × 432px at 1440px (wells 159 × 174px), 631 × 393px at 1280px, 591 × 409px at 1210px, 547 × 356px at 1100px, 503 × 298px at 1024px and 342 × 274px at 390px (the narrow layout from 1024px down: words across the top, the question's well beside two 60px answers' wells). The words' capitals start level with the wells' top; "challenge." fits beside the column at every width checked; the No is struck once Yes is in; no overflow and no script errors at any width.
+
+Not checked: a real browser, print, keyboard and screen readers, reduced motion since the L, and the picture seen by the owner.
+
+## 5 December 2026 — Products, the answer's field
+
+Same branch and server, filmed on `/products/` in real time. Tile sizes: 668 × 340px at 1440px (card 588 × 118px, field 147 × 70px; the copy beside it is 345px), 591 × 329px at 1210px, 547 × 308px at 1100px, 503 × 250px at 1024px and 342 × 240px at 390px (the narrow layout from 1024px down: 22px lead, 48px verb, 16px question, 30px answer). Six frames at 1440px through a round: "–" while the question comes in, No, Yes, the check's line over the card, and "Final answer" over "Yes." with its Green square; one No or Yes at a time. "In Augur Lituus, anyone can" stays on one line at every width checked; no overflow, nothing outside the tile and no script errors at any width.
+
+Not checked: 1280px, a real browser, print, keyboard and screen readers, reduced motion, and the picture seen by the owner.
+
+## 5 December 2026 — Products, the problem's block one sentence at a time
+
+Same branch and server, filmed on `/products/` in real time. The block is 1248 × 351px at 1440px, 1004 × 313px at 1100px, 736 × 528px at 800px and 342 × 501px at 390px (the question's tile over the causes' tile below 1024px). At 1440px, frames at 1.5, 5.4, 5.7, 6.5 and 11 seconds: "The market follows its oracle." with the first cause, the second sentence rolling in with the third cause at 5.2 seconds, one sentence on screen at a time; on wide tiles the sentence's last line is level with "It only takes one.". No overflow, nothing outside the block and no script errors at any width.
+
+Not checked: a real browser, print, keyboard and screen readers, reduced motion, and the block seen by the owner.
+
+## 5 December 2026 — Products, the rule's sentences stay
+
+Same branch and server. Looked at in the desktop app's Browser pane (Chromium, in front) at 800 × 726, and filmed in headless Chromium over the DevTools protocol in real time: each run lands on `/products/#problem` and scrolls down with the mouse wheel. Sizes: 1625 × 885, 1440 × 900, 1100 × 800, 800 × 726 and 390 × 844. Before the change everything rendered in both: the owner's complaint was the sentence that leaves.
+
+After the change, at every size, the first sentence is in 0.3 seconds after the scroll and both are in by 2.5 seconds. Both are still there at 6 and 9 seconds, and the causes go on turning. The block is 1248 × 351px at 1440px and 1004 × 313px at 1100px, both unchanged. It is 736 × 557px at 800px and 342 × 558px at 390px, taller by the second sentence's room. On wide tiles the last line is level with "It only takes one.". Under emulated reduced motion, at 1625px, both sentences and all six causes show from the start. No script errors.
+
+Landing on `#problem` at any of these sizes, the block starts at the fold or below it: the band is the last thing on the first screen.
+
+Not checked: Firefox and Safari, print, keyboard and screen readers, no JavaScript, and the block seen by the owner.
+
+## 5 December 2026 — Products, the question in three tiles
+
+Same branch and server, filmed in headless Chromium over the DevTools protocol in real time: each run lands on `/products/#problem` and scrolls down with the mouse wheel, at 1440 × 900, 1100 × 800, 800 × 726 and 390 × 844. The sentences' tiles are hidden on landing at every size, the first is in about a second into the scroll and both by 2.5 seconds, and both are still there at 9 seconds. No script errors and no sideways scroll.
+
+Measured after the sentences were in. At 1440px the causes' tile and the column are both 299px tall; the three tiles are 89, 101 and 101px, the question 36px and the sentences 23px; every line starts 40px inside its tile, and the last line ends on the same pixel as "It only takes one." At 1100px the column is 267px, as tall as the causes' tile, with a 29px question and 19px sentences; the last line ends 4px above "It only takes one." At 800px and 390px the three tiles stand over the causes' tile. Under emulated reduced motion, at 1440px, both sentences show from the start. The block was looked at in frames at 1440, 1100 and 390.
+
+Not checked: Firefox and Safari, print, keyboard and screen readers, no JavaScript, and the block seen by the owner.
+
+## 5 December 2026 — Products, the claim on the picture's lines
+
+Same branch and server, in headless Chromium over the DevTools protocol, after the picture had played for nine seconds. Measured from the fonts' own metrics (Sora's capitals start 0.1725em into a line 1.125 high; a Schibsted Grotesk line 1.5 high ends 0.39em under its baseline). At 1920, 1440, 1280, 1150 and 1100px the claim's capitals start on the tile's top edge (0px) and the sentence's last baseline is on the card's foot (0px); the column is as tall as the tile, so the tile keeps its own height (340, 340, 334, 312 and 308px); the space between the claim and the sentence is 34px at 1440px and 57px at 1100px; the sentence is four lines at every width. At 1060 and 1024px the tile keeps its narrow form's 250px and the words, 254px, stand centred beside it. No sideways scroll and no script errors. Looked at in frames at 1440 and 1100px, beside a frame from before the change.
+
+Not checked: a real browser by eye, 1024 to 1099px by eye, Firefox and Safari, and the section seen by the owner.
+
+## 5 December 2026 — Products, the question over its sentences
+
+Same branch and server, filmed in headless Chromium over the DevTools protocol in real time: each run lands on `/products/#problem` and scrolls down with the mouse wheel, at 1440 × 900 and 390 × 844. On landing the sentences' tile is hidden; about a second into the scroll it is in with the first sentence, the second is in by 2.5 seconds, and both are still there at 9 seconds. Under emulated reduced motion, at 1440px, both sentences show from the start. No script errors.
+
+Measured with both sentences in. At 1440px the causes' tile is 299px and the two tiles 89 and 206px; the sentences' capitals start 34px under their tile's top and the question's 34.7px under its own; 81px is left under the last line. At 1100px the tiles are 82 and 175px, the insets 32.9 and 33.4px, and 70px is left under the last line. At 800px and 390px the two tiles stand over the causes' tile, as tall as their words (89 and 154px, 66 and 136px), with the same insets. No sideways scroll at any of the four. Looked at in frames at 1440, 1100 and 390px.
+
+Not checked: Firefox and Safari, print, keyboard and screen readers, no JavaScript, and the block seen by the owner.
+
+## 5 December 2026 — Products, the causes' tile tighter
+
+Same branch and server, in headless Chromium over the DevTools protocol, with both sentences in. At 1440, 1280, 1100 and 1024px the causes' tile is 268, 260, 233 and 228px (299, 290, 261 and 254px before), its picture 113, 106, 91 and 86px tall, and the sentences 26, 24.8, 21 and 19.4px. The sentences' tile needs 167, 163, 144 and 138px of the 174, 168, 147 and 145px it has, so 13, 11.6, 9.2 and 13.1px stand between the sentences. The first sentence's capitals start 34.8, 34.4, 33.5 and 33px under its tile's top, against the question's 34.7, 34.4, 33.4 and 33px. The last line's baseline is 0.2, 0.8, 0.6 and 1px from that of "It only takes one.". At 800 and 390px, one column, the tiles are as tall as their words, the sentences 26 and 18px. No sideways scroll at any of the six. Filmed landing at 1440 × 900: the sentences still come in one after the other and stay. No script errors. Looked at in frames at 1440 and 1100px.
+
+Every cause, two-line names included, is as tall as its picture at 1024 and 1440px, so the names fit beside the smaller pictures.
+
+Not checked: Firefox and Safari, and the block seen by the owner.
+
+## 5 December 2026 — Products, How it works lets the picture explain
+
+Same branch and server, in headless Chromium over the DevTools protocol. Measured at 1920, 1440, 1400, 1366, 1280, 1279, 1201 and 1100px: the picture is 790, 790, 781, 773, 745, 697, 645 and 588px wide and 447, 447, 447, 412, 412, 360, 360 and 360px tall (the Answer step's taller at 1201 and 1100px, as before, where its amounts stand under the square); nothing in any place of any step reaches past the place's edge; the question is 22.5px from 1400px, 20.7px from 1280px and 18px below; the stage is 692px tall at 1440px. On the stage the steps' own heads are hidden at every width. Each step was played at 1440 × 900 from the rail and its sentences' opacity read at set moments: Ask's two come in at 2.2 and 4.2 seconds, Answer's three at 0.3, 1.2 and 4.2, Challenge's two at 2.2 and 4.2, Final's three at 0.5, 2.8 and 6.3, the fork's two at 0.5 and 2.1, and every one is still there at the step's end. Under emulated reduced motion at 1440px the six steps stand one under the other with their heads and all fourteen sentences. No sideways scroll at 1440, 800 and 390px. All six steps looked at in frames at 1440px, Answer and Fork at 390px.
+
+Not checked: Firefox and Safari, keyboard and screen readers, no JavaScript, and the section seen by the owner.
+
+## 5 December 2026 — Products, How it works polished and continuous
+
+Same branch and server, in headless Chromium over the DevTools protocol. Continuity: a script played each step for seven seconds from the rail, pressed the next, and compared every visible piece of the picture (text, squares, rows, places, lanes) by position, size, opacity and colour at the step's end and the next step's first state. For Ask to Answer, Answer to Challenge, Challenge to Escalation game and Escalation game to Final it found 27, 41, 36 and 43 pieces and no difference at 1920, 1440, 1366, 1280, 1201, 1100, 800 and 390px. The first runs found differences that led to the fixes: a closed room still took its gap inside a grid; a piece that was still to come faded out over 0.4 seconds instead of starting out of sight; below 1100px the picture started lower in steps with longer words. The four changes were filmed at 1440px and looked at in frames: no cut, Yes carried to the app, the three payouts carried to Alice, the rising reward opening and closing with its room. Augur Lituus's place in Answer, sampled every frame: 137px at the start, 312px by 0.6 seconds as the rising reward opens, 384px by 1.5 seconds as the first answer's room opens, never shrinking. Its inset is 20px above the name and 20px under the last line in all five steps at 1440px. No sideways scroll at 1920, 1366, 1280, 1201, 1100, 800 and 390px. Stage: 666px tall at 1920 and 1440px, 640 at 1366, 660 at 1280, 679 at 1201, 731 at 1100, 899 at 800 and 1235 at 390. Under emulated reduced motion the steps stand one under the other at rest, and Challenge's closed room takes no height. Ask, Answer and Final looked at at rest at 1440px; Ask and Final at 390px; Ask and Answer at 800px.
+
+Not checked: Firefox and Safari (the layout relies on `:has()` and subgrid), keyboard and screen readers, no JavaScript, and the section seen by the owner.
+
+## 5 December 2026 — Products, How it works: the question sent, calmer type, spent squares gone, clicks that play
+
+Same branch and server, in headless Chromium over the DevTools protocol.
+
+- **Continuity.** The piece-by-piece comparison between each step's end and the next step's start found no difference for all four changes at 1920, 1440, 1366, 1280, 1201, 1100, 800 and 390px (26, 39, 32 and 35 pieces).
+- **Layout.**
+  - No sideways scroll at those widths.
+  - Stage height: 601px at 1920, 1440 and 1366; 621 at 1280; 679 at 1201; 731 at 1100; 849 at 800; 1211 at 390. It was 666 at 1440.
+  - The app's place is 60px tall from Ask's end to Escalation game and 110px in Final with Yes.
+  - Augur Lituus's name and fee share one 20px line from 1280px; at 1201 and 1100px the fee stands on a second line, 12px in from the place's edge as above.
+- **Ask, filmed.** At 1440, 1100 and 390px and looked at in frames: the caret alone, the question typed letter by letter, the question and the fee on their plates together, room opening in Augur Lituus, both carried across and landing, the typed question giving way to the set one, the fee marked. At 390px a second film logged the stage's state every frame (about every 50ms) and showed the typing from the caret with no other step in view. A frame in the first phone film that showed Ask's end mid-typing did not recur, and the logged state never showed it.
+- **Answer, filmed at 1440px.** Alice's square fades under its plate and the seven left close up as the plate sets off. Counted at rest:
+  - Alice holds 8, 7, 7, 3 and 3 squares across Ask, Answer, Challenge, Escalation game and Final.
+  - Bob holds 4, 4, 2, 2 and 2.
+  - The app shows none after Ask.
+- **Clicks**, with real mouse events on the rail:
+  - "Answer" clicked 1.5 and 2.6 seconds into Ask: the two pictures cross-fade, then Answer plays from its start (the reward counts down from 15.0 to 12.5), and Ask stands at its end once out of sight.
+  - "Answer" clicked while the stage was below the fold, then the page scrolled 600px: it stayed on Answer and played.
+  - "Ask" clicked: it plays from the caret.
+  - The rail line from Ask to Answer reads solid white at full strength on Answer; the lines ahead read at half strength.
+- **Reduced motion.** Ask stands at rest with the question in Augur Lituus, the typed one out of sight and taking no room, and the app's place 60px.
+- **Looked at at rest.** Ask, Answer and Final at 1440px, with the calmer type.
+
+Not checked: Firefox and Safari, keyboard and screen readers, no JavaScript, how the typing feels by hand, and the section seen by the owner.
+
