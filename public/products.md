@@ -10,20 +10,22 @@ The picture is abstract, drawn in squares like the blog covers: small cubes in t
 
 You put $100 on Yes in a prediction market about an antibiotic trial. The trial meets its goal. Under the market’s own rules, Yes wins.
 
-The picture is a score of that bet with one sentence over it at a time. It plays in about eight seconds and starts again.
+The picture is your own phone’s lock screen. Four notifications land on it in turn, each with a small buzz, and before each one the date and the clock move on to its moment: the bet six minutes after the new market, the news three weeks later, the result a day after that, at your own time and date. The last one stays a while on its own; then the phone fades away and the line below comes up alone in its place. It plays in about nineteen seconds and starts again.
 
-- **What happened.** The trial succeeded.
-- **Resolution.** The oracle reported No.
-- **You.** Right. −$100.
-- **Other trader.** Wrong. +$100.
+- **New market, 3w ago.** Will the trial succeed? Bet on it.
+- **Will the trial succeed?, 3w ago.** Bet placed: $100 on Yes.
+- **News, 1d ago.** The antibiotic trial succeeded.
+- **Will the trial succeed?, now.** The oracle reported No. You lost $100.
 
 To rig the payout, you only have to rig the answer.
 
-The next block stands under a red band, **Where resolution can go wrong**. Who has the final say? **The market follows its oracle. If one operator controls the answer, that operator picks the winner.**
+The next block stands under a thin red band, **Where resolution can go wrong**.
 
-- **Someone can flip it.** (Picture: the result as a switch between Yes and No. Colluding whales, a captured committee, a pressured operator, voters with a stake, a bribed insider, a vague rule are named one at a time, and the switch flips to No at each.) It only takes one.
-- **If you trade.** You can be right and still lose.
-- **If you run the market.** Your users have to trust whoever resolves the market.
+### Who has the final say?
+
+The market follows its oracle. If one operator controls the answer, that operator picks the winner. (On the page the question stands in a tile of its own and the two sentences together in one under it; the sentences come in one after the other and stay, and “that operator picks the winner.” is in the red of a loss.)
+
+- **Someone can flip it.** (Picture: one tile shows one cause at a time, each drawn in squares beside its name: colluding whales, a captured committee, a pressured operator, voters with a stake, a bribed insider, a vague rule.) It only takes one.
 
 ## Augur Lituus: *Same* question. No one has the final say.
 

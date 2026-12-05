@@ -1,0 +1,257 @@
+---
+import { problem } from '../../data/product-page';
+/** The reader's own phone tells the story (owner, 4 December 2026: of five animations for this place he took the
+ * phone, asked for the bet first, then the news, "then it settling wrong and he losing money", a wallpaper, and
+ * "the phone doesn't need to be REAL ... gotta match the website theme"; the time and date are the visitor's own).
+ * The first build drew it flat and nearly as wide as tall, on a tile; the owner's next look: "the phone looks
+ * super unpolished lol polish a lil bit", "the SQUARE phone is super weird", "the weird background squares as
+ * well" (the tile behind the phone, he said later), and the market's invitation first ("new market on trial
+ * succeeding. bet on it"). A polished, lifelike phone came next and went the same night ("the phone gotta match
+ * the theme of the website a super realistic phone is weird").
+ * So the phone stands on the page with no tile behind it, a picture of a phone in the site's own terms: a phone's
+ * proportions and the outline of its rounded corners (the one place on the site that is not square), flat, with
+ * no shine, shadow, buttons or camera. Inside it everything is square, as on the rest of the site: a Navy screen
+ * on a wallpaper of lit squares, the light along its foot; the visitor's time and date; and four notifications
+ * on flat tiles, oldest at the bottom: the new market, the bet, the news, the resolution, with "You lost $100." in
+ * the red of a loss. Over it, the closing line. Every size inside the phone follows the phone's own width, so
+ * it is the same picture on any screen.
+ * With the script (it sets is-live) the screen starts asleep. The new market wakes it; the bet lands on top a
+ * moment later, then the news, then the settlement, each pushing the others down with a small buzz.
+ * Time passes between them, and the screen shows it (owner: "do we just ignore the time? like the time between
+ * the market popping up and he losing money"): each notification has its own moment, counted back from the
+ * visitor's time, and the date and the clock show the newest one's. Before each notification after the first
+ * they roll forward to its moment, and the ages of the others are counted from it: the bet comes six minutes
+ * after the new market, the news three weeks later, the settlement a day after that, at the visitor's own time.
+ * Each stays on top for two and a half seconds or more, time to read it (owner: "the pace of the notifications
+ * slower so the user can read it"), the first, the longest, for nearly three, and the settlement, the one that
+ * matters, for four and a half before the line comes (owner: "keep it more time so people can read on the final
+ * notification"). Then the phone fades away and the closing line comes up alone in its place, larger than
+ * anything else in the figure, its first half and then its second (owner: "improve the 'to rig the' how it appears
+ * and where and its alignment place etc? to give a bit more emphasis to it"; he had floated "moving the 'to rig
+ * blabla' to the middle replacing the phone"). It stays a while, and the phone comes back asleep for the next
+ * round. A round takes about nineteen seconds.
+ * Each notification's bold top line says what it is about, as a betting app's does: "New market", the market's
+ * question over the bet and the settlement, and "News".
+ * The markup is the finished picture: the line, and the phone under it with all four notifications. That is what
+ * no JavaScript, reduced motion and print show; without JavaScript there is no time or date, and the screen is
+ * plain Navy. */
+const { notes, turn } = problem.figure;
+---
+<figure class="pf" data-reveal data-phone>
+ <div class="pf-stage">
+  <p class="pf-line" data-line><span>{turn[0]}</span> <span>{turn[1]}</span></p>
+  <div class="pf-move">
+   <div class="pf-ph" data-body>
+    <div class="pf-screen">
+     <canvas class="pf-wall" aria-hidden="true" data-wall></canvas>
+     <div class="pf-bar" aria-hidden="true"><span class="pf-sig"><i></i><i></i><i></i><i></i></span><span class="pf-bat"></span></div>
+     <div class="pf-time" data-time hidden><p data-date></p><p class="pf-clock" data-clock></p></div>
+     <ul class="pf-notes" role="list" data-notes>
+      {notes.map(note => (
+       <li data-note={note.id} data-before={note.before}>
+        <span class={`pf-ico pf-ico-${note.icon}`} aria-hidden="true"></span>
+        <span class="pf-title">{note.title}</span>
+        <span class="pf-ago" data-ago={note.ago}>{note.ago}</span>
+        <span class="pf-msg">{note.text}{'loss' in note && <span class="pf-loss"> {note.loss}</span>}</span>
+       </li>
+      ))}
+     </ul>
+     <span class="pf-sleep" aria-hidden="true"></span>
+    </div>
+   </div>
+  </div>
+ </div>
+</figure>
+<script>
+ import { inView } from 'motion';
+ // When each thing happens, in ms from the start of a round: the four notifications, the line, the phone put to
+ // sleep and emptied while it is out of sight, the line going and the phone coming back, and the next round.
+ const AT = { notes: [500, 3500, 6200, 8700], line: 13200, rest: 13900, clear: 18000, again: 18900 };
+ // How long before each notification after the first the date and the clock roll forward to its moment.
+ const ROLL = 650;
+ const figure = document.querySelector<HTMLElement>('[data-phone]');
+ if (figure) {
+  const calm = matchMedia('(prefers-reduced-motion: reduce)');
+  const one = <T extends HTMLElement>(name: string) => figure.querySelector<T>(`[data-${name}]`)!;
+  const body = one('body'), list = one('notes'), wall = one<HTMLCanvasElement>('wall');
+  const notes = [...figure.querySelectorAll<HTMLElement>('[data-note]')];
+  const ages = notes.map(note => note.querySelector<HTMLElement>('[data-ago]')!);
+  let timers: number[] = [], seen = false, shown = 0, turn = 0;
+  const later = (ms: number, run: () => void) => { timers.push(window.setTimeout(run, ms)); };
+
+  // The visitor's own time, in their hour cycle without AM or PM as a lock screen shows it, and the date in
+  // English, as the page is.
+  const time = one('time'), clock = one('clock'), date = one('date');
+  const lang = navigator.language || 'en-GB';
+  const hours = new Intl.DateTimeFormat(undefined, { hour: 'numeric', minute: '2-digit' });
+  const days = new Intl.DateTimeFormat(lang.toLowerCase().startsWith('en') ? lang : 'en-GB', { weekday: 'long', day: 'numeric', month: 'long' });
+  // Each notification's moment, in ms before the visitor's time when the round began (`base`). `at` is the moment
+  // on the screen, or null for the visitor's own time, which is kept up to date.
+  const before = notes.map(note => Number(note.dataset.before) * 60000);
+  let base = Date.now(), at: number | null = null;
+  const write = () => {
+   const when = new Date(at ?? Date.now());
+   clock.textContent = hours.formatToParts(when).filter(part => part.type === 'hour' || part.type === 'minute' || (part.type === 'literal' && /^[:.]$/.test(part.value.trim()))).map(part => part.value.trim()).join('');
+   date.textContent = days.format(when);
+  };
+  // How long ago, as a lock screen says it.
+  const since = (ms: number) => {
+   const m = Math.floor(ms / 60000), h = Math.floor(m / 60), d = Math.floor(h / 24);
+   return m < 1 ? 'now' : m < 60 ? `${m}m ago` : h < 24 ? `${h}h ago` : d < 7 ? `${d}d ago` : `${Math.floor(d / 7)}w ago`;
+  };
+  // The screen at notification `index`'s moment: its date and time, and every age counted from it. The last one's
+  // moment is the visitor's own time.
+  const moment = (index: number) => {
+   at = before[index] ? base - before[index]! : null;
+   write();
+   ages.forEach((label, other) => { label.textContent = since(before[other]! - before[index]!); });
+  };
+  // The date and the clock roll forward to the next moment: the old ones leave upward, the new come up from under.
+  const roll = (index: number) => {
+   const mine = turn;
+   time.animate([{ transform: 'none', opacity: 1 }, { transform: 'translateY(-16px)', opacity: 0 }], { duration: 240, easing: 'cubic-bezier(.4,0,1,1)' }).finished.then(() => {
+    if (mine !== turn) return;
+    moment(index);
+    time.animate([{ transform: 'translateY(16px)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 360, easing: 'cubic-bezier(0,0,.2,1)' });
+   }, () => {});
+  };
+  const stop = () => { timers.forEach(clearTimeout); timers = []; turn++; time.getAnimations().forEach(motion => motion.cancel()); };
+  moment(notes.length - 1);
+  time.hidden = false;
+  window.setInterval(() => { if (at === null) write(); }, 15000);
+
+  // The wallpaper: squares of one size on Navy, lit by alpha and never by size, so none turns to dust. Two ridges
+  // of light cross the foot of the screen, under the notifications; over them a few faint squares.
+  const paint = () => {
+   const w = wall.clientWidth, h = wall.clientHeight, d = devicePixelRatio || 1;
+   if (!w || !h) return;
+   wall.width = Math.round(w * d); wall.height = Math.round(h * d);
+   const c = wall.getContext('2d')!;
+   c.setTransform(d, 0, 0, d, 0, 0);
+   c.clearRect(0, 0, w, h);
+   const rise = (a: number, b: number, x: number) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
+   let seed = 11;
+   const random = () => (seed = seed * 16807 % 2147483647) / 2147483647;
+   c.fillStyle = getComputedStyle(figure).color;
+   for (let y = 2; y < h; y += 6) for (let x = 2; x < w; x += 6) {
+    const u = x / w, v = y / h, jitter = (random() - .5) * .05, star = random();
+    const back = .74 + .025 * Math.sin(u * 3.4 + 1.1) + .01 * Math.sin(u * 9 + .3);
+    const front = .84 + .03 * Math.sin(u * 2.6 + 2.4) + .012 * Math.sin(u * 6.1 + 1.7);
+    let a = 0;
+    if (v >= front) a = .06 + .3 * Math.exp(-(v - front) / .1) * rise(front, front + .01, v);
+    else if (v >= back) a = .03 + .2 * Math.exp(-(v - back) / .06) * rise(back, back + .01, v);
+    else if (star < .012) a = .14;
+    if (a > 0) a += jitter;
+    if (a <= .02) continue;
+    c.globalAlpha = Math.min(.4, a);
+    c.fillRect(x, y, 4, 4);
+   }
+   c.globalAlpha = 1;
+  };
+
+  // Where each notification stands when `count` of them are on the screen: the newest at the top, the older ones
+  // under it in turn. The list keeps the room for all four, so nothing around it moves. Each one not yet shown
+  // waits at the top, to land there.
+  const place = (count: number) => {
+   shown = count;
+   const gap = parseFloat(getComputedStyle(list).rowGap) || 0;
+   let y = 0;
+   for (let i = count - 1; i >= 0; i--) { const note = notes[i]!; note.style.setProperty('--y', `${y - note.offsetTop}px`); note.classList.add('is-on'); y += note.offsetHeight + gap; }
+   for (let i = count; i < notes.length; i++) { const note = notes[i]!; note.style.setProperty('--y', `${-note.offsetTop}px`); note.classList.remove('is-on'); }
+  };
+  const resize = () => { paint(); if (figure.classList.contains('is-live')) place(shown); };
+  const watch = new ResizeObserver(resize);
+  watch.observe(figure);
+
+  const buzz = () => body.animate([{ transform: 'none' }, { transform: 'translateX(-3px)' }, { transform: 'translateX(3px)' }, { transform: 'translateX(-2px)' }, { transform: 'translateX(2px)' }, { transform: 'none' }], { duration: 340 });
+  const snap = (run: () => void) => { figure.classList.add('is-snap'); run(); void figure.offsetWidth; figure.classList.remove('is-snap'); };
+  // The finished picture, which is the markup.
+  const still = () => { stop(); snap(() => { figure.classList.remove('is-live', 'is-awake', 'is-fin'); notes.forEach(note => { note.classList.remove('is-on'); note.style.removeProperty('--y'); }); moment(notes.length - 1); }); };
+  // The start: the phone in the middle, its screen asleep and empty, at the first notification's moment.
+  const start = () => { stop(); snap(() => { figure.classList.add('is-live'); figure.classList.remove('is-awake', 'is-fin'); place(0); base = Date.now(); moment(0); }); };
+  const land = (count: number) => { if (count === 1) figure.classList.add('is-awake'); place(count); buzz(); };
+  const play = () => {
+   start();
+   AT.notes.forEach((ms, index) => { if (index) later(ms - ROLL, () => roll(index)); later(ms, () => land(index + 1)); });
+   later(AT.line, () => figure.classList.add('is-fin'));
+   later(AT.rest, () => { figure.classList.remove('is-awake'); place(0); });
+   later(AT.clear, () => figure.classList.remove('is-fin'));
+   later(AT.again, play);
+  };
+  // In view and wanted, it plays; out of view it waits at its start; under reduced motion it is the finished picture.
+  const run = () => { if (calm.matches) still(); else if (seen && !document.hidden) play(); else start(); };
+  inView(figure, () => { seen = true; run(); return () => { seen = false; run(); }; }, { amount: .4 });
+  document.addEventListener('visibilitychange', run);
+  calm.addEventListener('change', run);
+  window.addEventListener('pagehide', still);
+  resize();
+  run();
+ }
+</script>
+<style>
+ p{margin:0}
+ /* No tile: the line and the phone stand on the page. The line's sizes follow the figure's own width (cqi). */
+ .pf{--loss:#f2898f;--ink:245 245 248;container-type:inline-size;margin:0;color:var(--color-paper)}
+ .pf-stage{display:grid;row-gap:clamp(18px,4cqi,28px);justify-items:center}
+ /* The closing line: the largest words in the figure. Its first half stays quiet, as the score's did. */
+ .pf-line{max-width:13em;font:600 clamp(28px,6.6cqi,44px)/1.15 var(--font-heading);letter-spacing:-.025em;text-align:center}
+ .pf-line span{display:block;text-wrap:balance}
+ .pf-line span:first-child{color:var(--muted-foreground)}
+ /* The phone. From here on cqi is a hundredth of the phone's own width, so the whole phone scales as one picture;
+    the smallest type has a floor, and on the narrowest screens the words wrap instead of shrinking. Its words are
+    set to be read at a glance (owner: "make the phone stuff more readable/visible"): the message at about 16px in
+    Paper, the bold top line in Paper too. */
+ .pf-move{container-type:inline-size;width:min(320px,100%)}
+ .pf-ph{position:relative;padding:2.4cqi;border-radius:11cqi;background:var(--outline)}
+ /* The screen: Navy, with the wallpaper behind everything on it. */
+ .pf-screen{position:relative;isolation:isolate;display:flex;flex-direction:column;aspect-ratio:9/17;padding:4cqi 3.4cqi 3.4cqi;border-radius:8.8cqi;overflow:hidden;background:var(--web-well)}
+ .pf-wall{position:absolute;inset:0;z-index:-1;width:100%;height:100%}
+ .pf-bar{display:flex;justify-content:flex-end;align-items:center;gap:1.8cqi;height:4cqi;padding-inline:3.4cqi}
+ .pf-sig{display:flex;align-items:flex-end;gap:.6cqi;height:3.4cqi}
+ .pf-sig i{width:1cqi;background:var(--color-paper)}
+ .pf-sig i:nth-child(1){height:35%}
+ .pf-sig i:nth-child(2){height:55%}
+ .pf-sig i:nth-child(3){height:78%}
+ .pf-sig i:nth-child(4){height:100%}
+ .pf-bat{position:relative;width:6.6cqi;height:3.4cqi;box-shadow:inset 0 0 0 1px var(--color-paper)}
+ .pf-bat::after{content:'';position:absolute;left:.8cqi;top:.8cqi;bottom:.8cqi;width:3.4cqi;background:var(--color-paper)}
+ /* The visitor's date and time, filled in by the script. */
+ .pf-time{display:grid;justify-items:center;margin-top:6cqi}
+ .pf-time[hidden]{display:none}
+ [data-date]{font:600 max(12px,4.6cqi)/1.3 var(--font-heading);color:var(--muted-foreground)}
+ .pf-clock{margin-top:.6cqi;font:400 22cqi/1 var(--font-heading);letter-spacing:-.045em;font-variant-numeric:tabular-nums}
+ /* Notifications on flat tiles in the site's raised grey, the newest on top. The list is in the order they came,
+    shown the other way up. */
+ .pf-notes{position:relative;display:flex;flex-direction:column-reverse;gap:1.4cqi;margin:7cqi 0 0;padding:0;list-style:none}
+ .pf-notes li{display:grid;grid-template-columns:10.4cqi minmax(0,1fr) auto;column-gap:3.2cqi;row-gap:.4cqi;align-items:center;padding:3.4cqi 4cqi 3.6cqi 3.4cqi;background:var(--web-raised)}
+ .pf-ico{position:relative;grid-row:1/3;align-self:start;width:10.4cqi;height:10.4cqi}
+ .pf-title{font:600 max(12px,4.2cqi)/1.35 var(--font-heading);text-wrap:balance}
+ .pf-ago{font-size:max(12px,3.8cqi);line-height:1.35;color:var(--muted-foreground);text-align:right;white-space:nowrap}
+ .pf-msg{font:400 max(13px,4.9cqi)/1.35 var(--font-body);text-wrap:wrap}
+ .pf-msg{grid-column:2/4}
+ /* The loss is the message's second sentence, on a line of its own in the red of a loss. */
+ .pf-loss{display:block;color:var(--loss)}
+ /* The market's icon, three rising bars on Paper; the news icon, a cross on Green for the trial's good news. */
+ .pf-ico-market{background:var(--color-paper)}
+ .pf-ico-market::before{content:'';position:absolute;inset:26%;background:linear-gradient(var(--color-navy),var(--color-navy)) 0 100%/26% 40% no-repeat,linear-gradient(var(--color-navy),var(--color-navy)) 50% 100%/26% 70% no-repeat,linear-gradient(var(--color-navy),var(--color-navy)) 100% 100%/26% 100% no-repeat}
+ .pf-ico-news{background:var(--color-signal)}
+ .pf-ico-news::before{content:'';position:absolute;inset:26%;background:linear-gradient(var(--color-navy),var(--color-navy)) 50% 0/26% 100% no-repeat,linear-gradient(var(--color-navy),var(--color-navy)) 0 50%/100% 26% no-repeat}
+ .pf-sleep{position:absolute;inset:0;z-index:1;background:var(--color-navy);opacity:0;pointer-events:none}
+ /* With the script (it sets is-live): the phone stands in the middle and the line waits; the screen sleeps until
+    the first notification. Each notification lands at the top with a small overshoot, and the others slide down. */
+ /* While it plays the line and the phone share one place, the line over the phone's middle. */
+ .is-live .pf-line,.is-live .pf-move{grid-area:1/1}
+ .is-live .pf-line{position:relative;z-index:1;align-self:center;pointer-events:none}
+ .is-live .pf-line span{opacity:0;transform:translateY(14px);transition:opacity 450ms var(--augur-ease-reveal),transform 600ms var(--augur-ease-reveal)}
+ .is-live .pf-move{transition:opacity 500ms var(--augur-ease-reveal),transform 600ms var(--augur-ease-reveal)}
+ .is-live .pf-sleep{opacity:1;transition:opacity 500ms var(--augur-ease-reveal)}
+ .is-live.is-awake .pf-sleep{opacity:0}
+ .is-live .pf-notes li{opacity:0;transform:translateY(calc(var(--y,0px) - 12px)) scale(.97);transition:opacity 280ms var(--augur-ease-reveal),transform 550ms cubic-bezier(.2,1.25,.35,1)}
+ .is-live .pf-notes li.is-on{opacity:1;transform:translateY(var(--y,0px))}
+ /* The end: the phone fades away, and the line comes up in its place, one half and then the other. */
+ .is-live.is-fin .pf-move{opacity:0;transform:scale(.95)}
+ .is-live.is-fin .pf-line span{opacity:1;transform:none;transition-delay:350ms}
+ .is-live.is-fin .pf-line span+span{transition-delay:750ms}
+ .is-snap,.is-snap *,.is-snap *::before,.is-snap *::after{transition:none!important}
+ @media(prefers-reduced-motion:reduce){.pf *,.pf *::before{transition:none!important}}
+</style>

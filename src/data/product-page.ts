@@ -99,22 +99,45 @@ export const problem = {
   // 'If you run the market'. Less text, please."). One picture is left, the switch, under "Someone can flip it",
   // and each reader has a name and one sentence. Taken out: the trader's picture and its words ("What happened",
   // "The result", "You win", "You lose"), which the figure over the block already plays.
+  // On 5 December 2026 the switch went too. Of five layouts of the block in its own words, the owner asked for
+  // them to say a little at a time ("Not showing too much text at once! ... You don't have to show all at once.
+  // Figure out the right elements"), turned down a round that staged them by hollowing them out ("they suck
+  // bad"), and took the pictures, with each piece coming in on its own and staying ("A add in the website pls").
+  // So each cause is a tile with its own picture, and the band is a label. The words are the same; the rule is
+  // kept as its two sentences. Taken out: the switch's "Yes" and "No". The same day the owner found the block
+  // "extremely tall" and asked for "the options (from Someone can flip it) in a loop and the rest static", so the
+  // six tiles are one tile showing one cause at a time, and the question is the heading with the rule under it.
+  // Then "it all looks floating text ... I'd like a bit more structure" and "Maybe a thin red band?": the question,
+  // the rule and each reader stand in tiles beside the causes' tile, under a thin band with the label.
+  // Later that day: "Can we have it saying 'Who has the final say' then 'The market follows its oracle.' then 'If
+  // one operator controls the answer, that operator picks the winner.' ... i don't like the amount of text we
+  // showin", and "review it and see if we got change anything else too". So the question stands as the tile's
+  // heading and the rule's two sentences take turns under it, on the causes' clock; and the readers' tiles went,
+  // since the phone over the block already shows the trader right and still losing, and the rule says what
+  // whoever runs the market has to trust. Taken out: "If you trade", "You can be right and still lose.", "If you
+  // run the market" and "Your users have to trust whoever resolves the market."
   why: {
     label: 'Where resolution can go wrong',
     answer: 'Who has the final say?',
-    rule: 'The market follows its oracle. If one operator controls the answer, that operator picks the winner.',
+    rule: ['The market follows its oracle.', 'If one operator controls the answer, that operator picks the winner.'],
     flip: 'Someone can flip it',
-    readers: [
-      { id: 'trade', who: 'If you trade', say: 'You can be right and still lose.' },
-      { id: 'run', who: 'If you run the market', say: 'Your users have to trust whoever resolves the market.' },
-    ],
-    marks: ['Yes', 'No'],
     // What could be behind a wrong resolution (owner, 27 November 2026: "add more problems next to 'colluding
     // whales' 'operator pressured' and display them nicer"). Possibilities, in About's terms and the Foundation's
     // (21 July 2026: accounts deciding outcomes "tied to bets in the very market they were ruling on"; "ambiguous
-    // wording"), not an account of any one case. They were six tiles in the slip's Resolution event. Since 4
-    // December 2026 they name the hand on the switch, one at a time.
-    causes: { items: ['Colluding whales', 'A captured committee', 'A pressured operator', 'Voters with a stake', 'A bribed insider', 'A vague rule'], close: 'It only takes one.' },
+    // wording"), not an account of any one case. They were six tiles in the slip's Resolution event, then the hand
+    // on the switch. Since 5 December 2026 each has a picture drawn in squares, named by `picture` (Problem.astro
+    // draws them), and one tile shows them one at a time.
+    causes: {
+      items: [
+        { name: 'Colluding whales', picture: 'whales' },
+        { name: 'A captured committee', picture: 'committee' },
+        { name: 'A pressured operator', picture: 'operator' },
+        { name: 'Voters with a stake', picture: 'voters' },
+        { name: 'A bribed insider', picture: 'insider' },
+        { name: 'A vague rule', picture: 'rule' },
+      ],
+      close: 'It only takes one.',
+    },
   },
   // The reader's own bet (owner, 27 November 2026: "You put $100 on X happening", "The other puts $100 on Y", "The
   // game ends and X happens, but you still don't get paid", "The wrong side got paid! You didn't"; "Maybe show
@@ -138,18 +161,41 @@ export const problem = {
   // Taken out: the label "Example · A prediction market", the question and the two bets ("$100 on Yes", "$100
   // on No"), which the lead beside the figure says; "You were right.", which the row says in one word; and
   // "Payout: The wrong side got paid.", which the two amounts show. New: "Right" and "Wrong".
+  // Later that night the owner asked for five new animations for this place ("clean not too much text signal not
+  // noise"), loved all five, had the closing line made the focus of each ("somewhere that is the focus") and took
+  // the phone: "Add the part where the bet was made successfuly that the trial would succeed the add the news of
+  // trial suceeed then it settling wrong and he losing money", with a wallpaper; then "the phone doesn't need to be
+  // REAL ... gotta match the website theme", and the time and date are the visitor's own. So the figure is the
+  // reader's lock screen: three notifications in turn, then the closing line over it. Taken out with the score:
+  // "You", "Right", "Wrong", "Other trader", "+$100", "What happened" and "Resolution". New: "Market", "News",
+  // "Bet placed: $100 on Yes.", and the notifications' ages.
+  // The owner's next look added the market's invitation as the first notification ("add like 'new market on trial
+  // succeeding. bet on it' angle"); its words are his. New: "New market: Will the trial succeed? Bet on it." and
+  // "3w ago".
   figure: {
-    // Who was right, and what each was paid (owner, 27 November 2026: "Maybe show the PnL or something instead of
-    // 0"; "like 'you lost $100. they won $100' focus on what matters"). "Other trader" is Augus's (3 December
-    // 2026).
-    traders: [
-      { id: 'you', who: 'You', call: 'Right', paid: '−$100' },
-      { id: 'them', who: 'Other trader', call: 'Wrong', paid: '+$100' },
+    // The notifications, oldest first: the new market, the bet, the news, the resolution with the reader's loss.
+    // It is the oracle that reports No (Augus, 3 December 2026), as the rule under the figure says ("The market
+    // follows its oracle").
+    // Each has its own moment, `before` minutes before the visitor's own time (owner: "do we just ignore the
+    // time? like the time between the market popping up and he losing money ... the time of the notifications"):
+    // the new market three weeks ago, the bet six minutes after it (the reader bets at once, where it was a week
+    // later before), the news the day before, the resolution now. The lock screen shows the newest one's moment,
+    // and every age is counted from it. `ago` is each one's age once all four are on the screen, which is what
+    // the picture shows without the script.
+    // Each one's bold top line, `title`, says what it is about, as a betting app's does (owner: "'bet placed: X on
+    // Y' is weird bc it doesn't say the market"; of the option that names the market there: "lgtm"). It was the
+    // app's name, "Market" or "News". So the market's question tops the bet and the result, the invitation is
+    // topped "New market", and the news names the antibiotic trial, as the section's lead does. Taken out:
+    // "Market" and "New market: " in the message.
+    notes: [
+      // "Bet on it." is kept whole (no-break spaces), so it breaks after the question and never inside itself.
+      { id: 'open', title: 'New market', icon: 'market', text: 'Will the trial succeed? Bet\u00a0on\u00a0it.', before: 21 * 1440 + 49, ago: '3w ago' },
+      { id: 'bet', title: 'Will the trial succeed?', icon: 'market', text: 'Bet placed: $100 on Yes.', before: 21 * 1440 + 43, ago: '3w ago' },
+      { id: 'news', title: 'News', icon: 'news', text: 'The antibiotic trial succeeded.', before: 1440 + 251, ago: '1d ago' },
+      // The loss is said as a sentence (owner, of "−$100" on a line of its own: "The random '-100' is pretty
+      // weird can u put it better?"). "You lost $100." is the slip's own words of 4 December 2026.
+      { id: 'call', title: 'Will the trial succeed?', icon: 'market', text: 'The oracle reported No.', loss: 'You lost $100.', before: 0, ago: 'now' },
     ],
-    // The two steps. It is the oracle that reports No (Augus, 3 December 2026), as the rule under the figure says
-    // ("The market follows its oracle").
-    fact: { label: 'What happened', text: 'The trial succeeded.' },
-    call: { label: 'Resolution', text: 'The oracle reported No.' },
     // `turn` ends the story and turns it toward the rest of the page (owner: "more storytelling! Like 'This could
     // be avoided'"). It promises nothing: the page makes its case further down. The sentence is Augus's (1
     // December 2026), split at its comma so its second half takes the light.

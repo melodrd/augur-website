@@ -1,31 +1,69 @@
 ---
-import Score from './Score.astro';
+import Phone from './Phone.astro';
 import { problem } from '../../data/product-page';
 /** The problem, for someone who has never thought about it, told as their own loss (owner, 27 November 2026:
  * "more human and skin in the game like the visitor is feeling the loss").
  * On the site's 500 / 668 split: the question at the hero’s size, and one line that sets up the example, on the left;
- * the reader's bet on the right (Score.astro): one sentence at a time over a score of who was right and who was paid.
- * Under it, one block under a band that says where resolution can go wrong, in the red of a loss that
- * runs over the whole block, as the resolution's tile does in that figure (owner: the block gave "the impression
- * that the person who runs the market ... decides the outcome if he uses augur lituus"; then, of a small label:
- * it "still doesn't make it clear that this happens if the integrator isn't using Augur Lituus ... We gotta make
- * it clear"). Under the band, the answer to the question, large, in two lines; then one row of three tiles.
- * The row took the place of two cards, each with a picture of its own (owner, 4 December 2026: the block "is
- * occupying too much space. Figure out how to represent this with less space and cleanly ... specifically the 'If
- * you trade' and 'If you run the market'. Less text, please."):
- *   "Someone can flip it" (owner: "'Set by you' isn't necessarily correct, the integrator could be using a
- *   centralized tool that says it is decentralized"): the result as a switch between Yes and No, the one picture
- *   left. One possible cause arrives under it, the switch flips to No, the cause leaves and the switch goes back,
- *   and the next one arrives. After the sixth, "It only takes one." stays a while with the switch on No. So each
- *   flip says one way a result goes wrong;
- *   "If you trade" and "If you run the market": a name behind a Green square and one sentence each. The trader's
- *   picture went, since the figure over the block already plays that loss.
- * The switch is classes set by one script on one clock, started when the row comes into view. At rest, which is
- * what no JavaScript, reduced motion and print show, the switch is on No and the six causes stand as small print
- * over "It only takes one."
+ * the reader's bet on the right (Phone.astro): their own lock screen, where the new market, the bet, the news and
+ * the wrong settlement land in turn, under the closing line.
+ * Under it, the block that says where resolution can go wrong. Of five layouts the owner took six tiles of
+ * pictures with the words coming in a piece at a time (5 December 2026), then found it "extremely tall", and the
+ * heading, "It only takes one." and the two readers in need of a better place, size and alignment: "Maybe showing
+ * the options (from Someone can flip it) in a loop and the rest static? ... I want to have a very good section."
+ * Then, of the words standing loose beside the tile: "it all looks floating text ... I'd like a bit more structure,
+ * please", and of the label: "Can we make 'Where resolution can go wrong' bigger? Maybe a thin red band?"
+ * Then, of the words the block showed at once: "Can we have it saying 'Who has the final say' then 'The market
+ * follows its oracle.' then 'If one operator controls the answer, that operator picks the winner.' ... i don't like
+ * the amount of text we showin", with "review it and see if we got change anything else too". So the readers'
+ * tiles are gone (the phone shows the trader right and still losing; the rule says what whoever runs the market
+ * has to trust), and the block is tiles 4px apart under a thin band, every edge shared:
+ *   across the top, a thin band in the red of a loss that names it;
+ *   on the left, the causes' tile: "Someone can flip it", one cause at a time, drawn in squares beside its name,
+ *   and "It only takes one." at its foot. Six small squares say which of the six is shown;
+ *   on the right, two tiles one over the other, as tall together as the causes' tile: "Who has the final say?",
+ *   and under it the rule's two sentences in one tile, the first at the question's inset from its top, the
+ *   second ending on "that operator picks the winner." in the red of a loss, level with "It only takes one.",
+ *   which is in that red too. Of four ways to set the question and its rule, after "There is a huge space
+ *   between the ask and the question. The text is just floating" (5 December 2026), the owner took tiles ("D"),
+ *   at first one for each sentence, then: "instead of three segments can we make two?". Of the room the causes'
+ *   tile left, first over the sentences, "the empty space above 'the market follows its oracle' is sort of
+ *   weird", then under them, "i hate too much empty space": so the causes' tile is drawn tighter and the
+ *   sentences a step larger, and the two columns need the same height.
+ * Narrower, the question's two tiles run across the top and the causes' tile under them. The picture of each cause is a
+ * plain picture of it (whales, a committee at its bench, an operator's building, a ballot box, an envelope of
+ * money, a page with a question mark), as the site draws its crowd.
+ * The causes and the rule are classes set by one script. While the causes' tile is in view a cause's squares go
+ * out and the next one's come in, each square at its own moment, and the names cross-fade. The first time the
+ * question's column is in view, the sentences' tile is dealt in under it with the first sentence, the second
+ * follows in it, and both stay: the sentences once took turns in one place, and the owner could not read them ("i can't read shi bc it doesn't show
+ * on the screen", 5 December 2026), as a sentence that leaves is never on the screen long enough. Everything else
+ * stands still. The markup is the six causes as a list of small pictures and names and the question and its two
+ * sentences in their two tiles, which is what no JavaScript, reduced motion and print show.
  * Where it went wrong, at resolution and not in the trade, is said at the opening of Augur Lituus's part, which
  * follows. The soft red (the owner's, for a loss) marks the wrong call. */
 const { why } = problem;
+// The six pictures, one character per square on a grid of 14 × 12 cells of 6px, each 5px square; every picture is
+// centred on the grid. They were drawn for the options the owner chose from, and are the same.
+const PICTURES: Record<string, string[]> = {
+ whales: ['...#.#........', '....#.........', '..#####.....##', '.#######....#.', '#########..##.', '#.##########..', '############..', '.##########...', '..########....'],
+ committee: ['.##...##...##.', '.##...##...##.', '..............', '####.####.####', '####.####.####', '##############', '.#..........#.', '.#..........#.'],
+ operator: ['......##......', '....######....', '..##########..', '##############', '..............', '.##.##..##.##.', '.##.##..##.##.', '.##.##..##.##.', '..............', '##############'],
+ voters: ['....####....', '....#..#....', '....#..#....', '....#..#....', '####....####', '############', '#..........#', '#...####...#', '#..........#', '############'],
+ insider: ['...########...', '...#..##..#...', '##############', '##..........##', '#.##......##.#', '#...##..##...#', '#.....##.....#', '#............#', '##############'],
+ rule: ['#######...', '#.....##..', '#.....#.#.', '#.....####', '#..###...#', '#.#...#..#', '#.....#..#', '#....#...#', '#...#....#', '#........#', '#...#....#', '##########'],
+};
+const CELL = 6;
+// The rule's last sentence ends on its consequence, the words after its last comma, which take the red of a loss.
+const sentence = (line: string, last: boolean) => {
+ const at = line.lastIndexOf(', ');
+ return last && at > 0 ? [line.slice(0, at + 2), line.slice(at + 2)] : [line, ''];
+};
+// Each square's own moment in a change, from 0 to 300ms, scattered but the same on every build.
+const squares = (name: string, seed: number) => {
+ const rows = PICTURES[name], wide = Math.max(...rows.map(row => row.length));
+ const x0 = (14 - wide) / 2 * CELL, y0 = (12 - rows.length) / 2 * CELL;
+ return rows.flatMap((row, r) => [...row].flatMap((cell, c) => cell === '#' ? [{ x: x0 + c * CELL, y: y0 + r * CELL, at: Math.round((c * 37 + r * 91 + seed * 13) % 23 / 22 * 300) }] : []));
+};
 ---
 <section class="section site-container pb" id="problem" aria-labelledby="pb-title">
  <div class="pb-inner">
@@ -34,71 +72,81 @@ const { why } = problem;
    <h2 id="pb-title" data-reveal>{problem.title}</h2>
    <p class="pb-lead" data-reveal>{problem.lead}</p>
   </div>
-  <Score />
+  <Phone />
  </div>
  <div class="pb-why">
-  <p class="pb-band" data-reveal><i aria-hidden="true"></i>{why.label}</p>
-  <h3 data-reveal><span>{why.answer} </span><span>{why.rule}</span></h3>
-  <ul class="pb-row" role="list">
-   <li class="pb-flip" data-reveal data-flip>
-    <p class="pb-name"><i aria-hidden="true"></i>{why.flip}</p>
-    <div class="pb-fig">
-     <span class="pb-switch" data-switch>{why.marks.map(mark => <b>{mark}</b>)}<i aria-hidden="true"></i></span>
-     <p class="pb-causes">{why.causes.items.map(item => <span data-cause>{item}</span>)}<strong data-close>{why.causes.close}</strong></p>
+  <div class="pb-grid">
+   <p class="pb-band" data-reveal><i aria-hidden="true"></i>{why.label}</p>
+   <div class="pb-say">
+    <div class="pb-ask" data-reveal><h3>{why.answer}</h3></div>
+    <div class="pb-rule" data-told>
+     {why.rule.map((line, index) => {
+      const [lead, end] = sentence(line, index === why.rule.length - 1);
+      return <p data-rule>{lead}{end && <span class="pb-end">{end}</span>}</p>;
+     })}
     </div>
-   </li>
-   {why.readers.map(reader => (
-    <li data-reveal>
-     <p class="pb-name"><i aria-hidden="true"></i>{reader.who}</p>
-     <p class="pb-say">{reader.say}</p>
-    </li>
-   ))}
-  </ul>
+   </div>
+  <div class="pb-fig" data-reveal data-flip>
+   <div class="pb-fig-top">
+    <p class="pb-name"><i aria-hidden="true"></i>{why.flip}</p>
+    <span class="pb-steps" aria-hidden="true">{why.causes.items.map(() => <i data-step></i>)}</span>
+   </div>
+   <ul class="pb-causes" role="list">
+    {why.causes.items.map((cause, index) => (
+     <li data-cause>
+      <svg viewBox="0 0 84 72" aria-hidden="true">{squares(cause.picture, index).map(square => <rect x={square.x} y={square.y} width="5" height="5" style={`--at:${square.at}ms`} />)}</svg>
+      <p>{cause.name}</p>
+     </li>
+    ))}
+   </ul>
+   <p class="pb-close">{why.causes.close}</p>
+  </div>
+  </div>
  </div>
 </section>
 <script>
  import { inView } from 'motion';
- // The switch runs while its tile is in view, and is put back when it is not.
- // FIRST: how long it rests on Yes when it is first seen. EACH: from one cause to the next. STAYS: how long a
- // cause, and the No it brings, stays. LAST: how long "It only takes one." stays. REST: the pause before a round.
- const FIRST = 1200, EACH = 1800, STAYS = 1300, LAST = 2500, REST = 500;
+ // One cause at a time, EACH apart, round and round while the causes' tile is in view; it waits where it is when
+ // the tile leaves the screen or the tab is hidden. The sentences' tile waits out of sight until the question's
+ // column is in view; then it is dealt in with the first sentence, FIRST after, the second comes NEXT after that,
+ // and they stay. With reduced motion the causes' tile is the list of all six and the sentences' tile is there
+ // from the start.
+ const EACH = 2600, FIRST = 1000, NEXT = 1600;
  const tile = document.querySelector<HTMLElement>('[data-flip]');
- if (tile) {
+ const grid = tile?.closest<HTMLElement>('.pb-grid');
+ if (tile && grid) {
   const calm = matchMedia('(prefers-reduced-motion: reduce)');
-  const flip = tile.querySelector<HTMLElement>('[data-switch]')!;
-  const causes = [...tile.querySelectorAll<HTMLElement>('[data-cause]')], close = tile.querySelector<HTMLElement>('[data-close]')!;
-  const lines = [...causes, close];
-  let timers: number[] = [], seen = false, played = false;
-  const later = (ms: number, run: () => void) => { timers.push(window.setTimeout(run, ms)); };
-  const stop = () => { timers.forEach(clearTimeout); timers = []; };
-  // One line is said in the cause's place, or none. The one before it leaves upward.
-  const say = (now?: HTMLElement) => lines.forEach(line => { line.classList.toggle('is-off', line !== now && line.classList.contains('is-on')); line.classList.toggle('is-on', line === now); });
-  // At rest: the switch on No, every cause in small print. It is the markup, and what less motion is shown.
-  const still = () => { stop(); tile.classList.remove('is-live'); flip.classList.remove('is-yes'); lines.forEach(line => line.classList.remove('is-on', 'is-off')); };
-  // Waiting: the switch on Yes, no cause said.
-  const wait = () => { stop(); tile.classList.add('is-live'); flip.classList.add('is-yes'); lines.forEach(line => line.classList.remove('is-on', 'is-off')); };
-  const round = (from: number) => {
-   let at = from;
-   causes.forEach((cause, index) => {
-    // A cause arrives and the switch is flipped; then both go back, and the next one comes.
-    later(at, () => { say(cause); flip.classList.remove('is-yes'); played = true; });
-    if (index < causes.length - 1) { later(at + STAYS, () => { say(); flip.classList.add('is-yes'); }); at += EACH; }
-   });
-   // After the last one the switch stays on No under the line that sums them up; then it starts again.
-   later(at + STAYS, () => say(close));
-   later(at + STAYS + LAST, () => { say(); flip.classList.add('is-yes'); });
-   later(at + STAYS + LAST + REST, () => round(0));
+  const causes = [...tile.querySelectorAll<HTMLElement>('[data-cause]')], steps = [...tile.querySelectorAll<HTMLElement>('[data-step]')];
+  const say = grid.querySelector<HTMLElement>('.pb-say');
+  const told = grid.querySelector<HTMLElement>('[data-told]'), lines = [...grid.querySelectorAll<HTMLElement>('[data-rule]')];
+  let tick = 0, timer = 0, seen = false;
+  const show = (beat: number) => {
+   tick = beat;
+   const index = beat % causes.length;
+   causes.forEach((cause, k) => cause.classList.toggle('is-on', k === index));
+   steps.forEach((step, k) => step.classList.toggle('is-on', k === index));
   };
-  const run = () => { if (calm.matches) still(); else { wait(); if (seen && !document.hidden) round(played ? REST : FIRST); } };
-  inView(tile, () => { seen = true; run(); return () => { seen = false; run(); }; }, { amount: .6 });
+  const run = () => {
+   clearInterval(timer); timer = 0;
+   if (calm.matches) { grid.classList.remove('is-live'); say?.classList.remove('is-telling'); causes.forEach(cause => cause.classList.remove('is-on')); return; }
+   grid.classList.add('is-live'); show(tick);
+   if (seen && !document.hidden) timer = window.setInterval(() => show(tick + 1), EACH);
+  };
+  inView(tile, () => { seen = true; run(); return () => { seen = false; run(); }; }, { amount: .5 });
+  // Once in, a sentence stays: it is told once, the first time most of the column is on screen (so not
+  // while the reader is still at the phone, with only the question's tile showing at the foot of the screen).
+  if (say && !calm.matches) {
+   say.classList.add('is-telling');
+   const stop = inView(say, () => { stop(); lines.forEach((line, k) => window.setTimeout(() => { told?.classList.add('is-on'); line.classList.add('is-on'); }, FIRST + k * NEXT)); }, { amount: .6 });
+  }
   document.addEventListener('visibilitychange', run);
   calm.addEventListener('change', run);
-  window.addEventListener('pagehide', still);
   run();
  }
 </script>
 <style>
  p{margin:0}
+ ul{margin:0;padding:0;list-style:none}
  .pb{--loss:#f2898f}
  .pb-inner{display:grid;grid-template-columns:minmax(0,500fr) minmax(0,668fr);column-gap:80px;align-items:center}
  .pb-label{display:flex;align-items:center;gap:12px;font:600 15px/24px var(--font-heading)}
@@ -107,44 +155,65 @@ const { why } = problem;
  h2{margin-top:20px;font-size:clamp(2.25rem,3.9vw,3.5rem);line-height:1.125;letter-spacing:-.02em}
  /* The example, set up in one quiet line under the question. */
  .pb-lead{max-width:24em;margin-top:24px;font-size:18px;line-height:28px;color:var(--muted-foreground);text-wrap:pretty}
- /* Why: one block of tiles under a band that says where it holds. Then the answer, large, in two lines; then one
-    row of three tiles. */
- .pb-why{display:grid;gap:4px;margin-top:88px}
- .pb-band{display:flex;align-items:center;gap:14px;padding:16px 40px;background:var(--loss);color:var(--color-navy);font:600 20px/28px var(--font-heading);letter-spacing:-.005em}
- .pb-band i{flex:none;width:10px;height:10px;background:var(--color-navy)}
- h3{margin:0;padding:36px 40px 40px;background:var(--web-tile);font:600 clamp(28px,2.7vw,40px)/1.2 var(--font-heading);letter-spacing:-.02em;text-wrap:balance}
- h3 span{display:block}
- h3 span:first-child{color:var(--muted-foreground)}
- /* One row of three tiles built alike: a name behind a small square, then what it holds. */
- .pb-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;margin:0;padding:0;list-style:none}
- .pb-row li{display:grid;grid-template-rows:auto 1fr;row-gap:20px;padding:28px 40px 32px;background:var(--web-tile)}
+ /* Why: tiles 4px apart under a band, every edge shared. Across the top a thin band in the red of a loss names
+    the block (owner: "Can we make 'Where resolution can go wrong' bigger? Maybe a thin red band?"); under it the
+    causes' tile on the left, and on the right the question's tile over its two sentences' tile. */
+ .pb-why{margin-top:88px}
+ .pb-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);grid-template-areas:'band band' 'fig say';gap:4px}
+ .pb-band{grid-area:band;display:flex;align-items:center;gap:12px;padding:10px 40px;background:var(--loss);color:var(--color-navy);font:600 18px/28px var(--font-heading);letter-spacing:-.005em}
+ .pb-band i{flex:none;width:8px;height:8px;background:var(--color-navy)}
+ /* The question in a tile of its own and its two sentences together in one under it, as tall together as the
+    causes' tile: the question's tile as tall as it needs, its words on the causes' tile's first line, and the
+    sentences' tile taking the rest. Every line starts on the tiles' one inset. */
+ .pb-say{grid-area:say;container-type:inline-size;display:grid;grid-template-rows:auto 1fr;gap:4px}
+ .pb-say>div{display:flex;align-items:center;padding:20px 40px;background:var(--web-tile)}
+ .pb-say>.pb-ask{padding-top:28px}
+ /* The two sentences, one under the other: the first as far in from the top of their tile as the question is from
+    the top of its own, the last line on the line of "It only takes one."; the few pixels the causes' tile leaves
+    go between them. */
+ .pb-say>.pb-rule{display:grid;align-content:space-between;row-gap:6px;padding-top:28px;padding-bottom:32px}
+ .pb-fig{padding:28px 40px 32px;background:var(--web-tile)}
+ h3{margin:0;font:600 clamp(26px,5cqi,36px)/1.15 var(--font-heading);letter-spacing:-.02em;text-wrap:balance}
+ .pb-rule p{font:600 clamp(18px,3.6cqi,26px)/1.3 var(--font-heading);letter-spacing:-.01em;text-wrap:balance}
+ .pb-end{color:var(--loss)}
+ /* With the script, the sentences' tile keeps its room out of sight until the question's column is in view, then is
+    dealt in under it with the first sentence, the second follows in it, and both stay, so nothing moves when they
+    come. */
+ .is-telling .pb-rule,.is-telling .pb-rule p{opacity:0;transform:translateY(-12px);transition:opacity 500ms var(--augur-ease-reveal),transform 600ms var(--augur-ease-draw)}
+ .is-telling .pb-rule p{transform:translateY(.4em)}
+ .is-telling .pb-rule.is-on,.is-telling .pb-rule p.is-on{opacity:1;transform:none}
  .pb-name{display:flex;align-items:center;gap:12px;font:600 16px/24px var(--font-heading);color:var(--muted-foreground)}
- .pb-name i{flex:none;width:10px;height:10px;background:var(--color-signal)}
- .pb-flip .pb-name i{background:var(--loss)}
- .pb-say{font:600 clamp(20px,1.7vw,24px)/1.3 var(--font-heading);letter-spacing:-.01em;text-wrap:balance}
- /* Someone can flip it: the result is a switch, and under it who could have flipped it. The frame is Paper on
-    Yes and the red of a loss on No. */
- .pb-fig{--box:72px;--row:52px;display:grid;align-content:start;justify-items:start;row-gap:12px;font:600 17px/24px var(--font-heading)}
- .pb-switch{position:relative;display:grid;grid-template-columns:repeat(2,var(--box));height:var(--row);background:var(--web-well)}
- .pb-switch b{display:grid;place-items:center;font:inherit;transition:color 250ms var(--augur-ease-reveal)}
- .pb-switch b+b{color:var(--loss)}
- .pb-switch i{position:absolute;inset:0 0 0 50%;box-shadow:inset 0 0 0 2px var(--loss);transition:transform 250ms var(--augur-ease-draw),box-shadow 250ms var(--augur-ease-reveal)}
- /* At rest every cause is there in small print over the line that sums them up. */
- .pb-causes span{font-size:14px;line-height:20px;color:var(--muted-foreground)}
- .pb-causes span:not(:nth-last-child(2))::after{content:' · '}
- .pb-causes strong{display:block;margin-top:4px;font-weight:600}
- /* With the script (it sets is-live) one cause is said at a time, each in the same place: it comes up from
-    under and leaves upward. */
- .is-live .pb-causes{display:grid;min-height:24px}
- .is-live .pb-causes>*{grid-area:1/1;margin:0;font-size:17px;line-height:24px;color:var(--color-paper);white-space:nowrap;opacity:0;transform:translateY(8px);transition:opacity 300ms var(--augur-ease-reveal),transform 300ms var(--augur-ease-reveal)}
- .is-live .pb-causes span::after{content:none}
- .is-live .pb-causes>.is-on{opacity:1;transform:none}
- .is-live .pb-causes>.is-off{transform:translateY(-8px);transition-duration:200ms}
- .is-live .pb-switch.is-yes b+b{color:var(--color-paper)}
- .is-live .pb-switch.is-yes i{transform:translateX(-100%);box-shadow:inset 0 0 0 2px var(--color-paper)}
- @media(prefers-reduced-motion:reduce){.pb-fig *{transition:none!important}}
- @media(max-width:1200px){.pb-inner{column-gap:48px}.pb-row li{padding:24px 32px 28px}.pb-band{padding-inline:32px}h3{padding:32px}}
- /* Below the two-column page the switch has the row to itself and the two readers stand under it. */
- @media(max-width:1023px){.pb-inner{grid-template-columns:1fr;row-gap:36px}.pb-why{margin-top:64px}.pb-row{grid-template-columns:repeat(2,minmax(0,1fr))}.pb-flip{grid-column:1/-1}}
- @media(max-width:599px){.pb-band{padding:14px 20px;font-size:18px}h3{padding:24px 20px 28px}.pb-lead{font-size:17px;line-height:26px}.pb-row{grid-template-columns:minmax(0,1fr)}.pb-row li{row-gap:14px;padding:20px 20px 24px}.pb-fig{--box:64px;--row:48px}}
+ .pb-name i{flex:none;width:8px;height:8px;background:var(--loss)}
+ /* The tile: its name and the six squares at the top, the cause in the middle, the close at the foot. */
+ .pb-fig{grid-area:fig;container-type:inline-size;display:grid;grid-template-rows:auto 1fr auto;row-gap:28px}
+ .pb-fig-top{display:flex;align-items:center;justify-content:space-between;gap:16px}
+ .pb-steps{display:none;gap:6px}
+ .pb-steps i{width:8px;height:8px;box-shadow:inset 0 0 0 1.5px var(--outline);transition:background-color 300ms var(--augur-ease-reveal),box-shadow 300ms var(--augur-ease-reveal)}
+ .pb-steps i.is-on{background:var(--loss);box-shadow:inset 0 0 0 1.5px var(--loss)}
+ .pb-close{font:600 clamp(20px,1.8vw,24px)/1.3 var(--font-heading);letter-spacing:-.01em;color:var(--loss)}
+ .pb-causes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 24px;align-content:center}
+ .pb-causes li{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:14px}
+ .pb-causes svg{display:block;width:42px;height:36px;overflow:visible}
+ .pb-causes rect{fill:var(--color-paper)}
+ .pb-causes p{font:600 16px/22px var(--font-heading)}
+ /* With the script (it sets is-live) the six share one place, large, and one is shown: its squares come in, each
+    at its own moment, and its name after them; the one before goes out the same way, quicker. */
+ .is-live .pb-steps{display:flex}
+ .is-live .pb-causes{grid-template-columns:minmax(0,1fr)}
+ /* The picture and the name follow the tile's width, so a name never takes more than two lines beside it. */
+ .is-live .pb-causes li{grid-area:1/1;gap:clamp(20px,6cqi,40px)}
+ .is-live .pb-causes svg{width:clamp(112px,34cqi,168px);height:auto;aspect-ratio:84/72}
+ .is-live .pb-causes rect{opacity:0;transition:opacity 250ms var(--augur-ease-reveal) calc(var(--at) * .5)}
+ .is-live .pb-causes .is-on rect{opacity:1;transition-duration:300ms;transition-delay:calc(200ms + var(--at))}
+ .is-live .pb-causes p{font-size:clamp(20px,6cqi,28px);line-height:1.2;letter-spacing:-.015em;opacity:0;transition:opacity 200ms var(--augur-ease-reveal)}
+ .is-live .pb-causes .is-on p{opacity:1;transition-duration:400ms;transition-delay:350ms}
+ /* Beside the question's column, the causes' tile is drawn tighter, so the two columns need the same height and
+    neither tile is left with empty room. */
+ @media(min-width:1024px){.pb-fig{row-gap:20px}.is-live .pb-causes svg{width:clamp(100px,30cqi,168px)}}
+ @media(max-width:1200px){.pb-inner{column-gap:48px}.pb-fig{padding:24px 32px 28px}.pb-say>div{padding-inline:32px}.pb-say>.pb-rule{padding-bottom:28px}.pb-band{padding-inline:32px}}
+ /* Narrower: the question's tiles across the top, the causes' tile under them. */
+ @media(max-width:1023px){.pb-inner{grid-template-columns:1fr;row-gap:36px}.pb-why{margin-top:64px}.pb-grid{grid-template-columns:minmax(0,1fr);grid-template-areas:'band' 'say' 'fig'}}
+ @media(max-width:599px){.pb-lead{font-size:17px;line-height:26px}.pb-fig{padding:20px 20px 24px}.pb-say>div{padding:16px 20px}.pb-say>.pb-ask,.pb-say>.pb-rule{padding-top:20px}.pb-say>.pb-rule{padding-bottom:16px}.pb-band{padding:10px 20px;font-size:16px;line-height:24px}.pb-fig{row-gap:20px}}
+ /* The list of six, where the script is not running, is one column in a narrow tile. */
+ @container (max-width:420px){.pb-causes{grid-template-columns:minmax(0,1fr)}}
 </style>
