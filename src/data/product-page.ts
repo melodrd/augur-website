@@ -390,30 +390,39 @@ export const how = {
  * I think the truth is"; "we need people to migrate based on their interpretation of truth ... This allows us to
  * force a cost against an attacker while also keeping those that 'vote' into a minority from taking punishment").
  * It follows "How it works", whose last step asks "But what if Bob kept going?". The heading, lead, three points,
- * the words in the picture and the closing line are Augus's. Checked against the whitepaper: shareholder voting moves
- * value from minority to majority voters, who align to "the most common prediction of others' anticipated choices"
- * (§5.1); in a fork every holder must migrate or lose their REP, and loses it in full only by choosing a fork with no
- * customers, with "no loss otherwise" (§4.2.2); "even if the attacker wins and becomes the majority, economic value
- * will still only reside in the honest universe" (§2.2), and payoffs in a false universe are worthless "even if an
- * attacker causes the false universe to win" (§4.3.2). Two of Augus's words are corrected: the fork with the most
- * REP migrated wins the forking game and the original oracle forwards to it (§4.2.4, §4.3.3), so the lead says the
- * oracle's Yes branch keeps running, not the oracle itself; and every holder moves their $REP (§4.2.2), so "Your
- * $REP moves to" the truthful branch, not "stays on" it. The picture is the attacker's case: more holders move to No
- * than to Yes, and No's branch is then emptied of its value. No oracle is named (owner, 15 November 2026). With
- * "Bring your own oracle." gone, the page no longer says what the fork layer offers other oracle builders. */
+ * the first sentence of each branch and the closing line are Augus's. Checked against the whitepaper: shareholder
+ * voting moves value from minority to majority voters, who align to "the most common prediction of others'
+ * anticipated choices" (§5.1); in a fork every holder must migrate or lose their REP, and loses it in full only by
+ * choosing a fork with no customers, with "no loss otherwise" (§4.2.2); "even if the attacker wins and becomes the
+ * majority, economic value will still only reside in the honest universe" (§2.2), and payoffs in a false universe
+ * are worthless "even if an attacker causes the false universe to win" (§4.3.2). Two of Augus's words are corrected:
+ * the fork with the most REP migrated wins the forking game and the original oracle forwards to it (§4.2.4, §4.3.3),
+ * so the lead says the oracle's Yes branch keeps running, not the oracle itself; and every holder moves their $REP
+ * (§4.2.2), so "Your $REP moves to" the truthful branch, not "stays on" it. The picture is the attacker's case: more
+ * holders move to No than to Yes, and No's branch is then emptied of its value. No oracle is named (owner, 15
+ * November 2026). With "Bring your own oracle." gone, the page no longer says what the fork layer offers other
+ * oracle builders.
+ * Since 5 December 2026 (owner: "i don't like floating text", "remove the 25% rep and 75% rep text", "maybe add one
+ * follow up like the truthful branch keeps fine working rewarding its users ... and the wrong one even if the
+ * attacker migrates no one ..."): a branch says no share, since its squares are its share; what a branch says stands
+ * inside its tile; and each branch has a second sentence, what follows there. Those two are new: the true branch
+ * keeps working and its reporters keep earning (the lead's own facts), and nobody uses the false one, so the $REP
+ * moved there is worth nothing (§2.2, §4.3.2 and the third point). The picture shows the two answers of the story
+ * only, Yes and No; the Fork step above it shows a branch for every outcome.
+ * The same day the owner had the picture's tag, "Stage 5 · The last resort", removed, the attacker's $REP told
+ * apart from everyone else's (red and green squares) and the truthful branch drawn as the success. */
 export const fork = {
   title: 'What if most $REP backs the wrong answer?',
   lead: 'The trial succeeded. Everyone knows Yes is the truth. Even if an attacker moves most of the $REP to No, the oracle’s Yes branch keeps running. Apps can still ask questions there, and reporters can still earn fees.',
-  tag: 'Stage 5 · The last resort',
   split: {
     all: 'All $REP',
-    holders: 8,
+    // The squares stand in two rows, so each count is even. The bar on a phone needs them in fours.
+    rows: 2,
     sides: [
-      // Each branch says its share of all $REP (4 December 2026). The shares are the example's, as its eight
-      // squares are: two of eight and six of eight. The lead says only "most of the $REP".
-      { side: 'truth', name: 'Yes', share: '25% of $REP', text: 'Your $REP moves to the truthful branch.', holders: 2 },
-      { side: 'wrong', name: 'No', share: '75% of $REP', text: 'The attacker moved more $REP here, giving up its claim on Yes.', holders: 6 },
-      { side: 'other', name: 'Invalid', text: '', holders: 0 },
+      // A quarter of the example's squares move to Yes and three quarters to No, as two and six did before the
+      // squares were made small (5 December 2026). The lead says only "most of the $REP".
+      { side: 'truth', name: 'Yes', holders: 8, says: ['Your $REP moves to the truthful branch.', 'It keeps working and keeps rewarding its reporters.'] },
+      { side: 'wrong', name: 'No', holders: 24, says: ['The attacker moved more $REP here, giving up its claim on Yes.', 'No one uses this branch, so that $REP is worth nothing.'] },
     ],
   },
   points: [
@@ -421,10 +430,15 @@ export const fork = {
     { label: 'You can follow the evidence', text: 'Move your $REP to Yes and you can keep using the oracle there. Even if most $REP goes to No, you keep yours. There’s no protocol penalty for being in the minority.' },
     { label: 'A majority still needs a buyer', text: 'To force No, the attacker must move their $REP there for good. If everyone uses Yes and nobody will buy the No tokens, the attacker loses their full value, even with a majority.' },
   ],
-  // The second sentence is suggestion A (4 December 2026): with "Bring your own oracle." gone, it is the one place
-  // that names the fork layer and says what it offers other oracles (its catalogue entry: "Different oracle designs
-  // can share the same REP, as long as they handle forking").
-  note: 'Two holders can reach the same answer just by checking the trial results. Neither needs to guess what the other will do. This is the fork layer: any oracle that can handle a fork can build on it and share $REP.',
+  // The closing line, in the two parts the band under the points sets one over the other (owner, 5 December 2026: "i
+  // hate floating text this should be inside a component ... like under the three boxes like a band"). The words
+  // are unchanged. The second part is suggestion A (4 December 2026): with "Bring your own oracle." gone, it is the
+  // one place that names the fork layer and says what it offers other oracles (its catalogue entry: "Different
+  // oracle designs can share the same REP, as long as they handle forking").
+  note: [
+    'Two holders can reach the same answer just by checking the trial results. Neither needs to guess what the other will do.',
+    'This is the fork layer: any oracle that can handle a fork can build on it and share $REP.',
+  ],
 } as const;
 
 /** The page's own closing, in place of the footer's contact call (owner, 27 November 2026: like the page's other

@@ -1,46 +1,68 @@
 ---
 /** The fork, drawn once for the two places that show it (owner, 4 December 2026, of the review that proposed it:
- * "Do it. Make it polished, great, organized, clean."). The last step of "How it works" drew it one way, seven
- * squares to Yes and one to No, and the fork layer's section under it another, two to Yes and six to No, at
- * another size and in another style. Now both are this drawing, so the section reads as the step's picture with
- * its numbers turned round, which is what its heading asks: "What if most $REP backs the wrong answer?"
- * All $REP is one Paper bar holding its holders as small squares. A branch comes off it for each answer, each on a
- * leg: the true one filled Green, the false one in the soft red of a loss, any other an outline. The holders
- * leave the bar, where an open square stays for each, as it does in a wallet of the step scene, and stand in the
- * branch they moved to. A branch may say its share of all $REP and carry a line under it.
+ * "Do it. Make it polished, great, organized, clean."). All $REP is one Paper bar holding its holders as small
+ * squares. A branch comes off it for each answer, each on a leg: the true one filled Green, the false one in the
+ * soft red of a loss, any other an outline. The holders leave the bar and stand in the branch they moved to.
+ * The two places draw a branch differently:
+ *   in the last step of "How it works" (`step`) a branch is its name over its holders, and a holder that left the
+ *   bar leaves an open square there, as it does in a wallet of the step scene;
+ *   in the fork layer's section a branch is a wide tile: its name, its holders beside it at the tile's far end,
+ *   as in the bar, and under them what happens there, in sentences (`says`). Nothing is written outside a tile,
+ *   and a branch says no share: its squares are its share (owner, 5 December 2026: "i don't like floating text",
+ *   "remove the 25% rep and 75% rep text"). A holder that left the bar is gone from it, with no outline, and
+ *   once all have left, the bar itself is an outline (`is-spent`): what holds no $REP is not filled.
+ *   The $REP is a crowd of small squares, not a few large ones (owner, 5 December 2026: "can we have more
+ *   squares? ... a bunch of smaller ones?"): they stand in rows (`rows`), a block for each group in the bar and
+ *   the same block in its branch. On a phone the bar stacks its blocks twice as high, so that all fit beside
+ *   its name.
+ *   Whose $REP is whose is a colour (owner, 5 December 2026: "maybe we can distinguish between attackers rep and
+ *   peoples rep?"): the holders who move to the true branch are green and the attacker's are red, in a deeper
+ *   tone on the Paper bar and the page's own on the dark ground, with a wider gap between the two groups.
+ *   The true branch is the one that succeeds (owner, same day: "give more emphasis to the truthful universe like
+ *   not destroying but ... the truthful is the success"): both branches start as outlines, and the true one fills
+ *   Green from its near edge (`is-won`), its words turning navy as the Green passes them; a second copy of the
+ *   tile's contents, hidden from readers, is what the Green carries. The false one is never filled and never
+ *   emptied; its squares only pale once nobody uses it (`is-empty`).
+ *   Side by side, the sentences of the two tiles stand on shared lines: each on one line where the tiles are wide
+ *   enough, each on two where they are not, so no tile is a line ahead of the other.
  * The component is the drawing only, in its finished state. Whoever shows it moves it:
- *   in the step (`step`), the stage's script, through the marks every step uses (`data-token`, `data-then`);
- *   in the section, ForkLayer.astro's script, through `data-slot`, `data-holder`, `data-copy`, `data-share` and
- *   `data-cap`, and through `data-beat` on the drawing: at beat 2 the true branch has the light and the rest
- *   steps back, at beat 3 the false one.
+ *   in the step, the stage's script, through the marks every step uses (`data-token`, `data-then`);
+ *   in the section, ForkLayer.astro's script, through `data-slot`, `data-holder`, `data-copy` and `data-say`.
  * Its sizes are custom properties, so the step sets it smaller, and they follow the room the drawing is given, not
- * the screen: its box is a size container, and each narrower room has its own set, chosen so that a branch's
- * holders always stand in one row and no branch is narrower than its name. The false branch is filled until it
- * loses its value (`is-empty`); the step draws it emptied from the start, since its words do not speak of value. */
+ * the screen: its box is a size container, and each narrower room has its own set. In a narrow room the section's
+ * branches stand one under the other on a rail down from the bar, so that their sentences keep their width. */
 import { FORK } from './step-times';
-interface Side { side: 'truth' | 'wrong' | 'other'; name: string; holders: number; share?: string; text?: string }
-interface Props { all: string; sides: readonly Side[]; step?: boolean }
-const { all, sides, step = false } = Astro.props;
-const total = sides.reduce((sum, side) => sum + side.holders, 0);
+interface Side { side: 'truth' | 'wrong' | 'other'; name: string; holders: number; says?: readonly string[] }
+interface Props { all: string; sides: readonly Side[]; step?: boolean; rows?: number }
+const { all, sides, step = false, rows = 1 } = Astro.props;
 // In the step: when the branches appear, and when each holder leaves the bar, in ms from the step's start.
 const { COPY, NEXT, GO, EACH } = FORK;
 const first = sides.map((_, index) => sides.slice(0, index).reduce((sum, side) => sum + side.holders, 0));
 ---
 <div class="fk-box">
-<div class:list={['fk', { 'is-step': step }]} data-split={step ? undefined : ''}>
- <p class="fk-all" data-place={step ? 'all' : undefined}>
+<div class:list={['fk', { 'is-step': step }]} data-split={step ? undefined : ''} data-rows={step ? undefined : rows} style={step ? undefined : `--fk-rows:${rows}`}>
+ <p class:list={['fk-all', { 'is-spent': !step }]} data-place={step ? 'all' : undefined} data-all={step ? undefined : ''}>
   <b>{all}</b>
-  <span class="fk-holders" data-origin aria-hidden="true">{Array.from({ length: total }, (_, at) => <i class="is-gone" data-slot data-then={step ? `is-gone@${GO + at * EACH}` : undefined}></i>)}</span>
+  {step
+   ? <span class="fk-holders" data-origin aria-hidden="true">{sides.flatMap((side, index) => Array.from({ length: side.holders }, (_, at) => <i class="is-gone" data-slot data-then={`is-gone@${GO + (first[index]! + at) * EACH}`}></i>))}</span>
+   : <span class="fk-groups" data-origin aria-hidden="true">{sides.map(side => <span class="fk-holders" data-of={side.side}>{Array.from({ length: side.holders }, () => <i class="is-gone" data-slot></i>)}</span>)}</span>}
  </p>
  <ul class="fk-copies" role="list">
   {sides.map((side, index) => (
-   <li class:list={{ 'is-empty': side.side === 'wrong' }} data-side={side.side} data-copy data-token={step ? '' : undefined} data-from={step ? 'fade' : undefined} data-at={step ? COPY + index * NEXT : undefined}>
-    <p class="fk-bar">
-     {side.side === 'wrong' && <i class="fk-fill" aria-hidden="true"></i>}
-     <span class="fk-name"><b>{side.name}</b>{side.share && <span class="fk-share" data-share>{side.share}</span>}</span>
+   <li class:list={{ 'is-empty': side.side === 'wrong', 'is-won': !step && side.side === 'truth' }} data-side={side.side} data-copy data-token={step ? '' : undefined} data-from={step ? 'fade' : undefined} data-at={step ? COPY + index * NEXT : undefined}>
+    <div class="fk-bar">
+     {step && side.side === 'wrong' && <i class="fk-fill" aria-hidden="true"></i>}
+     <b class="fk-name">{side.name}</b>
      <span class="fk-holders" aria-hidden="true">{Array.from({ length: side.holders }, (_, at) => <i data-holder data-token={step ? '' : undefined} data-from={step ? 'all' : undefined} data-at={step ? GO + (first[index]! + at) * EACH : undefined}></i>)}</span>
-    </p>
-    {side.text && <p class="fk-cap" data-cap>{side.text}</p>}
+     {side.says && <p class="fk-says">{side.says.map((say, which) => <span data-say={which}>{say}</span>)}</p>}
+     {!step && side.side === 'truth' && (
+      <div class="fk-won" aria-hidden="true">
+       <b class="fk-name">{side.name}</b>
+       <span class="fk-holders">{Array.from({ length: side.holders }, () => <i></i>)}</span>
+       {side.says && <p class="fk-says">{side.says.map((say, which) => <span data-say={which === 0 ? undefined : which}>{say}</span>)}</p>}
+      </div>
+     )}
+    </div>
    </li>
   ))}
  </ul>
@@ -50,26 +72,34 @@ const first = sides.map((_, index) => sides.slice(0, index).reduce((sum, side) =
  p{margin:0}
  /* The box measures the room the drawing has; the sizes below follow it. */
  .fk-box{container-type:inline-size;display:grid;min-width:0}
- /* The sizes: the bar, a leg, a branch at its least, a holder, and the two sizes of type. */
- .fk{--loss:#f2898f;--fk-all:88px;--fk-leg:36px;--fk-bar:128px;--fk-coin:22px;--fk-gap:4px;--fk-pad:20px;--fk-big:22px;--fk-name:20px;--fk-col:8px;--fk-air:16px;display:grid;grid-template-rows:auto minmax(0,1fr);min-width:0}
- .fk.is-step{--fk-all:76px;--fk-leg:28px;--fk-bar:104px;--fk-coin:14px;--fk-gap:3px;--fk-big:20px;--fk-name:18px}
- /* All $REP, with its holders. One that has left stays as an open square. */
- .fk-all{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:var(--fk-all);padding:0 var(--fk-pad);background:var(--color-paper);color:var(--color-navy);font:600 var(--fk-big)/28px var(--font-heading);transition:opacity 420ms var(--augur-ease-reveal)}
+ /* The sizes: the bar, a leg, a branch at its least, a holder, the two sizes of type, and a tile's padding. */
+ .fk{--loss:#f2898f;--fk-all:80px;--fk-leg:32px;--fk-bar:128px;--fk-coin:12px;--fk-gap:3px;--fk-pad:28px;--fk-big:22px;--fk-name:22px;--fk-col:8px;--fk-air:24px;display:grid;grid-template-rows:auto minmax(0,1fr);min-width:0}
+ .fk.is-step{--fk-all:76px;--fk-leg:28px;--fk-bar:104px;--fk-coin:14px;--fk-gap:3px;--fk-pad:20px;--fk-big:20px;--fk-name:18px;--fk-air:16px}
+ /* All $REP, with its holders. */
+ .fk-all{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:var(--fk-all);padding:0 var(--fk-pad);background:var(--color-paper);color:var(--color-navy);font:600 var(--fk-big)/28px var(--font-heading);transition:opacity 420ms var(--augur-ease-reveal),background-color 500ms var(--augur-ease-reveal),color 500ms var(--augur-ease-reveal),box-shadow 500ms var(--augur-ease-reveal)}
+ /* The section's bar once every holder has left it: an outline, as what holds no $REP is not filled. */
+ .fk-all.is-spent{background-color:transparent;color:var(--color-paper);box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--color-paper) 45%,transparent)}
  .fk-holders{display:flex;flex-wrap:wrap;gap:var(--fk-gap);min-height:var(--fk-coin)}
  .fk-holders i{width:var(--fk-coin);height:var(--fk-coin);background:var(--color-navy);transition:background-color 320ms var(--augur-ease-reveal),box-shadow 320ms var(--augur-ease-reveal)}
- .fk-holders i.is-gone{background-color:transparent;box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--color-navy) 30%,transparent)}
- /* The branches: one row of bars of one height, each on a leg, and under them one row for their lines. The last
-    branch is never narrower than its name. */
- .fk-copies{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,2fr) minmax(min-content,1fr);grid-template-rows:minmax(var(--fk-bar),1fr) auto;column-gap:var(--fk-col);margin:var(--fk-leg) 0 0;padding:0;list-style:none}
- .fk-copies li{position:relative;display:grid;grid-row:span 2;grid-template-rows:subgrid;min-width:0;transition:opacity 420ms var(--augur-ease-reveal)}
+ /* One that has left: gone from the section's bar, an open square in the step's. */
+ .fk-holders i.is-gone{background-color:transparent}
+ .fk.is-step .fk-holders i.is-gone{box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--color-navy) 30%,transparent)}
+ /* The branches: one row of tiles of one height, each on a leg. */
+ .fk-copies{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:minmax(var(--fk-bar),1fr);column-gap:var(--fk-col);margin:var(--fk-leg) 0 0;padding:0;list-style:none}
+ .fk-copies li{position:relative;display:grid;min-width:0;transition:opacity 420ms var(--augur-ease-reveal)}
  .fk-copies li::before{content:'';position:absolute;left:calc(var(--fk-pad) + 4px);bottom:100%;width:4px;height:var(--fk-leg);background:var(--color-paper)}
- .fk-bar{position:relative;isolation:isolate;display:grid;align-content:space-between;gap:12px;padding:var(--fk-air) var(--fk-pad) calc(var(--fk-air) + 4px);font:600 var(--fk-name)/24px var(--font-heading)}
- .fk-name{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:0 12px}
- /* The names share one least width, so the shares of two branches wrap under them at the same moment. */
- .fk-name b{min-width:2.2em;font-weight:600}
- .fk-share{font-size:14px;line-height:20px;font-variant-numeric:tabular-nums;white-space:nowrap;opacity:.76}
+ /* While a branch's holders are on their way to it, they pass over whatever lies between. */
+ .fk-copies li.is-over{z-index:1}
+ /* A branch of the section: its name, its holders at the far end as in the bar, and its sentences under them. */
+ .fk-bar,.fk-won{display:grid;grid-template-columns:minmax(0,1fr) auto;align-content:start;align-items:center;gap:20px 16px;padding:var(--fk-air) var(--fk-pad) calc(var(--fk-air) + 4px);font:600 var(--fk-name)/28px var(--font-heading)}
+ .fk-bar{position:relative;isolation:isolate}
+ .fk-name{font-weight:600}
+ .fk-says{grid-column:1/-1;display:grid;gap:4px;font:400 16px/24px var(--font-body)}
+ .fk-says span{text-wrap:balance;transition:color 420ms var(--augur-ease-reveal)}
+ /* What follows is the heavier of the two sentences. */
+ .fk-says span+span{font-weight:600}
  [data-side=truth] .fk-bar{background:var(--color-signal);color:var(--color-navy)}
- /* The false branch: filled while it is thought to be worth something, an outline once it is not. */
+ /* The false branch, as the step draws it: an outline in the soft red of a loss. */
  [data-side=wrong] .fk-bar{box-shadow:inset 0 0 0 1.5px var(--loss);color:var(--color-navy);transition:color 420ms var(--augur-ease-reveal)}
  .fk-fill{position:absolute;inset:0;z-index:-1;background:var(--loss);transition:opacity 500ms var(--augur-ease-reveal)}
  [data-side=wrong].is-empty .fk-bar{color:var(--loss)}
@@ -77,31 +107,62 @@ const first = sides.map((_, index) => sides.slice(0, index).reduce((sum, side) =
  [data-side=wrong].is-empty .fk-fill{opacity:0}
  [data-side=other] .fk-bar{box-shadow:inset 0 0 0 1.5px var(--outline);color:var(--muted-foreground)}
  [data-side=other]::before{background:var(--outline)}
- .fk-cap{margin-top:12px;font-size:15px;line-height:22px;color:var(--muted-foreground);text-wrap:pretty;transition:opacity 420ms var(--augur-ease-reveal)}
- /* The beats of the section: the branch a beat is about keeps the light, and the rest steps back. */
- .fk[data-beat='2'] :is(.fk-all,li:not([data-side=truth])),.fk[data-beat='3'] :is(.fk-all,li:not([data-side=wrong])){opacity:.42}
- /* In the step the first branch is the wider one, as it holds nearly everyone. */
+ /* In the section, whose $REP is whose is a colour: green for the holders who move to the true branch, red for
+    the attacker's. On the Paper bar each is a deeper tone, and the two groups stand a little apart. */
+ .fk:not(.is-step){--fk-yours:#1f9072;--fk-theirs:#d4455a}
+ .fk:not(.is-step) .fk-all [data-of=truth] i{background-color:var(--fk-yours)}
+ .fk:not(.is-step) .fk-all [data-of=wrong] i{background-color:var(--fk-theirs)}
+ .fk:not(.is-step) .fk-all .fk-holders i.is-gone{background-color:transparent}
+ /* A crowd of small squares, in rows: column after column, so a block keeps its shape in the bar and in its
+    branch. The bar's two blocks stand a little apart. */
+ .fk:not(.is-step) .fk-holders{display:grid;grid-auto-flow:column;grid-template-rows:repeat(var(--fk-rows),var(--fk-coin));grid-auto-columns:var(--fk-coin)}
+ .fk:not(.is-step) .fk-all .fk-holders{grid-template-rows:repeat(var(--fk-rows-all,var(--fk-rows)),var(--fk-coin))}
+ .fk-groups{display:flex;gap:calc(var(--fk-gap) * 3)}
+ /* Its branches both start as outlines. The true one succeeds: Green fills it from its near edge, carrying the
+    tile's contents in navy, so each word turns as the Green passes it. */
+ .fk:not(.is-step) [data-side=truth] .fk-bar{background:none;box-shadow:inset 0 0 0 1.5px var(--color-signal);color:var(--color-signal)}
+ .fk:not(.is-step) [data-side=truth] .fk-bar>.fk-holders i{background-color:var(--color-signal)}
+ .fk:not(.is-step) [data-side=truth] .fk-bar>.fk-says{color:var(--color-paper)}
+ .fk-won{position:absolute;inset:0;background:var(--color-signal);color:var(--color-navy);clip-path:inset(0 100% 0 0);transition:clip-path 900ms cubic-bezier(.45,0,.2,1)}
+ .is-won .fk-won{clip-path:inset(0)}
+ /* The false one is never filled. Once nobody uses it, its squares pale. */
+ .fk:not(.is-step) [data-side=wrong] .fk-bar{color:var(--loss)}
+ .fk:not(.is-step) [data-side=wrong] .fk-holders i{background-color:var(--loss)}
+ .fk:not(.is-step) [data-side=wrong] .fk-says span:first-child{color:var(--muted-foreground)}
+ .fk:not(.is-step) [data-side=wrong].is-empty .fk-holders i{background-color:color-mix(in srgb,var(--loss) 34%,transparent)}
+ /* In the step a branch is its name over its holders, and the first branch is the wider one, as it holds nearly
+    everyone. */
  .fk.is-step .fk-copies{grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(min-content,1fr)}
- .fk.is-step .fk-bar{padding:14px var(--fk-pad) 16px}
+ .fk.is-step .fk-bar{grid-template-columns:minmax(0,1fr);align-content:space-between;align-items:stretch;gap:12px;padding:14px var(--fk-pad) 16px;font:600 var(--fk-name)/24px var(--font-heading)}
  @media(prefers-reduced-motion:reduce){.fk *{transition:none}}
- /* The sizes for narrower rooms, widest first. Each set is measured: six holders in one row of the section's
-    false branch, seven in the step's true one. */
- /* The section's tile beside its points on a small desktop screen. */
- @container (min-width:437px) and (max-width:519px){.fk:not(.is-step){--fk-coin:18px;--fk-gap:3px;--fk-pad:16px}}
- /* A small tablet: one size for both drawings. */
- @container (max-width:436px){.fk,.fk.is-step{--fk-all:72px;--fk-leg:28px;--fk-bar:104px;--fk-coin:14px;--fk-gap:3px;--fk-pad:12px;--fk-big:20px;--fk-name:17px}}
- /* A phone: everything a size smaller, and the last branch only as wide as its name. */
- @container (max-width:351px){
-  .fk,.fk.is-step{--fk-all:64px;--fk-leg:24px;--fk-bar:96px;--fk-coin:11px;--fk-pad:8px;--fk-big:18px;--fk-name:15px;--fk-col:4px;--fk-air:12px}
-  .fk.is-step{--fk-all:60px;--fk-bar:84px}
-  .fk-copies{grid-template-columns:minmax(0,1fr) minmax(0,1fr) min-content}
-  .fk.is-step .fk-copies{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) minmax(min-content,1fr)}
-  .fk-bar,.fk.is-step .fk-bar{padding:var(--fk-air) var(--fk-pad)}
-  .fk-share{font-size:13px}
-  .fk-cap{font-size:14px;line-height:20px}
+ /* The section's sizes for narrower rooms, widest first. */
+ /* Narrower than this, the longest sentence no longer fits on one line of a tile: first the tiles give it their
+    padding, then every sentence is held to a measure that sets it on two lines. Measured: the four sentences are
+    295 to 468px wide. */
+ @container (max-width:1099px){.fk:not(.is-step){--fk-pad:20px}}
+ @container (max-width:1031px){.fk:not(.is-step){--fk-pad:24px}.fk:not(.is-step) .fk-says{max-width:288px}}
+ /* Too narrow for two tiles with their sentences side by side: the branches stand one under the other, on a rail
+    that comes down from the bar and turns in to each. */
+ @container (max-width:619px){
+  .fk:not(.is-step){--fk-all:72px;--fk-leg:16px;--fk-pad:20px;--fk-air:20px;--fk-big:20px;--fk-name:20px;--fk-rail:24px;--fk-turn:32px}
+  .fk:not(.is-step) .fk-copies{grid-template-columns:minmax(0,1fr);grid-template-rows:none;row-gap:8px;padding-left:var(--fk-rail)}
+  .fk:not(.is-step) .fk-copies li::before{left:calc(8px - var(--fk-rail));top:calc(-1 * var(--fk-leg));bottom:0;height:auto}
+  .fk:not(.is-step) .fk-copies li+li::before{top:-8px}
+  .fk:not(.is-step) .fk-copies li:last-child::before{bottom:auto;height:calc(8px + var(--fk-turn) + 4px)}
+  .fk:not(.is-step) .fk-copies li:first-child:last-child::before{height:calc(var(--fk-leg) + var(--fk-turn) + 4px)}
+  .fk:not(.is-step) .fk-copies li::after{content:'';position:absolute;left:calc(12px - var(--fk-rail));top:var(--fk-turn);width:calc(var(--fk-rail) - 12px);height:4px;background:var(--color-paper)}
+  .fk:not(.is-step) .fk-says{max-width:none;font-size:15px;line-height:22px}
  }
- /* A narrow phone. */
- @container (max-width:279px){.fk,.fk.is-step{--fk-coin:10px}.fk-share{font-size:12px}}
- /* The narrowest: the share may take two lines. */
- @container (max-width:263px){.fk,.fk.is-step{--fk-coin:8px;--fk-gap:2px}.fk-share{white-space:normal}}
+ /* A phone: the bar stacks its blocks twice as high, so that every square fits beside its name. */
+ @container (max-width:399px){.fk:not(.is-step){--fk-rows-all:calc(var(--fk-rows) * 2);--fk-coin:10px;--fk-pad:16px;--fk-rail:20px}}
+ @container (max-width:299px){.fk:not(.is-step){--fk-coin:9px;--fk-gap:2px;--fk-pad:12px;--fk-big:18px;--fk-name:18px}}
+ /* The step's sizes for narrower rooms. Each set is measured: seven holders in one row of its true branch. */
+ @container (max-width:436px){.fk.is-step{--fk-all:72px;--fk-pad:12px;--fk-name:17px}}
+ @container (max-width:351px){
+  .fk.is-step{--fk-all:60px;--fk-leg:24px;--fk-bar:84px;--fk-coin:11px;--fk-pad:8px;--fk-big:18px;--fk-name:15px;--fk-col:4px;--fk-air:12px}
+  .fk.is-step .fk-copies{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) minmax(min-content,1fr)}
+  .fk.is-step .fk-bar{padding:var(--fk-air) var(--fk-pad)}
+ }
+ @container (max-width:279px){.fk.is-step{--fk-coin:10px}}
+ @container (max-width:263px){.fk.is-step{--fk-coin:8px;--fk-gap:2px}}
 </style>
