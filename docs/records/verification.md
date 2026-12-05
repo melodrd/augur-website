@@ -897,3 +897,14 @@ Same branch and server, in headless Chromium over the DevTools protocol.
 
 Not checked: Firefox and Safari, keyboard and screen readers, no JavaScript, how the typing feels by hand, and the section seen by the owner.
 
+## 5 December 2026 — Products, the fork section redesigned
+
+On `feat/products-fork-redesign` (from `next` at 76a923ab), on the dev server at port 4332. `npm run build` completes with 38 pages. In headless Chromium over CDP:
+
+- Filmed in real time at 1440px wide: the branches appear as outlines, the red squares stream down to No and its first sentence comes in, the green ones move to Yes with its sentence, the bar becomes an outline, Green crosses the Yes tile with its second sentence, No's squares pale with its second sentence, the branches withdraw and the bar fills again.
+- With reduced motion the finished picture shows. Measured there at 1440, 1280, 1024, 768, 390 and 320px: no horizontal overflow; the two branch tiles are equal; the attacker's block in the bar stands over its block in No at the widths where the branches are side by side.
+- Before the squares were made small, the sentences of the two branches were counted at twelve widths from 1920 to 640px: one line each from 1200px, two lines each from 768 to 1190px, and the branches one under the other below that. The loop was also filmed at 390px then.
+- The closing band at 1440, 1200, 1024 and 390px: each of its two parts is one line at 1440 and 1200px.
+- The Fork step of "How it works", which shares the drawing, measured at 1440px: bar 76px, branches 104px, squares 14px, colours as before.
+
+Not checked: the loop in motion on a phone with the small squares, the Fork step's drawing at phone widths, no JavaScript, keyboard, print, Firefox and Safari (the Green crosses the tile with `clip-path`), real phones and screen readers.
