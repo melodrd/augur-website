@@ -908,3 +908,13 @@ On `feat/products-fork-redesign` (from `next` at 76a923ab), on the dev server at
 - The Fork step of "How it works", which shares the drawing, measured at 1440px: bar 76px, branches 104px, squares 14px, colours as before.
 
 Not checked: the loop in motion on a phone with the small squares, the Fork step's drawing at phone widths, no JavaScript, keyboard, print, Firefox and Safari (the Green crosses the tile with `clip-path`), real phones and screen readers.
+
+## 5 December 2026 — Products, Augur Lituus's claim in one line
+
+On `next` at `ea84b2d5` with the change uncommitted, on the dev server at port 4332. `npm run build` completes with 38 pages; in the built output `dist/products/index.html` has the heading "No one has the final say." and neither it nor `dist/products.md` has "Same question". In the app's browser pane, at 1920, 1600, 1440, 1366, 1280, 1200, 1100, 1024, 900, 768, 390 and 320px:
+
+- The claim is Paper and breaks as "No one has" / "the final say." at every width but 768px and 900px, where it is one line. No width scrolls sideways.
+- From 1100px up the claim's top is 6px to 8px above the tile's, as before (its capitals on the tile's edge), and the sentence's box ends 32px above the tile's foot (25px at 1100px and 1200px), as before. Between the claim and the sentence there is 87px to 99px.
+- At 1024px the words stand centred beside the picture, 24px between claim and sentence; below that they are one column.
+
+Not checked: no JavaScript, reduced motion, print, keyboard, Firefox and Safari, real phones and screen readers. The space between the claim and the sentence before the change was not measured; it is taken as one line of the claim less.
