@@ -223,9 +223,9 @@ export const how = {
   // Green, of which: "I definitely don't appreciate we havint two identical animations! Even if it is to show
   // that our application is great! Figure out a better way". So the bet is not played again. The picture shows
   // the one thing that differs, who settles it. The claim and the lead are Augus's (1 December 2026); the claim
-  // answers the problem's "Who has the final say?". "Same" was set in italics (owner, 1 December 2026) until "remove
-  // the 'Same' italic lol" (5 December 2026).
-  claim: ['Same question.', 'No one has the final say.'],
+  // answers the problem's "Who has the final say?". It opened with a quieter first line, "Same question.", until the
+  // owner cut it (5 December 2026: "i guess it works better just 'No one has the final say'").
+  claim: 'No one has the final say.',
   idea: 'Your app asks Augur Lituus what happened. Anyone can report or challenge an answer. Every dispute follows the same public rules, and anyone can verify the result.',
   // The picture has been through rows (27 to 29 November 2026: "'who settles is' super small lol it lookks like
   // 'no one' is the answer to the question asked"; the result "looks amateur and weird"; "The floating text is

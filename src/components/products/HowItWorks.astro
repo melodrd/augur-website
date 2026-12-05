@@ -5,7 +5,7 @@ import OpenAnswer from './OpenAnswer.astro';
 import { how } from '../../data/product-page';
 import { said } from './step-times';
 /** Augur Lituus's part of the page: what it is, then how it works.
- * What it is. On the left a claim, "Same question. No one has the final say.", and one sentence on how it
+ * What it is. On the left a claim, "No one has the final say.", and one sentence on how it
  * answers, standing on the picture's lines: the claim's capitals start on the tile's top edge and the sentence's
  * last line sits on the line of the card's foot (owner, 5 December 2026: "could be better structured aligned size
  * font placement"). On the right, one tile with one picture in it: large words that roll through what
@@ -43,7 +43,7 @@ const sentences = (id: string, text: string) => text.split(/(?<=[.?!])\s+(?=[A-Z
 <section class="site-container lh" id="augur-lituus" aria-labelledby="lh-title">
  <div class="lh-inner">
   <div class="lh-copy">
-   <h2 id="lh-title" class="lh-title" data-reveal>{how.claim.map(line => <span>{line} </span>)}</h2>
+   <h2 id="lh-title" class="lh-title" data-reveal>{how.claim}</h2>
    <p class="lead augur-type-editorial-lead lh-lead" data-reveal>{how.idea}</p>
   </div>
   <OpenAnswer />
@@ -278,8 +278,6 @@ const sentences = (id: string, text: string) => text.split(/(?<=[.?!])\s+(?=[A-Z
  .lh{padding-block:calc(var(--section-space,96px) + 24px) 0}
  .lh-inner{display:grid;grid-template-columns:minmax(0,500fr) minmax(0,668fr);column-gap:80px;align-items:center}
  .lh-title{margin:0;font-size:clamp(2.25rem,3.35vw,3rem);line-height:1.125;letter-spacing:-.02em}
- .lh-title span{display:block}
- .lh-title span:first-child{color:var(--muted-foreground)}
  .lh-lead{margin-top:24px;color:var(--muted-foreground);text-wrap:pretty}
  /* Beside the tile, the words take its lines: the column is the tile's height, the claim at its top with its
     capitals on the tile's edge (in Sora they start .1725em into a line 1.125 high), and the sentence at its foot,
