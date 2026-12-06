@@ -1,9 +1,11 @@
 // Inlined in <head> (PageLayout.astro). A link to a section (/products/#fork-layer) lands on it while the page is
 // still being parsed. The browser's own jump waits for the load event, after the page's deferred scripts, so the
 // top of the page showed for half a second or more and then, under `scroll-behavior:smooth`, the page glided
-// through every section to the target. Here, as soon as the target is in the document,
-// and again whenever more of the page arrives above or below it, the target is brought to the top, instantly,
-// until the document is parsed; the reader scrolling, pressing a key or touching the page stops it at once. The
+// through every section to the target. Here the first paint waits until the target is in the document, where the
+// browser can (`<link rel=expect blocking=render>`: Chromium; elsewhere it is ignored), so the page does not paint
+// its top first; and as soon as the target is in the document, and again whenever more of the page arrives above
+// or below it, the target is brought to the top, instantly, until the document is parsed; the reader scrolling,
+// pressing a key or touching the page stops it at once. The
 // scroll stays instant until a moment after load, so the browser's own jump at load, if anything above the target
 // has moved, is a step of a few pixels rather than a glide. A reload or a history visit keeps the place the
 // browser restores; the hero arrival, the reveal, the homepage veil and the announcement's drop-in already stand
@@ -20,6 +22,9 @@
   const observer = new MutationObserver(land);
   let stopped = false;
   const stop = () => { stopped = true; observer.disconnect(); inputs.forEach(type => removeEventListener(type, stop, true)); };
+  const expect = document.createElement('link');
+  expect.rel = 'expect'; expect.href = hash; expect.setAttribute('blocking', 'render');
+  document.head.append(expect);
   root.style.scrollBehavior = 'auto';
   observer.observe(root, { childList: true, subtree: true });
   inputs.forEach(type => addEventListener(type, stop, { capture: true, passive: true }));
