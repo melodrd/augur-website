@@ -53,6 +53,8 @@ if(bar&&root.dataset.announcement==='arriving'){
 .announcement-message{display:flex;align-items:center;justify-content:center;gap:10px;padding:10px 24px}
 strong{font:600 14px/20px var(--font-heading);white-space:nowrap}strong::before{content:'';display:inline-block;width:6px;height:6px;background:var(--primary);margin-right:10px;vertical-align:middle}
 .announcement-message>span{color:var(--muted-foreground)}a{margin-left:16px;white-space:nowrap}
+/* The link's press area is 24 px tall (WCAG 2.5.8) on the bar's 20 px line; the margins cancel it out of the layout. */
+a{padding-block:2px;margin-block:-2px}
 /* Subtle close: a 12 px Phosphor × whose ink (8 px) matches the body x-height and centres on the
    line's cap height (y 20). The 32 px target hangs 12 px past the content edge so the ink's right
    edge lines up with the header's right edge. */
