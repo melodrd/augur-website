@@ -248,4 +248,7 @@ const squares = (name: string, seed: number) => {
  @media(max-width:599px){.pb-lead{font-size:17px;line-height:26px}.pb-fig{padding:20px 20px 24px}.pb-say>div{padding:16px 20px}.pb-say>.pb-ask,.pb-say>.pb-rule{padding-top:20px}.pb-say>.pb-rule{padding-bottom:16px}.pb-band{padding:10px 20px;font-size:16px;line-height:24px}.pb-fig{row-gap:20px}}
  /* The list of six, where the script is not running, is one column in a narrow tile. */
  @container (max-width:420px){.pb-causes{grid-template-columns:minmax(0,1fr)}}
+ /* In a phone's tile the shown cause's name goes under its picture, so the longest name ("A few large holders working
+    together") takes two lines across the tile, not five beside the picture. */
+ @container (max-width:360px){.is-live .pb-causes li{grid-template-columns:minmax(0,1fr);align-items:start;row-gap:16px}.is-live .pb-causes svg{width:112px}}
 </style>
