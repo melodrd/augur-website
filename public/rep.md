@@ -82,5 +82,3 @@ A wallet may call it REP, AUGUR or REPv2_Yes_1. The short address is `0xCf6A…5
 ## Still have a question?
 
 [Read the FAQ](/faq.md) · [How the oracle works](/products.md) · [Whitepaper ↗](https://github.com/AugurProject/whitepaper/blob/master/Lituus/English/Augur_Lituus_Whitepaper.pdf)
-
-Review flag — the 27 November 2026 copy and figures await owner review. The mechanism is the proposed Augur Lituus design. The report is the paper’s worked example (§4.5), and the reward’s later steps follow its straight-line offer up to the whole fee (§4.4.3). The challenge applies the payoff rule in §4.3.1 to one successful challenge and leaves out the reporter pay that challenger is also owed, for which the paper gives no amount. The percentages are these examples’ gains on a stake, not a rate. The wallet names remain owner-supplied. The contract address was checked on Etherscan on 19 October 2026 and still needs maintainer confirmation.

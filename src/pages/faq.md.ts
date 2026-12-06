@@ -16,13 +16,12 @@ export function GET() {
   const lines = [
     '# Frequently asked questions',
     '',
-    'Short answers about Augur, $REP and Augur Lituus. The HTML version is at https://www.augur.net/faq/, where every question has its own link (/faq/#<id>). Answers marked "Review flag" still need review.',
+    'Short answers about Augur, $REP and Augur Lituus. The HTML version is at https://www.augur.net/faq/, where every question has its own link (/faq/#<id>).',
   ];
   for (const category of faqCategories) {
     lines.push('', `## ${category.title}`);
     for (const entry of category.entries) {
       lines.push('', `### ${entry.question}`, '', withLinks(entry.answer));
-      if (entry.needsReview) lines.push('', 'Review flag: this answer still needs review.');
     }
   }
   return new Response(`${lines.join('\n')}\n`, { headers: { 'Content-Type': 'text/markdown; charset=utf-8' } });

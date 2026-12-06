@@ -51,15 +51,11 @@ Example: "Does this upgrade break a DAO rule?" A vote on a treasury upgrade pass
 
 For builders: every upgrade is checked against the DAO’s own rules by a process the core team doesn’t control. Changes within the constitution can still go live.
 
-Review flag: the example values in these three cards (64¢→99¢, flight AB123, "Goes live in 2 days") are illustrative and still need a source.
-
 ### Good for users. Easier for projects.
 
 - **Stay out of the middle.** Disputes settle in the open. The project never picks a side.
 - **No team to hire.** Pay per question instead of running resolution in-house.
 - **Win user trust.** Users can check and challenge independent outcomes.
-
-Review flag: "Win user trust" still needs a source.
 
 ## Know what happened? Get paid to report it.
 

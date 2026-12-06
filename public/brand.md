@@ -2,8 +2,6 @@
 
 The Augur logo, ready to download, with the colors and typefaces that go with it. Use the supplied files as they are, so Augur looks the same wherever it appears.
 
-Review flag: this page's copy awaits owner approval, as do the public redistribution terms for the logo files.
-
 [Download all assets](/brand/augur-brand-assets.zip) (ZIP, 280 KB, SVG and PNG). The individual logo files are linked from the HTML page at `/brand/`.
 
 ## Logo
