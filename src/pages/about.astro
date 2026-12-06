@@ -273,23 +273,31 @@ const cells = Array.from({ length: 100 }, (_, index) => index);
  };
 
  // Things tied to the scroll. Each has a goal that the scroll position sets, and glides to it at its own pace
- // instead of stepping, all on one frame loop that sleeps when nothing is left to move.
- type Tracked = { goal: () => number; paint: (drawn: number) => void; drawn: number };
+ // instead of stepping, all on one frame loop that sleeps when nothing is left to move. A frame reads every goal
+ // first and only then paints, so the layout is read once a frame rather than once an item, and an item paints
+ // only when its value has changed (or the window has changed size). The glide covers 13% of the way per 60 Hz
+ // frame, measured in time, so a 120 Hz screen does not run it twice as fast.
+ type Tracked = { goal: () => number; paint: (drawn: number) => void; drawn: number; painted: number };
  const tracked: Tracked[] = [];
- let frame = 0;
- const tick = () => {
+ const FRAME = 1000 / 60;
+ let frame = 0, then = 0;
+ const tick = (now: number) => {
+  const share = 1 - Math.pow(.87, Math.min(4, then ? (now - then) / FRAME : 1));
+  then = now;
+  const goals = tracked.map(item => item.goal());
   let moving = false;
-  for (const item of tracked) {
-   const goal = item.goal();
-   item.drawn += (goal - item.drawn) * .13;
+  tracked.forEach((item, index) => {
+   const goal = goals[index]!;
+   item.drawn += (goal - item.drawn) * share;
    if (Math.abs(goal - item.drawn) < .001) item.drawn = goal; else moving = true;
-   item.paint(item.drawn);
-  }
-  frame = moving ? requestAnimationFrame(tick) : 0;
+   if (item.drawn !== item.painted) { item.painted = item.drawn; item.paint(item.drawn); }
+  });
+  if (moving) frame = requestAnimationFrame(tick); else { frame = 0; then = 0; }
  };
  const wake = () => { frame ||= requestAnimationFrame(tick); };
- addEventListener('scroll', wake, { passive: true }); addEventListener('resize', wake);
- const track = (goal: () => number, paint: (drawn: number) => void, from = goal()) => { paint(from); tracked.push({ goal, paint, drawn: from }); wake(); };
+ addEventListener('scroll', wake, { passive: true });
+ addEventListener('resize', () => { tracked.forEach(item => { item.painted = NaN; }); wake(); });
+ const track = (goal: () => number, paint: (drawn: number) => void, from = goal()) => { paint(from); tracked.push({ goal, paint, drawn: from, painted: from }); wake(); };
  // How far an element has come up the screen: 0 as its top crosses the bottom edge, 1 once it is well in view.
  const seen = (element: Element) => clamp((innerHeight - element.getBoundingClientRect().top) / (innerHeight * .6));
 
@@ -375,8 +383,12 @@ const cells = Array.from({ length: 100 }, (_, index) => index);
    const moments = [...list.querySelectorAll<HTMLElement>('.moment')], stops = moments.map(moment => moment.querySelector<HTMLElement>('.stop')!);
    const last = moments.length - 1, body = list.parentElement!, light = body.querySelector<HTMLElement>('[data-light]');
    list.dataset.live = '';
+   // The stops are measured in the frame's reading pass; the paint places the light from those numbers.
+   let tops: number[] = [], origin = 0;
+   const measure = () => { tops = stops.map(stop => stop.getBoundingClientRect().top); origin = body.getBoundingClientRect().top; };
    track(() => {
-    const line = innerHeight * .62, tops = stops.map(stop => stop.getBoundingClientRect().top);
+    measure();
+    const line = innerHeight * .62;
     if (line <= tops[0]!) return -.2;
     for (let index = 0; index < last; index++) if (line < tops[index + 1]!) return index + (line - tops[index]!) / (tops[index + 1]! - tops[index]! || 1);
     return last;
@@ -387,8 +399,9 @@ const cells = Array.from({ length: 100 }, (_, index) => index);
     });
     // The light rides the end of the Green line, and goes out when it comes to rest in a stop.
     if (!light) return;
+    if (!tops.length) measure();
     const at = Math.min(last, Math.max(0, drawn)), index = Math.min(last - 1, Math.floor(at));
-    const top = body.getBoundingClientRect().top, from = stops[index]!.getBoundingClientRect().top - top, to = (stops[index + 1] ?? stops[index]!).getBoundingClientRect().top - top;
+    const from = tops[index]! - origin, to = (tops[index + 1] ?? tops[index]!) - origin;
     light.style.translate = `0 ${(from + (to - from) * (at - index)).toFixed(1)}px`;
     light.classList.toggle('is-out', drawn > .03 && drawn < last - .03);
    }, -.2);
