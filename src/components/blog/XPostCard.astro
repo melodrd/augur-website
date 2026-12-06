@@ -8,9 +8,11 @@ const { post: key } = Astro.props;
 const post = getXPost(key);
 const paragraphs = post.text.split('\n\n');
 const mention = /((?<![\p{L}\p{N}_@])@[a-z\d_]{1,15}(?![a-z\d_]))/iu;
+// The card is one target, but its link is only “Read on X” (a stretched hit area covers the card), so the
+// link's name begins with the words it shows (WCAG 2.5.3) and the post reads as text, not as one long link.
 ---
 <figure class="x-post-frame">
-  <a class="x-post" href={post.url} target="_blank" rel="noopener noreferrer" aria-label={`Read on X: ${post.label} (opens in a new tab or window)`}>
+  <div class="x-post">
     <div class="x-post-header">
       <span class="x-post-avatar"><img src={xPostAuthor.avatar} alt="" width="28" height="28" loading="lazy" /></span>
       <div class="x-post-author"><strong>{xPostAuthor.name}</strong><span>{xPostAuthor.handle}</span></div>
@@ -25,14 +27,15 @@ const mention = /((?<![\p{L}\p{N}_@])@[a-z\d_]{1,15}(?![a-z\d_]))/iu;
     </div>
     <div class="x-post-footer">
       <span class="x-post-meta">Excerpt from X<span aria-hidden="true"> · </span><time datetime={post.date}>{formatShortDate(new Date(post.date))}</time></span>
-      <span class="x-post-action">Read on X<Icon name="arrow-up-right" /></span>
+      <a class="x-post-action" href={post.url} target="_blank" rel="noopener noreferrer">Read on X<span class="sr-only">: {post.label} (opens in a new tab or window)</span><Icon name="arrow-up-right" /></a>
     </div>
-  </a>
+  </div>
 </figure>
 <style>
   .x-post-frame{max-inline-size:550px;margin-inline:auto}
-  a.x-post{display:grid;gap:16px;padding:clamp(16px,4vw,24px);border:1px solid var(--outline);background:var(--web-quiet);overflow-wrap:anywhere;text-decoration:none}
-  a.x-post:is(:hover,:focus-visible){border-color:var(--brand-hover-edge)}
+  .x-post{position:relative;display:grid;gap:16px;padding:clamp(16px,4vw,24px);border:1px solid var(--outline);background:var(--web-quiet);overflow-wrap:anywhere;text-decoration:none}
+  .x-post:has(.x-post-action:is(:hover,:focus-visible)){border-color:var(--brand-hover-edge)}
+  .x-post:has(.x-post-action:focus-visible){outline:2px solid var(--ring);outline-offset:2px}
   .x-post-header{display:flex;align-items:center;gap:12px}
   .x-post-avatar{display:grid;place-items:center;inline-size:44px;block-size:44px;padding:7px;flex:none;background:var(--web-well);border:1px solid var(--outline)}
   .x-post-avatar img{border:0;margin:0;width:28px;height:28px}
@@ -48,5 +51,7 @@ const mention = /((?<![\p{L}\p{N}_@])@[a-z\d_]{1,15}(?![a-z\d_]))/iu;
   .x-post-footer{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:4px 20px;border-block-start:1px solid var(--outline);padding-block-start:12px}
   .x-post-action{display:inline-flex;align-items:center;gap:6px;font:600 14px/20px var(--font-heading);text-decoration:underline;text-underline-offset:4px}
   .x-post-action :global(.web-icon svg){inline-size:14px;block-size:14px}
-  @media(forced-colors:active){a.x-post{border-color:LinkText}}
+  .x-post-action:focus-visible{outline:none}
+  .x-post-action::after{content:'';position:absolute;inset:0}
+  @media(forced-colors:active){.x-post{border-color:LinkText}.x-post:has(.x-post-action:focus-visible){outline-color:Highlight}}
 </style>
