@@ -157,9 +157,9 @@ form[aria-busy="true"] :global(.button){opacity:.6;cursor:progress}
 .contact-status :global(a){color:var(--foreground)}
 /* Off-screen rather than display:none, so form-filling bots still see the trap field. */
 .contact-trap{position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden}
-/* With the form off, the card holds the mailto action and keeps its own height. */
-.is-mail{align-self:start}
-.mailto-actions{display:flex;flex-wrap:wrap;align-items:center;gap:16px 32px;margin-top:28px}
+/* With the form off, the card holds the mailto action. It reaches the foot of the tiles beside it, its action at
+   its foot (melo, 6 Dec 2026), so the two sides end on one line as they do with the form. */
+.mailto-actions{display:flex;flex-wrap:wrap;align-items:center;gap:16px 32px;margin-top:auto;padding-top:28px}
 .mailto-actions .line-link{color:var(--muted-foreground);transition:color 180ms var(--augur-ease-reveal)}.mailto-actions .line-link:hover{color:var(--foreground)}
 
 /* The other ways: tiles under a small label, three across. A tile is a link with its content in the middle: the
