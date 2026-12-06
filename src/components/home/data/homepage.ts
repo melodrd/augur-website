@@ -246,7 +246,7 @@ export const homeCopy = {
       // fee per question in REP (§4.4.2 p7), a report stakes on an outcome (§4.1 p5), a challenge stakes on another
       // (§4.0.2 p4), rewards go to the outcome that becomes final (§4.3.1 p6). Short enough for one line from 1024.
       stops: [
-        { title: 'Ask', note: 'Pay a fee in REP', scene: 'ask', claim: ['Anyone can ask.', 'A fee funds the reward.'], body: 'The reward grows until someone reports what happened.' },
+        { title: 'Ask', note: 'Pay a fee in REP', scene: 'ask', claim: ['Anyone can ask.', 'A fee funds the reward.'], body: 'The reward grows until someone reports what happened.' },
         { title: 'Report', note: 'Stake on an answer', scene: 'report', claim: ['Do research.', 'Stake on your answer.'], body: 'Timer starts. Nobody disputes? You earn the reward and get your stake back.' },
         { title: 'Challenge', note: 'Back another answer', scene: 'challenge', claim: ['Think somebody is wrong?', 'Double their stake to dispute.'], body: 'Timer resets for another round with your answer.' },
         { title: 'Get paid', note: 'If your answer holds', scene: 'paid', claim: ['No new stake in time?', 'The answer is final.'], body: 'Whoever backed it wins most of the losing stake, plus rewards.' },
