@@ -519,6 +519,25 @@ const cells = Array.from({ length: 100 }, (_, index) => index);
  let shut: HTMLDetailsElement[] = [];
  addEventListener('beforeprint', () => { shut = rows.filter(row => !row.open); shut.forEach(row => { row.open = true; }); });
  addEventListener('afterprint', () => { shut.forEach(row => { row.open = false; }); shut = []; });
+ // A row opens and closes as the FAQ's answers do: its text unfolds over 320 ms and fades in. Scripted, because the
+ // CSS transition of ::details-content did not play in every browser. Reduced motion opens it at once.
+ rows.forEach(row => {
+  const more = row.querySelector<HTMLElement>('.row-more')!;
+  let running: Animation | undefined;
+  row.querySelector('summary')!.addEventListener('click', event => {
+   if (motionQuery.matches) return;
+   event.preventDefault();
+   const opening = !row.open || row.dataset.closing !== undefined;
+   const from = running ? more.getBoundingClientRect().height : (opening ? 0 : more.offsetHeight);
+   running?.cancel();
+   delete row.dataset.closing;
+   row.open = true;
+   const to = opening ? more.scrollHeight : 0;
+   if (!opening) row.dataset.closing = '';
+   running = more.animate([{ height: `${from}px`, opacity: opening ? 0 : 1 }, { height: `${to}px`, opacity: opening ? 1 : 0 }], { duration: 320, easing: easing.reveal });
+   running.finished.then(() => { running = undefined; if (!opening) { row.open = false; delete row.dataset.closing; } }, () => {});
+  });
+ });
 
  if (!reduced) {
   // The three windows of things to check play by the same rules as the four scenes: each starts once its tile
@@ -782,9 +801,7 @@ const cells = Array.from({ length: 100 }, (_, index) => index);
  @media(hover:hover) and (pointer:fine){.row:hover{background:var(--web-raised)}.row:hover .sq{border-color:var(--border)}}
  .row-more{display:grid;gap:12px;padding:0 96px 24px 32px;font-size:18px;line-height:28px;color:var(--muted-foreground);text-wrap:pretty}
  .row-more p{max-width:68ch;margin:0}
- .row::details-content{interpolate-size:allow-keywords;overflow:clip;contain:layout}
- .row:not([open])::details-content{block-size:0}
- @media(prefers-reduced-motion:no-preference){.row::details-content{transition:block-size .32s var(--augur-ease-reveal),content-visibility .32s allow-discrete,display .32s allow-discrete}}
+ .row-more{overflow:hidden}
  @media(prefers-reduced-motion:reduce){.sq::before,.sq::after{transition:none}}
  @media(max-width:767px){
   .row summary{gap:16px;padding:14px 14px 14px 20px}
