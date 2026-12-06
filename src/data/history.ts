@@ -6,8 +6,9 @@
  * the fork crowdsourcer of 200k REP filled in October to December 2025). 2026: whitepaper (29 January), Q1 2026 report
  * (2 July: the Foundation partnered with ChainSafe to build Augur Lituus; the announcement post it embeds dates to 27 April), Q2 2026 report
  * (1 October: first milestones in July; tests from about 40 to more than 300 over the quarter; work now on
- * dispute resolution and forking), fork report (5 August: 6.4 million REP, about 58.2% of the original 11
- * million, migrated; Kraken, OKX and Bitpanda migrated balances for their customers). */
+ * dispute resolution and forking; 6.4 million REP, about 58.2% of the original 11 million, migrated), fork report
+ * (5 August: Kraken, OKX and Bitpanda migrated balances for their customers; that post counts 6,547,546.66 REP,
+ * 59.52%, which the pages do not use). */
 export interface Moment { when: string; title: string; text: string; pool?: boolean; fork?: boolean; audit?: boolean; now?: boolean }
 export interface Chapter { year: number; title: string; lead: string; future?: boolean; moments: Moment[] }
 
