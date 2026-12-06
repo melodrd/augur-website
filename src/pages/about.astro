@@ -689,7 +689,7 @@ const cells = Array.from({ length: 100 }, (_, index) => index);
  .chapter.future::before{bottom:auto;height:var(--reach);background:repeating-linear-gradient(180deg,var(--outline) 0 3px,transparent 3px 7px)}
  .story-intro + .chapter{padding-top:var(--section-space)}
  .chapter-grid{display:grid;grid-template-columns:minmax(0,500fr) minmax(0,668fr);gap:40px 80px;align-items:start}
- .chapter-head{position:sticky;top:32px}
+ .chapter-head{position:sticky;top:calc(32px + var(--header-clear,0px));transition:top 280ms var(--augur-ease-reveal)}
  .chapter-head h3{margin-top:16px;font-size:clamp(28px,2.5vw,36px);line-height:1.2;letter-spacing:-.02em}
  .chapter-head .lead{margin-top:12px;max-width:22em;font-size:20px;line-height:30px;color:var(--muted-foreground)}
  /* The first headline starts level with the top of the year's figures, not with the top of their line box. */

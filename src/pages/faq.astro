@@ -76,7 +76,7 @@ const contactCopy = { title: 'Still have a question?', text: ['Come ask us on Di
  .faq-topic:focus{outline:0}
  /* The topic's name stays beside its questions while they scroll, in place of the old rail, and sits centred on
     the first question's row (72px tall). */
- .faq-topic header{position:sticky;top:32px;align-self:start;display:flex;align-items:center;min-height:72px}
+ .faq-topic header{position:sticky;top:calc(32px + var(--header-clear,0px));transition:top 280ms var(--augur-ease-reveal);align-self:start;display:flex;align-items:center;min-height:72px}
  .faq-topic h2{display:flex;align-items:center;gap:.32em;font-size:clamp(34px,3.34vw,48px);line-height:1.1;letter-spacing:-.02em}
  /* Augur's square mark, as before the homepage's tab titles; it scales with the name. */
  .faq-mark{flex:none;width:.25em;height:.25em;background:var(--primary)}

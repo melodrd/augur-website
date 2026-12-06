@@ -42,6 +42,9 @@
 .site-header[data-headroom][data-hidden]{transform:translateY(-100%)}
 .site-header[data-headroom][data-stuck]{background:var(--web-quiet)}
 @media(prefers-reduced-motion:reduce){.site-header[data-headroom]{transition:none}}
+/* While the header shows over a scrolled page, the parts that stick to the top of the screen (FAQ's topic names,
+   About's chapter heads, the blog's contents, the whitepaper's sections) sit its height lower, so it never covers them. */
+html:has(.site-header[data-headroom][data-stuck]:not([data-hidden])){--header-clear:96px}
 @media print{.site-header[data-headroom]{position:relative;transform:none}}
 
 /* Footer: its rules are all in SiteFooter.astro. The hairline that opened the link directory (item 7, from

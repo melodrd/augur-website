@@ -11,7 +11,7 @@ const { heading, items, headings = [] } = Astro.props;
  {headings.length > 0 && <nav aria-label="On this page" class="toc"><h2>On this page</h2>{headings.map(h => <a href={`#${h.slug}`}>{h.text}</a>)}</nav>}
 </aside>
 <style>
- .section-rail{align-self:start;position:sticky;top:32px;max-height:calc(100vh - 64px);overflow-y:auto;scrollbar-width:thin}
+ .section-rail{align-self:start;position:sticky;top:calc(32px + var(--header-clear,0px));max-height:calc(100vh - 64px - var(--header-clear,0px));transition:top 280ms var(--augur-ease-reveal);overflow-y:auto;scrollbar-width:thin}
  h2{font:600 14px/20px var(--font-heading);color:var(--muted-foreground);margin:0 0 12px}
  ol{list-style:none;margin:0;padding:0}
  li a{display:flex;flex-direction:column;justify-content:center;min-height:44px;padding:8px 0 8px 14px;border-left:2px solid transparent;font:400 15px/22px var(--font-heading);color:var(--muted-foreground);text-decoration:none}

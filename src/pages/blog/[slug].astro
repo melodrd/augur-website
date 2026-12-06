@@ -117,8 +117,7 @@ const shareData = JSON.stringify({ markdown: postMarkdown(post, Astro.site!), ur
  .post-head,.post-bar,.post-cover,.post-text,.post-end{grid-column:3}
 
  /* The rail stays in view and clears the site header while headroom.ts shows it (96px tall). */
- .aside-sticky{position:sticky;top:40px;width:240px;max-height:calc(100vh - 80px);overflow-y:auto;scrollbar-width:thin;padding-top:12px;transition:top 280ms var(--augur-ease-reveal)}
- :global(html:has(.site-header[data-stuck]:not([data-hidden]))) .aside-sticky{top:136px;max-height:calc(100vh - 176px)}
+ .aside-sticky{position:sticky;top:calc(40px + var(--header-clear,0px));width:240px;max-height:calc(100vh - 80px - var(--header-clear,0px));overflow-y:auto;scrollbar-width:thin;padding-top:12px;transition:top 280ms var(--augur-ease-reveal)}
 
  .post-head{display:flex;flex-direction:column;align-items:start}
  .back-link{display:inline-flex;align-items:center;min-height:44px;margin-bottom:16px;font-size:15px;color:var(--muted-foreground);text-decoration:none}
