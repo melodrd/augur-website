@@ -650,7 +650,7 @@ const cells = Array.from({ length: 100 }, (_, index) => index);
  .meanings{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
  .meanings .tile{display:grid;grid-template-columns:clamp(220px,18.2vw,262px) minmax(0,1fr);gap:clamp(20px,1.7vw,24px);align-items:center;padding:12px 24px 12px 12px}
  .meaning-copy{padding-block:8px}
- .meanings h3{font-size:clamp(20px,1.5vw,22px);line-height:1.25;letter-spacing:-.015em;text-wrap:balance}
+ .meanings h3,.proof h3{font-size:clamp(20px,1.5vw,22px);line-height:1.25;letter-spacing:-.015em;text-wrap:balance}
  .term{margin-bottom:6px;font:600 14px/20px var(--font-heading);color:var(--muted-foreground);transition:color .3s var(--augur-ease-reveal)}
  .meaning-text{margin-top:10px;font-size:17px;line-height:26px;color:var(--muted-foreground);text-wrap:pretty}
  @media(hover:hover) and (pointer:fine){.meanings .tile:hover .term{color:var(--foreground)}}
@@ -715,7 +715,7 @@ const cells = Array.from({ length: 100 }, (_, index) => index);
  .light.is-out{opacity:1}
  .when{font:600 17px/30px var(--font-heading);letter-spacing:-.005em;font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--muted-foreground)}
  .moment.now .when{color:var(--primary)}
- .moment h4{font-size:22px;line-height:30px;letter-spacing:-.015em}
+ .moment h4{font-size:22px;line-height:30px;letter-spacing:-.015em;text-wrap:balance}
  .moment-text,.moved{grid-column:2}
  .moment-text{margin-top:6px;max-width:46ch;font-size:17px;line-height:26px;color:var(--muted-foreground);text-wrap:pretty}
 
