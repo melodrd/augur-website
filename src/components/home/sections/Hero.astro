@@ -80,12 +80,12 @@ if(cue){const done=()=>{if(scrollY<=8)return;cue.dataset.scrolled='';removeEvent
 [data-hero-arrival=entering] .hero-support{animation:hero-support calc(var(--copy-duration) * var(--hero-motion-factor,1)) var(--augur-ease-hero) calc(var(--copy-start) * var(--hero-motion-factor,1)) backwards}
 [data-hero-arrival=entering] .hero-actions{animation:hero-actions calc(var(--action-duration) * var(--hero-motion-factor,1)) ease-out calc(var(--action-start) * var(--hero-motion-factor,1)) backwards}
 /* The underline under “decentralized” is temporary (owner, 6 Oct 2026): like the header line it
-   draws in left to right and retracts right to left. ::after sweeps in and out on every load, a
-   reload included (the owner's one exception to settled reloads); ::before answers hover on fine
+   draws in left to right and retracts right to left. ::after sweeps in and out with the arrival, so
+   once per tab session like it (melo, 6 Dec 2026: a reload shows the settled hero); ::before answers hover on fine
    pointers. Both lie in the same place, so where they overlap they read as one line. It sits just
    under the letters: the baseline is .97em below the top of the text box, the line starts .1em
    below it. No glow (owner, 6 Oct 2026). */
-.hero-emphasis::after{animation:hero-underline-in calc(var(--underline-duration) * var(--hero-motion-factor,1)) var(--augur-ease-hero) calc(var(--underline-start) * var(--hero-motion-factor,1)) both,hero-underline-out calc(var(--underline-out-duration) * var(--hero-motion-factor,1)) var(--augur-ease-reveal) calc(var(--underline-out-start) * var(--hero-motion-factor,1)) forwards}
+[data-hero-arrival=entering] .hero-emphasis::after{animation:hero-underline-in calc(var(--underline-duration) * var(--hero-motion-factor,1)) var(--augur-ease-hero) calc(var(--underline-start) * var(--hero-motion-factor,1)) both,hero-underline-out calc(var(--underline-out-duration) * var(--hero-motion-factor,1)) var(--augur-ease-reveal) calc(var(--underline-out-start) * var(--hero-motion-factor,1)) forwards}
 .hero-emphasis::before{transition:transform var(--underline-hover) var(--augur-ease-reveal)}
 @media(hover:hover) and (pointer:fine){.hero-emphasis:hover::before{transform:none}}
 /* Scroll cue: the hero fills the first screen, so a 5 px Green square slides down a short line on a
@@ -102,7 +102,7 @@ if(cue){const done=()=>{if(scrollY<=8)return;cue.dataset.scrolled='';removeEvent
 @keyframes hero-actions{from{opacity:0;visibility:hidden}to{opacity:1;visibility:visible}}
 @keyframes hero-underline-in{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 @keyframes hero-underline-out{from{transform:scaleX(1)}to{transform:scaleX(0)}}
-@media(prefers-reduced-motion:reduce){.hero-emphasis::after{animation:none}.hero-emphasis::before{transition:none}.hero-scroll-dot{animation:none;opacity:1}}
+@media(prefers-reduced-motion:reduce){[data-hero-arrival] .hero-emphasis::after{animation:none}.hero-emphasis::before{transition:none}.hero-scroll-dot{animation:none;opacity:1}}
 @media(forced-colors:active){.hero-emphasis::before,.hero-emphasis::after,.hero-scroll-dot{forced-color-adjust:none;background:CanvasText}.hero-scroll{forced-color-adjust:none;background:GrayText}}
 @media print{.hero-scroll{display:none}}
 @media(min-width:768px) and (max-height:800px){.home-hero{padding-block:40px}}
