@@ -167,7 +167,7 @@ const labels={posts:'From the blog',paper:'The paper',fork:'REP migrated, by uni
  .loop-bar>i.is-still>span{opacity:1;transform:translateX(100%)}
  .loop-steps{grid-area:3/1/4/-1;display:flex;flex-wrap:wrap;gap:6px 20px;margin:0;padding:0;list-style:none}
  .loop-step{display:flex;align-items:center;gap:8px;font:600 15px/24px var(--font-heading);white-space:nowrap;color:var(--muted-foreground)}
- .loop-n{flex:none;width:18px;height:18px;border:1px solid var(--mark-participant);font:600 11px/16px var(--font-heading);text-align:center}
+ .loop-n{flex:none;width:18px;height:18px;border:1px solid var(--mark-participant);font:600 13px/16px var(--font-heading);text-align:center}
  /* Up next: three gates on one wire, a mark and one word each (melo, 29 Nov 2026: "less noisy", the line under
     each word removed). A square passes behind each gate in turn and the gate's mark turns to a Green check; past
     the last gate the square is Green too. Then all three clear together. */
@@ -230,7 +230,7 @@ const labels={posts:'From the blog',paper:'The paper',fork:'REP migrated, by uni
  /* Phones: the fork's wire goes and its tiles take the width; on the narrowest the covers step down again so a
     title keeps to two lines. */
  @container (max-width:330px){.evidence-fork{grid-template-columns:minmax(0,1fr)}.fork-wire{display:none}.evidence-stat{grid-column:1}}
- @container (max-width:320px){.evidence-loop{gap:18px 10px;padding:20px 16px 24px}.loop-name{gap:8px;font-size:15px}.loop-step{gap:6px;font-size:13px}.loop-n{width:16px;height:16px;font-size:10px;line-height:14px}.loop-bar{gap:4px}}
+ @container (max-width:320px){.evidence-loop{gap:18px 10px;padding:20px 16px 24px}.loop-name{gap:8px;font-size:15px}.loop-step{gap:6px;font-size:13px}.loop-n{width:16px;height:16px;line-height:14px}.loop-bar{gap:4px}}
  @container (max-width:280px){.evidence-post{grid-template-columns:72px minmax(0,1fr)}.evidence-cover{width:72px}.loop-name>i{display:none}}
  /* The loops. Each starts once its parts have landed (.6s) and runs while its panel is shown; roadmap.js rests
     them all while the roadmap is off screen (data-still). Transform and opacity only. Without motion each figure
