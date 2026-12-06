@@ -310,13 +310,13 @@ export const homeCopy = {
     // stays unnamed; what unmoved REP loses is on the REP page). `link` names the REP page by what it gives you
     // ("Learn more" says nothing), an outline button in the card.
     // Since 6 December 2026 (launch review proposals 7 and 17, picked by melo): "$REP" for today's token, "Earn
-    // $REP." with its full stop, "When Augur forks" for "Stay in the loop" (which read like a newsletter sign-up),
+    // $REP." with its full stop, "If Augur forks" for "Stay in the loop" (which read like a newsletter sign-up),
     // and the fork said in plain words where the page first names it.
     title: 'Holding $REP?',
     link: 'How $REP works',
     points: [
       { label: 'Earn $REP.', text: 'Report or challenge when you know what happened, and get paid in $REP when your answer holds.', earn: true },
-      { label: 'When Augur forks', text: 'Holding is mostly hands-off. If Augur ever splits in two over a disputed answer, there’s a window to move your $REP to the answer you believe in.' },
+      { label: 'If Augur forks', text: 'Holding is mostly hands-off. If Augur ever splits in two over a disputed answer, there’s a window to move your $REP to the answer you believe in.' },
     ],
   },
   learnMore: {

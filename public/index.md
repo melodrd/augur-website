@@ -76,7 +76,7 @@ Every answer that stands has $REP staked behind it. Be right and you’re paid. 
 ### Holding $REP?
 
 - **Earn $REP.** Report or challenge when you know what happened, and get paid in $REP when your answer holds.
-- **When Augur forks.** Holding is mostly hands-off. If Augur ever splits in two over a disputed answer, there’s a window to move your $REP to the answer you believe in.
+- **If Augur forks.** Holding is mostly hands-off. If Augur ever splits in two over a disputed answer, there’s a window to move your $REP to the answer you believe in.
 
 [How $REP works](/rep.md)
 
