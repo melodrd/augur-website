@@ -9,6 +9,7 @@ import { story, pool, fork, names, florist } from '../data/history';
 import { links, isExternal } from '../data/links';
 import { pages } from '../data/navigation';
 import { homeInline } from '../components/home/scripts/inline';
+import arriveScript from '../motion/arrive.js?raw';
 
 // Rebuilt 19 November 2026 (owner: one professional page on Augur's mission, tenets, history, recent progress
 // and next steps, with visuals, structure and life; nothing on how Augur Lituus resolves a question. The fork and
@@ -99,6 +100,7 @@ const cells = Array.from({ length: 100 }, (_, index) => index);
  </nav>
 
  <header id="mission" class="opening" data-opening>
+  <script is:inline set:html={arriveScript}></script>
   <div class="site-container opening-grid">
    <div>
     <h1 class="hidden-title">About Augur</h1>
@@ -579,24 +581,27 @@ const cells = Array.from({ length: 100 }, (_, index) => index);
  .back-title .then{color:var(--border)}
  .opening-lead{max-width:24em;font-size:clamp(18px,1.45vw,20px);line-height:1.5;color:var(--muted-foreground);text-wrap:pretty}
  /* cubic-bezier(.16,1,.3,1) is the site's `settle` curve (motion/timelines.ts), which has no CSS variable; the rail
-    runs at a steady rate under the candidates as each one arrives. */
+    runs at a steady rate under the candidates as each one arrives. The ballot plays on the first visit to the page in
+    a tab only (`data-arrive`, set before the first paint by arrive.js, as on Products and $REP); a reload, a history
+    visit or a #link shows it cast. The marked box breathes while the opening is on screen either way. */
  @media(prefers-reduced-motion:no-preference){
-  .ballot-lead{animation:opening-in .8s cubic-bezier(.16,1,.3,1) both}
-  .opening-copy{animation:opening-in .8s cubic-bezier(.16,1,.3,1) .18s both}
+  .opening[data-arrive] .ballot-lead{animation:opening-in .8s cubic-bezier(.16,1,.3,1) both}
+  .opening[data-arrive] .opening-copy{animation:opening-in .8s cubic-bezier(.16,1,.3,1) .18s both}
   /* Each candidate has its moment: it arrives, is struck, dims, and its reason follows. */
   .ballot li{--at:calc(.4s + var(--n) * .62s)}
-  .ballot li>.box,.choice{animation:opening-in .55s cubic-bezier(.16,1,.3,1) var(--at) both}
-  .ballot s{animation:opening-in .55s cubic-bezier(.16,1,.3,1) var(--at) both,ballot-dim .4s var(--augur-ease-reveal) calc(var(--at) + .4s) both}
-  .ballot s::after{animation:ballot-strike .6s var(--augur-ease-draw) calc(var(--at) + .32s) both}
-  .why{animation:ballot-why .5s var(--augur-ease-reveal) calc(var(--at) + .7s) both}
-  .ballot::before{animation:ballot-rail 1.86s linear .4s both}
-  .chosen .box{animation:opening-in .55s cubic-bezier(.16,1,.3,1) var(--at) both,ballot-mark .45s var(--augur-ease-reveal) calc(var(--at) + .3s) both}
-  .chosen .box::after{animation:ring 1.1s cubic-bezier(.16,1,.3,1) calc(var(--at) + .4s) 1}
-  .opening.is-live .chosen .box::after{animation:ring 1.1s cubic-bezier(.16,1,.3,1) calc(var(--at) + .4s) 1,pulse 3.4s cubic-bezier(.16,1,.3,1) 5s infinite}
-  .chosen .why{animation-delay:calc(var(--at) + .8s)}
+  .opening[data-arrive] .ballot li>.box,.opening[data-arrive] .choice{animation:opening-in .55s cubic-bezier(.16,1,.3,1) var(--at) both}
+  .opening[data-arrive] .ballot s{animation:opening-in .55s cubic-bezier(.16,1,.3,1) var(--at) both,ballot-dim .4s var(--augur-ease-reveal) calc(var(--at) + .4s) both}
+  .opening[data-arrive] .ballot s::after{animation:ballot-strike .6s var(--augur-ease-draw) calc(var(--at) + .32s) both}
+  .opening[data-arrive] .why{animation:ballot-why .5s var(--augur-ease-reveal) calc(var(--at) + .7s) both}
+  .opening[data-arrive] .ballot::before{animation:ballot-rail 1.86s linear .4s both}
+  .opening[data-arrive] .chosen .box{animation:opening-in .55s cubic-bezier(.16,1,.3,1) var(--at) both,ballot-mark .45s var(--augur-ease-reveal) calc(var(--at) + .3s) both}
+  .opening[data-arrive] .chosen .box::after{animation:ring 1.1s cubic-bezier(.16,1,.3,1) calc(var(--at) + .4s) 1}
+  .opening.is-live .chosen .box::after{animation:pulse 3.4s cubic-bezier(.16,1,.3,1) 1s infinite}
+  .opening[data-arrive].is-live .chosen .box::after{animation:ring 1.1s cubic-bezier(.16,1,.3,1) calc(var(--at) + .4s) 1,pulse 3.4s cubic-bezier(.16,1,.3,1) 5s infinite}
+  .opening[data-arrive] .chosen .why{animation-delay:calc(var(--at) + .8s)}
 
   @supports ((-webkit-background-clip:text) or (background-clip:text)){
-   .choice{background:linear-gradient(90deg,var(--primary) 50%,var(--foreground) 50%) 100% 0/200% 100% no-repeat;-webkit-background-clip:text;background-clip:text;color:transparent;animation:opening-in .55s cubic-bezier(.16,1,.3,1) var(--at) both,ballot-sweep .7s var(--augur-ease-draw) calc(var(--at) + .3s) forwards}
+   .opening[data-arrive] .choice{background:linear-gradient(90deg,var(--primary) 50%,var(--foreground) 50%) 100% 0/200% 100% no-repeat;-webkit-background-clip:text;background-clip:text;color:transparent;animation:opening-in .55s cubic-bezier(.16,1,.3,1) var(--at) both,ballot-sweep .7s var(--augur-ease-draw) calc(var(--at) + .3s) forwards}
   }
  }
  @keyframes opening-in{from{opacity:0;transform:translateY(18px)}}
