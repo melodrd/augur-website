@@ -116,7 +116,8 @@ const sentences = (id: string, text: string) => text.split(/(?<=[.?!])\s+(?=[A-Z
 
  // How it works: one step on the stage at a time, turning through all six and round again.
  const section = document.querySelector<HTMLElement>('[data-how]');
- if (section && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+ const calm = matchMedia('(prefers-reduced-motion: reduce)');
+ if (section && !calm.matches) {
   const stage = section.querySelector<HTMLElement>('[data-stage]')!, rail = section.querySelector<HTMLElement>('[data-rail]')!;
   const steps = [...section.querySelectorAll<HTMLElement>('[data-step]')];
   const links = [...section.querySelectorAll<HTMLAnchorElement>('[data-go]')];
@@ -282,7 +283,17 @@ const sentences = (id: string, text: string) => text.split(/(?<=[.?!])\s+(?=[A-Z
   };
   // Picking a stage shows it at once, in the stage, and the turning goes on from there. Nothing here moves the
   // page.
-  links.forEach((link, at) => link.addEventListener('click', event => { event.preventDefault(); started = true; show(at); turn(); }));
+  // Asked for less motion while it plays, the stage stops for good and the six steps stand one under the other,
+  // each at rest, as they do for a reader who asked for it from the start; the rail's stages are links to them.
+  let still = false;
+  calm.addEventListener('change', () => {
+   if (!calm.matches || still) return;
+   still = true; run += 1; timer?.stop(); timer = undefined;
+   gone(); steps.forEach(step => { rest(step); step.classList.remove('is-now'); });
+   links.forEach(link => { link.parentElement!.classList.remove('is-now', 'is-done'); link.removeAttribute('aria-current'); });
+   section.classList.remove('is-ready');
+  });
+  links.forEach((link, at) => link.addEventListener('click', event => { if (still) return; event.preventDefault(); started = true; show(at); turn(); }));
   stage.addEventListener('focusin', () => { inside = stage.querySelector(':focus-visible') !== null; pace(); });
   stage.addEventListener('focusout', () => { inside = false; pace(); });
   // Already set before the first paint by the inline script in the section; kept so the stage works without it.
@@ -290,7 +301,7 @@ const sentences = (id: string, text: string) => text.split(/(?<=[.?!])\s+(?=[A-Z
   show(0, false);
   // It starts from the first step the first time that step's picture is on screen, so what the picture does is
   // seen; after that it carries on from where it was, while the stage is in view.
-  inView(part(steps[0]!, 'pic'), () => { if (started) return; started = true; show(0); turn(); }, { amount: .7 });
+  inView(part(steps[0]!, 'pic'), () => { if (started || still) return; started = true; show(0); turn(); }, { amount: .7 });
   inView(stage, () => { visible = true; pace(); return () => { visible = false; pace(); }; }, { amount: .5 });
   document.addEventListener('visibilitychange', pace);
   window.addEventListener('pagehide', () => { gone(); steps.forEach(rest); });
