@@ -15,10 +15,11 @@ if (!header) return;
 header.setAttribute('data-headroom', '');
 let last = Math.max(scrollY, 0), queued = false, landing = false;
 const busy = () => header.querySelector('details[open], dialog[open], :focus-visible') !== null;
+// Where the header's own place begins: under the announcement while it shows, else the top of the page.
+const top = () => { const bar = document.querySelector<HTMLElement>('.announcement'); return bar && bar.offsetParent ? bar.getBoundingClientRect().bottom + scrollY : 0; };
 const update = () => {
 queued = false;
-const bar = document.querySelector<HTMLElement>('.announcement');
-const start = bar && bar.offsetParent ? bar.getBoundingClientRect().bottom + scrollY : 0;
+const start = top();
 const y = Math.max(scrollY, 0), delta = y - last;
 header.toggleAttribute('data-stuck', y > start);
 if (landing) { last = y; return; }
@@ -31,8 +32,7 @@ last = y;
 addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(update); } }, { passive: true });
 header.addEventListener('focusin', () => header.removeAttribute('data-hidden'));
 update();
-const bar = document.querySelector<HTMLElement>('.announcement');
-if (scrollY > (bar && bar.offsetParent ? bar.getBoundingClientRect().bottom + scrollY : 0) + header.offsetHeight && !busy()) {
+if (scrollY > top() + header.offsetHeight && !busy()) {
   header.setAttribute('data-hidden', '');
   landing = true;
   const inputs = ['wheel', 'touchstart', 'keydown', 'pointerdown'];
