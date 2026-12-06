@@ -11,7 +11,7 @@ import {heroScripts} from '../scripts/hero-inline';
 // Ryan 16 swaps "See how it works" for three reader links, `hero.paths` (Ryan's and Melo's); on Ryan's
 // the whitepaper link stays. A copy with `whitepaper: false` drops it (Melo's, owner, 29 Oct 2026).
 // The hero's art is one background layer at every width (owner, 3 Nov 2026: one hero image, the desktop
-// one). From 1024 px it fills the hero's right 70% beside the copy; below 1024 px it sits under the copy
+// one). From 768 px it fills the hero's right 70% beside the copy; below 768 px it sits under the copy
 // (home-extra.css). It holds the live floor (hero-floor.js draws it on a canvas; "Let's try live first")
 // or the generated video (hero-video.js), chosen by `layer` below. The markup is only a still; the script
 // lays the canvas or the <video> over it. A <video> in the markup would show the browser's own controls
@@ -55,7 +55,7 @@ const style=`--line-duration:${lines[0].end}ms;--copy-start:${t.copy.start}ms;--
 ---
 <section class="home-hero" aria-labelledby="hero-title" data-home-hero style={style}>
  <script is:inline set:html={arrivalScript}></script>
- <div class="hero-video" data-hero-floor={layer==='floor'?'':undefined} data-hero-art={layer==='art'?art:undefined} aria-hidden="true"><img src={still} srcset={stills} sizes="(min-width:1024px) 95vw, 134vw" alt="" width="1920" height="1080" decoding="async"/></div>{layer==='art'&&<script is:inline set:html={pick}></script>}
+ <div class="hero-video" data-hero-floor={layer==='floor'?'':undefined} data-hero-art={layer==='art'?art:undefined} aria-hidden="true"><img src={still} srcset={stills} sizes="(min-width:768px) 95vw, 134vw" alt="" width="1920" height="1080" decoding="async"/></div>{layer==='art'&&<script is:inline set:html={pick}></script>}
  <div class="site-container hero-inner">
   <div class="hero-copy">
    <h1 id="hero-title" class="display augur-type-editorial-display"><span data-hero-line style={`--line-start:${lines[0].start}ms`}>The frontier of</span>{' '}<span data-hero-line style={`--line-start:${lines[1].start}ms`}><span class="hero-emphasis">decentralized</span></span>{' '}<span data-hero-line style={`--line-start:${lines[2].start}ms`}>truth<span class="hero-dot">.</span></span></h1>

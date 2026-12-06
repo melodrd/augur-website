@@ -420,12 +420,12 @@
    run into one block that fills Green) or the generated video (hero-video.js). The markup is a still
    (1920 or 2560 wide), so it paints first; the script lays its canvas or <video> over it on the same
    frame. The canvas crops its 16:9 scene the way object-fit: cover at 90% 50% crops the still and the video.
-   From 1024 px the scene starts 30% in and runs to the right edge, anchored right. On heroes taller than
+   From 768 px the scene starts 30% in and runs to the right edge, anchored right. On heroes taller than
    56vw (1024 x 768) the layer stops at that height and centres, so the cover crop never zooms the scene's
    focus (the block, or the video's square) towards the copy. The scene reaches left of its focus, so a
    Navy gradient holds over the layer up to the copy's right edge (26-28% of the layer at every width) and
    clears just before the focus (44-53%): the copy keeps plain Navy.
-   Below 1024 px the cover crop would put the scene behind the copy, so the hero stacks: the copy, then the
+   Below 768 px the cover crop would put the scene behind the copy, so the hero stacks: the copy, then the
    layer edge to edge in a 4:3 box (no taller than 56svh), where the block sits just right of centre.
    The scene's top third is empty Navy (the floor's far edge fades out), so the box rises by that much
    under the copy, which stays above it; the scroll cue would sit on the floor, so it hides there.
@@ -445,14 +445,17 @@
 .home-page .hero-video img,.home-page .hero-video video{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;object-position:90% 50%}
 .home-page .hero-video canvas{position:absolute;inset:0;display:block;width:100%;height:100%}
 .home-page [data-hero-arrival=entering] .hero-video{animation:hero-video-in calc(var(--field-duration) * var(--hero-motion-factor,1)) var(--augur-ease-reveal) calc(var(--field-start) * var(--hero-motion-factor,1)) backwards}
-@media(min-width:1024px){
+@media(min-width:768px){
 .home-page .hero-video{position:absolute;inset:max(0px,calc(50% - 28vw)) 0 max(0px,calc(50% - 28vw)) 30%}
 .home-page .hero-video::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,var(--background) 0%,var(--background) 27%,transparent 45%)}
 /* The art (1 Dec 2026) draws nothing under the copy and its canvas is clear, so the hero's field shows through
    it; it needs no Navy over the layer's left part. */
 .home-page .hero-video[data-hero-art]::after{background:none}
 }
-@media(max-width:1023px){
+/* From 768 to 1023 px (portrait tablets, phones held sideways) the globe stays beside the copy, as at 1024, in a
+   taller box, so it isn't drawn smaller than the copy beside it (launch review proposal 19, picked by melo). */
+@media(min-width:768px) and (max-width:1023px){.home-page .hero-video{inset:max(0px,calc(50% - 36vw)) 0 max(0px,calc(50% - 36vw)) 30%}}
+@media(max-width:767px){
 .home-page .home-hero{flex-direction:column;align-items:stretch;justify-content:center;gap:16px;padding-bottom:0}
 .home-page .hero-video{order:1;width:100%;aspect-ratio:4/3;max-height:56svh;margin-top:calc(min(75vw,56svh) * -.3)}.home-page .hero-scroll{display:none}
 /* The art is square on a phone, so the Earth sits in the middle with room under it for the question's tile; it
