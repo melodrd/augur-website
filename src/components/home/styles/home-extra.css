@@ -522,6 +522,14 @@
    the step's scene (how-scenes.ts) over its words: the claim (setup Pewter, payoff Paper) and one
    body line. */
 .home-page .how-path-stage{display:grid;background:var(--background)}
+/* The walk's line along the stage's top (how-path.js adds it), as on Products' How it works: it fills until the next
+   step. Shown only while the walk runs. */
+.home-page .how-path-stage{position:relative}
+.home-page .how-path-timer{position:absolute;inset:0 0 auto;z-index:1;height:3px;background:var(--web-raised);visibility:hidden;pointer-events:none}
+.home-page [data-walk] .how-path-timer{visibility:visible}
+.home-page .how-path-timer i{display:block;height:100%;background:var(--primary);transform:scaleX(0);transform-origin:left}
+@media(prefers-reduced-motion:reduce){.home-page .how-path-timer{display:none}}
+@media print{.home-page .how-path-timer{display:none}}
 .home-page .how-path-panel{grid-area:1/1;display:grid;grid-template-columns:minmax(0,1fr);row-gap:28px;align-content:start;min-width:0;padding:40px 48px 44px}
 .home-page .how-path-panel[hidden]{display:grid!important;visibility:hidden}
 .home-page .how-path-panel:focus-visible{outline:2px solid var(--ring);outline-offset:-2px}

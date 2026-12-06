@@ -90,13 +90,49 @@ const begin = () => {
 clearTimeout(timer);
 if (!armed || !ready || document.hidden || (paid === 'waiting' && headingIn)) return;
 hold();
-timer = setTimeout(() => { if (!armed || !ready || document.hidden) return; armed = false; held = false; motion.forEach(a => { if (a.playState === 'paused') a.play(); }); }, Math.max(T.dwell, inAt - performance.now()));
+timer = setTimeout(() => { if (!armed || !ready || document.hidden) return; armed = false; held = false; motion.forEach(a => { if (a.playState === 'paused') a.play(); }); schedule(actEnd(open) + L.read); }, Math.max(T.dwell, inAt - performance.now()));
 };
+// The walk (launch review proposal 14, picked by melo, 6 Dec 2026): once the shown step's scene has acted, it holds
+// `read` ms so its words can be read, then the next step is picked, round again, as Products' How it works turns. A
+// line along the stage's top fills until the next step. A pick shows that step and the walk goes on from it. It waits
+// while the stage is off screen (arriving again plays the scene and starts the step over), in a hidden tab, and while
+// the keyboard is in the steps or the stage; a press on the stage stops it there, and a second press, or a pick, sets
+// it going again. Under reduced motion it never starts, and the first step stands as drawn.
+const actEnd = i => Math.max(0, ...(ACTS[step(i)] || []).map(([, delay, duration]) => delay + duration));
+const line = document.createElement('span'); line.className = 'how-path-timer'; line.setAttribute('aria-hidden', 'true'); line.append(document.createElement('i'));
+stage.append(line);
+let walk = 0, due = 0, left = -1, total = 0, inside = false, stopped = false, fill;
+const going = () => left >= 0 && !stopped && !inside && ready && !document.hidden && !reduced.matches;
+const pace = () => {
+clearTimeout(walk); walk = 0;
+if (left >= 0 && due) left = Math.max(0, due - performance.now());
+due = 0;
+if (!going()) { fill?.pause(); return; }
+due = performance.now() + left;
+walk = setTimeout(() => { walk = 0; due = 0; left = -1; tabs[(open + 1) % tabs.length]?.click(); }, left);
+fill?.play();
+};
+const schedule = ms => {
+if (reduced.matches) return;
+fill?.cancel(); left = ms; total = ms; due = 0;
+fill = line.firstChild.animate([{ transform: 'scaleX(0)' }, { transform: 'none' }], { duration: total, easing: 'linear', fill: 'forwards' });
+fill.pause(); root.dataset.walk = '';
+pace();
+};
+const stop = () => { clearTimeout(walk); walk = 0; due = 0; left = -1; fill?.cancel(); fill = undefined; };
+root.addEventListener('focusin', () => { inside = root.querySelector(':focus-visible') !== null; pace(); });
+root.addEventListener('focusout', () => { inside = false; pace(); });
+stage.addEventListener('click', () => {
+if (reduced.matches) return;
+if (stopped) { stopped = false; schedule(L.read); return; }
+if (left >= 0) { stopped = true; pace(); }
+});
 const observer = new IntersectionObserver(entries => entries.forEach(({ target, isIntersecting, intersectionRatio, intersectionRect, rootBounds }) => {
 if (target === heading) { const was = headingIn; headingIn = intersectionRatio >= L.threshold; if (headingIn !== was) { if (headingIn) draw(); begin(); } return; }
 ready = isIntersecting && (intersectionRatio >= T.ready || intersectionRect.height >= (rootBounds?.height ?? innerHeight) * T.ready);
-if (!isIntersecting) { armed = !reduced.matches; hold(); }
+if (!isIntersecting) { armed = !reduced.matches; hold(); stop(); }
 begin();
+pace();
 }), { threshold: [0, .25, .5, L.threshold, .75, T.ready] });
 hold();
 observer.observe(stage);
@@ -124,6 +160,8 @@ for (let k = Math.min(index, previous), last = Math.max(index, previous); k < la
 if (forward) for (let k = previous + 1; k <= index; k++) go(squares[k], light, (k - 1 - previous) * L.railStagger + L.lightAt, L.light, E.newcomer);
 else go(squares[index], light, 0, L.light, E.newcomer);
 act(index, L.pick);
+stopped = false;
+schedule(L.pick + actEnd(index) + L.read);
 });
 // A press, focus or key in the stage, print, page hide or reduced motion settles everything on the final frame, and
 // the scene rests there until the stage has left the screen. A resize (the controller's tabssettled) or a hidden page
@@ -131,8 +169,8 @@ act(index, L.pick);
 // up where it left off.
 ['pointerdown', 'focusin', 'keydown'].forEach(type => stage.addEventListener(type, rest));
 root.addEventListener('tabssettled', () => { settle(); hold(); });
-reduced.addEventListener('change', () => { if (paid === 'waiting') show(); rest(); });
+reduced.addEventListener('change', () => { if (paid === 'waiting') show(); rest(); if (reduced.matches) { stop(); delete root.dataset.walk; } });
 addEventListener('beforeprint', () => { if (paid === 'waiting') show(); rest(); });
-document.addEventListener('visibilitychange', () => { if (!document.hidden) { if (headingIn) draw(); begin(); } else if (!held) settle(); });
+document.addEventListener('visibilitychange', () => { if (!document.hidden) { if (headingIn) draw(); begin(); } else if (!held) settle(); pace(); });
 addEventListener('pagehide', rest);
 })();
