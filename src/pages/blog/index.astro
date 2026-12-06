@@ -235,7 +235,9 @@ const filters: { value: Topic | 'all'; label: string }[] = [
   .post-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
  }
  @media(max-width:767px){
-  .topics button{--step:5px;padding-inline:14px 28px;font-size:14px}
+  /* On a 390px phone the four topics take two rows with room to spare, in Sora and in the fallback shown before it
+    loads, so the row count doesn't change under the reader. */
+ .topics button{--step:5px;padding-inline:14px 22px;font-size:14px}
   .featured-post,.all-posts[data-filtering]{padding-top:24px}
   .all-posts{padding-block:48px 80px}
   .post-grid{grid-template-columns:1fr;gap:20px}
