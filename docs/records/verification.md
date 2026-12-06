@@ -14,6 +14,23 @@ Dated checks, newest first, with what each did and did not cover. A check is evi
 - The contact form against Proton's real SMTP server and a deployed `augur-forms` Worker; it has been checked only locally, with the `log` provider and a fake SMTP server (29 October 2026).
 - Live inspection of the Figma file, and a visual-conformity audit against it. Hover, focus, error, reduced-motion and responsive states need browser checks before conformity with the design is claimed.
 
+## 6 December 2026: launch polish, final measurements
+
+Checked `feat/launch-polish` at `f1110c7f` (cut from `next` at `7376e515`) with `npm run build` (exit 0, no warnings), served as built and through a compressing server, in headless Chromium driven by Playwright; the evidence is in `.claude/launch-review/after/` (git-excluded), against the same instruments' run on `next` in `.claude/launch-review/baseline/`.
+
+- Lighthouse, phone, median of three: performance Home 94 → 97, Products 92 → 100, $REP 99 → 100, About 99 → 99; accessibility, best practices and SEO 100 on all four; the other eight pages measured 100 throughout, except the 404 page's SEO 63 (its `noindex`).
+- Layout at 320, 375, 390, 430, 768, 1024, 1280, 1440 and 1920 px and 844 × 390, on 17 pages: no page wider than the screen (one before: $REP at 320 px). The overlap flags are closed FAQ answers, a clamped blog line and hidden states of self-playing figures.
+- axe on every page and state: no critical or serious violation (six before). Keyboard walk at 1440 px: every stop has a ring on itself or on the card around it. One `<h1>` on every page.
+- Eleven entry cases per main page (first visit, slow network, reload, Back, section link, fast scroll, hidden tab, resize, no JavaScript, reduced motion, phone): worst layout shift Home 0, Products 0.014 (the How it works oracle box at 390 px while scrolling; 0.016 on `next` with the same run), $REP 0, About 0.002. Section links land with the heading 24–56 px from the top.
+- Reduced motion: viewport captures 3 s apart are identical on every main page (About's full-page captures differ by a pixel where the capture resizes the window).
+- Console errors and failed requests on the dev server, all 17 pages at 390 and 1440 px, scrolled to the foot: none. Firefox, the six main pages at 1440 px: no error, no sideways scroll.
+- Loops: off screen, every About scene is paused except a proof window still partly on screen; a hidden tab draws 0–2 frames a second. Every easing is a named curve or a commented exception.
+- `node scripts/check-launch.mjs http://127.0.0.1:8787` against `npx wrangler dev`: 69 pass, 2 skipped, 3 fail: the committed supply snapshot (6,546,759.71) is behind www.augur.net (6,546,979.70); refresh it at cutover ([deploy guide](../guides/deploy.md#refresh-the-rep-supply-snapshot)).
+- Metadata over `dist/`: titles unique and within 60 characters; 14 descriptions outside 100–165 characters (the FAQ and blog index as the owner chose them, eight posts' own summaries, Contact, Brand and Whitepapers).
+- No code name in `dist/` or `public/`.
+
+Not checked: Safari or any WebKit browser; a real phone, a screen reader, 200% zoom and a light scheme; `astro check` (not installed); the forms (switched off); external links that refuse automated requests; the site as deployed to Cloudflare.
+
 ## 4 December 2026: the $REP hero without words, Green and red
 
 Checked the working tree of `feat/rep-hero-halftone` (from `next` at `9477f3de`) with the second build of the day, against the dev server, in headless Chromium filmed in real time over the DevTools protocol, and in the Claude desktop app's browser pane (Chromium). This build replaces the one in the next entry.
