@@ -118,11 +118,13 @@ const cards=copy.applications.cards;
  .case-tab[aria-selected="true"]{color:var(--foreground);cursor:default;transition-delay:0ms,120ms}
  @media(hover:hover) and (pointer:fine){.case-tab:not([aria-selected="true"]):hover{color:var(--foreground)}}
  .case-tab:focus-visible{outline-offset:-2px}
- /* Every case stays laid out in the one cell, the unpicked ones invisible, so the stage keeps one height
-    and nothing below it moves. */
+ /* Every case stays laid out in the one cell, the unpicked ones invisible, so the stage keeps one height,
+    nothing below it moves and the case shown can fade out where it stands. Tailwind's reset hides [hidden] with
+    display:none!important in its base layer, which beats an important rule outside a layer, so these two sit in
+    that layer, where they are the more specific. */
  .case-stage{display:grid;background:var(--web-tile)}
  .case-panel{grid-area:1/1;display:flex;flex-direction:column;align-items:flex-start;min-width:0;padding:48px}
- .case-panel[hidden]{display:flex!important;visibility:hidden}
+ @layer base{.case-panel[hidden]{display:flex!important;visibility:hidden}}
  /* The list carries each case's summary from 1024 up; the example keeps it for screen readers. */
  .case-summary{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
  /* The builder's case (owner, 19 Oct 2026): the title heads the three reasons, which run across the
@@ -159,7 +161,7 @@ const cards=copy.applications.cards;
   .case-blurb{display:none}
   .case-panel{padding:36px 32px 44px}
   /* Stacked, the cases differ in height, so the stage fits the case shown instead of the tallest. */
-  .case-panel[hidden]{display:none!important}
+  @layer base{.case-panel[hidden]{display:none!important}}
   .case-summary{position:static;width:auto;height:auto;margin:0 0 20px;overflow:visible;clip:auto;white-space:normal;max-width:34em;font-size:18px;line-height:28px;color:var(--muted-foreground);text-wrap:pretty}
   .builder-case{display:block;margin-top:56px}.builder-title{margin-bottom:24px}
   /* Stacked, each reason is a row: its icon tile beside its claim and point. */
