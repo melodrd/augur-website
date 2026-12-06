@@ -10,6 +10,8 @@ export const easing = {
   settle: 'cubic-bezier(.16,1,.3,1)', travel: 'cubic-bezier(.65,0,.35,1)', approach: 'cubic-bezier(.5,0,.1,1)',
 } as const;
 export const timing = { hover:180, fadeOut:160, panel:320, longPanel:850, stagger:110 } as const;
+/** A named easing as the four numbers the motion package's `ease` takes. */
+export const curve = (name: keyof typeof easing) => easing[name].match(/-?[\d.]+/g)!.map(Number) as [number, number, number, number];
 /** The moment, as a fraction of the duration, at which a cubic-bezier easing
  * whose output rises steadily reaches `progress`. */
 export function timeAt(curve:string,progress:number){

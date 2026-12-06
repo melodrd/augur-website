@@ -70,6 +70,7 @@ const { split } = fork;
 </div>
 <script>
  import { animate, inView, stagger } from 'motion';
+ import { curve } from '../../motion/timelines';
  // The fork, one thing at a time. The times are in ms from the start of a round.
  const AT = { branches: 500, crowd: 1800, crowdSays: 3400, yours: 5200, spent: 6200, yoursSays: 6400, wins: 8200, keeps: 8900, pales: 10900, lost: 11100, leave: 14700, refill: 15200, again: 16600 };
  // A stream: each column of squares leaves this long after the one before it, and each row after the row above.
@@ -82,7 +83,7 @@ const { split } = fork;
   const side = (name: string) => copies.find(copy => copy.dataset.side === name)!;
   const truth = side('truth'), wrong = side('wrong');
   // What appears, and what is carried.
-  const reveal = [.22, .61, .36, 1] as const, carry = [.45, 0, .2, 1] as const;
+  const reveal = curve('reveal'), carry = curve('draw');
   // The holders of each branch, and the places in the bar they leave: the bar's first places are the first branch's.
   const groups = copies.map(copy => all('holder', copy));
   // The squares stand column after column, this many to a column.

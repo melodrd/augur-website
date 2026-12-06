@@ -113,6 +113,7 @@ const sentences = (id: string, text: string) => text.split(/(?<=[.?!])\s+(?=[A-Z
 <script>
  import { animate, inView } from 'motion';
  import { PICK } from './step-times';
+ import { curve } from '../../motion/timelines';
 
  // How it works: one step on the stage at a time, turning through all six and round again.
  const section = document.querySelector<HTMLElement>('[data-how]');
@@ -122,13 +123,15 @@ const sentences = (id: string, text: string) => text.split(/(?<=[.?!])\s+(?=[A-Z
   const steps = [...section.querySelectorAll<HTMLElement>('[data-step]')];
   const links = [...section.querySelectorAll<HTMLAnchorElement>('[data-go]')];
   const bar = section.querySelector<HTMLElement>('[data-timer]')!;
-  const ease = [.22, .61, .36, 1] as const;
+  // What appears and what goes rise and fade on the reveal curve; what is carried across moves on the draw curve,
+  // as in the fork layer's own drawing (ForkLayer.astro); the timer, the counts and the typing run at a steady rate.
+  const ease = curve('reveal'), travel = curve('draw');
   // How long a step stays, in seconds. Two have more to take in and stay longer: Answer, where the reward rises
   // before the stake goes in, and Final, where three amounts are paid one after the other. Then: how the fork's
   // holders are carried; how long $REP is shown where it is held before it is carried across (StepScene.astro
   // gives each piece its start and its landing); and how long the step before stays while the next comes in.
   const HOLD = 8.5, HOLDS: Record<string, number> = { answer: 12, final: 10 };
-  const carry = { type: 'spring', visualDuration: .7, bounce: .12 } as const, SHOWN = 220, LEAVE = .32;
+  const carry = { duration: .75, ease: travel }, SHOWN = 220, LEAVE = .32;
   let index = 0, visible = false, inside = false, run = 0, pieces: number[] = [], moves: ReturnType<typeof animate>[] = [], scene = 0;
   // When the step being played has put in its last piece (performance.now()), and whether the stage has started.
   let ends = 0, started = false;
@@ -203,7 +206,7 @@ const sentences = (id: string, text: string) => text.split(/(?<=[.?!])\s+(?=[A-Z
     pieces.push(window.setTimeout(() => {
      const target = step.querySelector<HTMLElement>(`[data-receive="${element.dataset.send}"]`)!;
      const from = element.getBoundingClientRect(), to = target.getBoundingClientRect();
-     moves.push(animate(element, { x: [0, to.left - from.left], y: [0, to.top - from.top] }, { duration: (land - at) / 1000, ease: [.5, 0, .2, 1] }));
+     moves.push(animate(element, { x: [0, to.left - from.left], y: [0, to.top - from.top] }, { duration: (land - at) / 1000, ease: travel }));
     }, at));
    }
    void step.offsetWidth;
@@ -222,7 +225,7 @@ const sentences = (id: string, text: string) => text.split(/(?<=[.?!])\s+(?=[A-Z
      // it is seen, and is then carried across slowly, landing at its time.
      const total = Number(token.dataset.land) - Number(token.dataset.at);
      token.classList.add('is-moving');
-     settle(token, animate(token, { opacity: [0, 1, 1, 1], x: [x, x, x, 0], y: [y, y, y, 0] }, { duration: total / 1000, times: [0, SHOWN / total, PICK / total, 1], ease: ['easeOut', 'linear', [.5, 0, .2, 1]] }));
+     settle(token, animate(token, { opacity: [0, 1, 1, 1], x: [x, x, x, 0], y: [y, y, y, 0] }, { duration: total / 1000, times: [0, SHOWN / total, PICK / total, 1], ease: [ease, 'linear', travel] }));
     }, Number(token.dataset.at)));
    }
   };
@@ -248,8 +251,8 @@ const sentences = (id: string, text: string) => text.split(/(?<=[.?!])\s+(?=[A-Z
     from.classList.add('is-leaving');
     // Its words go quickly, so two texts are not read through each other; its picture, which is the same scene,
     // goes at the pace the next one comes, or at once where the next carries it on.
-    animate(part(from, 'words'), { opacity: [1, 0] }, { duration: LEAVE / 2, ease: 'easeOut' });
-    const fade = animate(part(from, 'pic'), { opacity: onward ? [0, 0] : [1, 0] }, { duration: onward ? 0 : LEAVE, ease: 'easeOut' });
+    animate(part(from, 'words'), { opacity: [1, 0] }, { duration: LEAVE / 2, ease });
+    const fade = animate(part(from, 'pic'), { opacity: onward ? [0, 0] : [1, 0] }, { duration: onward ? 0 : LEAVE, ease });
     leaving = { step: from, fade };
     fade.then(() => { if (leaving?.fade === fade) gone(); });
    }

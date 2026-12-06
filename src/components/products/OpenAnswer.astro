@@ -152,7 +152,7 @@ const bare = (text: string) => text.replace(/\.$/, '');
  /* The check: a line with a faint light behind it crosses the card, then the card lights for a moment. */
  .oa-scan{position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,transparent 55%,rgb(245 245 248 / .08) calc(100% - 2px),var(--color-paper) calc(100% - 2px));opacity:0;transform:translateX(-100%)}
  .is-check .oa-scan{animation:oa-scan 1200ms var(--augur-ease-draw) forwards}
- .is-check .oa-card{animation:oa-lit 900ms ease-out 1000ms}
+ .is-check .oa-card{animation:oa-lit 900ms var(--augur-ease-reveal) 1000ms}
  @keyframes oa-scan{0%{opacity:1;transform:translateX(-100%)}85%{opacity:1}100%{opacity:0;transform:none}}
  @keyframes oa-lit{25%{box-shadow:inset 0 0 0 1.5px var(--color-paper)}}
  /* With the script (it sets is-live) the question waits for its turn, a word at a time, and a caret blinks in

@@ -76,6 +76,7 @@ const { notes, turn } = problem.figure;
 </figure>
 <script>
  import { inView } from 'motion';
+ import { easing } from '../../motion/timelines';
  // When each thing happens, in ms from the start of a round: the four notifications, the line, the phone put to
  // sleep and emptied while it is out of sight, the line going and the phone coming back, and the next round.
  const AT = { notes: [500, 3500, 6200, 8700], line: 13200, rest: 13900, clear: 18000, again: 18900 };
@@ -118,13 +119,14 @@ const { notes, turn } = problem.figure;
    write();
    ages.forEach((label, other) => { label.textContent = since(before[other]! - before[index]!); });
   };
-  // The date and the clock roll forward to the next moment: the old ones leave upward, the new come up from under.
+  // The date and the clock roll forward to the next moment: the old ones leave upward, the new come up from under,
+  // both on the reveal curve (an ease-in left them as UI is never left).
   const roll = (index: number) => {
    const mine = turn;
-   time.animate([{ transform: 'none', opacity: 1 }, { transform: 'translateY(-16px)', opacity: 0 }], { duration: 240, easing: 'cubic-bezier(.4,0,1,1)' }).finished.then(() => {
+   time.animate([{ transform: 'none', opacity: 1 }, { transform: 'translateY(-16px)', opacity: 0 }], { duration: 240, easing: easing.reveal }).finished.then(() => {
     if (mine !== turn) return;
     moment(index);
-    time.animate([{ transform: 'translateY(16px)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 360, easing: 'cubic-bezier(0,0,.2,1)' });
+    time.animate([{ transform: 'translateY(16px)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 360, easing: easing.reveal });
    }, () => {});
   };
   const stop = () => { timers.forEach(clearTimeout); timers = []; turn++; time.getAnimations().forEach(motion => motion.cancel()); };
@@ -259,7 +261,9 @@ const { notes, turn } = problem.figure;
  .pf-ico-news::before{content:'';position:absolute;inset:26%;background:linear-gradient(var(--color-navy),var(--color-navy)) 50% 0/26% 100% no-repeat,linear-gradient(var(--color-navy),var(--color-navy)) 0 50%/100% 26% no-repeat}
  .pf-sleep{position:absolute;inset:0;z-index:1;background:var(--color-navy);opacity:0;pointer-events:none}
  /* With the script (it sets is-live): the phone stands in the middle and the line waits; the screen sleeps until
-    the first notification. Each notification lands at the top with a small overshoot, and the others slide down. */
+    the first notification. Each notification lands at the top with a small overshoot, and the others slide down.
+    The overshoot is a deliberate exception to the named curves: a phone's own notifications land that way, and
+    the site's overshoot (newcomer) springs too far for a card this size. */
  /* While it plays the line and the phone share one place, the line over the phone's middle. */
  .is-live .pf-line,.is-live .pf-move{grid-area:1/1}
  .is-live .pf-line{position:relative;z-index:1;align-self:center;pointer-events:none}

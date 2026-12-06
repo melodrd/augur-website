@@ -123,7 +123,7 @@ const first = sides.map((_, index) => sides.slice(0, index).reduce((sum, side) =
  .fk:not(.is-step) [data-side=truth] .fk-bar{background:none;box-shadow:inset 0 0 0 1.5px var(--color-signal);color:var(--color-signal)}
  .fk:not(.is-step) [data-side=truth] .fk-bar>.fk-holders i{background-color:var(--color-signal)}
  .fk:not(.is-step) [data-side=truth] .fk-bar>.fk-says{color:var(--color-paper)}
- .fk-won{position:absolute;inset:0;background:var(--color-signal);color:var(--color-navy);clip-path:inset(0 100% 0 0);transition:clip-path 900ms cubic-bezier(.45,0,.2,1)}
+ .fk-won{position:absolute;inset:0;background:var(--color-signal);color:var(--color-navy);clip-path:inset(0 100% 0 0);transition:clip-path 900ms var(--augur-ease-draw)}
  .is-won .fk-won{clip-path:inset(0)}
  /* The false one is never filled. Once nobody uses it, its squares pale. */
  .fk:not(.is-step) [data-side=wrong] .fk-bar{color:var(--loss)}
