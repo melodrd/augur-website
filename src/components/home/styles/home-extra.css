@@ -667,10 +667,14 @@
    write for traders), and two outline links, all 48 px tall and 12 px apart, so they read as one group;
    the whitepaper link takes the next row, 16 px under it.
    The three share one row where the copy column holds them (402 px at 14 px labels, 488 at 16;
-   410 leaves room for font differences). Narrower (768, 414–360), traders' link takes the full row
+   410 and 496 leave room for font differences): a column under 496 px (1024–1079) takes the 14 px labels,
+   so no label breaks onto two lines. Narrower (768, 414–360), traders' link takes the full row
    and the other two split the next, so no link is left alone on a row (no dead space) and each is a
-   wide target for a thumb (Fitts's law). */
+   wide target for a thumb (Fitts's law). Under 308 px (a 320 screen) the two no longer hold
+   "For REP holders" on one line, so each link takes its own row. */
 .home-page .hero-copy:has(.hero-paths){container-type:inline-size}
 .home-page .hero-actions:has(.hero-paths){flex-wrap:wrap;row-gap:16px}
 .home-page .hero-paths{display:flex;flex:1 0 100%;gap:12px}
+@container (width<496px){.home-page .hero-paths .button{font-size:14px;padding-inline:16px}}
 @container (width<410px){.home-page .hero-paths{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.home-page .hero-paths>:first-child{grid-column:1/-1}}
+@container (width<308px){.home-page .hero-paths{grid-template-columns:minmax(0,1fr)}}
