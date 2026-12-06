@@ -68,7 +68,7 @@ summary::-webkit-details-marker{display:none}
 /* Icon renders its own spans, which carry no scope attribute: the chevron is
    reached through its item, and its inner span is sized too. */
 .nav-item :global(.nav-chevron),.nav-item :global(.nav-chevron > span),.nav-item :global(.nav-chevron svg){width:14px;height:14px}
-.nav-item :global(.nav-chevron){color:var(--muted-foreground);transition:transform 200ms var(--augur-ease-reveal),color 180ms ease-out}
+.nav-item :global(.nav-chevron){color:var(--muted-foreground);transition:transform 200ms var(--augur-ease-reveal),color 180ms var(--augur-ease-reveal)}
 .nav-item:hover :global(.nav-chevron),.nav-disclosure[open] :global(.nav-chevron){color:var(--foreground)}
 .nav-disclosure[open] :global(.nav-chevron){transform:rotate(180deg)}
 /* With the controller running, one line draws in, glides between items and
@@ -87,24 +87,24 @@ summary::-webkit-details-marker{display:none}
 .nav-panel::after{content:'';position:absolute;left:0;right:0;bottom:100%;height:29px}
 .nav-panel[data-variant=products]{width:624px;padding:12px}
 @supports selector(details::details-content){
-  .nav-disclosure::details-content{opacity:0;transform:translateY(-6px);transition:opacity 150ms ease-out,transform 150ms var(--augur-ease-reveal),content-visibility 150ms allow-discrete}
+  .nav-disclosure::details-content{opacity:0;transform:translateY(-6px);transition:opacity 150ms var(--augur-ease-reveal),transform 150ms var(--augur-ease-reveal),content-visibility 150ms allow-discrete}
   .nav-disclosure[open]::details-content{opacity:1;transform:none;transition-duration:200ms}
   [data-nav-switching] .nav-disclosure::details-content{transition:none}
   .nav-panel{animation:none}
 }
 [data-nav-switching] .nav-panel{animation:none}[data-nav-switching] :global(.nav-chevron){transition:none}
 ul{list-style:none;padding:0;margin:0}
-.nav-panel a{position:relative;min-height:48px;display:flex;align-items:center;gap:12px;padding:10px 12px;text-decoration:none;color:var(--foreground);transition:background-color 140ms ease-out}
+.nav-panel a{position:relative;min-height:48px;display:flex;align-items:center;gap:12px;padding:10px 12px;text-decoration:none;color:var(--foreground);transition:background-color 140ms var(--augur-ease-reveal)}
 .nav-text{flex:1;display:flex;flex-direction:column;gap:2px;min-width:0}
 .nav-label{font:400 16px/24px var(--font-heading)}
 .nav-description{font:400 13px/18px var(--font-body);color:var(--muted-foreground)}
 .nav-panel[data-variant=products] a{align-items:flex-start;padding-block:12px}
 .nav-glyph,.nav-glyph :global(svg){width:18px;height:18px}
-.nav-glyph{flex:none;color:var(--muted-foreground);transition:color 140ms ease-out}
+.nav-glyph{flex:none;color:var(--muted-foreground);transition:color 140ms var(--augur-ease-reveal)}
 /* Products carry Augur's square mark, which turns Green under the pointer. */
-.nav-mark{flex:none;width:8px;height:8px;margin:8px 5px 0;background:var(--mark-participant,#71728A);transition:background-color 140ms ease-out,transform 200ms var(--augur-ease-reveal)}
+.nav-mark{flex:none;width:8px;height:8px;margin:8px 5px 0;background:var(--mark-participant,#71728A);transition:background-color 140ms var(--augur-ease-reveal),transform 200ms var(--augur-ease-reveal)}
 .nav-external,.nav-external :global(svg){width:14px;height:14px}
-.nav-external{flex:none;color:var(--muted-foreground);transition:color 140ms ease-out,transform 200ms var(--augur-ease-reveal)}
+.nav-external{flex:none;color:var(--muted-foreground);transition:color 140ms var(--augur-ease-reveal),transform 200ms var(--augur-ease-reveal)}
 .nav-panel a:hover,.nav-panel a:focus-visible{background:var(--web-raised)}
 .nav-panel a:focus-visible{outline:2px solid var(--ring);outline-offset:-2px}
 .nav-panel a:hover .nav-glyph,.nav-panel a:focus-visible .nav-glyph{color:var(--primary)}
@@ -119,7 +119,7 @@ ul{list-style:none;padding:0;margin:0}
 :is(.nav-lead,.nav-feature):only-child{grid-row:auto!important}
 .nav-panel[data-variant=products] li{display:flex}.nav-panel[data-variant=products] li>a{flex:1;padding:20px 16px}
 .nav-panel[data-variant=products] .nav-description{font-size:14px;line-height:20px}
-.nav-feature{grid-row:span 2;position:relative;flex-direction:column;gap:32px;padding:20px;transition:background-color 140ms ease-out}
+.nav-feature{grid-row:span 2;position:relative;flex-direction:column;gap:32px;padding:20px;transition:background-color 140ms var(--augur-ease-reveal)}
 .nav-feature-head{display:flex;gap:12px;align-items:flex-start}
 .nav-feature .nav-label{font:600 20px/26px var(--font-heading)}
 .nav-feature .nav-mark{margin:9px 0 0;background:var(--primary)}

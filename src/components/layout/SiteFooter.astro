@@ -140,7 +140,7 @@ const url=forms.newsletterUrl;
 .newsletter-control{display:flex;align-items:stretch}
 .newsletter .field input{flex:1;background:var(--web-well)}.newsletter .field input:hover{background:var(--background)}
 .newsletter .field input:focus-visible{outline-offset:-2px}
-.newsletter-submit{flex:none;min-height:0;padding:0 20px;border:0;border-bottom:1px solid var(--color-mist);background:var(--web-raised);color:var(--foreground);transition:background-color 180ms ease-out,color 180ms ease-out,border-color 180ms ease-out}
+.newsletter-submit{flex:none;min-height:0;padding:0 20px;border:0;border-bottom:1px solid var(--color-mist);background:var(--web-raised);color:var(--foreground);transition:background-color 180ms var(--augur-ease-reveal),color 180ms var(--augur-ease-reveal),border-color 180ms var(--augur-ease-reveal)}
 .newsletter-submit:hover,.newsletter-submit:focus-visible{background:var(--primary);color:var(--primary-foreground);border-bottom-color:var(--primary)}
 .newsletter-submit:active{background:var(--primary-active);border-bottom-color:var(--primary-active)}
 @media(prefers-reduced-motion:reduce){.newsletter-submit{transition:none}}
@@ -154,7 +154,7 @@ const url=forms.newsletterUrl;
 .footer-links h2{font:600 14px/20px var(--font-heading);letter-spacing:0;color:var(--muted-foreground);margin-bottom:16px}.footer-links ul{list-style:none;padding:0;margin:0}
 .footer-links li a{display:flex;align-items:center;gap:4px;min-height:40px;line-height:24px}.footer-links :global(.web-icon),.footer-links :global(.web-icon svg){width:14px;height:14px}
 /* Community destinations carry their logo before the name. */
-.footer-links :global(.social-logo),.footer-links :global(.social-logo svg){width:18px;height:18px}.footer-links :global(.social-logo){margin-right:6px;color:var(--muted-foreground);transition:color 180ms ease-out}.footer-links a:hover :global(.social-logo){color:var(--foreground)}
+.footer-links :global(.social-logo),.footer-links :global(.social-logo svg){width:18px;height:18px}.footer-links :global(.social-logo){margin-right:6px;color:var(--muted-foreground);transition:color 180ms var(--augur-ease-reveal)}.footer-links a:hover :global(.social-logo){color:var(--foreground)}
 /* The base line: Privacy and Terms on the page's left edge, the way back up on its right, in the funding
    sentence's size and colour. Space alone sets it off from the directory. */
 .base{align-items:baseline;margin-top:72px;font-size:14px;line-height:22px;color:var(--muted-foreground)}
@@ -162,7 +162,7 @@ const url=forms.newsletterUrl;
 .legal-links{display:flex;flex-wrap:wrap;gap:4px 24px;list-style:none;padding:0;margin:0}
 .legal-links a,.to-top{display:inline-flex;align-items:center;min-height:24px;color:var(--muted-foreground);text-decoration:none}.legal-links a:hover,.to-top:hover{color:var(--foreground)}
 /* The design system's arrow, turned to point up. */
-.to-top{gap:6px}.to-top :global(.web-icon),.to-top :global(.web-icon svg){width:14px;height:14px}.to-top :global(.web-icon){transform:rotate(-90deg);transition:transform 180ms ease-out}
+.to-top{gap:6px}.to-top :global(.web-icon),.to-top :global(.web-icon svg){width:14px;height:14px}.to-top :global(.web-icon){transform:rotate(-90deg);transition:transform 180ms var(--augur-ease-reveal)}
 @media(hover:hover) and (prefers-reduced-motion:no-preference){.to-top:hover :global(.web-icon){transform:rotate(-90deg) translateX(3px)}}
 @media(prefers-reduced-motion:reduce){.to-top :global(.web-icon){transition:none}}
 /* Down to 1024 the footer keeps the desktop arrangement, the logo left of the link columns, on the same

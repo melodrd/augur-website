@@ -182,7 +182,7 @@ const view = `${-c.aWidth - pad} ${-c.aHeight - pad} ${c.width + 2 * (c.aWidth +
  .logo-caption>p{grid-column:1/-1;font-size:14px;line-height:20px;color:var(--muted-foreground)}
  .minimums p,.pairings p{display:flex;flex-direction:column;gap:2px}.logo-caption strong,.minimums strong,.pairings strong{font:600 16px/24px var(--font-heading)}.minimums span,.pairings span{font-size:14px;line-height:20px;color:var(--muted-foreground)}
  .downloads{display:flex;gap:8px;flex:none}
- .downloads a{display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:0 10px;border:1px solid var(--outline);font:600 14px/20px var(--font-heading);text-decoration:none;color:var(--foreground);transition:background-color 180ms ease-out,border-color 180ms ease-out}
+ .downloads a{display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:0 10px;border:1px solid var(--outline);font:600 14px/20px var(--font-heading);text-decoration:none;color:var(--foreground);transition:background-color 180ms var(--augur-ease-reveal),border-color 180ms var(--augur-ease-reveal)}
  .downloads a:hover{background:var(--web-raised);border-color:var(--brand-hover-edge)}.downloads a:active{background:var(--web-tile)}.downloads :global(.web-icon),.downloads :global(.web-icon svg){width:14px;height:14px}
  /* The token icon: one box (melo, 29 Nov 2026: its name, note and downloads stood loose beside the tile). The
     icon's stage is as wide as one logo tile, so its edge continues the grid above; the name, the two downloads
@@ -233,11 +233,11 @@ const view = `${-c.aWidth - pad} ${-c.aHeight - pad} ${c.width + 2 * (c.aWidth +
  .swatch h3{font-size:20px;line-height:26px}.swatch p{margin-top:6px;font-size:14px;line-height:20px;opacity:.78}
  .swatch-values{display:flex;flex-direction:column;align-items:flex-start;gap:2px;font-size:14px;line-height:20px}
  .swatch-values .hex{font:600 24px/32px var(--font-heading)}
- .copy{display:inline-flex;align-items:center;gap:6px;margin-top:14px;min-height:36px;padding:0 12px;border:1px solid currentColor;background:transparent;color:inherit;font:600 14px/20px var(--font-heading);cursor:pointer;transition:background-color 180ms ease-out}
+ .copy{display:inline-flex;align-items:center;gap:6px;margin-top:14px;min-height:36px;padding:0 12px;border:1px solid currentColor;background:transparent;color:inherit;font:600 14px/20px var(--font-heading);cursor:pointer;transition:background-color 180ms var(--augur-ease-reveal)}
  .copy[hidden]{display:none}
  .ink-light .copy:hover{background:rgb(245 245 248 / .1)}.ink-dark .copy:hover{background:rgb(14 14 33 / .08)}
  .copy :global(.web-icon),.copy :global(.web-icon svg){width:14px;height:14px}
- .copy-icon,.copied-icon{display:inline-flex;transition:opacity 160ms ease-out}.copied-icon{position:absolute;opacity:0}.copy>span:first-child{position:relative}
+ .copy-icon,.copied-icon{display:inline-flex;transition:opacity 160ms var(--augur-ease-reveal)}.copied-icon{position:absolute;opacity:0}.copy>span:first-child{position:relative}
  .copy[data-copied] .copy-icon{opacity:0}.copy[data-copied] .copied-icon{opacity:1}
  .copy{position:relative}.copied-icon{left:12px}
  .pairings{list-style:none;margin:24px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}

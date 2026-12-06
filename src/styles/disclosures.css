@@ -5,10 +5,10 @@
     main details:not(.faq-item)::details-content {
       block-size: 0;
       overflow: clip;
-      transition: block-size 320ms cubic-bezier(.22, .61, .36, 1), content-visibility 320ms allow-discrete;
+      transition: block-size 320ms var(--augur-ease-reveal), content-visibility 320ms allow-discrete;
     }
     main details:not(.faq-item)[open]::details-content { block-size: auto; }
-    main details:not(.faq-item) > :not(summary) { transition: opacity 240ms ease-out; }
+    main details:not(.faq-item) > :not(summary) { transition: opacity 240ms var(--augur-ease-reveal); }
     main details:not(.faq-item):not([open]) > :not(summary) { opacity: 0; }
   }
 }
@@ -24,8 +24,8 @@
    answer is revealed rather than faded; the questions below slide. The page
    itself does not crossfade. */
 .faq-item { view-transition-class: faq; }
-::view-transition-group(.faq),::view-transition-group(faq-frame) { animation-duration: var(--faq-transition-time, 380ms); animation-timing-function: cubic-bezier(.22, .61, .36, 1); overflow: clip; }
-::view-transition-old(.faq) { animation: faq-snapshot-out var(--faq-transition-time, 380ms) ease-out both; }
+::view-transition-group(.faq),::view-transition-group(faq-frame) { animation-duration: var(--faq-transition-time, 380ms); animation-timing-function: var(--augur-ease-reveal); overflow: clip; }
+::view-transition-old(.faq) { animation: faq-snapshot-out var(--faq-transition-time, 380ms) var(--augur-ease-reveal) both; }
 ::view-transition-new(.faq) { animation: none; }
 ::view-transition-old(faq-frame),::view-transition-new(faq-frame) { animation: none; block-size: 100%; }
 ::view-transition-old(faq-frame) { display: none; }

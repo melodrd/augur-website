@@ -160,7 +160,7 @@ form[aria-busy="true"] :global(.button){opacity:.6;cursor:progress}
 /* With the form off, the card holds the mailto action and keeps its own height. */
 .is-mail{align-self:start}
 .mailto-actions{display:flex;flex-wrap:wrap;align-items:center;gap:16px 32px;margin-top:28px}
-.mailto-actions .line-link{color:var(--muted-foreground);transition:color 180ms ease-out}.mailto-actions .line-link:hover{color:var(--foreground)}
+.mailto-actions .line-link{color:var(--muted-foreground);transition:color 180ms var(--augur-ease-reveal)}.mailto-actions .line-link:hover{color:var(--foreground)}
 
 /* The other ways: tiles under a small label, three across. A tile is a link with its content in the middle: the
    channel's mark, large, over its name, and in the corner the small arrow that says it leaves the site. The tiles
@@ -172,14 +172,14 @@ form[aria-busy="true"] :global(.button){opacity:.6;cursor:progress}
 .contact-ways ul:not(:has(.is-wide)){grid-template-columns:repeat(2,minmax(0,1fr))}
 .contact-ways li{display:grid;min-width:0}
 .contact-ways .is-wide{grid-column:span 2}
-.contact-ways a{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;min-width:0;min-height:112px;padding:16px 12px;border:1px solid var(--outline);background:var(--web-quiet);text-align:center;text-decoration:none;transition:background-color 180ms ease-out,border-color 180ms ease-out}
+.contact-ways a{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;min-width:0;min-height:112px;padding:16px 12px;border:1px solid var(--outline);background:var(--web-quiet);text-align:center;text-decoration:none;transition:background-color 180ms var(--augur-ease-reveal),border-color 180ms var(--augur-ease-reveal)}
 .contact-ways a:hover{background:var(--web-raised);border-color:var(--brand-hover-edge)}
 .contact-ways a:active{background:var(--web-tile)}
 .contact-ways a:focus-visible{outline-offset:2px}
 .contact-ways strong{font:600 16px/24px var(--font-heading);overflow-wrap:anywhere}
 .contact-ways :global(.way-icon),.contact-ways :global(.way-icon svg){width:36px;height:36px}
 .contact-ways :global(.way-arrow),.contact-ways :global(.way-arrow svg){width:14px;height:14px}
-.contact-ways :global(.way-arrow){position:absolute;top:10px;right:10px;color:var(--muted-foreground);transition:color 180ms ease-out}
+.contact-ways :global(.way-arrow){position:absolute;top:10px;right:10px;color:var(--muted-foreground);transition:color 180ms var(--augur-ease-reveal)}
 .contact-ways a:hover :global(.way-arrow){color:var(--foreground)}
 @media(prefers-reduced-motion:reduce){.contact-ways a,.contact-ways :global(.way-arrow){transition:none}}
 @media(forced-colors:active){.contact-message{border:1px solid CanvasText}}

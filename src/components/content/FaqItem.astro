@@ -77,16 +77,16 @@ const html = await renderFaqMarkdown(entry.answer);
 </script>
 <style>
  @keyframes faq-answer-enter{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
- .faq-item{position:relative;border-left:2px solid transparent;padding:0 16px 0 22px;scroll-margin-top:24px;transition:background-color 180ms ease-out,border-color 180ms ease-out}
+ .faq-item{position:relative;border-left:2px solid transparent;padding:0 16px 0 22px;scroll-margin-top:24px;transition:background-color 180ms var(--augur-ease-reveal),border-color 180ms var(--augur-ease-reveal)}
  /* The Green edge draws down from the question when it opens. */
- .faq-item::before{content:'';position:absolute;left:-2px;top:0;bottom:0;width:2px;background:var(--primary);transform:scaleY(0);transform-origin:top;transition:transform var(--faq-answer-time,320ms) cubic-bezier(.22,.61,.36,1)}
+ .faq-item::before{content:'';position:absolute;left:-2px;top:0;bottom:0;width:2px;background:var(--primary);transform:scaleY(0);transform-origin:top;transition:transform var(--faq-answer-time,320ms) var(--augur-ease-reveal)}
  .faq-item[open]::before{transform:scaleY(1)}
  .faq-item:not([open]):has(>summary:hover){background:var(--web-tile);border-left-color:var(--brand-hover-edge)}.faq-item[open]{background:var(--card)}
  .faq-item:has(>summary:focus-visible){outline:2px solid var(--ring);outline-offset:-2px}.faq-item:not([open]):has(>summary:focus-visible){background:var(--web-tile)}summary:focus-visible{outline:0}
  summary{display:flex;justify-content:space-between;align-items:center;gap:24px;list-style:none;padding:24px 0;cursor:pointer;font:600 18px/26px var(--font-heading)}summary::-webkit-details-marker{display:none}
  /* Plus to minus: the toggle turns half a revolution while its upright bar lies flat. */
- .faq-toggle{position:relative;display:block;width:32px;height:32px;flex:none;border:1px solid var(--outline);transition:transform var(--faq-answer-time,320ms) cubic-bezier(.22,.61,.36,1),background-color 180ms ease-out,border-color 180ms ease-out}
- .faq-toggle::before,.faq-toggle::after{content:'';position:absolute;left:9px;top:14px;width:12px;height:1.5px;background:var(--foreground);transition:transform var(--faq-answer-time,320ms) cubic-bezier(.22,.61,.36,1),background-color 180ms ease-out}.faq-toggle::after{transform:rotate(90deg)}
+ .faq-toggle{position:relative;display:block;width:32px;height:32px;flex:none;border:1px solid var(--outline);transition:transform var(--faq-answer-time,320ms) var(--augur-ease-reveal),background-color 180ms var(--augur-ease-reveal),border-color 180ms var(--augur-ease-reveal)}
+ .faq-toggle::before,.faq-toggle::after{content:'';position:absolute;left:9px;top:14px;width:12px;height:1.5px;background:var(--foreground);transition:transform var(--faq-answer-time,320ms) var(--augur-ease-reveal),background-color 180ms var(--augur-ease-reveal)}.faq-toggle::after{transform:rotate(90deg)}
  summary:hover .faq-toggle{border-color:var(--muted-foreground)}details[open] .faq-toggle{background:var(--primary);border-color:var(--primary);transform:rotate(180deg)}details[open]>summary:hover .faq-toggle{background:var(--primary-hover);border-color:var(--primary-hover)}details[open] .faq-toggle::before,details[open] .faq-toggle::after{background:var(--primary-foreground)}details[open] .faq-toggle::after{transform:rotate(0)}
  .faq-answer{max-width:720px;padding-bottom:28px;font-size:17px;line-height:28px;color:var(--foreground);overflow-wrap:break-word}
  /* Answers are Markdown (src/markdown/faq.ts), rendered outside this component's scope. */
@@ -104,13 +104,13 @@ const html = await renderFaqMarkdown(entry.answer);
  .faq-prose :global(:where(blockquote)){padding:14px 18px;border-left:2px solid var(--primary);background:var(--web-quiet)}
  .faq-prose :global(:where(blockquote>*+*)){margin-top:10px}
  /* Only a question the reader opens animates its answer; the open one on load does not. */
- @media(prefers-reduced-motion:no-preference){.faq-item[data-faq-opening][open] .faq-answer>*{animation:faq-answer-enter var(--faq-answer-time,320ms) cubic-bezier(.22,.61,.36,1) calc(var(--faq-answer-stagger,50ms) * 2) both}.faq-item[data-faq-opening][open] .faq-answer>*+*{animation-delay:calc(var(--faq-answer-stagger,50ms) * 3)}}
+ @media(prefers-reduced-motion:no-preference){.faq-item[data-faq-opening][open] .faq-answer>*{animation:faq-answer-enter var(--faq-answer-time,320ms) var(--augur-ease-reveal) calc(var(--faq-answer-stagger,50ms) * 2) both}.faq-item[data-faq-opening][open] .faq-answer>*+*{animation-delay:calc(var(--faq-answer-stagger,50ms) * 3)}}
  @media(prefers-reduced-motion:reduce){.faq-item,.faq-item::before,.faq-toggle,.faq-toggle::before,.faq-toggle::after{transition:none}}
  @media(max-width:767px){.faq-answer{font-size:16px;line-height:26px}summary{font-size:17px;line-height:24px;gap:16px}}
  /* The quiet variant (/faq/): a borderless box on a faint fill, with no edge and no outlined toggle. Hovering
     eases the fill up a step and brightens the plus; the open question keeps the lifted fill and shows a Green
     minus. */
- .faq-item.quiet{border-left:0;padding:0 20px 0 24px;background:var(--web-quiet);transition:background-color 240ms ease-out}
+ .faq-item.quiet{border-left:0;padding:0 20px 0 24px;background:var(--web-quiet);transition:background-color 240ms var(--augur-ease-reveal)}
  .faq-item.quiet::before{content:none}
  .faq-item.quiet[open]{background:var(--card)}
  .faq-item.quiet:has(>summary:focus-visible){outline-offset:2px}

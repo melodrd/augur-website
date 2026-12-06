@@ -7,6 +7,7 @@ const enabled=site.announcement.enabled&&(!site.announcement.until||Date.parse(s
 ---
 {enabled&&<aside class="announcement" aria-label="Latest Augur update" data-announcement={site.announcement.id}><div class="announcement-inner"><div class="announcement-message"><strong>Augur is back.</strong><span>Restarted in 2025, Augur v2 forked in 2026, building Augur Lituus now.</span><a class="line-link" href={links.q2Report.url}><span class="button-label">Catch up</span> →</a></div><button type="button" class="announcement-dismiss" aria-label="Dismiss announcement" hidden data-announcement-dismiss><Icon name="x"/></button></div></aside><script is:inline set:html={announcementState}></script>}
 <script>
+import { easing } from '../../motion/timelines';
 // Dismissal is remembered per browser; the header slides up over the fading bar (transform and
 // opacity only), or the bar simply goes with reduced motion.
 const bar=document.querySelector<HTMLElement>('aside[data-announcement]');
@@ -21,8 +22,8 @@ bar?.querySelector('[data-announcement-dismiss]')?.addEventListener('click',()=>
   document.documentElement.dataset.announcement='dismissed';
   const delta=before-(header?.getBoundingClientRect().top??0);
   if(!delta||matchMedia('(prefers-reduced-motion: reduce)').matches){bar.remove();return;}
-  const timing={duration:320,easing:'cubic-bezier(.22,.61,.36,1)'};
-  bar.animate([{opacity:1},{opacity:0}],{duration:200,easing:'ease-out',fill:'forwards'});
+  const timing={duration:320,easing:easing.reveal};
+  bar.animate([{opacity:1},{opacity:0}],{duration:200,easing:easing.reveal,fill:'forwards'});
   const slides=followers.map(el=>el.animate([{transform:`translateY(${delta}px)`},{transform:'none'}],timing));
   slides[0]?.finished.finally(()=>bar.remove());
 });
@@ -58,7 +59,7 @@ a{padding-block:2px;margin-block:-2px}
 /* Subtle close: a 12 px Phosphor × whose ink (8 px) matches the body x-height and centres on the
    line's cap height (y 20). The 32 px target hangs 12 px past the content edge so the ink's right
    edge lines up with the header's right edge. */
-.announcement-dismiss{position:absolute;top:4px;right:-12px;width:32px;height:32px;display:flex;align-items:center;justify-content:center;padding:0;border:0;background:transparent;color:var(--muted-foreground);opacity:.7;cursor:pointer;transition:color 180ms ease-out,opacity 180ms ease-out}
+.announcement-dismiss{position:absolute;top:4px;right:-12px;width:32px;height:32px;display:flex;align-items:center;justify-content:center;padding:0;border:0;background:transparent;color:var(--muted-foreground);opacity:.7;cursor:pointer;transition:color 180ms var(--augur-ease-reveal),opacity 180ms var(--augur-ease-reveal)}
 .announcement-dismiss:hover{color:var(--foreground);opacity:1}
 .announcement-dismiss:focus-visible{outline-offset:-2px;opacity:1}
 .announcement-dismiss :global(.web-icon),.announcement-dismiss :global(svg){width:12px;height:12px}

@@ -96,7 +96,7 @@ export function initNavigation() {
     panel.getAnimations().forEach(animation=>animation.cancel());
     panel.animate([{transform:`translateX(${from.left-to.left}px)`},{transform:'none'}],timing);
     panel.animate([{transform:`scale(${from.width/to.width},${from.height/to.height})`},{transform:'none'}],{...timing,pseudoElement:'::before'});
-    panel.querySelector('ul')?.animate([{opacity:0},{opacity:1}],{duration:motionTime(180),delay:motionTime(70),easing:'ease-out',fill:'backwards'});
+    panel.querySelector('ul')?.animate([{opacity:0},{opacity:1}],{duration:motionTime(180),delay:motionTime(70),easing:easing.reveal,fill:'backwards'});
   };
   const show=(item:HTMLDetailsElement,source:'hover'|'click')=>{
     const from=openPanelBox(item);
