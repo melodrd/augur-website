@@ -188,7 +188,7 @@ export const ways = {
 export const holding = {
   title: '$REP is not a passive asset.',
   lead: 'Most of the time, holding it asks nothing of you. But if the oracle ever forks, every holder has to act: you move your $REP to the answer you believe, or it is left behind.',
-  rare: { lead: 'Forks are rare by design.', rest: 'One may never happen again.' },
+  rare: { lead: 'Forks are rare by design.', rest: 'One may never happen.' },
 } as const;
 
 /** Token versions in the FAQ’s history and the Q2 report. */

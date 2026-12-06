@@ -53,7 +53,7 @@ Each way has a picture of five turns side by side, the holder's $REP as a white 
 
 Most of the time, holding it asks nothing of you. But if the oracle ever forks, every holder has to act: you move your $REP to the answer you believe, or it is left behind.
 
-> **Forks are rare by design.** One may never happen again.
+> **Forks are rare by design.** One may never happen.
 
 ## Which $REP is which
 
