@@ -69,7 +69,8 @@ const head = currentRep.address.slice(0, 6), tail = currentRep.address.slice(-4)
  /* One sheet. In it the address, and at the line's end the button that copies it. */
  .ct-sheet{padding:40px;background:var(--web-tile)}
  .ct-field{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:20px 32px}
- .ct-address{margin-top:10px;font:600 clamp(18px,2.3vw,33px)/1.25 var(--font-heading);font-variant-numeric:tabular-nums;letter-spacing:.005em;overflow-wrap:anywhere;user-select:all}
+ /* The address breaks between any two characters, into lines of even length: never one or two characters alone. */
+ .ct-address{margin-top:10px;font:600 clamp(18px,2.3vw,33px)/1.25 var(--font-heading);font-variant-numeric:tabular-nums;letter-spacing:.005em;word-break:break-all;text-wrap:balance;user-select:all}
  .ct-middle{color:var(--muted-foreground)}
  .ct-end{color:var(--color-signal)}
  /* "Copied" takes the label's place without changing the button's width. */
