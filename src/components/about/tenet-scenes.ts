@@ -11,6 +11,8 @@
  * hairlines for links, a dashed outline for an empty place, and Green only for the answer, flat, with no glow
  * around it (owner, 5 December 2026). The story and proof scenes still draw theirs with `glow`.
  */
+import { easing } from '../../motion/timelines';
+
 export type TenetKind = 'decentralized' | 'trustless' | 'permissionless' | 'censorship-resistant';
 
 type Value = string | number;
@@ -21,7 +23,9 @@ export type Point = readonly [number, number];
 
 // One family of eases. OUT lands slowly, IN leaves quickly, IO carries from rest to rest, SOFT breathes,
 // APP brakes into a stop.
-export const OUT = 'cubic-bezier(.16,1,.3,1)', IO = 'cubic-bezier(.65,0,.35,1)', IN = 'cubic-bezier(.6,0,.85,.35)', SOFT = 'cubic-bezier(.45,0,.55,1)', APP = 'cubic-bezier(.5,0,.1,1)', LIN = 'linear';
+// OUT, IO, SOFT and APP are the site's settle, travel, crossfade and approach (motion/timelines.ts); IN is gravity, for
+// pieces that fall, and has no name there.
+export const OUT = easing.settle, IO = easing.travel, IN = 'cubic-bezier(.6,0,.85,.35)', SOFT = easing.crossfade, APP = easing.approach, LIN = 'linear';
 const bezier = (x1: number, y1: number, x2: number, y2: number) => {
   const cx = 3 * x1, bx = 3 * (x2 - x1) - cx, ax = 1 - cx - bx, cy = 3 * y1, by = 3 * (y2 - y1) - cy, ay = 1 - cy - by;
   const X = (t: number) => ((ax * t + bx) * t + cx) * t, Y = (t: number) => ((ay * t + by) * t + cy) * t, dX = (t: number) => (3 * ax * t + 2 * bx) * t + cx;

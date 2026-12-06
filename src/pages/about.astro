@@ -254,6 +254,7 @@ const cells = Array.from({ length: 100 }, (_, index) => index);
  import { playScene, type TenetKind } from '../components/about/tenet-scenes';
  import { playProof, type ProofKind } from '../components/about/proof-scenes';
  import { playStory, type StoryKind } from '../components/about/story-scenes';
+ import { curve as named, easing } from '../motion/timelines';
  // Everything here is enhancement: the markup is the finished page. Nothing moves under reduced motion, apart
  // from the edge rail, which only follows the reader's own scrolling; turning reduced motion on while the page is
  // open stops everything at once (`calmers`, at the end).
@@ -262,7 +263,7 @@ const cells = Array.from({ length: 100 }, (_, index) => index);
  const motionQuery = matchMedia('(prefers-reduced-motion: reduce)'), reduced = motionQuery.matches;
  const calmers: (() => void)[] = [];
  let calmed = false;
- const settle = [.16, 1, .3, 1] as const, travel = [.65, 0, .35, 1] as const;
+ const settle = named('settle'), travel = named('travel');
  const clamp = (amount: number) => Math.min(1, Math.max(0, amount));
  const wait = (seconds: number) => new Promise(resolve => setTimeout(resolve, seconds * 1000));
 
@@ -456,7 +457,7 @@ const cells = Array.from({ length: 100 }, (_, index) => index);
     count();
    }, { amount: .2 });
   };
-  const lights = (name: HTMLElement, tone: Tone, at: number) => name.animate([{ color: tone.muted }, { color: tone.paper }], { duration: 400, delay: (at + .1) * 1000, easing: 'ease-out', fill: 'backwards' });
+  const lights = (name: HTMLElement, tone: Tone, at: number) => name.animate([{ color: tone.muted }, { color: tone.paper }], { duration: 400, delay: (at + .1) * 1000, easing: easing.reveal, fill: 'backwards' });
 
   // The Moon Fork, shown: the REP that migrated crosses from the old token to the new one, and the figure
   // counts it in. Each square is 1% of the original supply. The squares leave a row at a time, from the top,
@@ -474,9 +475,9 @@ const cells = Array.from({ length: 100 }, (_, index) => index);
     const landings = moved.map((cell, index) => {
      const row = Math.floor(index / wide), last = Math.min(total, (row + 1) * wide) - 1, start = lead + row * beat + (last - index) * follow;
      cell.animate([
-      { offset: 0, translate: `${reach.toFixed(2)}px 0`, backgroundColor: tone.dim, easing: 'ease-out' },
+      { offset: 0, translate: `${reach.toFixed(2)}px 0`, backgroundColor: tone.dim, easing: easing.reveal },
       { offset: lift / whole, translate: `${reach.toFixed(2)}px 0`, backgroundColor: tone.paper, easing: curve(travel) },
-      { offset: (lift + cross) / whole, translate: '0 0', backgroundColor: tone.paper, easing: 'ease-out' },
+      { offset: (lift + cross) / whole, translate: '0 0', backgroundColor: tone.paper, easing: easing.reveal },
       { offset: 1, translate: '0 0', backgroundColor: tone.green },
      ], { duration: whole * 1000, delay: (start - lift) * 1000, fill: 'backwards' });
      return start + cross;
@@ -504,13 +505,13 @@ const cells = Array.from({ length: 100 }, (_, index) => index);
      const drop = cell.offsetTop - top + 10, fall = .055 * Math.sqrt(drop), whole = fall + land;
      cell.animate([
       { offset: 0, translate: `0 ${(-drop).toFixed(2)}px`, backgroundColor: tone.paper, easing: gravity },
-      { offset: fall / whole, translate: '0 0', backgroundColor: tone.paper, easing: 'ease-out' },
+      { offset: fall / whole, translate: '0 0', backgroundColor: tone.paper, easing: easing.reveal },
       { offset: 1, translate: '0 0', backgroundColor: tone.green },
      ], { duration: whole * 1000, delay: start * 1000, fill: 'backwards' });
      return start + fall;
     }).sort((a, b) => a - b);
     const end = landings[landings.length - 1]!;
-    frame.animate([{ outlineColor: tone.outline }, { outlineColor: tone.green, offset: .08 }, { outlineColor: tone.green, offset: .5 }, { outlineColor: tone.outline }], { duration: 2200, delay: end * 1000, easing: 'ease-out' });
+    frame.animate([{ outlineColor: tone.outline }, { outlineColor: tone.green, offset: .08 }, { outlineColor: tone.green, offset: .5 }, { outlineColor: tone.outline }], { duration: 2200, delay: end * 1000, easing: easing.reveal });
     return { landings, clock: lights(goal, tone, end), first };
    });
   });
@@ -577,15 +578,17 @@ const cells = Array.from({ length: 100 }, (_, index) => index);
  .back-title span{display:block}
  .back-title .then{color:var(--border)}
  .opening-lead{max-width:24em;font-size:clamp(18px,1.45vw,20px);line-height:1.5;color:var(--muted-foreground);text-wrap:pretty}
+ /* cubic-bezier(.16,1,.3,1) is the site's `settle` curve (motion/timelines.ts), which has no CSS variable; the rail
+    runs at a steady rate under the candidates as each one arrives. */
  @media(prefers-reduced-motion:no-preference){
   .ballot-lead{animation:opening-in .8s cubic-bezier(.16,1,.3,1) both}
   .opening-copy{animation:opening-in .8s cubic-bezier(.16,1,.3,1) .18s both}
   /* Each candidate has its moment: it arrives, is struck, dims, and its reason follows. */
   .ballot li{--at:calc(.4s + var(--n) * .62s)}
   .ballot li>.box,.choice{animation:opening-in .55s cubic-bezier(.16,1,.3,1) var(--at) both}
-  .ballot s{animation:opening-in .55s cubic-bezier(.16,1,.3,1) var(--at) both,ballot-dim .4s ease-out calc(var(--at) + .4s) both}
+  .ballot s{animation:opening-in .55s cubic-bezier(.16,1,.3,1) var(--at) both,ballot-dim .4s var(--augur-ease-reveal) calc(var(--at) + .4s) both}
   .ballot s::after{animation:ballot-strike .6s var(--augur-ease-draw) calc(var(--at) + .32s) both}
-  .why{animation:ballot-why .5s ease-out calc(var(--at) + .7s) both}
+  .why{animation:ballot-why .5s var(--augur-ease-reveal) calc(var(--at) + .7s) both}
   .ballot::before{animation:ballot-rail 1.86s linear .4s both}
   .chosen .box{animation:opening-in .55s cubic-bezier(.16,1,.3,1) var(--at) both,ballot-mark .45s var(--augur-ease-reveal) calc(var(--at) + .3s) both}
   .chosen .box::after{animation:ring 1.1s cubic-bezier(.16,1,.3,1) calc(var(--at) + .4s) 1}
@@ -606,21 +609,21 @@ const cells = Array.from({ length: 100 }, (_, index) => index);
  @keyframes pulse{0%{opacity:.6;transform:scale(1)}70%,100%{opacity:0;transform:scale(3)}}
 
  /* The rail at the edge of a wide screen: one stop per section; it fills as the page is read. */
- .spine{position:fixed;z-index:5;left:calc(var(--page-gutter) / 2 - 12px);top:50%;translate:0 -50%;display:none;flex-direction:column;gap:6px;transition:opacity .4s ease-out}
+ .spine{position:fixed;z-index:5;left:calc(var(--page-gutter) / 2 - 12px);top:50%;translate:0 -50%;display:none;flex-direction:column;gap:6px;transition:opacity .4s var(--augur-ease-reveal)}
  .spine.is-away{opacity:0;pointer-events:none}
  .spine::before,.spine-fill{content:'';position:absolute;left:11.5px;top:12px;bottom:12px;width:1px;background:var(--border)}
  .spine-fill{left:11px;width:2px;background:var(--primary);transform-origin:top;transform:scaleY(0)}
  .spine a{position:relative;display:flex;align-items:center;gap:10px;height:24px;font:600 12px/16px var(--font-heading);color:var(--foreground);text-decoration:none}
- .spine-stop{flex:none;width:8px;height:8px;margin-inline:8px;border:1.5px solid var(--border);background:var(--background);transition:border-color .3s ease-out,background-color .3s ease-out,scale .3s var(--augur-ease-reveal)}
+ .spine-stop{flex:none;width:8px;height:8px;margin-inline:8px;border:1.5px solid var(--border);background:var(--background);transition:border-color .3s var(--augur-ease-reveal),background-color .3s var(--augur-ease-reveal),scale .3s var(--augur-ease-reveal)}
  .spine a.is-read .spine-stop{border-color:var(--primary)}
  .spine a[aria-current] .spine-stop{background:var(--primary);scale:1.35}
- .spine-label{padding:3px 8px;background:var(--web-tile);white-space:nowrap;opacity:0;translate:-6px 0;pointer-events:none;transition:opacity .2s ease-out,translate .2s ease-out}
+ .spine-label{padding:3px 8px;background:var(--web-tile);white-space:nowrap;opacity:0;translate:-6px 0;pointer-events:none;transition:opacity .2s var(--augur-ease-reveal),translate .2s var(--augur-ease-reveal)}
  .spine a:hover .spine-label,.spine a:focus-visible .spine-label{opacity:1;translate:0}
  @media(min-width:1360px){.spine{display:flex}}
 
  /* The page's one container: a quiet tile with a faint edge and a little light along its top, which lifts a
     touch and brightens its edge under the pointer. */
- .tile{position:relative;padding:28px 28px 32px;background:linear-gradient(180deg,color-mix(in srgb,var(--foreground) 2.5%,var(--web-quiet)),var(--web-quiet) 55%);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--foreground) 5%,transparent),inset 0 1px 0 color-mix(in srgb,var(--foreground) 6%,transparent);transition:box-shadow .3s ease-out,translate .35s var(--augur-ease-reveal)}
+ .tile{position:relative;padding:28px 28px 32px;background:linear-gradient(180deg,color-mix(in srgb,var(--foreground) 2.5%,var(--web-quiet)),var(--web-quiet) 55%);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--foreground) 5%,transparent),inset 0 1px 0 color-mix(in srgb,var(--foreground) 6%,transparent);transition:box-shadow .3s var(--augur-ease-reveal),translate .35s var(--augur-ease-reveal)}
  .band .tile{background:linear-gradient(180deg,color-mix(in srgb,var(--foreground) 2.5%,var(--web-tile)),var(--web-tile) 55%)}
  @media(hover:hover) and (pointer:fine){
   .tile:hover{translate:0 -2px;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--primary) 34%,transparent),inset 0 1px 0 color-mix(in srgb,var(--foreground) 6%,transparent)}
@@ -641,7 +644,7 @@ const cells = Array.from({ length: 100 }, (_, index) => index);
  .meanings .tile{display:grid;grid-template-columns:clamp(220px,18.2vw,262px) minmax(0,1fr);gap:clamp(20px,1.7vw,24px);align-items:center;padding:12px 24px 12px 12px}
  .meaning-copy{padding-block:8px}
  .meanings h3{font-size:clamp(20px,1.5vw,22px);line-height:1.25;letter-spacing:-.015em;text-wrap:balance}
- .term{margin-bottom:6px;font:600 14px/20px var(--font-heading);color:var(--muted-foreground);transition:color .3s ease-out}
+ .term{margin-bottom:6px;font:600 14px/20px var(--font-heading);color:var(--muted-foreground);transition:color .3s var(--augur-ease-reveal)}
  .meaning-text{margin-top:10px;font-size:17px;line-height:26px;color:var(--muted-foreground);text-wrap:pretty}
  @media(hover:hover) and (pointer:fine){.meanings .tile:hover .term{color:var(--foreground)}}
 
@@ -689,7 +692,7 @@ const cells = Array.from({ length: 100 }, (_, index) => index);
  .moments{--gap:clamp(28px,2.8vw,36px);--rail:32px;position:relative;list-style:none;margin:0;padding:0 0 0 var(--rail);display:grid;row-gap:var(--gap)}
  .moment{position:relative;display:grid;grid-template-columns:100px minmax(0,1fr);column-gap:20px;align-items:baseline}
  /* A stop sits on the line, level with the middle of its moment's first line of type. */
- .stop{position:absolute;z-index:1;left:calc(var(--rail) * -1);top:9px;width:12px;height:12px;border:1.5px solid var(--primary);background:var(--primary);box-shadow:0 0 14px color-mix(in srgb,var(--primary) 42%,transparent);transition:border-color .45s ease-out,background-color .45s ease-out,box-shadow .45s ease-out}
+ .stop{position:absolute;z-index:1;left:calc(var(--rail) * -1);top:9px;width:12px;height:12px;border:1.5px solid var(--primary);background:var(--primary);box-shadow:0 0 14px color-mix(in srgb,var(--primary) 42%,transparent);transition:border-color .45s var(--augur-ease-reveal),background-color .45s var(--augur-ease-reveal),box-shadow .45s var(--augur-ease-reveal)}
  .stop::after{content:'';position:absolute;inset:-1.5px;border:1px solid var(--primary);opacity:0}
  .moment::before,.moment::after{content:'';position:absolute;top:15px;height:calc(100% + var(--gap))}
  .moment::before{left:calc(6px - var(--rail) - .625px);width:1.25px;background:color-mix(in srgb,var(--border) 60%,transparent)}
@@ -701,7 +704,7 @@ const cells = Array.from({ length: 100 }, (_, index) => index);
  .future .moment::before{background:repeating-linear-gradient(180deg,color-mix(in srgb,var(--border) 70%,transparent) 0 3px,transparent 3px 7px)}
  .future .stop{border-color:var(--border);background:var(--ground,var(--background));box-shadow:none}
  /* The light: a small bright square with its own glow, placed by the page script. */
- .light{position:absolute;z-index:2;left:3px;top:0;width:6px;height:6px;margin-top:3px;background:var(--foreground);box-shadow:0 0 0 2px var(--primary),0 0 16px 4px color-mix(in srgb,var(--primary) 60%,transparent);opacity:0;transition:opacity .25s ease-out;pointer-events:none}
+ .light{position:absolute;z-index:2;left:3px;top:0;width:6px;height:6px;margin-top:3px;background:var(--foreground);box-shadow:0 0 0 2px var(--primary),0 0 16px 4px color-mix(in srgb,var(--primary) 60%,transparent);opacity:0;transition:opacity .25s var(--augur-ease-reveal);pointer-events:none}
  .light.is-out{opacity:1}
  .when{font:600 17px/30px var(--font-heading);letter-spacing:-.005em;font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--muted-foreground)}
  .moment.now .when{color:var(--primary)}
@@ -732,7 +735,7 @@ const cells = Array.from({ length: 100 }, (_, index) => index);
  .moved-pair :global(.web-icon),.moved-pair :global(.web-icon>span),.moved-pair :global(svg){width:16px;height:16px}
  .moved-pair .to{grid-area:2/3;color:var(--foreground)}
  .cells{display:grid;grid-template-columns:repeat(10,8px);gap:3px}
- .cells i{position:relative;width:8px;height:8px;background:var(--mark-past,#4a4b61);transition:background-color .5s ease-out}
+ .cells i{position:relative;width:8px;height:8px;background:var(--mark-past,#4a4b61);transition:background-color .5s var(--augur-ease-reveal)}
  .cells i.gone{background:none;box-shadow:inset 0 0 0 1px var(--outline)}
  .cells[data-to] i:not(.went){visibility:hidden}
  /* The new token's empty places lie under its squares, so they show while the squares are still on their way. */
@@ -771,14 +774,14 @@ const cells = Array.from({ length: 100 }, (_, index) => index);
  .which-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 32px}
  .to-products{display:inline-flex;align-items:center;gap:8px;min-height:48px;font:600 16px/24px var(--font-heading);color:var(--foreground)}
  .rows{list-style:none;margin:clamp(24px,2.78vw,40px) 0 0;padding:0;display:grid;gap:8px}
- .row{background:var(--web-tile);transition:background-color .2s ease-out}
+ .row{background:var(--web-tile);transition:background-color .2s var(--augur-ease-reveal)}
  .row summary{display:flex;align-items:center;justify-content:space-between;gap:32px;padding:18px 18px 18px 32px;list-style:none}
  .row summary::-webkit-details-marker{display:none}
  .row summary:focus-visible{outline:2px solid var(--ring);outline-offset:-2px}
  .say{font:600 clamp(22px,2.5vw,36px)/1.2 var(--font-heading);letter-spacing:-.025em;color:var(--border);text-wrap:balance}
  .say b{font-weight:inherit;color:var(--foreground)}
- .sq{position:relative;flex:none;width:48px;height:48px;border:1px solid var(--outline);transition:border-color .2s ease-out}
- .sq::before,.sq::after{content:'';position:absolute;left:15px;top:23px;width:16px;height:2px;background:var(--foreground);transition:transform 320ms var(--augur-ease-reveal),background-color 180ms ease-out}
+ .sq{position:relative;flex:none;width:48px;height:48px;border:1px solid var(--outline);transition:border-color .2s var(--augur-ease-reveal)}
+ .sq::before,.sq::after{content:'';position:absolute;left:15px;top:23px;width:16px;height:2px;background:var(--foreground);transition:transform 320ms var(--augur-ease-reveal),background-color 180ms var(--augur-ease-reveal)}
  .sq::after{transform:rotate(90deg)}
  .row[open] .sq::before,.row[open] .sq::after{background:var(--primary)}
  .row[open] .sq::after{transform:rotate(0)}
