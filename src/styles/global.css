@@ -59,6 +59,18 @@
 @media (max-width:767px) { :root { --announcement-height:80px; } }
 :root[data-announcement=dismissed] { --announcement-height:0px; }
 
+/* Stand-ins for the two web fonts, matched to their measures: until Sora and Schibsted Grotesk arrive, text is set in
+   Arial (Liberation Sans or Arimo where Arial is missing) scaled and spaced as they are, so the swap doesn't move a
+   line. From the fonts' own metrics (capsize): size-adjust is the web font's average letter width over Arial's, and
+   ascent and descent are the web font's at that size. A system without any of them uses the stack as before. */
+@font-face { font-family:'Sora Fallback'; font-weight:400; src:local('Arial'),local('ArialMT'),local('Liberation Sans'),local('LiberationSans'),local('Arimo'); size-adjust:113.73%; ascent-override:85.29%; descent-override:25.5%; line-gap-override:0%; }
+@font-face { font-family:'Sora Fallback'; font-weight:600; src:local('Arial Bold'),local('Arial-BoldMT'),local('Liberation Sans Bold'),local('LiberationSans-Bold'),local('Arimo Bold'); size-adjust:106.88%; ascent-override:90.76%; descent-override:27.13%; line-gap-override:0%; }
+@font-face { font-family:'Schibsted Grotesk Fallback'; font-weight:400; src:local('Arial'),local('ArialMT'),local('Liberation Sans'),local('LiberationSans'),local('Arimo'); size-adjust:104.49%; ascent-override:93.46%; descent-override:24.67%; line-gap-override:0%; }
+:root {
+  --augur-font-primary: "Sora", "Sora Fallback", ui-sans-serif, system-ui, -apple-system, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  --augur-font-secondary: "Schibsted Grotesk", "Schibsted Grotesk Fallback", ui-sans-serif, system-ui, -apple-system, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+}
+
 @layer base {
   html { scroll-behavior:smooth; scroll-padding-top:24px; scrollbar-color:var(--outline) var(--background); }
   body { @apply relative m-0 bg-navy font-sans text-base leading-6 text-paper antialiased; }
