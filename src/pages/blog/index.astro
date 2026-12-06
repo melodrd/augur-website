@@ -12,6 +12,9 @@ import { blogContact, getPosts, topics, type Topic } from '../../data/blog';
 const posts = await getPosts();
 const description = 'News, research, and progress reports from the Augur reboot.';
 const [latest] = posts;
+// The filters show while the page is still being parsed, so the first paint already has them and the posts below
+// don't move down when the script below runs; a browser that can't run that script keeps them hidden.
+const showTools = `if('noModule' in HTMLScriptElement.prototype)document.currentScript.previousElementSibling.hidden=false`;
 const filters: { value: Topic | 'all'; label: string }[] = [
  { value: 'all', label: 'All' },
  ...(Object.keys(topics) as Topic[]).map(value => ({ value, label: topics[value].heading })),
@@ -26,6 +29,7 @@ const filters: { value: Topic | 'all'; label: string }[] = [
    {filters.map(filter => <button type="button" data-topic-filter={filter.value} aria-pressed={filter.value === 'all' ? 'true' : 'false'}><span class="topic-label">{filter.label}</span></button>)}
   </div>
  </div>
+ <script is:inline set:html={showTools}></script>
 
  <section class="site-container featured-post" aria-labelledby="latest-heading" data-blog-featured data-enter style="--enter-step:1">
   <h2 id="latest-heading" class="sr-only">Latest post</h2>
