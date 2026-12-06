@@ -27,7 +27,7 @@ const structuredJson = JSON.stringify(structured).replaceAll('<', '\\u003c');
 const openLinked = `try{const r=document.querySelector('[data-faq]'),h=decodeURIComponent(location.hash.slice(1)),a=JSON.parse(r.dataset.faqAliases||'{}'),t=document.getElementById(document.getElementById(h)?h:a[h]||h);if(t instanceof HTMLDetailsElement&&r.contains(t))t.open=true}catch{}`;
 const contactCopy = { title: 'Still have a question?', text: ['Come ask us on Discord. The team is active there and happy to take any question about Augur.', 'Building something? We’d love to hear about it.'] };
 ---
-<PageLayout title="Frequently asked questions | Augur" description="Answers to common questions about Augur, Augur Lituus and $REP." contactCopy={contactCopy}>
+<PageLayout title="Frequently asked questions | Augur" description="Answers to common questions about Augur, Augur Lituus and $REP: who is behind Augur, how Augur Lituus resolves an outcome, when it launches and where to buy $REP." contactCopy={contactCopy}>
  <script type="application/ld+json" slot="head" set:html={structuredJson} />
  <div class="faq-page" data-faq data-faq-aliases={JSON.stringify(faqAliases)}>
   <PageHero title="Frequently asked questions" lead="Short answers about Augur, $REP and Augur Lituus." />

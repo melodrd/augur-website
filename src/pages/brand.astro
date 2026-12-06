@@ -16,7 +16,7 @@ const view = `${-c.aWidth - pad} ${-c.aHeight - pad} ${c.width + 2 * (c.aWidth +
 // first paint (a link to #color-title lands on them) and the swatches don't grow as the script runs.
 const showCopy = `if('noModule' in HTMLScriptElement.prototype)document.currentScript.previousElementSibling.querySelectorAll('[data-copy]').forEach(b=>{b.hidden=false})`;
 ---
-<PageLayout title="Brand assets | Augur" description="Download the Augur logo, with its colors, typefaces and the rules for using them.">
+<PageLayout title="Brand assets | Augur" description="Download the Augur logo in three compositions, each in four variants, with its colors, typefaces, the $REP token icon and the rules for using them.">
  <PageHero title="Brand assets" lead="The Augur logo, ready to download, with the colors and typefaces that go with it. Use the supplied files as they are, so Augur looks the same wherever it appears.">
   <div slot="art" class="kit">
    <dl class="kit-facts">{brandKit.facts.map(([term, value]) => <div><dt>{term}</dt><dd>{value}</dd></div>)}</dl>

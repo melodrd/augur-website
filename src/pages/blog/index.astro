@@ -11,6 +11,8 @@ import { blogContact, getPosts, topics, type Topic } from '../../data/blog';
 // (docs/reference/ported-content.md).
 const posts = await getPosts();
 const description = 'News, research, and progress reports from the Augur reboot.';
+// What search results show under the title (about 110 to 160 characters): the lead, and what the posts cover.
+const summary = `${description.slice(0, -1)}, from the Augur Lituus whitepaper to the fork and the quarterly progress reports.`;
 const [latest] = posts;
 // The filters show while the page is still being parsed, so the first paint already has them and the posts below
 // don't move down when the script below runs; a browser that can't run that script keeps them hidden.
@@ -20,7 +22,7 @@ const filters: { value: Topic | 'all'; label: string }[] = [
  ...(Object.keys(topics) as Topic[]).map(value => ({ value, label: topics[value].heading })),
 ];
 ---
-<PageLayout title="The Augur Arc | Augur blog" description={description} feed contactCopy={blogContact()}>
+<PageLayout title="The Augur Arc | Augur blog" description={summary} feed contactCopy={blogContact()}>
  <BlogMotion />
  <PageHero title="The Augur Arc" lead={description} />
 

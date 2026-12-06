@@ -1,6 +1,6 @@
 # Contact Augur
 
-> Ask the Augur team anything, or share a project and the answers it depends on.
+> Ask the Augur team anything, or share a project and the answers it depends on. Write by email, or find us on Discord, Telegram, X or GitHub.
 
 This is the Markdown copy of `/contact/`, which lists the ways to reach the Augur team.
 
