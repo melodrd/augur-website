@@ -23,23 +23,28 @@ import { augurV2, lituusPaper } from '../../data/whitepapers';
    <p class="kicker">Original publication</p>
    <h2>{lituusPaper.shortTitle}</h2>
    <p class="paper-title">{lituusPaper.title}</p>
-   <div class="paper-actions">
-    <Button href={lituusPaper.pdf} variant="outline" external>Download PDF</Button>
-    <Button href={lituusPaper.source} variant="text" external>View source</Button>
+   <div class="paper-foot">
+    <div class="paper-actions">
+     <Button href={lituusPaper.pdf} variant="outline" external>Download PDF</Button>
+     <Button href={lituusPaper.source} variant="text" external>View source</Button>
+    </div>
+    <p class="paper-note">Web edition not published yet.</p>
    </div>
-   <p class="paper-note">Web edition not published yet.</p>
   </article>
  </section>
 </PageLayout>
 <style>
  .papers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;padding-block:24px 96px}
- .paper{display:flex;flex-direction:column;gap:12px;padding:32px;border:1px solid var(--outline);background:var(--web-quiet)}
+ /* Side by side, the two cards share their four rows (kicker, title, subtitle, actions), so the action rows start on
+    one line whatever wraps; the card with less below them keeps the space at its foot. */
+ .paper{display:grid;grid-row:span 4;grid-template-rows:subgrid;row-gap:12px;align-content:start;padding:32px;border:1px solid var(--outline);background:var(--web-quiet)}
  .kicker{font-size:14px;line-height:20px;color:var(--muted-foreground)}
  .paper h2{font-size:28px;line-height:36px}
  .paper h2 a{text-decoration:none}
  .paper h2 a:hover{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px}
  .paper-title{color:var(--muted-foreground)}
- .paper-actions{display:flex;flex-wrap:wrap;align-items:center;gap:12px 32px;margin-top:auto;padding-top:16px}
+ .paper-actions{display:flex;flex-wrap:wrap;align-items:center;gap:12px 32px;padding-top:16px}
+ .paper-foot{display:flex;flex-direction:column;gap:12px}
  .paper-note{font-size:14px;line-height:20px;color:var(--muted-foreground)}
  @media(max-width:1023px){.papers{grid-template-columns:1fr}}
  @media(max-width:600px){.paper{padding:24px}.papers{padding-block:8px 64px}}
