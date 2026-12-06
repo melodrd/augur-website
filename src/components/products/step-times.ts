@@ -15,8 +15,9 @@ export const TYPE = 600, TYPED = 1800;
 // and it comes in.
 export const CLOCK = 550;
 // The last step pays out: Yes goes out to the app at OUT, then Alice's three amounts follow one another from PAY,
-// GAP apart, each TRIP long.
-export const OUT = 1300, PAY = 3000, GAP = 900, TRIP = 1450;
+// GAP apart, each TRIP long. One is carried only once the one before has landed, so a single amount is in flight
+// at a time: the next is shown where it is held (PICK) while the one before ends its trip.
+export const OUT = 1300, PAY = 3000, TRIP = 1450, GAP = TRIP - PICK;
 // The fork (ForkSplit.astro in the step): the branches appear from COPY, NEXT apart; the holders leave all $REP
 // from GO, EACH apart.
 export const FORK = { COPY: 500, NEXT: 300, GO: 2100, EACH: 140 } as const;
