@@ -82,7 +82,10 @@ const squares = (name: string, seed: number) => {
      if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
      const grid = document.currentScript.parentElement, navigation = performance.getEntriesByType ? performance.getEntriesByType('navigation')[0] : undefined;
      grid.classList.add('is-live');
-     if (!location.hash && (!navigation || navigation.type === 'navigate')) grid.classList.add('is-telling');
+     // Told once in a tab session: the script below records it in seen.ts's list when it starts telling.
+     let told = false;
+     try { told = JSON.parse(sessionStorage.getItem('augur:motion-seen') || '[]').includes(location.pathname + ':problem-told'); } catch {}
+     if (!told && !location.hash && (!navigation || navigation.type === 'navigate')) grid.classList.add('is-telling');
     })();
    </script>
    <p class="pb-band" data-reveal><i aria-hidden="true"></i>{why.label}</p>
@@ -117,7 +120,8 @@ const squares = (name: string, seed: number) => {
   // at the grid's top) with the first one shown, and on a first visit the sentences' tile waiting out of sight to
   // be dealt in (is-telling). Without this the list of six stood until the module script ran, after the first
   // paint, and the block changed height under a reader who had opened the page on it. A reload, a history
-  // visit or a #link shows the sentences at once, as every entrance on the site does (seen.ts).
+  // visit, a #link or a second visit in the tab shows the sentences at once, as every entrance on the site does
+  // (seen.ts).
   (() => {
    const tile = document.currentScript.closest('.pb').querySelector('.is-live [data-flip]');
    if (!tile) return;
@@ -128,6 +132,7 @@ const squares = (name: string, seed: number) => {
 </section>
 <script>
  import { inView } from 'motion';
+ import { markSeen } from '../../motion/seen';
  // One cause at a time, EACH apart, round and round while the causes' tile is in view; it waits where it is when
  // the tile leaves the screen or the tab is hidden. The sentences' tile waits out of sight until the question's
  // column is in view; then it is dealt in with the first sentence, FIRST after, the second comes NEXT after that,
@@ -148,9 +153,11 @@ const squares = (name: string, seed: number) => {
    causes.forEach((cause, k) => cause.classList.toggle('is-on', k === index));
    steps.forEach((step, k) => step.classList.toggle('is-on', k === index));
   };
+  // The block as the markup has it: the six causes as a list and both sentences (reduced motion, print).
+  const still = () => { clearInterval(timer); timer = 0; grid.classList.remove('is-live', 'is-telling'); causes.forEach(cause => cause.classList.remove('is-on')); };
   const run = () => {
    clearInterval(timer); timer = 0;
-   if (calm.matches) { grid.classList.remove('is-live', 'is-telling'); causes.forEach(cause => cause.classList.remove('is-on')); return; }
+   if (calm.matches) { still(); return; }
    grid.classList.add('is-live'); show(tick);
    if (seen && !document.hidden) timer = window.setInterval(() => show(tick + 1), EACH);
   };
@@ -159,12 +166,12 @@ const squares = (name: string, seed: number) => {
   // while the reader is still at the phone, with only the question's tile showing at the foot of the screen).
   // Whether it is told at all was decided before the first paint (the inline script in the section).
   if (say && grid.classList.contains('is-telling') && !calm.matches) {
-   const stop = inView(say, () => { stop(); lines.forEach((line, k) => window.setTimeout(() => { told?.classList.add('is-on'); line.classList.add('is-on'); }, FIRST + k * NEXT)); }, { amount: .6 });
+   const stop = inView(say, () => { stop(); markSeen(`${location.pathname}:problem-told`); lines.forEach((line, k) => window.setTimeout(() => { told?.classList.add('is-on'); line.classList.add('is-on'); }, FIRST + k * NEXT)); }, { amount: .6 });
   }
   document.addEventListener('visibilitychange', run);
   calm.addEventListener('change', run);
   // Printed, the block is the markup: the six causes as a list and both sentences.
-  addEventListener('beforeprint', () => { clearInterval(timer); timer = 0; grid.classList.remove('is-live', 'is-telling'); causes.forEach(cause => cause.classList.remove('is-on')); });
+  addEventListener('beforeprint', still);
   addEventListener('afterprint', run);
   run();
  }
