@@ -33,9 +33,10 @@ Under its design, anyone can ask a question for a fee in $REP, and anyone can re
   },
   {
     // The short form of the four-stage answer parked on 15 November 2026 (parked.ts keeps the long one under the
-    // same id for the product page). No stake sizes, thresholds or windows here.
+    // same id for the product page). No stake sizes, thresholds or windows here, beyond the doubling the whitepaper
+    // fixes (§§2.1, 4.1) and the rest of the site says (melo, 6 December 2026: "twice as much").
     id: 'who-decides', question: 'How does Augur Lituus resolve an outcome?',
-    answer: `Through reports that anyone can make and anyone can challenge, each backed by a stake in $REP. Under the design, a question is submitted with a fee and a reporter stakes $REP on its outcome. If no one challenges the report, it becomes final. A challenger must stake more on a different outcome, and a dispute that keeps escalating ends in a fork, where $REP holders settle the outcome by migrating their tokens to the truthful universe.`,
+    answer: `Through reports that anyone can make and anyone can challenge, each backed by a stake in $REP. Under the design, a question is submitted with a fee and a reporter stakes $REP on its outcome. If no one challenges the report, it becomes final. A challenger must stake twice as much on a different outcome, and a dispute that keeps escalating ends in a fork, where $REP holders settle the outcome by migrating their tokens to the truthful universe.`,
     sources: ['owner-approved wording (melo, 15 November 2026, with the answers of docs/records/faq-review.md; "to the truthful universe" added at the owner\'s request on 16 November 2026)', 'whitepaper §2 (a fee activates the oracle; a reporter places a bond), §2.1 and §4.1 (each dispute stakes twice the previous bond on a different outcome; an undisputed outcome resolves), §2.2 and §4.2.2–4.2.4 (a fork; REP holders migrate; the fork with the most migration wins)'],
     // `fork` and the other fork ids opened "Do $REP holders need to take any action?" until it was removed on
     // 16 November 2026; this is the one answer left that names the fork.
