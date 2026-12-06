@@ -8,7 +8,7 @@ The picture is abstract, drawn in squares like the blog covers: small cubes in t
 
 ## The problem: What if a market pays the wrong side?
 
-You put $100 on Yes in a prediction market about an antibiotic trial. The trial meets its goal. Under the market’s own rules, Yes wins.
+You put $100 on Yes in a prediction market about an antibiotic trial. The trial meets its goal. Under the market’s own rules, Yes should win, yet the No side wins the payout.
 
 The picture is your own phone’s lock screen. Four notifications land on it in turn, each with a small buzz, and before each one the date and the clock move on to its moment: the bet six minutes after the new market, the news three weeks later, the result a day after that, at your own time and date. The last one stays a while on its own; then the phone fades away and the line below comes up alone in its place. It plays in about nineteen seconds and starts again.
 

@@ -67,8 +67,11 @@ export const problem = {
   label: 'The problem',
   // The heading and the line under it are Augus's (1 December 2026). The line sets up the example the figure
   // beside it then tells; it took the place of a line that such markets have been settled wrong more than once.
+  // Its last sentence is the owner's (6 December 2026: "Yes should win yet the No side wins the payout"), so the
+  // line tells the whole example and the section reads without the figure; it ended "Yes wins.", which only the
+  // figure turned round, nine seconds in.
   title: 'What if a market pays the wrong side?',
-  lead: 'You put $100 on Yes in a prediction market about an antibiotic trial. The trial meets its goal. Under the market’s own rules, Yes wins.',
+  lead: 'You put $100 on Yes in a prediction market about an antibiotic trial. The trial meets its goal. Under the market’s own rules, Yes should win, yet the No side wins the payout.',
   // The answer to the heading's question, and what it means for each reader (owner, 27 November 2026: "more
   // emphasis" on these two sentences; then, of the two tiles that held them: "improve the ux ui here pls this
   // sucks"). The two sentences are now the section's answer, set large; under them one short line for whoever
