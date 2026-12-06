@@ -846,7 +846,8 @@ const cells = Array.from({ length: 100 }, (_, index) => index);
  }
  @media(max-width:767px){
   .meanings .tile{grid-template-columns:1fr;gap:16px;padding:12px 12px 20px}
-  .meaning-copy{padding:0 12px}
+  .meaning-copy,.proof-copy{padding:0 12px}
+  .proof-copy{padding-top:16px}
   .moments{--rail:26px}
   .moment{grid-template-columns:minmax(0,1fr)}
   .moment-text,.moved{grid-column:1}
@@ -855,7 +856,6 @@ const cells = Array.from({ length: 100 }, (_, index) => index);
   .moment::before,.moment::after{top:10px}
   .moved-window{flex:1 0 100%;display:grid;justify-content:center}
   .moved :global(.story-scene){flex:1 0 100%;width:100%}
-  .tile{padding:24px 24px 28px}
   .cta{padding:28px 24px}
  }
  /* The narrowest phones: the squares go down a size so that two grids, or a tank of twenty, still fit the window. */
