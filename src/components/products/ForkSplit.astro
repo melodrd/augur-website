@@ -81,9 +81,8 @@ const first = sides.map((_, index) => sides.slice(0, index).reduce((sum, side) =
  .fk-all.is-spent{background-color:transparent;color:var(--color-paper);box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--color-paper) 45%,transparent)}
  .fk-holders{display:flex;flex-wrap:wrap;gap:var(--fk-gap);min-height:var(--fk-coin)}
  .fk-holders i{width:var(--fk-coin);height:var(--fk-coin);background:var(--color-navy);transition:background-color 320ms var(--augur-ease-reveal),box-shadow 320ms var(--augur-ease-reveal)}
- /* One that has left: gone from the section's bar, an open square in the step's. */
+ /* One that has left is gone from the bar, in the section and in the step alike: no open square is left. */
  .fk-holders i.is-gone{background-color:transparent}
- .fk.is-step .fk-holders i.is-gone{box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--color-navy) 30%,transparent)}
  /* The branches: one row of tiles of one height, each on a leg. */
  .fk-copies{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:minmax(var(--fk-bar),1fr);column-gap:var(--fk-col);margin:var(--fk-leg) 0 0;padding:0;list-style:none}
  .fk-copies li{position:relative;display:grid;min-width:0;transition:opacity 420ms var(--augur-ease-reveal)}

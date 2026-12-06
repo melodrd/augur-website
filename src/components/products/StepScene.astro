@@ -319,7 +319,8 @@ const pays = [
  .fs-out.is-spent i{opacity:0}
  .fs-coins i{width:calc(20 * var(--u));height:calc(20 * var(--u));background:var(--color-signal);transition:background-color 320ms var(--augur-ease-reveal),box-shadow 320ms var(--augur-ease-reveal),outline-color 320ms var(--augur-ease-reveal)}
  .fs-coins.is-small i{width:calc(12 * var(--u));height:calc(12 * var(--u))}
- .fs-coins i.is-gone{background-color:transparent;box-shadow:inset 0 0 0 1.5px var(--outline)}
+ /* $REP paid out of the question, and the spent fee, are gone from it as from a wallet: no open square is left. */
+ .fs-coins i.is-gone{background-color:transparent}
  /* A part of a square: filled from the bottom as far as it goes, as the fee's square is, and open above. */
  .fs-coins i.is-part{background:linear-gradient(to top,var(--color-signal) calc(var(--part) * 100%),transparent 0);box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--color-signal) 55%,transparent)}
  /* On its way. $REP is carried on a Paper plate with its amount beside it, so it is seen leaving the place that
