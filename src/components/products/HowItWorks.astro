@@ -362,10 +362,11 @@ const sentences = (id: string, text: string) => text.split(/(?<=[.?!])\s+(?=[A-Z
  .hw-map li.is-done::before{background:var(--color-paper)}
  /* With the script, only the stage being shown is at full strength (owner, 27 November 2026: "fade a little bit
     the other steps ... and keep only the one in focus", "visual cognitive overload"). The others step back, and
-    come forward under the pointer or the keyboard. */
+    come forward under the pointer or the keyboard. They step back only so far that their names and conditions
+    still read at 4.5:1 on the stage (at half strength they fell to 2.7:1). */
  .hw.is-ready .hw-map li::before{transition:opacity 320ms var(--augur-ease-reveal),background-color 320ms}
  .hw.is-ready .hw-map a{transition:opacity 320ms var(--augur-ease-reveal),color 240ms}
- .hw.is-ready .hw-map li:not(.is-now) a{opacity:.5}
+ .hw.is-ready .hw-map li:not(.is-now) a{opacity:.8}
  .hw.is-ready .hw-map li:not(.is-now) a:is(:hover,:focus-visible){opacity:1}
  .hw.is-ready .hw-map li:not(.is-done)::before{opacity:.5}
  /* The line that fills until the next step. */
