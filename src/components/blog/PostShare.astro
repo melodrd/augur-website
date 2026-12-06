@@ -9,6 +9,9 @@ import { links } from '../../data/links';
 interface Props { title: string; url: string; variant: 'compact' | 'row' }
 const { title, url, variant } = Astro.props;
 const xHref = `${links.xShare.url}?${new URLSearchParams({ text: title, url })}`;
+// The copy buttons show while the page is parsed when this browser can copy (the test the script below makes), so
+// they are in the first paint and the row doesn't grow under the reader as the script runs.
+const showCopy = `if('noModule' in HTMLScriptElement.prototype&&(navigator.clipboard&&navigator.clipboard.writeText||document.queryCommandSupported&&document.queryCommandSupported('copy')))document.currentScript.previousElementSibling.querySelectorAll('[data-copy]').forEach(b=>{b.hidden=false})`;
 ---
 <div class:list={['post-share', variant]} data-post-share role={variant === 'compact' ? 'group' : undefined} aria-label={variant === 'compact' ? 'Share this post' : undefined}>
  {variant === 'row' && <h2>Share this post</h2>}
@@ -23,6 +26,7 @@ const xHref = `${links.xShare.url}?${new URLSearchParams({ text: title, url })}`
  </div>
  <p class="sr-only" role="status" data-share-status></p>
 </div>
+<script is:inline set:html={showCopy}></script>
 <script>
  // The Clipboard API first; where it refuses (an unfocused or embedded page), a selected off-screen field and
  // the older copy command.
