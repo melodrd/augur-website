@@ -14,6 +14,16 @@ Dated checks, newest first, with what each did and did not cover. A check is evi
 - The contact form against Proton's real SMTP server and a deployed `augur-forms` Worker; it has been checked only locally, with the `log` provider and a fake SMTP server (29 October 2026).
 - Live inspection of the Figma file, and a visual-conformity audit against it. Hover, focus, error, reduced-motion and responsive states need browser checks before conformity with the design is claimed.
 
+## 6 December 2026: $REP, the burn sentence as a note
+
+Checked the change on `next` at `1fd22064` on the dev server, in headless Chromium driven by Playwright.
+
+- `/rep/` answers 200 and its 25 module scripts 200.
+- At 320, 390, 768, 1024, 1440 and 1920 px the note's bar stands where the lead and the squares start (x 676 at 1440 px, 473 at 1024 px), and at the tile's edge from 768 px down. Its height is unchanged where it was measured before the change: 52 px at 1440 and 1024 px, 78 px at 390 px.
+- axe on `/rep/` at 390 and 1440 px: no violation.
+
+Not checked: the built site, Firefox and Safari.
+
 ## 6 December 2026: launch readiness of `next`
 
 Checked `next` at `fe29b0f1` (built from the tree of `82a279bb`; the later commit changes records only) with `npm run build` (exit 0, no warnings), served through a compressing server, in headless Chromium and Firefox driven by Playwright, and the live www.augur.net; the evidence is in `.claude/launch-review/launch/` (git-excluded).
