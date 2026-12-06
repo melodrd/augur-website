@@ -24,9 +24,12 @@ import {forms} from '../../data/forms';
 // it unchanged.
 const reveal=Astro.url.pathname==='/'?'':undefined;
 // `band={false}` drops the contact call: the contact page does, since the call links to it. The footer proper
-// stays, newsletter included. `copy.text` is one entry per sentence that should hold together on a line.
-interface Props { band?: boolean; copy?: { title: string; text: string[] } }
-const { band = true, copy = { title: 'We’d like to talk to you.', text: ['Questions, feedback and ideas are all welcome.', 'Send us a message, or join us on Discord and Telegram.'] } } = Astro.props;
+// stays, newsletter included. `copy.text` is one entry per sentence that should hold together on a line; a page
+// that gives only a title keeps these sentences (About).
+interface Props { band?: boolean; copy?: { title: string; text?: string[] } }
+const fallback = { title: 'We’d like to talk to you.', text: ['Questions, feedback and ideas are all welcome.', 'Send us a message, or join us on Discord and Telegram.'] };
+const { band = true } = Astro.props;
+const copy = { title: Astro.props.copy?.title ?? fallback.title, text: Astro.props.copy?.text ?? fallback.text };
 // The newsletter field has its own switch (forms.newsletter). Off, the logo stands alone in its column.
 const url=forms.newsletterUrl;
 ---
