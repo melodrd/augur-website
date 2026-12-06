@@ -350,9 +350,10 @@ export const how = {
   // leaves what they hold. The fee is a mark on Augur Lituus, not a row among the answers (owner: "The 'fee' ...
   // shouldn't occupy the space like it is an outcome option"), and the answer that stands now has a Green border
   // (owner: "a green border or highlight in the escalation game current answer").
-  // $REP that is put in travels on a Paper plate with its amount, slowly, two seconds into its step, and what
-  // has left a wallet stays there as an open square (owner, 29 November 2026: "It isn't very clear when Alice,
-  // Bob or The app puts $REP in the question. We barely can see it moving"). StepScene.astro has the timing.
+  // $REP that is put in travels on a Paper plate with its amount, slowly, two seconds into its step (owner, 29
+  // November 2026: "It isn't very clear when Alice, Bob or The app puts $REP in the question. We barely can see it
+  // moving"), and what has left a wallet or the question is gone from it, with no open square (owner, 5 December
+  // 2026: "just remove the squares"). StepScene.astro has the timing.
   scene: {
     app: 'The app',
     oracle: 'Augur Lituus',
