@@ -88,6 +88,10 @@
 
 hr { border:0; margin-block:3rem; }
 
+/* A <button> styled as a button rings at the same distance as the link buttons beside it (the design system gives
+   links 6px and everything else 2px). */
+button.button:focus-visible { outline-offset:6px; }
+
 /* Markdown tables in articles and FAQ answers share the same reading and focus treatment. */
 .table-scroll { max-width:100%; overflow-x:auto; }
 .table-scroll:focus-visible { outline:2px solid var(--ring); outline-offset:2px; }
