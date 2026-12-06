@@ -18,6 +18,9 @@ import Icon from '../primitives/Icon.astro';
  * width does not change, and a status line outside the button that says what happened, a failure included. */
 const { names } = token.wallet;
 const head = currentRep.address.slice(0, 6), tail = currentRep.address.slice(-4), middle = currentRep.address.slice(6, -4);
+// The copy button shows while the page is parsed when this browser can copy (the script's own test), so a link to
+// #contract lands on the finished sheet and nothing below the address moves down as the script runs.
+const showCopy = `if('noModule' in HTMLScriptElement.prototype&&navigator.clipboard&&navigator.clipboard.writeText)document.currentScript.previousElementSibling.hidden=false`;
 ---
 <section class="section site-container ct" id="contract" aria-labelledby="ct-title">
  <div class="section-heading">
@@ -30,7 +33,7 @@ const head = currentRep.address.slice(0, 6), tail = currentRep.address.slice(-4)
     <p class="rf-label" id="ct-label">{token.contractLabel}</p>
     <p class="ct-address"><span class="ct-end">{head}</span><span class="ct-middle">{middle}</span><span class="ct-end">{tail}</span></p>
    </div>
-   <button type="button" class="button ct-copy" hidden data-copy-address={currentRep.address}><span class="ct-idle"><Icon name="copy"/>{token.copy.idle}</span><span class="ct-done" aria-hidden="true"><Icon name="check"/>{token.copy.done}</span></button>
+   <button type="button" class="button ct-copy" hidden data-copy-address={currentRep.address}><span class="ct-idle"><Icon name="copy"/>{token.copy.idle}</span><span class="ct-done" aria-hidden="true"><Icon name="check"/>{token.copy.done}</span></button><script is:inline set:html={showCopy}></script>
   </div>
   <p class="ct-status" role="status" data-copy-status data-ok={token.copy.ok} data-failed={token.copy.failed}></p>
   <div class="ct-row">
