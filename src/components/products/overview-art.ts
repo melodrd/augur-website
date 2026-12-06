@@ -199,7 +199,8 @@ export function startOverviewArt(art: HTMLElement, options: { still?: boolean; f
  // set), and the ray's direction in place, by the same sums as a turn back.
  const hit: [number, number] = [0, 0];
  let ox = 0, oy = 0, oz = 0;
- const eyeBack = () => { const v0 = 0, v1 = 0, v2 = FOCAL, y = v1 * ca + v2 * sa, z1 = -v1 * sa + v2 * ca; ox = v0 * cb - z1 * sb; oy = y; oz = v0 * sb + z1 * cb; };
+ // The eye sits on the view's axis, FOCAL back, so only the turn moves it.
+ const eyeBack = () => { const z1 = FOCAL * ca; ox = -z1 * sb; oy = FOCAL * sa; oz = z1 * cb; };
  const floorAt = (sx: number, sy: number) => {
   const dx = sx - W / 2, dy = sy - W / 2, dz = -FOCAL;
   const y = dy * ca + dz * sa, z1 = -dy * sa + dz * ca, d0 = dx * cb - z1 * sb, d2 = dx * sb + z1 * cb;
