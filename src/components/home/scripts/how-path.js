@@ -147,21 +147,43 @@ if (heading && paid === 'waiting') observer.observe(heading);
 // at once. Each link holds where it was until its turn, so a pick while they draw carries on from there, and the CSS
 // (aria-selected) is the state after. Where a link was is read as its scale, never its matrix: an empty link's
 // matrix is singular, and browsers step between singular matrices at the halfway mark instead of drawing.
-let drawn = [];
-root.addEventListener('tabsbeforechange', () => { drawn = rails.map(rail => { const m = rail ? getComputedStyle(rail).transform : 'none'; return m === 'none' ? 1 : new DOMMatrix(m).d; }); rest(); });
+let drawn = [], calm = true;
+root.addEventListener('tabsbeforechange', () => { calm = motion.every(a => a.playState === 'finished'); drawn = rails.map(rail => { const m = rail ? getComputedStyle(rail).transform : 'none'; return m === 'none' ? 1 : new DOMMatrix(m).d; }); rest(); });
+// The steps are one story, each scene starting where the one before ends (how-scenes.ts), so the next step, the
+// walk's or a pick of it once the shown scene has acted, keeps the picture: its scene comes in on its first frame,
+// the one just shown, and only the words fade over (melo, 6 Dec 2026: the change "isn't smooth ... the thing
+// disappears then appears again out nowhere"). From Get paid round to Ask the machine first clears itself on Get
+// paid's scene (`back`), then Ask's takes over on the same picture. Any other pick, or one while a scene is still
+// acting, fades the shown step out and the picked one in.
+const words = i => panels[i]?.querySelector('.how-path-words'), scene = i => panels[i]?.querySelector('.how-scene');
+const BACK = T.back || [], backEnd = Math.max(0, ...BACK.map(([, delay, duration]) => delay + duration));
 root.addEventListener('tabschange', ({ detail: { index, previous } }) => {
 open = index;
 if (paid === 'waiting') show();
 if (reduced.matches) return;
+const next = calm && index === previous + 1, round = calm && previous === tabs.length - 1 && index === 0;
+let start = L.pick;
+if (next || round) {
+const away = round ? backEnd : L.out;
+go(words(previous), [{ visibility: 'visible', opacity: 1 }, { visibility: 'visible', opacity: 0, offset: L.out / away }, { visibility: 'visible', opacity: 0 }], 0, away, 'linear', 'none');
+go(words(index), [{ opacity: 0 }, { opacity: 1 }], L.at, L.in, E.reveal);
+if (round) {
+go(panels[previous], [{ visibility: 'visible' }, { visibility: 'visible' }], 0, backEnd, 'linear', 'none');
+go(scene(index), [{ visibility: 'hidden' }, { visibility: 'hidden' }], 0, backEnd, 'linear', 'none');
+BACK.forEach(([name, delay, duration, frames]) => go(panels[previous]?.querySelector(`[data-how-part="${name}"]`), frames, delay, duration, 'linear', 'both'));
+start = backEnd + L.pick;
+}
+} else {
 go(panels[previous], [{ visibility: 'visible', opacity: 1 }, { visibility: 'visible', opacity: 0 }], 0, L.out, 'linear', 'none');
 go(panels[index], [{ opacity: 0 }, { opacity: 1 }], L.at, L.in, E.reveal);
+}
 const forward = index > previous, light = [{ opacity: .3, transform: 'scale(.6)' }, { opacity: 1, transform: 'none' }];
 for (let k = Math.min(index, previous), last = Math.max(index, previous); k < last; k++) go(rails[k], [{ transform: `scaleY(${drawn[k]})` }, { transform: `scaleY(${forward ? 1 : 0})` }], (forward ? k - previous : previous - 1 - k) * L.railStagger, L.rail, E.draw);
 if (forward) for (let k = previous + 1; k <= index; k++) go(squares[k], light, (k - 1 - previous) * L.railStagger + L.lightAt, L.light, E.newcomer);
 else go(squares[index], light, 0, L.light, E.newcomer);
-act(index, L.pick);
+act(index, start);
 stopped = false;
-schedule(L.pick + actEnd(index) + L.read);
+schedule(start + actEnd(index) + L.read);
 });
 // A press, focus or key in the stage, print, page hide or reduced motion settles everything on the final frame, and
 // the scene rests there until the stage has left the screen. A resize (the controller's tabssettled) or a hidden page

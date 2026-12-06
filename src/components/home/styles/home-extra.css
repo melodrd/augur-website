@@ -531,7 +531,11 @@
 @media(prefers-reduced-motion:reduce){.home-page .how-path-timer{display:none}}
 @media print{.home-page .how-path-timer{display:none}}
 .home-page .how-path-panel{grid-area:1/1;display:grid;grid-template-columns:minmax(0,1fr);row-gap:28px;align-content:start;min-width:0;padding:40px 48px 44px}
-.home-page .how-path-panel[hidden]{display:grid!important;visibility:hidden}
+/* A hidden step keeps its place in the stage's one cell and is only invisible, so the stage keeps one height and a
+   step can fade out where it stands. Tailwind's reset hides [hidden] with display:none!important in its base layer,
+   and an important rule in a layer beats any outside one, so this one sits in that layer too, where it is the more
+   specific. */
+@layer base{.home-page .how-path-panel[hidden]{display:grid!important;visibility:hidden}}
 .home-page .how-path-panel:focus-visible{outline:2px solid var(--ring);outline-offset:-2px}
 .home-page .how-scene{display:block;width:100%;height:auto;aspect-ratio:2/1;overflow:visible}
 /* A part of the magnet turns and scales about the origin how-scenes.ts writes into its transform, so its own origin

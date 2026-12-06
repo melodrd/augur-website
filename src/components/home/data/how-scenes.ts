@@ -170,6 +170,28 @@ const tracks = (k: number) => acts[k - 1].map(({ p, keys }) => {
   return [p, t0, t1 - t0, frames] as const;
 });
 
+// The way back, for the walk's turn from Get paid round to Ask (melo, 6 Dec 2026: the step change "isn't smooth ... the
+// thing disappears then appears again out nowhere"): the machine clears itself, from the last state to the first,
+// and Ask then plays from there, so the picture never leaves the stage. Only what shows moves: a part shown at the end
+// and not at the start fades out where it stands, taking what is inside it along; one shown at both that has moved
+// slides back; a turn of a whole circle (the hand) is the same picture and stays. [part, delay, duration, keyframes].
+const BACK_FADE = 450, BACK_SLIDE = [100, 650] as const;
+const backTracks = () => {
+  const end = states[states.length - 1], start = states[0], out: [string, number, number, Keyframe[]][] = [];
+  const visit = (list: SvgNode[]) => list.forEach(nd => {
+    const name = nd.attrs['data-how-part'] as string | undefined;
+    if (!name) { if (nd.children) visit(nd.children); return; }
+    const a = end[name], b = start[name];
+    if (a.o === 0 && b.o === 0) return;
+    if (a.o !== b.o) { out.push([name, 0, BACK_FADE, [{ offset: 0, opacity: a.o, easing: E.reveal }, { offset: 1, opacity: b.o }]]); return; }
+    const use = { m: a.x !== b.x || a.y !== b.y, t: a.s !== b.s || (a.r - b.r) % 360 !== 0 };
+    if (use.m || use.t) out.push([name, BACK_SLIDE[0], BACK_SLIDE[1], [{ offset: 0, transform: css(a, parts[name].origin, use), easing: snap }, { offset: 1, transform: css(b, parts[name].origin, use) }]]);
+    if (nd.children) visit(nd.children);
+  });
+  visit(world);
+  return out;
+};
+
 // The camera: everything at home plus the end (your stack with theirs and the reward on top), within about three
 // quarters of the width and 86% of the height.
 function camera(list: SvgNode[], extra: Point[]) {
@@ -191,3 +213,4 @@ function camera(list: SvgNode[], extra: Point[]) {
 const kinds: HowKind[] = ['ask', 'report', 'challenge', 'paid'];
 export const howScenes = { worlds: Object.fromEntries(kinds.map((kind, i) => [kind, drawn(i + 1)])) as Record<HowKind, SvgNode[]>, transform: camera(world, [P(XN + 3, 3, TOP), P(XN + 3, 3 + SB, TOP), P(XN + 5, 5, TOP + 4)]) };
 export const howActs = Object.fromEntries(kinds.map((kind, i) => [kind, tracks(i + 1)])) as Record<HowKind, ReturnType<typeof tracks>>;
+export const howBack = backTracks();

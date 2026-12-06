@@ -12,7 +12,7 @@ import roadmapScript from './roadmap.js?raw';
 import ribbonScript from './ribbon.js?raw';
 import revealScript from './reveal.js?raw';
 import {isoTracks} from '../data/tenets-iso';
-import {howActs} from '../data/how-scenes';
+import {howActs,howBack} from '../data/how-scenes';
 import {doorTracks} from '../data/door-loops';
 import {easing,timing,heroTimeline,useCaseTimeline,howPathTimeline,roadmapTimeline,ribbonTimeline,revealTimeline} from '../motion/timelines';
 import { compact } from '../../../motion/compact';
@@ -24,5 +24,5 @@ import { compact } from '../../../motion/compact';
 type Inline = { styles: string[]; scripts: Record<string, string> };
 // `doors` is the same driver as `tenets`, bound to the Keep going doors' scenes (svg[data-door-scene]) and rendered
 // after that section, since `tenets` runs before the doors are parsed.
-const scripts = { tenets: compact(tenetsIsoScript).replace('__SCENES__', JSON.stringify(isoTracks)), doors: compact(tenetsIsoScript).replace('__SCENES__', JSON.stringify(doorTracks)).replaceAll('data-iso-scene', 'data-door-scene'), floor: compact(floorScript).replace('__FLOOR__', JSON.stringify(heroTimeline.floor)), useCases: compact(useCasesScript).replace('__USE_CASES__', JSON.stringify({ easing, timeline: useCaseTimeline })), howPath: compact(howPathScript).replace('__HOW_PATH__', JSON.stringify({ easing, timeline: howPathTimeline, ready: revealTimeline.ready, dwell: revealTimeline.dwell, acts: howActs })), roadmap: compact(roadmapScript).replace('__ROADMAP__', JSON.stringify({ easing, timeline: roadmapTimeline, fadeOut: timing.fadeOut, ready: revealTimeline.ready, dwell: revealTimeline.dwell })), ribbon: compact(ribbonScript).replace('__RIBBON__', JSON.stringify({ easing, timeline: ribbonTimeline })), reveal: compact(revealScript).replace('__REVEAL__', JSON.stringify({ easing, timeline: revealTimeline, duration: timing.panel })) };
+const scripts = { tenets: compact(tenetsIsoScript).replace('__SCENES__', JSON.stringify(isoTracks)), doors: compact(tenetsIsoScript).replace('__SCENES__', JSON.stringify(doorTracks)).replaceAll('data-iso-scene', 'data-door-scene'), floor: compact(floorScript).replace('__FLOOR__', JSON.stringify(heroTimeline.floor)), useCases: compact(useCasesScript).replace('__USE_CASES__', JSON.stringify({ easing, timeline: useCaseTimeline })), howPath: compact(howPathScript).replace('__HOW_PATH__', JSON.stringify({ easing, timeline: howPathTimeline, ready: revealTimeline.ready, dwell: revealTimeline.dwell, acts: howActs, back: howBack })), roadmap: compact(roadmapScript).replace('__ROADMAP__', JSON.stringify({ easing, timeline: roadmapTimeline, fadeOut: timing.fadeOut, ready: revealTimeline.ready, dwell: revealTimeline.dwell })), ribbon: compact(ribbonScript).replace('__RIBBON__', JSON.stringify({ easing, timeline: ribbonTimeline })), reveal: compact(revealScript).replace('__REVEAL__', JSON.stringify({ easing, timeline: revealTimeline, duration: timing.panel })) };
 export const homeInline: Inline = { styles: [homeStyle, homeExtraStyle], scripts };
