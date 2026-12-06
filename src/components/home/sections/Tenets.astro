@@ -36,7 +36,7 @@ const tips=cards.some(card=>'tip' in card)?homeInline.scripts.tips:undefined;
  <div class="site-container tenet-grid">
   {cards.map(card=>{const {title,claim,body}=card;const tip='tip' in card?card.tip:undefined;return <article class="tenet-card" data-tenet-card data-reveal="item">
    {tip?<div class="tenet-head" style={`anchor-name:--${tip.id}`}><h3 class="tenet-tab">{title}</h3><button type="button" class="tenet-tip" popovertarget={tip.id} aria-label={tip.label} aria-describedby={tip.id} data-tenet-tip><span class="tenet-tip-mark" aria-hidden="true">?</span></button><p class="tenet-tip-pop" id={tip.id} popover style={`position-anchor:--${tip.id}`}><strong>{title}:</strong> {tip.text}</p></div>:<h3 class="tenet-tab">{title}</h3>}
-   <div class="tenet-visual tenet-visual-iso"><IsoScene kind={card.iso}/></div>
+   <div class="tenet-visual tenet-visual-iso" data-figure><IsoScene kind={card.iso}/></div>
    <div class="tenet-copy">
     <p class="tenet-claim"><span class="setup">{claim[0]}</span><span>{claim[1]}</span></p>
     <p class="tenet-body">{body}</p>

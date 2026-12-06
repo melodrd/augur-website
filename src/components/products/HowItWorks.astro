@@ -59,7 +59,7 @@ const sentences = (id: string, text: string) => text.split(/(?<=[.?!])\s+(?=[A-Z
   <h2 id="hw-title" data-reveal>{how.title}</h2>
   <p class="lead augur-type-editorial-lead" data-reveal>{how.lead[0]} <a href={how.rep.href}>{how.rep.label}</a>{how.lead[1]}</p>
  </div>
- <div class="hw-stage" data-stage data-reveal>
+ <div class="hw-stage" data-stage data-figure data-reveal>
   <nav class="hw-map" aria-label={process.label}>
    <ol data-rail>
     {process.stages.map((stage, index) => (
@@ -114,6 +114,7 @@ const sentences = (id: string, text: string) => text.split(/(?<=[.?!])\s+(?=[A-Z
  import { animate, inView } from 'motion';
  import { PICK } from './step-times';
  import { curve } from '../../motion/timelines';
+ import { pausableTimers } from '../../motion/figure-pause';
 
  // How it works: one step on the stage at a time, turning through all six and round again.
  const section = document.querySelector<HTMLElement>('[data-how]');
@@ -138,6 +139,9 @@ const sentences = (id: string, text: string) => text.split(/(?<=[.?!])\s+(?=[A-Z
   let leaving: { step: HTMLElement; fade: ReturnType<typeof animate> } | undefined;
   let timer: ReturnType<typeof animate> | undefined;
   const clear = (element: HTMLElement) => { element.style.opacity = ''; element.style.transform = ''; };
+  // A step's pieces wait while the reader has paused the stage (figure-pause.ts), and carry on from there; so does
+  // the line along the top (pace, below), and the moves under way hold (figure-pause.ts pauses them).
+  const clock = pausableTimers(stage), soon = (piece: () => void, ms: number) => { clock.later(ms, piece); return 0; };
   const part = (step: HTMLElement, name: string) => step.querySelector<HTMLElement>(`[data-${name}]`)!;
   const each = (step: HTMLElement, name: string) => [...step.querySelectorAll<HTMLElement>(`[data-${name}]`)];
   // The classes a step changes part-way through: "class@ms" arrives at ms, "-class@ms" is there from the start
@@ -146,7 +150,7 @@ const sentences = (id: string, text: string) => text.split(/(?<=[.?!])\s+(?=[A-Z
   // Whatever is still on its way is stopped where it is.
   const halt = () => {
    scene += 1;
-   pieces.forEach(clearTimeout); pieces = [];
+   pieces.forEach(clearTimeout); pieces = []; clock.clear();
    moves.forEach(move => move.stop()); moves = [];
   };
   // A step at rest is its end state: every square where it ends up, every class in place.
@@ -184,26 +188,26 @@ const sentences = (id: string, text: string) => text.split(/(?<=[.?!])\s+(?=[A-Z
    for (const element of each(step, 'then')) {
     for (const { name, at, off } of then(element)) {
      element.classList.toggle(name, off);
-     pieces.push(window.setTimeout(() => element.classList.toggle(name, !off), at));
+     pieces.push(soon(() => element.classList.toggle(name, !off), at));
     }
    }
    for (const element of each(step, 'count')) {
     const { from, to, at, end } = count(element);
     element.textContent = from.toFixed(1);
-    pieces.push(window.setTimeout(() => { if (mine === scene) moves.push(animate(from, to, { duration: (end - at) / 1000, ease: 'linear', onUpdate: value => { element.textContent = value.toFixed(1); } })); }, at));
+    pieces.push(soon(() => { if (mine === scene) moves.push(animate(from, to, { duration: (end - at) / 1000, ease: 'linear', onUpdate: value => { element.textContent = value.toFixed(1); } })); }, at));
    }
    // A piece that is still to come is out of sight from the start, not faded out.
    for (const token of each(step, 'token')) token.style.opacity = '0';
    for (const element of each(step, 'type')) {
     const [at, end] = element.dataset.type!.split(',').map(Number), length = element.dataset.text!.length;
     type(element, 0);
-    pieces.push(window.setTimeout(() => { if (mine === scene) moves.push(animate(0, length, { duration: (end! - at!) / 1000, ease: 'linear', onUpdate: value => type(element, Math.round(value)) })); }, at));
+    pieces.push(soon(() => { if (mine === scene) moves.push(animate(0, length, { duration: (end! - at!) / 1000, ease: 'linear', onUpdate: value => type(element, Math.round(value)) })); }, at));
    }
    // Words that are sent (the question): shown on their plate where they are, then carried to the place that
    // receives them, landing at their time, where they go as what they stand for appears.
    for (const element of each(step, 'send')) {
     const at = Number(element.dataset.at) + PICK, land = Number(element.dataset.land);
-    pieces.push(window.setTimeout(() => {
+    pieces.push(soon(() => {
      const target = step.querySelector<HTMLElement>(`[data-receive="${element.dataset.send}"]`)!;
      const from = element.getBoundingClientRect(), to = target.getBoundingClientRect();
      moves.push(animate(element, { x: [0, to.left - from.left], y: [0, to.top - from.top] }, { duration: (land - at) / 1000, ease: travel }));
@@ -212,7 +216,7 @@ const sentences = (id: string, text: string) => text.split(/(?<=[.?!])\s+(?=[A-Z
    void step.offsetWidth;
    step.classList.remove('is-setting');
    for (const token of each(step, 'token')) {
-    pieces.push(window.setTimeout(() => {
+    pieces.push(soon(() => {
      const from = token.dataset.from!;
      // A piece that comes from nowhere simply appears, in place, so what it holds can be measured against it.
      if (from === 'fade') { settle(token, animate(token, { opacity: [0, 1] }, { duration: .4, ease })); return; }
@@ -274,7 +278,7 @@ const sentences = (id: string, text: string) => text.split(/(?<=[.?!])\s+(?=[A-Z
   // The turning waits while it cannot be seen, and while the keyboard is inside the stage.
   const pace = () => {
    if (!timer) return;
-   if (visible && !inside && !document.hidden) timer.play(); else timer.pause();
+   if (visible && !inside && !document.hidden && !stage.hasAttribute('data-paused')) timer.play(); else timer.pause();
   };
   // The line along the top fills until the next step; when it is full, the stage moves on.
   const turn = () => {
@@ -297,6 +301,7 @@ const sentences = (id: string, text: string) => text.split(/(?<=[.?!])\s+(?=[A-Z
    section.classList.remove('is-ready');
   });
   links.forEach((link, at) => link.addEventListener('click', event => { if (still) return; event.preventDefault(); started = true; show(at); turn(); }));
+  document.addEventListener('figurepause', pace);
   stage.addEventListener('focusin', () => { inside = stage.querySelector(':focus-visible') !== null; pace(); });
   stage.addEventListener('focusout', () => { inside = false; pace(); });
   // Already set before the first paint by the inline script in the section; kept so the stage works without it.

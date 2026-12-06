@@ -90,6 +90,6 @@ const markdown = !bare && !noindex && mdFiles.has(mdPath) ? mdPath : undefined;
   <main id="main" class={className} tabindex="-1"><slot /></main>
   {!bare && footer && <SiteFooter band={contactBand} copy={contactCopy} />}
   <div class="page-field" data-page-field aria-hidden="true"></div>
-  <script>import {initPageField} from '../motion/page-field';initPageField();</script>
+  <script>import {initPageField} from '../motion/page-field';import {initFigurePause} from '../motion/figure-pause';initPageField();initFigurePause();</script>
  </body>
 </html>

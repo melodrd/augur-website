@@ -37,7 +37,7 @@ import { problem } from '../../data/product-page';
  * plain Navy. */
 const { notes, turn } = problem.figure;
 ---
-<figure class="pf" data-reveal data-phone>
+<figure class="pf" data-reveal data-phone data-figure>
  <script is:inline>
   // Before any of the figure is parsed, it takes the form the script below gives it at its start (is-live): the
   // phone in the middle, asleep, the line waiting; and the clock keeps its room (is-timed), unseen until the
@@ -77,6 +77,7 @@ const { notes, turn } = problem.figure;
 <script>
  import { inView } from 'motion';
  import { easing } from '../../motion/timelines';
+ import { pausableTimers } from '../../motion/figure-pause';
  // When each thing happens, in ms from the start of a round: the four notifications, the line, the phone put to
  // sleep and emptied while it is out of sight, the line going and the phone coming back, and the next round.
  const AT = { notes: [500, 3500, 6200, 8700], line: 13200, rest: 13900, clear: 18000, again: 18900 };
@@ -89,8 +90,9 @@ const { notes, turn } = problem.figure;
   const body = one('body'), list = one('notes'), wall = one<HTMLCanvasElement>('wall');
   const notes = [...figure.querySelectorAll<HTMLElement>('[data-note]')];
   const ages = notes.map(note => note.querySelector<HTMLElement>('[data-ago]')!);
-  let timers: number[] = [], seen = false, shown = 0, turn = 0;
-  const later = (ms: number, run: () => void) => { timers.push(window.setTimeout(run, ms)); };
+  let seen = false, shown = 0, turn = 0;
+  // Its timers stop while the reader has paused it (figure-pause.ts) and carry on from there.
+  const timers = pausableTimers(figure), later = timers.later;
 
   // The visitor's own time, in their hour cycle without AM or PM as a lock screen shows it, and the date in
   // English, as the page is.
@@ -129,7 +131,7 @@ const { notes, turn } = problem.figure;
     time.animate([{ transform: 'translateY(16px)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 360, easing: easing.reveal });
    }, () => {});
   };
-  const stop = () => { timers.forEach(clearTimeout); timers = []; turn++; time.getAnimations().forEach(motion => motion.cancel()); };
+  const stop = () => { timers.clear(); turn++; time.getAnimations().forEach(motion => motion.cancel()); };
   moment(notes.length - 1);
   time.classList.add('is-set');
   window.setInterval(() => { if (at === null) write(); }, 15000);

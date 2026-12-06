@@ -98,7 +98,7 @@ const squares = (name: string, seed: number) => {
      })}
     </div>
    </div>
-  <div class="pb-fig" data-reveal data-flip>
+  <div class="pb-fig" data-reveal data-flip data-figure>
    <div class="pb-fig-top">
     <p class="pb-name"><i aria-hidden="true"></i>{why.flip}</p>
     <span class="pb-steps" aria-hidden="true">{why.causes.items.map(() => <i data-step></i>)}</span>
@@ -159,7 +159,8 @@ const squares = (name: string, seed: number) => {
    clearInterval(timer); timer = 0;
    if (calm.matches) { still(); return; }
    grid.classList.add('is-live'); show(tick);
-   if (seen && !document.hidden) timer = window.setInterval(() => show(tick + 1), EACH);
+   // It also holds while the reader has paused it (figure-pause.ts).
+   if (seen && !document.hidden && !tile.closest('[data-paused]')) timer = window.setInterval(() => show(tick + 1), EACH);
   };
   inView(tile, () => { seen = true; run(); return () => { seen = false; run(); }; }, { amount: .5 });
   // Once in, a sentence stays: it is told once, the first time most of the column is on screen (so not
@@ -169,6 +170,7 @@ const squares = (name: string, seed: number) => {
    const stop = inView(say, () => { stop(); markSeen(`${location.pathname}:problem-told`); lines.forEach((line, k) => window.setTimeout(() => { told?.classList.add('is-on'); line.classList.add('is-on'); }, FIRST + k * NEXT)); }, { amount: .6 });
   }
   document.addEventListener('visibilitychange', run);
+  document.addEventListener('figurepause', run);
   calm.addEventListener('change', run);
   // Printed, the block is the markup: the six causes as a list and both sentences.
   addEventListener('beforeprint', still);

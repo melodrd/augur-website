@@ -43,7 +43,7 @@ const { split } = fork;
     <p class="lead augur-type-editorial-lead fl-lead" data-reveal>{fork.lead}</p>
    </div>
    <div class="fl-body" data-fork>
-    <figure class="fl-figure" data-reveal>
+    <figure class="fl-figure" data-reveal data-figure>
      <ForkSplit all={split.all} sides={split.sides} rows={split.rows} />
     </figure>
     <script is:inline>
@@ -71,6 +71,7 @@ const { split } = fork;
 <script>
  import { animate, inView, stagger } from 'motion';
  import { curve } from '../../motion/timelines';
+ import { pausableTimers } from '../../motion/figure-pause';
  // The fork, one thing at a time. The times are in ms from the start of a round.
  const AT = { branches: 500, crowd: 1800, crowdSays: 3400, yours: 5200, spent: 6200, yoursSays: 6400, wins: 8200, keeps: 8900, pales: 10900, lost: 11100, leave: 14700, refill: 15200, again: 16600 };
  // A stream: each column of squares leaves this long after the one before it, and each row after the row above.
@@ -89,9 +90,11 @@ const { split } = fork;
   // The squares stand column after column, this many to a column.
   const rows = Number(drawing.dataset.rows) || 1;
   const places = groups.map((group, index) => { const from = groups.slice(0, index).reduce((sum, earlier) => sum + earlier.length, 0); return slots.slice(from, from + group.length); });
-  let timers: number[] = [], moves: ReturnType<typeof animate>[] = [], seen = false, turn = 0;
-  const later = (ms: number, run: () => void) => { timers.push(window.setTimeout(run, ms)); };
-  const stop = () => { turn += 1; timers.forEach(clearTimeout); timers = []; moves.forEach(move => move.stop()); moves = []; };
+  let moves: ReturnType<typeof animate>[] = [], seen = false, turn = 0;
+  // Its timers stop while the reader has paused the picture (figure-pause.ts) and carry on from there; the moves
+  // under way hold too (figure-pause.ts pauses running animations).
+  const clock = pausableTimers(body.querySelector('.fl-figure') ?? body), later = clock.later;
+  const stop = () => { turn += 1; clock.clear(); moves.forEach(move => move.stop()); moves = []; };
   const clear = (items: HTMLElement[]) => items.forEach(item => { item.style.opacity = ''; item.style.transform = ''; item.style.backgroundColor = ''; item.style.transition = ''; });
   // A move that, once it has ended, hands what it moved back to the stylesheet, unless the picture has started again.
   const move = (items: HTMLElement[], keys: Parameters<typeof animate>[1], options: Parameters<typeof animate>[2]) => {

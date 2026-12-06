@@ -33,7 +33,7 @@ const signed = (amount: number) => amount === 0 ? '0' : `${amount < 0 ? '−' : 
  <div class="section-heading">
   <h2 id="ro-title" data-reveal>{roles.title}</h2>
  </div>
- <div class="ro-tiles" data-loop data-loop-from="0.5" data-reveal>
+ <div class="ro-tiles" data-loop data-figure data-loop-from="0.5" data-reveal>
   {roles.list.map(role => {
    const { amount } = role.figure;
    const way = Array.from({ length: Math.abs(amount) / STEP - 1 }, (_, i) => Math.sign(amount) * STEP * (i + 1));

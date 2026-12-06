@@ -7,6 +7,7 @@
 // and resumes where it was, print shows the resting frame, and reduced motion never starts it. Transform and
 // opacity only. The three scenes share one clock so they stay in step. A scene whose card is still settling in
 // (the section reveal, reveal.js) starts once it has landed: a reveal and a loop never start together.
+// A scene also holds while the reader has paused it (figure-pause.ts: a click on it, or Enter or Space).
 (() => {
 const svgs = [...document.querySelectorAll('svg[data-iso-scene]')];
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
@@ -20,7 +21,7 @@ const build = () => {
 if (epoch === null) epoch = document.timeline.currentTime;
 animations.forEach(a => { a.startTime = epoch; });
 };
-const running = () => visible && !document.hidden && !printing && !reduced.matches;
+const running = () => visible && !document.hidden && !printing && !reduced.matches && !svg.closest('[data-paused]');
 const sync = () => {
 if (!started) {
 if (!running()) return;
@@ -36,6 +37,7 @@ const observer = new IntersectionObserver(entries => { visible = entries[entries
 const stop = () => { reset(); observer.disconnect(); events.abort(); };
 observer.observe(svg);
 document.addEventListener('visibilitychange', sync, { signal: events.signal });
+document.addEventListener('figurepause', sync, { signal: events.signal });
 reduced.addEventListener('change', () => { if (reduced.matches) stop(); }, { signal: events.signal });
 addEventListener('beforeprint', () => { printing = true; reset(); }, { signal: events.signal });
 addEventListener('afterprint', () => { printing = false; sync(); }, { signal: events.signal });

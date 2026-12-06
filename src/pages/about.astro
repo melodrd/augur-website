@@ -123,7 +123,7 @@ const cells = Array.from({ length: 100 }, (_, index) => index);
   <div class="section-heading"><h2 id="principles-title" data-reveal>What “no&nbsp;one” means.</h2><p class="lead augur-type-editorial-lead" data-reveal>The four tenets Augur is built on.</p></div>
   <ul class="meanings" role="list" data-tenets>
    {meanings.map(item => (
-    <li class="tile" data-tile data-reveal="item" data-tenet>
+    <li class="tile" data-tile data-reveal="item" data-tenet data-figure>
      <TenetScene kind={item.kind} />
      <div class="meaning-copy"><p class="term" data-term>{item.word}</p><h3>{item.title}</h3><p class="meaning-text">{item.text}</p></div>
     </li>
@@ -188,7 +188,7 @@ const cells = Array.from({ length: 100 }, (_, index) => index);
           </figure>
          )}
          {moment.audit && (
-          <figure class="moved" data-audit>
+          <figure class="moved" data-audit data-figure>
            <StoryScene kind="audit" />
           </figure>
          )}
@@ -338,11 +338,20 @@ const cells = Array.from({ length: 100 }, (_, index) => index);
  // has landed the loop plays on from that frame; it is paused while the tile is off screen or the tab is
  // hidden. All four move at the same time (owner, 23 November 2026). The scenes are in tenet-scenes.ts.
  const later = (seconds: number, run: () => void) => window.setTimeout(run, seconds * 1000);
+ // A window also holds while the reader has paused it (figure-pause.ts: a click on it, or Enter or Space). A proof
+ // tile is a link, which a click follows, so its window holds instead while the pointer is on the tile or it has
+ // focus (melo, 6 December 2026: WCAG 2.2.2).
  const looping = (tile: Element, start: () => Animation[]) => {
-  let loop: Animation[] = [], seen = false;
-  const sync = () => loop.forEach(animation => { if (seen && !document.hidden) animation.play(); else animation.pause(); });
+  let loop: Animation[] = [], seen = false, near = false;
+  const sync = () => loop.forEach(animation => { if (seen && !near && !document.hidden && !tile.closest('[data-paused]')) animation.play(); else animation.pause(); });
   inView(tile, () => { seen = true; sync(); return () => { seen = false; sync(); }; }, { amount: .2 });
   document.addEventListener('visibilitychange', sync);
+  document.addEventListener('figurepause', sync);
+  if (tile.querySelector('a[href]')) {
+   const hold = (on: boolean) => () => { near = on; sync(); };
+   tile.addEventListener('pointerenter', hold(true)); tile.addEventListener('pointerleave', hold(false));
+   tile.addEventListener('focusin', hold(true)); tile.addEventListener('focusout', hold(false));
+  }
   afterReveal(tile, () => { if (calmed) return; loop = start(); sync(); });
   // Back to the first frame, which the markup draws.
   calmers.push(() => { loop.forEach(animation => animation.cancel()); loop = []; });

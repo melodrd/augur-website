@@ -39,7 +39,7 @@ const last = figure.lines.length - 1;
 // A period is drawn as a Green square.
 const bare = (text: string) => text.replace(/\.$/, '');
 ---
-<figure class="oa" data-reveal data-open data-answer="final" data-who-at={JSON.stringify(whoAt)}>
+<figure class="oa" data-reveal data-open data-figure data-answer="final" data-who-at={JSON.stringify(whoAt)}>
  <p class="sr-only">{figure.said}</p>
  <p class="oa-words" aria-hidden="true">
   <span class="oa-lead">{figure.lead.before}<b>{figure.lead.name}</b>{figure.lead.after} <span class="oa-roll"><span class="oa-track" style={`--at:${whoAt[last]}`} data-who>{whos.map(who => <span>{who}</span>)}</span></span></span>
@@ -65,6 +65,7 @@ const bare = (text: string) => text.replace(/\.$/, '');
 </script>
 <script>
  import { inView } from 'motion';
+ import { pausableTimers } from '../../motion/figure-pause';
  // When each thing happens, in ms from the start of a round: each line (the first stands from the start), the
  // question's first word and the time between words, the wrong answer, the challenge, the check, the answer made
  // final; then everything fades, and the next round starts.
@@ -78,9 +79,9 @@ const bare = (text: string) => text.replace(/\.$/, '');
   const value = open.querySelector<HTMLElement>('[data-value]')!, name = open.querySelector<HTMLElement>('[data-name]')!;
   const words = [...open.querySelectorAll<HTMLElement>('[data-word]')];
   const whoAt = JSON.parse(open.dataset.whoAt ?? '[]') as number[];
-  let timers: number[] = [], seen = false;
-  const later = (ms: number, run: () => void) => { timers.push(window.setTimeout(run, ms)); };
-  const stop = () => { timers.forEach(clearTimeout); timers = []; };
+  let seen = false;
+  // Its timers stop while the reader has paused it (figure-pause.ts) and carry on from there.
+  const clock = pausableTimers(open), later = clock.later, stop = clock.clear;
   const line = (at: number) => { who.style.setProperty('--at', String(whoAt[at])); what.style.setProperty('--at', String(at)); };
   const answer = (state: string) => { open.dataset.answer = state; value.style.setProperty('--at', String(VALUE[state])); name.style.setProperty('--at', state === 'final' ? '1' : '0'); };
   // Changes made with no transition, to put things back between rounds.
