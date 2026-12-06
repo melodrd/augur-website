@@ -192,17 +192,22 @@ export function startOverviewArt(art: HTMLElement, options: { still?: boolean; f
   return 0;
  };
 
- // Where a cell's line of sight meets the floor, in the floor's own (turned) plane: [x, z], or null.
- const floorAt = (sx: number, sy: number): [number, number] | null => {
-  // The ray from the eye (0, 0, FOCAL) through the screen point (x, y, 0), turned back into the scene. The floor
-  // stays where it is while the block rises and falls above it.
+ // Where a cell's line of sight meets the floor, in the floor's own (turned) plane: true, with [x, z] left in `hit`,
+ // or false. The ray runs from the eye (0, 0, FOCAL) through the screen point (x, y, 0), turned back into the scene.
+ // The floor stays where it is while the block rises and falls above it. This runs for every empty cell in every
+ // frame, so it allocates nothing: the eye, turned back, is worked out once a frame (`eyeBack`, after the view is
+ // set), and the ray's direction in place, by the same sums as a turn back.
+ const hit: [number, number] = [0, 0];
+ let ox = 0, oy = 0, oz = 0;
+ const eyeBack = () => { const v0 = 0, v1 = 0, v2 = FOCAL, y = v1 * ca + v2 * sa, z1 = -v1 * sa + v2 * ca; ox = v0 * cb - z1 * sb; oy = y; oz = v0 * sb + z1 * cb; };
+ const floorAt = (sx: number, sy: number) => {
   const dx = sx - W / 2, dy = sy - W / 2, dz = -FOCAL;
-  const back = (v: Vec): Vec => { const y = v[1] * ca + v[2] * sa, z1 = -v[1] * sa + v[2] * ca; return [v[0] * cb - z1 * sb, y, v[0] * sb + z1 * cb]; };
-  const o = back([0, 0, FOCAL]), d = back([dx, dy, dz]);
-  if (Math.abs(d[1]) < 1e-6) return null;
-  const t = (FLOOR_Y * side - o[1]) / d[1];
-  if (t <= 0) return null;
-  return [o[0] + d[0] * t, o[2] + d[2] * t];
+  const y = dy * ca + dz * sa, z1 = -dy * sa + dz * ca, d0 = dx * cb - z1 * sb, d2 = dx * sb + z1 * cb;
+  if (Math.abs(y) < 1e-6) return false;
+  const t = (FLOOR_Y * side - oy) / y;
+  if (t <= 0) return false;
+  hit[0] = ox + d0 * t; hit[1] = oz + d2 * t;
+  return true;
  };
 
  const light = (x: number, y: number) => {
@@ -230,6 +235,7 @@ export function startOverviewArt(art: HTMLElement, options: { still?: boolean; f
   lift = Math.sin(clock * Math.PI * 2 / 7.2) * 7 + bounce;
   const tilt = pitch + lean[1]!, around = yaw + lean[0]!;
   ca = Math.cos(tilt * RAD); sa = Math.sin(tilt * RAD); cb = Math.cos(around * RAD); sb = Math.sin(around * RAD);
+  eyeBack();
   // Where a piece is, `k` of the way in.
   const where = (piece: Piece, k: number): Vec => {
    const pitchOf = side * gap, from = side * FROM;
@@ -304,9 +310,8 @@ export function startOverviewArt(art: HTMLElement, options: { still?: boolean; f
     continue;
    }
    if (streaks[c]! > .03) { square(x, y, P * .46, .15 + .55 * streaks[c]!, 0); continue; }
-   const f = floorAt(x, y);
-   if (!f) continue;
-   const d = Math.max(Math.abs(f[0]), Math.abs(f[1]));
+   if (!floorAt(x, y)) continue;
+   const f = hit, d = Math.max(Math.abs(f[0]), Math.abs(f[1]));
    if (d > reachFloor) continue;
    const fade = Math.pow(1 - smooth(d / reachFloor), 1.6), near = (1 - smooth(d / foot)) * total;
    const v = fade * .5 + near * .5;
@@ -319,6 +324,7 @@ export function startOverviewArt(art: HTMLElement, options: { still?: boolean; f
   ctx.clearRect(0, 0, canvas.width, canvas.height);
   if (glow) { ctx.fillStyle = glow; ctx.fillRect(0, 0, canvas.width, canvas.height); }
   for (const [key, list] of batches) {
+   if (!list.length) continue;
    const qa = Math.floor(key / 13), qg = key % 13;
    let paint = fills.get(qg);
    if (!paint) fills.set(qg, paint = `rgb(${PAPER.map((v, n) => Math.round(lerp(v, GREEN[n]!, qg / 12))).join(',')})`);
@@ -327,7 +333,8 @@ export function startOverviewArt(art: HTMLElement, options: { still?: boolean; f
    for (let n = 0; n < list.length; n += 4) ctx.rect(list[n]!, list[n + 1]!, list[n + 2]!, list[n + 3]!);
    ctx.fill();
   }
-  batches.clear();
+  // Each batch keeps its array for the next frame, emptied, rather than a new one every frame.
+  for (const list of batches.values()) list.length = 0;
   ctx.globalAlpha = 1;
  };
 

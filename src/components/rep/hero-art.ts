@@ -238,14 +238,20 @@ export function startRepHeroArt(art: HTMLElement, scene: Scene, options: { still
   forced = false;
  };
 
- const floorAt = (sx: number, sy: number): [number, number] | null => {
+ // Where a cell's line of sight meets the floor: true, with [x, z] left in `hit`, or false. This runs for every empty
+ // cell in every frame, so it allocates nothing: the eye, turned back into the scene, is worked out once a frame
+ // (`eyeBack`, after the view is set), and the ray's direction in place, by the same sums as a turn back.
+ const hit: [number, number] = [0, 0];
+ let ox = 0, oy = 0, oz = 0;
+ const eyeBack = () => { const v0 = -offX * side, v1 = -offY * side, v2 = FOCAL, yy = v1 * ca + v2 * sa, z1 = -v1 * sa + v2 * ca; ox = v0 * cb - z1 * sb; oy = yy; oz = v0 * sb + z1 * cb; };
+ const floorAt = (sx: number, sy: number) => {
   const dx = sx - W / 2, dy = sy - W / 2, dz = -FOCAL;
-  const back = (v: Vec): Vec => { const yy = v[1] * ca + v[2] * sa, z1 = -v[1] * sa + v[2] * ca; return [v[0] * cb - z1 * sb, yy, v[0] * sb + z1 * cb]; };
-  const o = back([-offX * side, -offY * side, FOCAL]), d = back([dx, dy, dz]);
-  if (Math.abs(d[1]) < 1e-6) return null;
-  const t = -o[1] / d[1];
-  if (t <= 0) return null;
-  return [o[0] + d[0] * t, o[2] + d[2] * t];
+  const yy = dy * ca + dz * sa, z1 = -dy * sa + dz * ca, d0 = dx * cb - z1 * sb, d2 = dx * sb + z1 * cb;
+  if (Math.abs(yy) < 1e-6) return false;
+  const t = -oy / yy;
+  if (t <= 0) return false;
+  hit[0] = ox + d0 * t; hit[1] = oz + d2 * t;
+  return true;
  };
  const light = (x: number, yy: number) => {
   let L = lens > .01 ? lens * pulse(Math.hypot(x - lx, yy - ly), 84) : 0;
@@ -270,6 +276,7 @@ export function startRepHeroArt(art: HTMLElement, scene: Scene, options: { still
  const draw = () => {
   const settle = phase === 'whole' && since < 1.4 ? .1 * Math.exp(-since * 4.5) * Math.sin(since * 15) : 0;
   view(pitch + lean[1]!, yaw + lean[0]!);
+  eyeBack();
 
   // 1. The cubes, drawn small into the buffer, a pixel a cell: red is light, green is the colour (Paper at the
   // middle, Green above it, red below), blue is how much shows (none for a cube's dark core), alpha is how much of
@@ -343,8 +350,8 @@ export function startRepHeroArt(art: HTMLElement, scene: Scene, options: { still
     continue;
    }
    if (streaks[c]! > .03) { square(x, yy, P * .46, .15 + .55 * streaks[c]!, streakTint[c]!); continue; }
-   const f = floorAt(x, yy);
-   if (!f) continue;
+   if (!floorAt(x, yy)) continue;
+   const f = hit;
    const d = Math.max(Math.abs(f[0]), Math.abs(f[1]));
    if (d > reachFloor) continue;
    const keep = keepOf(x, yy), byLie = near(f, ux);
@@ -360,6 +367,7 @@ export function startRepHeroArt(art: HTMLElement, scene: Scene, options: { still
   ctx.clearRect(0, 0, canvas.width, canvas.height);
   if (glow) { ctx.fillStyle = glow; ctx.fillRect(0, 0, canvas.width, canvas.height); }
   for (const [key, list] of batches) {
+   if (!list.length) continue;
    const qa = Math.floor(key / 25), qt = key % 25 - 12;
    let paint = fills.get(qt);
    if (!paint) { const to = qt < 0 ? RED : GREEN; fills.set(qt, paint = `rgb(${PAPER.map((v, n) => Math.round(lerp(v, to[n]!, Math.abs(qt) / 12))).join(',')})`); }
@@ -369,7 +377,8 @@ export function startRepHeroArt(art: HTMLElement, scene: Scene, options: { still
    ctx.fill();
   }
   ctx.globalAlpha = 1;
-  batches.clear();
+  // Each batch keeps its array for the next frame, emptied, rather than a new one every frame.
+  for (const list of batches.values()) list.length = 0;
  };
 
  const step = (dt: number) => {
