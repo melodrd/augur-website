@@ -16,13 +16,13 @@ export const story: Chapter[] = [
   { year: 2025, title: 'Back in public', lead: 'After years of quiet, Augur restarts in the open.', moments: [
     { when: 'Mar', title: 'The restart', text: 'The Lituus Foundation restarts Augur in public. From here on, it funds and coordinates the work.' },
     { when: 'May', title: 'The proposal', text: 'The Foundation proposes Generalized Augur: a universal, permissionless oracle that any application can use. That idea becomes Augur Lituus.' },
-    { when: 'Oct–Dec', title: 'The community calls a fork', text: 'The community raises the 200,000 REP needed to trigger Augur v2’s first live fork.', pool: true },
+    { when: 'Oct–Dec', title: 'The community calls a fork', text: 'The community raises the 200,000\u00a0$REP needed to trigger Augur v2’s first live fork.', pool: true },
   ] },
   { year: 2026, title: 'Words into work', lead: 'The design is published, the build begins and the fork runs live.', moments: [
     { when: 'Jan', title: 'The whitepaper', text: 'The Foundation publishes the design for Augur Lituus, one of the next iterations of Augur’s oracle.' },
     { when: 'Apr', title: 'The build begins', text: 'The Foundation engages ChainSafe, an independent engineering firm, to build Augur Lituus.' },
     { when: 'Jul', title: 'First build milestones', text: 'ChainSafe completes the first milestones, in the open. All of the code is public, and development is in full swing.' },
-    { when: 'Aug', title: 'The Moon Fork', text: 'Augur v2’s fork runs live for the first time, start to finish. A new REP token comes out of it.', fork: true },
+    { when: 'Aug', title: 'The Moon Fork', text: 'Augur v2’s fork runs live for the first time, start to finish. A new $REP token comes out of it.', fork: true },
     { when: 'Now', title: 'The build continues', text: 'The work continues on two fronts. Augur Lituus is being built right now, in the open. And the Lituus Foundation keeps funding Dark Florist, an independent team building its own oracle and prediction market.', now: true },
   ] },
   /** 2027 is one path of goals in order, not dates (owner, 25 November 2026: audits and launch are the fixed

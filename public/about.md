@@ -25,7 +25,7 @@ After years of quiet, Augur restarts in the open.
 
 - **March: The restart.** The Lituus Foundation restarts Augur in public. From here on, it funds and coordinates the work.
 - **May: The proposal.** The Foundation proposes Generalized Augur: a universal, permissionless oracle that any application can use. That idea becomes Augur Lituus.
-- **October to December: The community calls a fork.** The community raises the 200,000 REP needed to trigger Augur v2's first live fork. The fork pool reached 100% of its target, up from 38% at the start of October, and closed, full, by mid-November.
+- **October to December: The community calls a fork.** The community raises the 200,000 $REP needed to trigger Augur v2's first live fork. The fork pool reached 100% of its target, up from 38% at the start of October, and closed, full, by mid-November.
 
 ### 2026: Words into work
 
@@ -34,7 +34,7 @@ The design is published, the build begins and the fork runs live.
 - **January: The whitepaper.** The Foundation publishes the design for Augur Lituus, one of the next iterations of Augur's oracle.
 - **April: The build begins.** The Foundation engages ChainSafe, an independent engineering firm, to build Augur Lituus.
 - **July: First build milestones.** ChainSafe completes the first milestones, in the open. All of the code is public, and development is in full swing.
-- **August: The Moon Fork.** Augur v2's fork runs live for the first time, start to finish. A new REP token comes out of it. 58% of the REP supply moved to the new token: 6.4 million of 11 million REP. Kraken, OKX and Bitpanda moved their customers' balances.
+- **August: The Moon Fork.** Augur v2's fork runs live for the first time, start to finish. A new $REP token comes out of it. 58% of the $REP supply moved to the new token: 6.4 million of 11 million $REP. Kraken, OKX and Bitpanda moved their customers' balances.
 - **Now: The build continues.** The work continues on two fronts. Augur Lituus is being built right now, in the open. And the Lituus Foundation keeps funding Dark Florist, an independent team building its own oracle and prediction market.
 
 ### 2027: Going live
