@@ -8,7 +8,7 @@ import Prose from '../../../components/content/Prose.astro';
 import SectionRail from '../../../components/content/SectionRail.astro';
 import PagerNav from '../../../components/content/PagerNav.astro';
 import Icon from '../../../components/primitives/Icon.astro';
-import { augurV2, getSections, sectionHeading, sectionLabel, sectionMarkdownPath, sectionPath, sectionTitle, type Section } from '../../../data/whitepapers';
+import { augurV2, getSections, sectionHeading, sectionLabel, sectionMarkdownPath, sectionMeta, sectionPath, sectionTitle, type Section } from '../../../data/whitepapers';
 // The Augur v2 whitepaper web edition at its old URLs: /whitepapers/augur-v2/ (contents, index.md) and
 // /whitepapers/augur-v2/<file>/. Each file's Markdown source is also served at <file>.md ([slug].md.ts).
 
@@ -29,7 +29,7 @@ const crumbs = [{ label: 'Whitepapers', href: '/whitepapers/' }, ...(isContents 
 const items = reading.map(item => ({ href: sectionPath(item), label: sectionLabel(item), current: item.id === section.id }));
 const pagerLink = (item: Section | undefined, kicker: string) => item && { href: sectionPath(item), kicker, title: sectionTitle(item) };
 ---
-<PageLayout title={`${title} | ${augurV2.shortTitle}`} description={augurV2.description}>
+<PageLayout title={sectionMeta[section.id]?.title ?? `${title} | ${augurV2.shortTitle}`} description={sectionMeta[section.id]?.description ?? augurV2.description}>
  <ArticleHeader crumbs={crumbs}>
   <div class="edition">
    <p>{augurV2.shortTitle} · Release {augurV2.release} (<code>{augurV2.sourceRevision.slice(0, 7)}</code>)</p>

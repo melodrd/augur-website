@@ -1,7 +1,11 @@
 ---
 import PageLayout from '../layouts/PageLayout.astro';
 import Home from '../components/home/Home.astro';
+import { homeCopy } from '../components/home/data/homepage';
+// The description is the hero's own two sentences, its lead and its intro (homepage.ts), so search results say
+// what the page says; the lead alone (58 characters) did not say what Augur is.
+const description = `Real-world answers for onchain apps, controlled by no one. ${homeCopy.hero.intro}`;
 ---
-<PageLayout intro>
+<PageLayout intro description={description}>
  <Home/>
 </PageLayout>

@@ -18,6 +18,9 @@ interface Props { post: Post; posts: Post[] }
 const { post, posts } = Astro.props;
 const { Content, headings } = await render(post);
 const { title, description, author, publishDate, updatedDate, topic, featuredImage } = post.data;
+// The browser title stays within 60 characters: "| Augur blog" where it fits, then "| Augur", then the post's
+// own title, which names Augur in every long case.
+const pageTitle = [`${title} | Augur blog`, `${title} | Augur`].find(candidate => candidate.length <= 60) ?? title;
 // "On this page" lists the sections (h2s) only, and needs at least two to be worth showing; the rail keeps its
 // column either way.
 const contents = headings.filter(heading => heading.depth === 2);
@@ -31,7 +34,7 @@ const shareImage = { path: shareCover.src, width: Number(shareCover.attributes.w
 // What the share buttons copy, once per page. "<" is escaped so the text can't close the element.
 const shareData = JSON.stringify({ markdown: postMarkdown(post, Astro.site!), url }).replace(/</g, '\\u003c');
 ---
-<PageLayout title={`${title} | Augur blog`} description={description} image={shareImage} article={{ published: publishDate, modified: updated }} feed contactCopy={blogContact(true)}>
+<PageLayout title={pageTitle} description={description} image={shareImage} article={{ published: publishDate, modified: updated }} feed contactCopy={blogContact(true)}>
  <BlogMotion />
  <script type="application/json" id="post-share-data" is:inline set:html={shareData}></script>
  <div class="read-progress" aria-hidden="true"><span data-read-progress></span></div>

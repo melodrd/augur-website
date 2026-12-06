@@ -4,7 +4,7 @@ import Button from '../components/primitives/Button.astro';
 // Builds to dist/404.html. Workers static assets (`assets.not_found_handling` in wrangler.jsonc) and GitHub
 // Pages both serve it, with status 404, for any path that matches no file, so its links must be root-relative.
 ---
-<PageLayout title="Page not found | Augur" description="This page doesn’t exist on augur.net." noindex canonical={false}>
+<PageLayout title="Page not found | Augur" description="There’s no page at this address on augur.net. It may have moved, or the link may be mistyped. Go back to the homepage or read the FAQ." noindex canonical={false}>
  <section class="not-found site-container">
   <h1>Page not found</h1>
   <p>There’s no page at this address. It may have moved, or the link may be mistyped.</p>
