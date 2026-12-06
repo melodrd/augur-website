@@ -5,7 +5,8 @@ import { links } from './links';
  * site.ts and links.ts, the logo in public/brand/kit, and each post's own frontmatter. PageLayout prints it. */
 type Thing = Record<string, unknown>;
 
-const origin = 'https://www.augur.net';
+// The site's address, from astro.config.mjs (`site`), as the canonical and Open Graph URLs take it.
+const origin = new URL(import.meta.env.SITE).origin;
 const organizationId = `${origin}/#organization`;
 
 export const organization: Thing = {
