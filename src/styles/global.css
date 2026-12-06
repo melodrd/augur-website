@@ -128,6 +128,31 @@ hr { border:0; margin-block:3rem; }
   .page-field .field-light { @apply absolute top-0 left-0 size-[5px] bg-paper opacity-0; }
   .page-field .field-light.is-green { @apply bg-signal; }
 }
+/* The arrival of a page hero (Products, $REP), armed before the first paint by src/motion/arrive.js: on wide screens
+   the headline comes up out of a mask a line at a time, on narrow ones as one block, and the sentence follows. The
+   start state belongs to the animation (`backwards`), so the first painted frame is already its start and nothing
+   flashes; the hero's picture waits hidden until its canvas has drawn, or shows its still after 3 s if it never does. */
+/* The mask is the line's own clip, its bottom edge rising with the line so the edge stays put, and it ends at an
+   inset() (clip-path cannot blend into `none`, which would pop the line in halfway); the -.25em top and bottom
+   keep ascenders and descenders whole, and the clip goes when the animation ends. */
+@keyframes arrive-line {
+  from { clip-path:inset(-.25em 0 100% 0); transform:translateY(var(--arrive-rise,100%)); }
+  to { clip-path:inset(-.25em 0 -.25em 0); transform:none; }
+}
+@keyframes arrive-lead { from { opacity:0; transform:translateY(16px); } }
+@keyframes arrive-still { from { opacity:0; } to { opacity:1; } }
+@media (prefers-reduced-motion:no-preference) {
+  [data-arrive] [data-arrive-lead] { animation:arrive-lead 500ms var(--augur-ease-hero) 400ms backwards; }
+  [data-arrive] [data-arrive-art]:not([data-drawn]) img { animation:arrive-still 1ms 3s both; }
+}
+@media (prefers-reduced-motion:no-preference) and (min-width:1024px) {
+  [data-arrive] [data-arrive-title] > span { animation:arrive-line 550ms var(--augur-ease-hero) 100ms backwards; }
+  [data-arrive] [data-arrive-title] > span:nth-child(2) { animation-delay:180ms; }
+  [data-arrive] [data-arrive-title] > span:nth-child(3) { animation-delay:260ms; }
+}
+@media (prefers-reduced-motion:no-preference) and (max-width:1023px) {
+  [data-arrive] [data-arrive-title] { --arrive-rise:28px; animation:arrive-line 550ms var(--augur-ease-hero) 100ms backwards; }
+}
 @media (max-width:1200px) { .section-heading { gap:48px; } }
 @media (max-width:1023px) { .section-heading { grid-template-columns:1fr; gap:24px; } }
 @media (prefers-reduced-motion:reduce) {

@@ -17,39 +17,34 @@ import { overview } from '../../data/product-page';
  * "Remove the 'drag to turn it' text"); the pointer over it is a hand.
  * The markup is a still of the finished block, rendered from the same code at twice the picture's size
  * (/images/products/overview-block.webp, on Navy), which no JavaScript and print show; the canvas hides it once it
- * has drawn. Re-render the still whenever the drawing changes. */
+ * has drawn. Re-render the still whenever the drawing changes.
+ * The words rise on the first visit in a tab only, armed before the first paint (src/motion/arrive.js) and played by
+ * CSS (global.css), so the hero never paints finished and then jumps back to its start. On that first visit the
+ * picture starts empty and the pieces stream in; on any later one the canvas starts on the still's own frame. */
+import arriveScript from '../../motion/arrive.js?raw';
 ---
 <section class="po" aria-labelledby="po-title" data-overview>
+ <script is:inline set:html={arriveScript}></script>
  <div class="site-container po-inner">
   <div class="po-copy">
-   <h1 id="po-title" class="po-title" data-title>{overview.title.map(line => <span>{line} </span>)}</h1>
-   <p class="lead augur-type-editorial-lead" data-lead>{overview.text}</p>
+   <h1 id="po-title" class="po-title" data-arrive-title>{overview.title.map(line => <span>{line} </span>)}</h1>
+   <p class="lead augur-type-editorial-lead" data-arrive-lead>{overview.text}</p>
   </div>
-  <div class="po-art" data-art aria-hidden="true">
+  <div class="po-art" data-art data-arrive-art aria-hidden="true">
    <img class="po-still" src="/images/products/overview-block.webp" alt="" width="1160" height="1160" decoding="async" />
   </div>
  </div>
 </section>
 <script>
- import { animate, stagger } from 'motion';
  import { startOverviewArt } from './overview-art';
  const section = document.querySelector<HTMLElement>('[data-overview]');
- if (section) {
-  const find = (name: string) => section.querySelector<HTMLElement>(`[data-${name}]`)!;
-  // The picture looks after itself, reduced motion included.
-  startOverviewArt(find('art'));
-  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
-   const title = find('title'), lead = find('lead');
-   const ease = [.22, .61, .36, 1] as const;
-   const clear = (...elements: HTMLElement[]) => requestAnimationFrame(() => elements.forEach(element => { element.style.transform = ''; element.style.opacity = ''; element.style.clipPath = ''; }));
-   // The words: the headline comes up out of a mask, a line at a time, and the sentence follows it.
-   const wide = matchMedia('(min-width:1024px)').matches;
-   const lines = wide ? [...title.querySelectorAll<HTMLElement>('span')] : [title];
-   lines.forEach(line => { line.style.clipPath = 'inset(0 0 100% 0)'; });
-   lead.style.opacity = '0';
-   animate(lines, { clipPath: ['inset(0 0 100% 0)', 'inset(0 0 0% 0)'], y: wide ? ['100%', '0%'] : [28, 0] }, { duration: .55, delay: stagger(.08, { startDelay: .1 }), ease }).then(() => clear(...lines));
-   animate(lead, { opacity: [0, 1], y: [16, 0] }, { duration: .5, delay: .4, ease }).then(() => clear(lead));
-  }
+ const art = section?.querySelector<HTMLElement>('[data-art]');
+ if (section && art) {
+  // The picture looks after itself, reduced motion included. It builds from empty only while the arrival keeps the
+  // still hidden; otherwise it starts on the still's frame, so the swap from still to canvas shows no jump.
+  const still = art.querySelector('img');
+  const fresh = section.hasAttribute('data-arrive') && !!still && Number(getComputedStyle(still).opacity) < .5;
+  startOverviewArt(art, fresh ? {} : { from: 'still' });
  }
 </script>
 <style>

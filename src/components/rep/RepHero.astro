@@ -11,45 +11,39 @@ import { hero } from '../../data/rep';
  * its timing and what the reader can do with it are in hero-art.ts; the amounts are the whitepaper's example, one
  * cube to 3 $REP (rep.ts).
  * The words come in as the Products hero's do: the headline rises out of a mask a line at a time, and the sentence
- * follows. Nothing on the page says the picture can be handled; the pointer over it is a hand.
+ * follows, on the first visit in a tab only; the arrival is armed before the first paint (src/motion/arrive.js) and
+ * played by CSS (global.css), so the hero never paints finished and then jumps back to its start. On that first
+ * visit the picture starts empty and builds; on any later one the canvas starts on the still's own frame and plays
+ * on from there. Nothing on the page says the picture can be handled; the pointer over it is a hand.
  * The markup is a still of the picture just after the payout, rendered from the same code at twice the picture's size
  * (/images/rep/hero-stakes.webp, on Navy), which no JavaScript and print show; the canvas hides it once it has
  * drawn. Re-render the still whenever the drawing changes. The picture is hidden from assistive technology: the
  * title and the sentence say what it shows. */
 const { art } = hero;
+import arriveScript from '../../motion/arrive.js?raw';
 ---
 <section class="rh" aria-labelledby="rh-title" data-rep-hero>
+ <script is:inline set:html={arriveScript}></script>
  <div class="site-container rh-inner">
   <div class="rh-copy">
-   <h1 id="rh-title" class="rh-title" data-title>{hero.title.map(line => <span>{line} </span>)}</h1>
-   <p class="lead augur-type-editorial-lead" data-lead>{hero.lead}</p>
+   <h1 id="rh-title" class="rh-title" data-arrive-title>{hero.title.map(line => <span>{line} </span>)}</h1>
+   <p class="lead augur-type-editorial-lead" data-arrive-lead>{hero.lead}</p>
   </div>
-  <div class="rh-art" data-art data-scene={JSON.stringify(art)} aria-hidden="true">
+  <div class="rh-art" data-art data-arrive-art data-scene={JSON.stringify(art)} aria-hidden="true">
    <img class="rh-still" src="/images/rep/hero-stakes.webp" alt="" width="1160" height="1160" decoding="async" />
   </div>
  </div>
 </section>
 <script>
- import { animate, stagger } from 'motion';
  import { startRepHeroArt, type Scene } from './hero-art';
  const section = document.querySelector<HTMLElement>('[data-rep-hero]');
- if (section) {
-  const find = (name: string) => section.querySelector<HTMLElement>(`[data-${name}]`)!;
-  const art = find('art');
-  // The picture looks after itself, reduced motion included.
-  startRepHeroArt(art, JSON.parse(art.dataset.scene!) as Scene);
-  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
-   const title = find('title'), lead = find('lead');
-   const ease = [.22, .61, .36, 1] as const;
-   const clear = (...elements: HTMLElement[]) => requestAnimationFrame(() => elements.forEach(element => { element.style.transform = ''; element.style.opacity = ''; element.style.clipPath = ''; }));
-   // The words: the headline comes up out of a mask, a line at a time, and the sentence follows it.
-   const wide = matchMedia('(min-width:1024px)').matches;
-   const lines = wide ? [...title.querySelectorAll<HTMLElement>('span')] : [title];
-   lines.forEach(line => { line.style.clipPath = 'inset(0 0 100% 0)'; });
-   lead.style.opacity = '0';
-   animate(lines, { clipPath: ['inset(0 0 100% 0)', 'inset(0 0 0% 0)'], y: wide ? ['100%', '0%'] : [28, 0] }, { duration: .55, delay: stagger(.08, { startDelay: .1 }), ease }).then(() => clear(...lines));
-   animate(lead, { opacity: [0, 1], y: [16, 0] }, { duration: .5, delay: .4, ease }).then(() => clear(lead));
-  }
+ const art = section?.querySelector<HTMLElement>('[data-art]');
+ if (section && art) {
+  // The picture looks after itself, reduced motion included. It builds from empty only while the arrival keeps the
+  // still hidden; otherwise it starts on the still's frame, so the swap from still to canvas shows no jump.
+  const still = art.querySelector('img');
+  const fresh = section.hasAttribute('data-arrive') && !!still && Number(getComputedStyle(still).opacity) < .5;
+  startRepHeroArt(art, JSON.parse(art.dataset.scene!) as Scene, fresh ? {} : { from: 'still' });
  }
 </script>
 <style>

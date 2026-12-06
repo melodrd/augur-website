@@ -79,7 +79,7 @@ const glide = (x: number) => { const t = clamp(x); return t < .5 ? 4 * t * t * t
 
 type Phase = 'empty' | 'stake' | 'wait' | 'verdict' | 'pay' | 'whole' | 'fade' | 'back';
 
-export function startRepHeroArt(art: HTMLElement, scene: Scene, options: { still?: boolean } = {}): (() => void) | undefined {
+export function startRepHeroArt(art: HTMLElement, scene: Scene, options: { still?: boolean; from?: 'still' } = {}): (() => void) | undefined {
  const canvas = document.createElement('canvas'), ctx = canvas.getContext('2d');
  const buffer = document.createElement('canvas'), bctx = buffer.getContext('2d', { willReadFrequently: true });
  if (!ctx || !bctx) return;
@@ -162,7 +162,9 @@ export function startRepHeroArt(art: HTMLElement, scene: Scene, options: { still
   return true;
  };
 
- let phase: Phase = 'empty', since = .2, clock = 0, forced = false;
+ // `from: 'still'` starts the loop on the frame the page's still shows (just after the payout, the fifth cube still
+ // red), so the canvas takes over from the still without a jump; it then fades the fifth, holds and plays again.
+ let phase: Phase = options.from === 'still' ? 'pay' : 'empty', since = options.from === 'still' ? burnAt : .2, clock = 0, forced = false;
  let yaw = TURN, pitch = REST, spin = 0, held = false, over = false;
  const lean = [0, 0], aim = [0, 0];
  let lens = 0, lx = 0, ly = 0, px = 0, py = 0, waveAt = -9, wx = 0, wy = 0, power = 0;
@@ -400,7 +402,9 @@ export function startRepHeroArt(art: HTMLElement, scene: Scene, options: { still
   if (!mounted) {
    if (!size()) return;
    art.append(canvas); mounted = true;
-   art.dataset.drawn = '';
+   // Drawn once before the still is hidden, so a hero that mounts off screen (a reload scrolled down, a #link)
+   // never shows an empty canvas when the reader scrolls back up.
+   draw(); art.dataset.drawn = '';
   }
   // The one frame: the four across, Green, and the fifth still red where the lie stood, just before it fades.
   if (reduced.matches || options.still) {

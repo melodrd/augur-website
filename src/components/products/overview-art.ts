@@ -98,7 +98,7 @@ const BURST = Math.max(...pieces.map(piece => piece.out)) + T.burst;
 
 type Phase = 'empty' | 'build' | 'close' | 'whole' | 'fade' | 'burst';
 
-export function startOverviewArt(art: HTMLElement, options: { still?: boolean } = {}): (() => void) | undefined {
+export function startOverviewArt(art: HTMLElement, options: { still?: boolean; from?: 'still' } = {}): (() => void) | undefined {
  const canvas = document.createElement('canvas'), ctx = canvas.getContext('2d');
  const buffer = document.createElement('canvas'), bctx = buffer.getContext('2d', { willReadFrequently: true });
  if (!ctx || !bctx) return;
@@ -127,8 +127,11 @@ export function startOverviewArt(art: HTMLElement, options: { still?: boolean } 
  };
 
  // The state of the picture.
- let phase: Phase = options.still ? 'whole' : 'empty', since = options.still ? 99 : .2, clock = 0, forced = false;
- let yaw = TURN, pitch = REST, spin = 0, gap = options.still ? TIGHT : OPEN, held = false, over = false;
+ // `from: 'still'` starts the loop on the frame the page's still shows (the block finished and Green, past its
+ // bounce), so the canvas takes over from the still without a jump; it then holds, fades and comes in again.
+ const settledStart = options.still || options.from === 'still';
+ let phase: Phase = settledStart ? 'whole' : 'empty', since = options.still ? 99 : settledStart ? 1.4 : .2, clock = 0, forced = false;
+ let yaw = TURN, pitch = REST, spin = 0, gap = settledStart ? TIGHT : OPEN, held = false, over = false;
  const lean = [0, 0], aim = [0, 0];
  // The pointer's light, and the square wave of light from a click or from the block settling.
  let lens = 0, lx = 0, ly = 0, px = 0, py = 0, waveAt = -9, wx = 0, wy = 0, power = 0;
@@ -364,7 +367,9 @@ export function startOverviewArt(art: HTMLElement, options: { still?: boolean } 
   if (!mounted) {
    if (!size()) return;
    art.append(canvas); mounted = true;
-   art.dataset.drawn = '';
+   // Drawn once before the still is hidden, so a hero that mounts off screen (a reload scrolled down, a #link)
+   // never shows an empty canvas when the reader scrolls back up.
+   draw(); art.dataset.drawn = '';
   }
   if (reduced.matches || options.still) {
    if (raf) cancelAnimationFrame(raf);
