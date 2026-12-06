@@ -1,7 +1,9 @@
 /* The first-visit veil (page-intro.js): Navy over everything, the glyph, and a Green line that draws under it
-   while the fonts load; it dissolves as the hero's arrival starts. The page's own animations wait under it. */
+   while the fonts load; it dissolves as the hero's arrival starts. The page's own animations wait under it.
+   This sheet is inlined before the site's tokens load, so its curves are written out; each is one of the named
+   easings in src/motion/timelines.ts: .22,.61,.36,1 is `reveal`, .45,0,.2,1 `draw`, .16,1,.3,1 `settle`. */
 :root[data-intro]::before{content:'';position:fixed;inset:0;z-index:2147483646;background:#0e0e21 url(/brand/kit/glyph/augur-glyph-reversed.svg) center calc(50% - 12px)/44px auto no-repeat;pointer-events:none;transition:opacity 520ms cubic-bezier(.22,.61,.36,1)}
-:root[data-intro]::after{content:'';position:fixed;left:calc(50% - 28px);top:calc(50% + 30px);width:56px;height:2px;z-index:2147483647;background:#2ae7a8;transform:scaleX(0);transform-origin:left;pointer-events:none;animation:page-intro-line 1100ms cubic-bezier(.45,0,.2,1) 120ms forwards;transition:opacity 240ms ease-out}
+:root[data-intro]::after{content:'';position:fixed;left:calc(50% - 28px);top:calc(50% + 30px);width:56px;height:2px;z-index:2147483647;background:#2ae7a8;transform:scaleX(0);transform-origin:left;pointer-events:none;animation:page-intro-line 1100ms cubic-bezier(.45,0,.2,1) 120ms forwards;transition:opacity 240ms cubic-bezier(.22,.61,.36,1)}
 :root[data-intro=lifting]::before,:root[data-intro=lifting]::after{opacity:0}
 :root[data-intro=loading] .home-hero,:root[data-intro=loading] .home-hero *,:root[data-intro=loading] .home-hero *::before,:root[data-intro=loading] .home-hero *::after{animation-play-state:paused!important}
 @keyframes page-intro-line{to{transform:scaleX(1)}}
@@ -14,7 +16,7 @@
 :root[data-intro-played] .home-hero[data-hero-arrival=entering] [data-hero-line]:nth-of-type(2){animation-delay:540ms}
 :root[data-intro-played] .home-hero[data-hero-arrival=entering] [data-hero-line]:nth-of-type(3){animation-delay:630ms}
 :root[data-intro-played] .home-hero[data-hero-arrival=entering] .hero-support{animation:page-intro-rise-soft 700ms cubic-bezier(.16,1,.3,1) 820ms backwards}
-:root[data-intro-played] .home-hero[data-hero-arrival=entering] .hero-actions{animation:page-intro-fade 500ms ease-out 1080ms backwards}
+:root[data-intro-played] .home-hero[data-hero-arrival=entering] .hero-actions{animation:page-intro-fade 500ms cubic-bezier(.22,.61,.36,1) 1080ms backwards}
 :root[data-intro-played] .home-hero .hero-emphasis::after{animation-delay:1350ms,2900ms}
 @keyframes page-intro-rise{from{opacity:0;transform:translateY(28px)}}
 @keyframes page-intro-rise-soft{from{opacity:0;transform:translateY(12px)}}

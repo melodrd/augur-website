@@ -26,6 +26,8 @@ const curve = (x1: number, y1: number, x2: number, y2: number) => {
   const f = (a: number, c: number, t: number) => 3 * (1 - t) * (1 - t) * t * a + 3 * (1 - t) * t * t * c + t * t * t;
   return { css: `cubic-bezier(${x1},${y1},${x2},${y2})`, at(u: number) { let lo = 0, hi = 1; for (let i = 0; i < 40; i++) { const m = (lo + hi) / 2; if (f(x1, x2, m) < u) lo = m; else hi = m; } return f(y1, y2, (lo + hi) / 2); } };
 };
+// The throw's arc: IN and OUT are the two halves of an exact parabola (rise slows, fall speeds up), and SINE the
+// beam's swing; physics, so on purpose outside the site's named easings.
 const IN = curve(.33333, 0, .66667, .33333), OUT = curve(.33333, .66667, .66667, 1), SINE = curve(.37, 0, .63, 1);
 const ease = new Map([[IN.css, IN.at], [OUT.css, OUT.at], [SINE.css, SINE.at], [E.lin, (u: number) => u]]);
 const spring = (t: number, a: number, z: number): Key[] => [[t, { r: a }, E.lin], [t + 380, { r: r2(a + (z - a) * 1.18) }, OUT.css], [t + 640, { r: r2(a + (z - a) * .95) }, SINE.css], [t + 860, { r: z }, SINE.css]];
