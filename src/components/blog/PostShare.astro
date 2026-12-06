@@ -69,7 +69,7 @@ const showCopy = `if('noModule' in HTMLScriptElement.prototype&&(navigator.clipb
  });
 </script>
 <style>
- .share-action{position:relative;display:inline-flex;align-items:center;gap:10px;background:none;color:var(--foreground);text-decoration:none;cursor:pointer;transition:color 140ms ease-out,border-color 140ms ease-out,background-color 140ms ease-out}
+ .share-action{position:relative;display:inline-flex;align-items:center;gap:10px;background:none;color:var(--foreground);text-decoration:none;cursor:pointer;transition:color 140ms var(--augur-ease-reveal),border-color 140ms var(--augur-ease-reveal),background-color 140ms var(--augur-ease-reveal)}
  .share-action[hidden]{display:none}
  .share-action:focus-visible{outline:2px solid var(--ring);outline-offset:2px}
  .share-action :global(.web-icon),.share-action :global(.web-icon svg){width:16px;height:16px}
@@ -81,7 +81,7 @@ const showCopy = `if('noModule' in HTMLScriptElement.prototype&&(navigator.clipb
  .compact .share-action:hover{color:var(--foreground);border-color:var(--brand-hover-edge);background:var(--web-tile)}
  .compact .share-action[data-state=done]{color:var(--primary);border-color:var(--primary)}
  .compact .label,.compact .offsite{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
- .compact .share-action::after{content:attr(data-tip);position:absolute;bottom:calc(100% + 8px);left:50%;transform:translate(-50%,4px);padding:5px 9px;border:1px solid var(--outline);background:var(--web-tile);color:var(--foreground);font:600 12px/16px var(--font-heading);white-space:nowrap;opacity:0;pointer-events:none;transition:opacity 140ms ease-out,transform 140ms ease-out}
+ .compact .share-action::after{content:attr(data-tip);position:absolute;bottom:calc(100% + 8px);left:50%;transform:translate(-50%,4px);padding:5px 9px;border:1px solid var(--outline);background:var(--web-tile);color:var(--foreground);font:600 12px/16px var(--font-heading);white-space:nowrap;opacity:0;pointer-events:none;transition:opacity 140ms var(--augur-ease-reveal),transform 140ms var(--augur-ease-reveal)}
  .compact .share-action:is(:hover,:focus-visible,[data-state])::after{opacity:1;transform:translate(-50%,0)}
  /* The outer tooltips line up with their button's outer edge, so neither reaches past the screen edge (a hidden
     tooltip still counts towards the page's width) when the buttons sit at either end of the line. */

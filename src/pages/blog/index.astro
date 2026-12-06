@@ -44,6 +44,7 @@ const filters: { value: Topic | 'all'; label: string }[] = [
  </section>
 </PageLayout>
 <script>
+ import { easing } from '../../motion/timelines';
  const tools=document.querySelector<HTMLElement>('[data-blog-tools]');
  const featured=document.querySelector<HTMLElement>('[data-blog-featured]');
  const section=document.querySelector<HTMLElement>('[data-blog-posts]');
@@ -130,7 +131,7 @@ const filters: { value: Topic | 'all'; label: string }[] = [
    const top=tools.getBoundingClientRect().top+scrollY-120;
    if(scrollY>top)scrollTo({top,behavior:'auto'});
    heading.focus({preventScroll:true});
-   if(!reduced.matches)grid?.animate([{opacity:0,transform:'translateY(10px)'},{opacity:1,transform:'none'}],{duration:280,easing:'cubic-bezier(.22,.61,.36,1)'});
+   if(!reduced.matches)grid?.animate([{opacity:0,transform:'translateY(10px)'},{opacity:1,transform:'none'}],{duration:280,easing:easing.reveal});
   });
   addEventListener('popstate',()=>{read();apply();});
   read();
@@ -164,7 +165,7 @@ const filters: { value: Topic | 'all'; label: string }[] = [
   text-align: left;
   white-space: nowrap;
   cursor: pointer;
-  transition: color 140ms ease-out;
+  transition: color 140ms var(--augur-ease-reveal);
  }
  /* The homepage's three-step corner lives on the background so the focus ring stays visible. */
  .topics button::before {
@@ -185,7 +186,7 @@ const filters: { value: Topic | 'all'; label: string }[] = [
    100% 100%,
    0 100%
   );
-  transition: background-color 140ms ease-out;
+  transition: background-color 140ms var(--augur-ease-reveal);
  }
  .topics button:hover::before,
  .topics button[aria-pressed=true]::before {
@@ -215,7 +216,7 @@ const filters: { value: Topic | 'all'; label: string }[] = [
  .featured-post[hidden]{display:none}
  .all-posts{padding-block:56px 120px}
  /* Topic changes: a short glide for cards that move, a fade for the rest. */
- :global(html[data-blog-transition]::view-transition-group(*)){animation-duration:320ms;animation-timing-function:cubic-bezier(.22,.61,.36,1)}
+ :global(html[data-blog-transition]::view-transition-group(*)){animation-duration:320ms;animation-timing-function:var(--augur-ease-reveal)}
  :global(html[data-blog-transition]::view-transition-old(root)),:global(html[data-blog-transition]::view-transition-new(root)){animation:none}
  .post-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;list-style:none;margin:0;padding:0}
  .post-grid>li[hidden]{display:none}
@@ -225,7 +226,7 @@ const filters: { value: Topic | 'all'; label: string }[] = [
     rules reach in with :global. */
  .pager{display:flex;justify-content:center;align-items:center;gap:8px;margin-top:56px}
  .pager[hidden]{display:none}
- .pager :global(:is(a,span)){display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border:1px solid var(--border-quiet);font:600 15px/22px var(--font-heading);color:var(--muted-foreground);text-decoration:none;transition:color 140ms ease-out,border-color 140ms ease-out}
+ .pager :global(:is(a,span)){display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border:1px solid var(--border-quiet);font:600 15px/22px var(--font-heading);color:var(--muted-foreground);text-decoration:none;transition:color 140ms var(--augur-ease-reveal),border-color 140ms var(--augur-ease-reveal)}
  .pager :global(a:hover){color:var(--foreground);border-color:var(--brand-hover-edge)}
  .pager :global(a:focus-visible){outline:2px solid var(--ring);outline-offset:2px}
  .pager :global(a[aria-current=page]){background:var(--primary);border-color:var(--primary);color:var(--primary-foreground)}

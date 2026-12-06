@@ -22,7 +22,7 @@ const { title, description, publishDate, topic, featuredImage } = post.data;
  /* Every card is a faint square panel: a quiet outline that turns green on hover, the cover flush at the top, the
     text padded below. Cards in a row share a height, and the date line sits at the bottom so it lines up across
     the row whatever the title's length. */
- .post-card{position:relative;display:flex;flex-direction:column;min-width:0;height:100%;border:1px solid var(--border-quiet);background:color-mix(in srgb,var(--web-quiet) 50%,transparent);transition:border-color 180ms ease-out}
+ .post-card{position:relative;display:flex;flex-direction:column;min-width:0;height:100%;border:1px solid var(--border-quiet);background:color-mix(in srgb,var(--web-quiet) 50%,transparent);transition:border-color 180ms var(--augur-ease-reveal)}
  .cover{display:block;width:100%;height:auto;aspect-ratio:1200/630;object-fit:cover;background:var(--web-quiet)}
  .body{flex:1;display:flex;flex-direction:column;gap:12px;min-width:0;padding:20px 22px 22px}
  .meta{display:flex;flex-wrap:wrap;align-items:center;gap:4px 0;margin-top:auto;font-size:14px;line-height:20px;color:var(--muted-foreground)}
