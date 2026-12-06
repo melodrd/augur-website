@@ -12,15 +12,6 @@ export const easing = {
 export const timing = { hover:180, fadeOut:160, panel:320, longPanel:850, stagger:110 } as const;
 /** A named easing as the four numbers the motion package's `ease` takes. */
 export const curve = (name: keyof typeof easing) => easing[name].match(/-?[\d.]+/g)!.map(Number) as [number, number, number, number];
-/** The moment, as a fraction of the duration, at which a cubic-bezier easing
- * whose output rises steadily reaches `progress`. */
-export function timeAt(curve:string,progress:number){
- const [x1=0,y1=0,x2=1,y2=1]=(curve.match(/-?[\d.]+/g)??[]).map(Number);
- const at=(a:number,b:number,s:number)=>3*(1-s)**2*s*a+3*(1-s)*s**2*b+s**3;
- let low=0,high=1;
- for(let step=0;step<24;step++){const mid=(low+high)/2;if(at(y1,y2,mid)<progress)low=mid;else high=mid;}
- return at(x1,x2,(low+high)/2);
-}
 /** Sitewide field (owner, 19 Oct 2026): cells within `margin` px of text or an object stay empty; full-width
  * bands darker than `bandLuminance` count as background. A `density` share of the rest hold a 3 px square,
  * `green` of them Green, in `steps` opacity steps across `paperOpacity` / `greenOpacity`; redrawn `debounce`

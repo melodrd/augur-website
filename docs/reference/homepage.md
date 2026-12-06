@@ -58,7 +58,7 @@ Deploy, database, export and removal commands are in [deploy](../guides/deploy.m
 ## Interactions and assets
 
 
-[timelines.ts](../../src/motion/timelines.ts) holds shared timing; the homepage's [motion](../../src/components/home/motion/) folder defines its timelines. Reuse [play-once.ts](../../src/motion/play-once.ts) to preserve session and visibility behavior. In development, [debug.ts](../../src/motion/debug.ts) supports `?motion=slow` for five-times-longer timings and `?motion=replay` for replay comparisons. Production ignores both controls.
+[timelines.ts](../../src/motion/timelines.ts) holds shared timing; the homepage's [motion](../../src/components/home/motion/) folder defines its timelines. Reuse [seen.ts](../../src/motion/seen.ts) so an entrance plays once per tab session, and the shared section reveal ([Reveal.astro](../../src/components/content/Reveal.astro)) for sections that settle in as the reader reaches them. In development, [debug.ts](../../src/motion/debug.ts) supports `?motion=slow` for five-times-longer timings and `?motion=replay` for replay comparisons. Production ignores both controls.
 
 [tabs.ts](../../src/motion/tabs.ts) reveals a selected panel after explicit interaction at widths up to 767px. [FaqItem.astro](../../src/components/content/FaqItem.astro) similarly reveals an opened question. Scrolling respects reduced-motion preferences.
 

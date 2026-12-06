@@ -7,7 +7,7 @@
 // the band is in view; while the heading row above it is still settling in (reveal.js), it waits for the lead to land,
 // so the answer comes after the question. Already on screen when this runs: the settled band. Reduced motion, print and
 // page hide settle it. Timings from timelines.ts (ribbonTimeline, easing), written in at build time (inline.ts);
-// timeAt is timelines.ts's, copied.
+// timeAt finds the moment a curve reaches a given share of its way.
 (() => {
 const T = __RIBBON__, E = T.easing, R = T.timeline;
 const band = document.querySelector('[data-answer-band]'), text = band?.querySelector('[data-answer]');
