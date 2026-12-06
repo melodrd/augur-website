@@ -27,7 +27,8 @@ export const story: Chapter[] = [
   ] },
   /** 2027 is one path of goals in order, not dates (owner, 25 November 2026: audits and launch are the fixed
    * points; the earlier REP, integrators and growth goals read as departments and were dropped). Finishing the
-   * build is the Q2 2026 report's current work (dispute resolution and forking). Testing, audits and launch are
+   * build, the Q2 2026 report's current work, is 2026's "Now" step, so 2027 no longer repeats it (melo, 6 December
+   * 2026). Testing, audits and launch are
    * the homepage roadmap's (src/components/home/data/roadmap.ts). A step on resolving the first question,
    * which carried the year's picture, was removed at the owner's request (25 November 2026), and its sketch went
    * on 26 November 2026. A picture of the launch step built that day (Augur Lituus dropping into a row of mainnet
@@ -40,7 +41,6 @@ export const story: Chapter[] = [
    * 2026); no published report states it. */
   { year: 2027, title: 'Going live', lead: 'The last mile. Ship it, prove it, and make sure everyone knows.', future: true, moments: [
     { when: 'Underway', title: 'Explain it', text: 'Explain Augur from the beginning: the problem few people see yet, why it matters, and how Augur Lituus solves it. Stay active on socials, and publish guides and explainers for traders, builders and newcomers.' },
-    { when: 'Underway', title: 'Finish the build', text: 'Finish building the smart contracts behind Augur Lituus, with ChainSafe, in the open.' },
     { when: 'Next', title: 'Get it audited', text: 'Put the smart contracts through testing and independent audits. Nothing launches until they pass.', audit: true },
     { when: 'Next', title: 'Make the case', text: 'Put Augur in the conversation, through press, podcasts and conference talks, and in the room with the partners and integrators who will build on it.' },
     { when: 'Launch', title: 'Deploy it on mainnet', text: 'Deploy Augur Lituus on mainnet. From then on, anyone can ask and get truth onchain, and no one owns the answer.' },

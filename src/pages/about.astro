@@ -54,22 +54,25 @@ const ballot = [
 // not the app, nor the people answering, nor the Foundation: "us" is the page's own voice, as in "Don't take our
 // word for it"); the homepage's Permissionless card (anyone may ask, report or challenge: whitepaper §2 p2,
 // §4.4.1 p7: so no question can be blocked); the whitepaper announcement's "designed to continue functioning
-// correctly even if their creators walk away or attempt to shut them down" (29 January 2026).
+// correctly even if their creators walk away or attempt to shut them down" (29 January 2026). The last two describe
+// Augur Lituus, which is not deployed, so they speak in the design's voice (melo, 6 December 2026).
 const meanings = [
  { kind: 'decentralized', word: 'Decentralized', title: 'No one is in charge.', text: 'No company, vote or admin key can overrule an answer.' },
  { kind: 'trustless', word: 'Trustless', title: 'No one has to be trusted.', text: 'Not the app, not the people answering, not us.' },
- { kind: 'permissionless', word: 'Permissionless', title: 'No one needs permission.', text: 'Anyone can ask, answer or challenge.' },
- { kind: 'censorship-resistant', word: 'Unstoppable', title: 'No one can stop it.', text: 'No question can be blocked and no answer taken down.' },
+ { kind: 'permissionless', word: 'Permissionless', title: 'No one needs permission.', text: 'Designed so that anyone can ask, answer or challenge.' },
+ { kind: 'censorship-resistant', word: 'Unstoppable', title: 'No one can stop it.', text: 'Designed so that no question can be blocked and no answer taken down.' },
 ] as const;
 // The progress card opens the blog on the live site, whichever copy of the site it is read on (owner, 26 November
 // 2026), so its address is written out in full from the configured site. It is still this site's own page, so it
 // keeps the plain arrow: `offSite` leaves out addresses on the site itself.
 const liveBlog = new URL(`${links.archive.url}?topic=progress-report`, Astro.site).href;
 const offSite = (href: string) => isExternal(href) && !href.startsWith(String(Astro.site));
-// What anyone can check, each with who does it (Augur blog, 21 July 2026; Q2 2026 report).
+// What anyone can check, each with who does it (Augur blog, 21 July 2026; Q2 2026 report). One fact per tile, and
+// none the page says elsewhere (melo, 6 December 2026): what the design covers (the whitepaper's §§2–5, its cost
+// to corrupt in §5.3), where the contracts are built, and the quarterly reports.
 const proofs = [
- { kind: 'design', label: 'The design', title: 'Augur Lituus whitepaper', text: 'Published in January 2026. It sets out the design for one of the next iterations of Augur’s oracle.', action: 'Read the whitepaper', href: links.whitepaper.url },
- { kind: 'code', label: 'The code', title: 'Built in the open', text: 'All of Augur’s code is public and open source.', action: 'Follow the build', href: links.github.url },
+ { kind: 'design', label: 'The design', title: 'Augur Lituus whitepaper', text: 'What Augur Lituus is designed to do, and what it would cost to corrupt an answer.', action: 'Read the whitepaper', href: links.whitepaper.url },
+ { kind: 'code', label: 'The code', title: 'Built in the open', text: 'The contracts for Augur Lituus are being built on GitHub, where anyone can read them.', action: 'Follow the build', href: links.github.url },
  { kind: 'status', label: 'The progress', title: 'Keeping you updated', text: 'A report every quarter. Each one covers what was done and what comes next.', action: 'Check the progress', href: liveBlog },
 ] as const;
 // The page's sections, for the rail at the edge of a wide screen.
@@ -156,7 +159,6 @@ const cells = Array.from({ length: 100 }, (_, index) => index);
             <div class="pool"><div class="slots"><div class="cells tank">{cells.map(() => <i class="gone"></i>)}</div><div class="cells tank" data-tank>{cells.map(cell => <i class:list={{ late: cell >= pool.start }} style={`grid-area:${5 - Math.floor(cell / 20)}/${cell % 20 + 1}`}></i>)}</div></div>
             <p class="key"><span>The fork pool</span><span data-goal>{pool.target}&nbsp;$REP</span></p></div>
            </div>
-           <p class="moved-note">The pool closed, full, by mid-November.</p>
           </figure>
          )}
          {moment.audit && (
@@ -214,7 +216,7 @@ const cells = Array.from({ length: 100 }, (_, index) => index);
  </section>
 
  <section id="proof" class="section site-container" aria-labelledby="proof-title">
-  <div class="section-heading stacked"><h2 id="proof-title" data-reveal>Don’t take our word for it.</h2><p class="lead augur-type-editorial-lead" data-reveal>The design, the code and the progress are all public.</p></div>
+  <div class="section-heading stacked"><h2 id="proof-title" data-reveal>Don’t take our word for it.</h2></div>
   <ul class="proofs" role="list" data-proofs>
    {proofs.map(item => (
     <li data-reveal="item">
