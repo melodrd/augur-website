@@ -112,9 +112,9 @@ export const homeCopy = {
     // "Win user trust." is Augus's own line; it reverses his 18 Oct "no trust" in this section (open question).
     builder: {
       title: ['Good for users.', 'Easier for projects.'],
-      // The ask beside its "Talk to us" button (/contact/, the v1 button): Augus's two questions, the
-      // first muted, the second in Paper (the house setup and payoff). No arrow: an internal link.
-      ask: ['Want Augur Lituus in a platform you use?', 'Or one you’re building?'],
+      // No ask under the reasons since 6 December 2026 (launch review proposal 18, picked by melo): "Want Augur
+      // Lituus in a platform you use? Or one you're building?" with "Talk to us" repeated the closing tile's ask in a
+      // third style; the closing tile carries it.
       reasons: [
         // Augus: "When outcomes get contentious, Augur's dispute process makes the call - not you." Not
         // "not you" or "makes the call" (an idiom the

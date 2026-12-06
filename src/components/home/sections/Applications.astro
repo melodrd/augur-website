@@ -1,6 +1,5 @@
 ---
 import { applications } from '../../../data/applications';
-import Button from '../../../components/primitives/Button.astro';
 import {homeCopy} from '../data/homepage';
 import {homeInline} from '../scripts/inline';
 // Each homepage version renders its own copy (homepage.ts). Augur's square mark stands in the case
@@ -91,7 +90,6 @@ const cards=copy.applications.cards;
   {builder&&<div class="builder-case" data-reveal>
    <h3 class="builder-title" id="builder-title">{builder.title[0]}<br/>{builder.title[1]}</h3>
    <ul class="builder-reasons" aria-labelledby="builder-title">{builder.reasons.map(reason=><li><strong>{reason.title}</strong> <span class="builder-point">{reason.line}</span></li>)}</ul>
-   <div class="builder-ask"><p><span class="ask-setup">{builder.ask[0]}</span> <span class="ask-payoff">{builder.ask[1]}</span></p><Button href="/contact/" variant="text">Talk to us</Button></div>
   </div>}
  </div>
 </section><script is:inline set:html={homeInline.scripts.useCases}></script>
@@ -143,16 +141,12 @@ const cards=copy.applications.cards;
     ends on its evidence. Its question is muted and its offer Paper, the house setup and payoff, with the
     button right after the text. In the DOM, and stacked below 1024, the ask still follows the reasons, so
     reading and focus order end on it. */
- .builder-case{display:grid;grid-template-columns:minmax(0,500fr) minmax(0,668fr);grid-template-areas:"title ask" "reasons reasons";column-gap:var(--case-gap);row-gap:48px;align-items:start;margin-top:80px}
+ .builder-case{display:grid;grid-template-columns:minmax(0,500fr) minmax(0,668fr);grid-template-areas:"title title" "reasons reasons";column-gap:var(--case-gap);row-gap:48px;align-items:start;margin-top:80px}
  .builder-title{grid-area:title;margin:0;font:600 clamp(26px,2.22vw,32px)/1.25 var(--font-heading);letter-spacing:-.01em;color:var(--foreground)}
  .builder-reasons{grid-area:reasons;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:var(--case-gap);list-style:none;margin:0;padding:0}
  .builder-reasons li{display:grid;align-content:start;font:400 18px/28px var(--font-heading);letter-spacing:-.01em;color:var(--muted-foreground);text-wrap:pretty}
  .builder-reasons strong{display:block;margin-bottom:6px;font:600 clamp(20px,1.53vw,22px)/1.4 var(--font-heading);color:var(--foreground);text-wrap:balance}
  .builder-point{display:block}
- .builder-ask{grid-area:ask;align-self:center;display:flex;align-items:center;gap:16px 32px}
- .builder-ask p{flex:0 1 auto;margin:0;font-size:18px;line-height:28px;color:var(--foreground);text-wrap:pretty}
- .ask-setup,.ask-payoff{display:block}.ask-setup{color:var(--muted-foreground);text-wrap:balance}
- .builder-ask :global(.button){flex:none}
  @media(forced-colors:active){.case-stage{border:1px solid CanvasText}.case-tab:not([aria-selected="true"]):hover{outline:1px solid CanvasText;outline-offset:-1px}.case-tab[aria-selected="true"]{outline:1px solid CanvasText;outline-offset:-1px}}
  @media(prefers-reduced-motion:reduce){.case-tab{transition:none}}
  @media(max-width:1200px){.applications{--case-gap:48px}.case-tab{column-gap:16px;padding-left:24px}.case-panel{padding:40px}}
@@ -171,14 +165,13 @@ const cards=copy.applications.cards;
   /* Stacked, each reason is a row: its icon tile beside its claim and point. */
   .builder-reasons{grid-template-columns:minmax(0,1fr);row-gap:28px}
   .builder-reasons li{grid-template-columns:44px minmax(0,1fr);column-gap:20px}
-  .builder-ask{flex-wrap:wrap;margin-top:40px}.builder-ask p{max-width:34em}
  }
  /* Phones: tighter rows and gutters. */
  @media(max-width:767px){
   .case-tab{min-height:56px;padding:8px 16px}
   .case-panel{padding:28px 20px 36px}
-  .case-summary,.builder-ask p{font-size:16px;line-height:24px}
-  .builder-ask{flex-direction:column;align-items:flex-start;gap:20px}.builder-reasons li{column-gap:16px;grid-template-columns:40px minmax(0,1fr)}
+  .case-summary{font-size:16px;line-height:24px}
+  .builder-reasons li{column-gap:16px;grid-template-columns:40px minmax(0,1fr)}
   .builder-reasons li{font-size:17px;line-height:26px}.builder-reasons strong{font-size:20px}
  }
 </style>

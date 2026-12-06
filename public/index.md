@@ -61,8 +61,6 @@ Review flag: the example values in these three cards (64¢→99¢, flight AB123,
 
 Review flag: "Win user trust" still needs a source.
 
-Want Augur Lituus in a platform you use? Or one you’re building? [Talk to us](/contact.md).
-
 ## Know what happened? Get paid to report it.
 
 Every answer that stands has $REP staked behind it. Be right and you’re paid. Be wrong and you lose your stake.
