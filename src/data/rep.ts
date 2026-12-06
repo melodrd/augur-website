@@ -47,7 +47,7 @@ const square = example.bond / 5;
 const squares = (amount: number) => { const count = amount / square; if (!Number.isInteger(count)) throw new Error('the hero draws whole cubes'); return count; };
 export const hero = {
   title: ['The stake behind', 'every answer.'],
-  lead: '$REP is Augur’s token. Anyone who answers a question on Augur Lituus puts $REP behind the answer: back the truth and it comes back with a reward, back a lie and it is gone.',
+  lead: '$REP is Augur’s token. Anyone who answers a question on Augur Lituus will put $REP behind the answer: back the truth and it comes back with a reward, back a lie and it is gone.',
   // How many cubes of $REP stand behind each answer, and how many cross from the lie to the truth (the rest of the
   // lie's are burned). The picture has no words: the truth is Green and the lie red.
   art: { truth: squares(example.challenge), lie: squares(example.bond), won: squares(example.share) },
@@ -103,7 +103,7 @@ export const protect = {
     { id: 'lost', label: 'Stake at risk', figure: '100%', text: 'Back the losing answer and you lose your stake.' },
     { id: 'double', label: 'Next challenge', figure: '2×', text: 'Each challenge backs a different answer with twice the previous stake, up to the threshold that triggers a fork.' },
     // The picture: the challenger's stake in Paper and what it earns in Green, one square to 3 $REP as in the hero.
-    { id: 'earned', label: 'Earned by a correction', figure: `${earned}%`, text: `In this example, 80% of the losing ${example.bond} $REP stake goes to the challenger. That’s ${example.share} $REP earned on ${example.challenge} $REP staked. The protocol burns the remaining ${example.bond - example.share} $REP.`, squares: { stake: squares(example.challenge), earned: squares(example.share) } },
+    { id: 'earned', label: 'Earned by a correction', figure: `${earned}%`, text: `In this example, the challenger takes 80% of the losing ${example.bond} $REP: ${example.share} $REP on ${example.challenge} staked. The other ${example.bond - example.share} $REP burns.`, squares: { stake: squares(example.challenge), earned: squares(example.share) } },
   ],
 } as const;
 
@@ -193,7 +193,7 @@ export const holding = {
 
 /** Token versions in the FAQ’s history and the Q2 report. */
 export const lineage = {
-  title: 'Which $REP is which',
+  title: 'Which $REP is which.',
   lead: 'A contract upgrade and the Moon Fork explain why several tokens still carry the REP name.',
   stops: [
     { year: '2018', symbol: legacyRep[0].symbol, text: 'Augur goes live on Ethereum with $REP from its 2015 crowdsale.' },

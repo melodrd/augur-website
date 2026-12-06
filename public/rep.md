@@ -2,7 +2,7 @@
 
 ## The stake behind every answer.
 
-$REP is Augur's token. Anyone who answers a question on Augur Lituus puts $REP behind the answer: back the truth and it comes back with a reward, back a lie and it is gone.
+$REP is Augur's token. Anyone who answers a question on Augur Lituus will put $REP behind the answer: back the truth and it comes back with a reward, back a lie and it is gone.
 
 The hero shows only the staked $REP, as cubes of 3 $REP each, and has no words. Five cubes stand behind one answer: 15 $REP. Ten stand behind the other, 30 $REP, because the answer that challenges another has to put twice as much behind it. Then the verdict: the truth turns Green and the lie red. Four of the lie's five cubes cross over to the truth and turn Green, and the fifth fades away. The truth is left with 42 $REP, the lie with nothing.
 
@@ -19,7 +19,7 @@ Augur Lituus is in development. Under its proposed rules, anyone who spots a wro
 
 - **Stake at risk · 100%.** Back the losing answer and you lose your stake.
 - **Next challenge · 2×.** Each challenge backs a different answer with twice the previous stake, up to the threshold that triggers a fork.
-- **Earned by a correction · 40%.** In this example, 80% of the losing 15 $REP stake goes to the challenger. That’s 12 $REP earned on 30 $REP staked. The protocol burns the remaining 3 $REP.
+- **Earned by a correction · 40%.** In this example, the challenger takes 80% of the losing 15 $REP: 12 $REP on 30 staked. The other 3 $REP burns.
 
 ## Every question pays in $REP.
 
@@ -55,7 +55,7 @@ Most of the time, holding it asks nothing of you. But if the oracle ever forks, 
 
 > **Forks are rare by design.** One may never happen.
 
-## Which $REP is which
+## Which $REP is which.
 
 A contract upgrade and the Moon Fork explain why several tokens still carry the REP name.
 

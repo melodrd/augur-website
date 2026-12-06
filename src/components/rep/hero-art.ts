@@ -3,7 +3,7 @@
  * screened into squares on a fixed grid, each square as large and as bright as the light on that part, on Navy, with
  * the covers' faint light behind. No sheen, edge glow or soft shadow: depth comes only from the size of the squares.
  * It keeps the story of the picture it replaced, which is the lead's sentence ("Anyone who answers a question on
- * Augur Lituus puts $REP behind the answer: back the truth and it comes back with a reward, back a lie and it is
+ * Augur Lituus will put $REP behind the answer: back the truth and it comes back with a reward, back a lie and it is
  * gone"), with the whitepaper's amounts (rep.ts), one cube to 3 $REP. It has no words or numbers: the truth is Green
  * and the lie is the soft red of a loss, the pair the part under the hero uses for "−15 $REP for lying" and "+12 $REP
  * for telling the truth" (owner, of a first build with "Yes", "No" and the amounts on the floor: "just remove the
