@@ -37,14 +37,13 @@ import { inlineScripts } from '../../motion/inline-scripts';
 </section>
 <script>
  import { startOverviewArt } from './overview-art';
+ import { heroStart } from '../../motion/hero-start';
  const section = document.querySelector<HTMLElement>('[data-overview]');
  const art = section?.querySelector<HTMLElement>('[data-art]');
  if (section && art) {
   // The picture looks after itself, reduced motion included. It builds from empty only while the arrival keeps the
   // still hidden; otherwise it starts on the still's frame, so the swap from still to canvas shows no jump.
-  const still = art.querySelector('img');
-  const fresh = section.hasAttribute('data-arrive') && !!still && Number(getComputedStyle(still).opacity) < .5;
-  startOverviewArt(art, fresh ? {} : { from: 'still' });
+  startOverviewArt(art, heroStart(art));
  }
 </script>
 <style>

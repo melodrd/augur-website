@@ -361,16 +361,18 @@ export function startOverviewArt(art: HTMLElement, options: { still?: boolean; f
  // Running: only on screen, in a visible tab, and not under reduced motion.
  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
  // The motion steps on every frame, by the time since the last, but is drawn at most 60 times a second, as the
- // homepage hero is: a 120 Hz screen would otherwise draw the whole picture twice as often for nothing.
- const FPS = 60;
- let raf = 0, last = 0, drawn = 0, visible = false, mounted = false;
+ // homepage hero is: a 120 Hz screen would otherwise draw the whole picture twice as often for nothing. Each draw
+ // books the next one a 60th of a second on (`due`, with 2 ms of slack for the frame clock), so a 90 or 144 Hz
+ // screen still draws about 60 times a second rather than on every second frame.
+ const FRAME = 1000 / 60;
+ let raf = 0, last = 0, due = 0, visible = false, mounted = false;
  const frame = (now: number) => {
   raf = 0;
   if (!visible || document.hidden || reduced.matches) { last = 0; sync(); return; }
   const dt = last ? Math.min(.05, (now - last) / 1000) : 0;
   last = now;
   step(dt);
-  if (now - drawn >= 1000 / FPS - 2) { draw(); drawn = now; }
+  if (now >= due - 2) { draw(); due = (now - due > FRAME ? now : due) + FRAME; }
   raf = requestAnimationFrame(frame);
  };
  const sync = () => {

@@ -164,7 +164,8 @@ export function startRepHeroArt(art: HTMLElement, scene: Scene, options: { still
 
  // `from: 'still'` starts the loop on the frame the page's still shows (just after the payout, the fifth cube still
  // red), so the canvas takes over from the still without a jump; it then fades the fifth, holds and plays again.
- let phase: Phase = options.from === 'still' ? 'pay' : 'empty', since = options.from === 'still' ? burnAt : .2, clock = 0, forced = false;
+ const fromStill = options.from === 'still';
+ let phase: Phase = fromStill ? 'pay' : 'empty', since = fromStill ? burnAt : .2, clock = 0, forced = false;
  let yaw = TURN, pitch = REST, spin = 0, held = false, over = false;
  const lean = [0, 0], aim = [0, 0];
  let lens = 0, lx = 0, ly = 0, px = 0, py = 0, waveAt = -9, wx = 0, wy = 0, power = 0;
@@ -398,16 +399,18 @@ export function startRepHeroArt(art: HTMLElement, scene: Scene, options: { still
 
  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
  // The motion steps on every frame, by the time since the last, but is drawn at most 60 times a second, as the
- // homepage hero is: a 120 Hz screen would otherwise draw the whole picture twice as often for nothing.
- const FPS = 60;
- let raf = 0, last = 0, drawn = 0, visible = false, mounted = false;
+ // homepage hero is: a 120 Hz screen would otherwise draw the whole picture twice as often for nothing. Each draw
+ // books the next one a 60th of a second on (`due`, with 2 ms of slack for the frame clock), so a 90 or 144 Hz
+ // screen still draws about 60 times a second rather than on every second frame.
+ const FRAME = 1000 / 60;
+ let raf = 0, last = 0, due = 0, visible = false, mounted = false;
  const frame = (now: number) => {
   raf = 0;
   if (!visible || document.hidden || reduced.matches) { last = 0; sync(); return; }
   const dt = last ? Math.min(.05, (now - last) / 1000) : 0;
   last = now;
   step(dt);
-  if (now - drawn >= 1000 / FPS - 2) { draw(); drawn = now; }
+  if (now >= due - 2) { draw(); due = (now - due > FRAME ? now : due) + FRAME; }
   raf = requestAnimationFrame(frame);
  };
  const sync = () => {
