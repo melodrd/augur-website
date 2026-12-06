@@ -13,7 +13,7 @@ const squares = (count: number) => Array.from({ length: count }, (_, i) => i);
   <h2 id="pt-title" data-reveal>{protect.title}</h2>
   <p class="lead augur-type-editorial-lead" data-reveal>{protect.lead}</p>
  </div>
- <ol class="pt-tiles" data-loop data-reveal>
+ <ol class="pt-tiles" data-loop data-loop-from="1.08" data-reveal>
   {protect.stats.map(stat => (
    <li class="rf" data-stat={stat.id}>
     <p class="pt-label">{stat.label}</p>

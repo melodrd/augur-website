@@ -47,6 +47,7 @@ import { meta } from '../data/rep';
    .rep-page .section-heading { gap: 12px; break-after: avoid; }
  }
  @media(forced-colors:active){.rep-page [data-armed]{opacity:1!important}}
- /* Every figure holds its frame while the tab is hidden (loops.ts). */
- :root[data-loops-hidden] .rep-page [data-loop] *,:root[data-loops-hidden] .rep-page [data-loop] *::before,:root[data-loops-hidden] .rep-page [data-loop] *::after{animation-play-state:paused!important}
+ /* Every figure holds its frame while the tab is hidden, and waits on its loop's first frame until it plays (loops.ts). */
+ :root[data-loops-hidden] .rep-page [data-loop] *,:root[data-loops-hidden] .rep-page [data-loop] *::before,:root[data-loops-hidden] .rep-page [data-loop] *::after,
+ .rep-page [data-loop][data-held] *,.rep-page [data-loop][data-held] *::before,.rep-page [data-loop][data-held] *::after{animation-play-state:paused!important}
 </style>

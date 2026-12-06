@@ -18,7 +18,7 @@ const gain = (way: (typeof earn.ways)[number]) => Math.round(100 * (way.back - w
   <h2 id="er-title" data-reveal>{earn.title}</h2>
   <p class="lead augur-type-editorial-lead" data-reveal>{earn.lead}</p>
  </div>
- <div class="er-ways" data-loop data-reveal>
+ <div class="er-ways" data-loop data-loop-from="1.42" data-reveal>
   {earn.ways.map((way, i) => (
    <article class="rf er-way" style={`--stake:${way.stake};--back:${way.back};--i:${i}`}>
     <header><h3>{way.title}</h3><p class="er-gain">+{gain(way)}%<span class="sr-only"> {earn.labels.on}</span></p></header>
