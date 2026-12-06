@@ -65,6 +65,9 @@ const gain = (way: (typeof earn.ways)[number]) => Math.round(100 * (way.back - w
  @media(max-width:767px){
   .er-ways{grid-template-columns:1fr;gap:8px}
   .er-way{grid-template-rows:auto;grid-row:auto}
+  /* At 320 px "Challenge" and "+40%" need 286 px at 36 px and the tile holds 232: both scale with the screen
+     below 420 px, so they stay on one line and nothing scrolls sideways (28 px at 320, 32 px at 375). */
+  h3,.er-gain{font-size:clamp(28px,8.6vw,36px)}
   .er-bar{margin-top:28px}
  }
  @media(forced-colors:active){.er-staked,dt::before{background:CanvasText}.er-won,.er-reward dt::before{background:Highlight;forced-color-adjust:none}.er-reward dd{color:Highlight}}
