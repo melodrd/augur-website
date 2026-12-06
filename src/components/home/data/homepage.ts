@@ -233,7 +233,7 @@ export const homeCopy = {
       // The REP page hero's clause (rep.ts, one source), then the deal: a gain and the loss beside it.
       // No-break spaces hold "Be right and you’re paid." together, so where the lead takes two lines it
       // breaks between its first two sentences (balanced, it left "Be" at the end of line one at 1440).
-      lead: `${stakedBehind}. Be right and you’re paid. Be wrong and you lose your stake.`,
+      lead: `${stakedBehind}. Be right and you’re paid. Be wrong and you lose your stake.`,
       label: 'How taking part works',
       // Each step (sketch A of the item 4 board; owner, 25 Oct 2026: "build A on /2"): a tab with its number and
       // name, and a stage with its scene (how-scenes.ts), the claim in two lines (setup in
