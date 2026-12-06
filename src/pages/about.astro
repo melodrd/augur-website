@@ -149,11 +149,11 @@ const cells = Array.from({ length: 100 }, (_, index) => index);
          <p class="moment-text">{moment.text}</p>
          {moment.pool && (
           <figure class="moved" data-pool>
+           <figcaption><strong><span class="hidden-title">100</span><span aria-hidden="true" data-tally="100">100</span>%</strong><span>of the target, up from {pool.start}% at the start of October.</span></figcaption>
            <div class="moved-window" aria-hidden="true">
             <div class="pool"><div class="slots"><div class="cells tank">{cells.map(() => <i class="gone"></i>)}</div><div class="cells tank" data-tank>{cells.map(cell => <i class:list={{ late: cell >= pool.start }} style={`grid-area:${5 - Math.floor(cell / 20)}/${cell % 20 + 1}`}></i>)}</div></div>
             <p class="key"><span>The fork pool</span><span data-goal>{pool.target} REP</span></p></div>
            </div>
-           <figcaption><strong><span class="hidden-title">100</span><span aria-hidden="true" data-tally="100">100</span>%</strong><span>of the target, up from {pool.start}% at the start of October.</span></figcaption>
            <p class="moved-note">The pool closed, full, by mid-November.</p>
           </figure>
          )}
@@ -164,6 +164,7 @@ const cells = Array.from({ length: 100 }, (_, index) => index);
          )}
          {moment.fork && (
           <figure class="moved" data-moved>
+           <figcaption><strong><span class="hidden-title">{fork.share}</span><span aria-hidden="true" data-tally={fork.share}>{fork.share}</span>%</strong><span>of the REP supply moved to the new token.</span></figcaption>
            <div class="moved-window" aria-hidden="true">
             <div class="moved-pair">
              <div class="cells" data-from>{cells.map(cell => <i class:list={{ gone: cell < fork.share }}></i>)}</div>
@@ -171,7 +172,6 @@ const cells = Array.from({ length: 100 }, (_, index) => index);
              <p class="from">REPv2</p><Icon name="arrow-right" /><p class="to" data-to-name>REPv2_Yes_1</p>
             </div>
            </div>
-           <figcaption><strong><span class="hidden-title">{fork.share}</span><span aria-hidden="true" data-tally={fork.share}>{fork.share}</span>%</strong><span>of the REP supply moved to the new token.</span></figcaption>
            <p class="moved-note">{fork.rep} of {fork.supply} REP. Kraken, OKX and Bitpanda moved their customers’ balances.</p>
           </figure>
          )}
@@ -218,12 +218,12 @@ const cells = Array.from({ length: 100 }, (_, index) => index);
     <li data-reveal="item">
      <a class="tile proof" href={item.href} data-tile>
       <ProofScene kind={item.kind} />
-      <span class="proof-copy">
+      <div class="proof-copy">
        <span class="proof-label">{item.label}</span>
        <h3>{item.title}</h3>
        <span class="proof-text">{item.text}</span>
        <span class="proof-go"><span class="button-label">{item.action}</span><Icon name={offSite(item.href) ? 'arrow-up-right' : 'arrow-right'} /></span>
-      </span>
+      </div>
      </a>
     </li>
    ))}
@@ -717,7 +717,9 @@ const cells = Array.from({ length: 100 }, (_, index) => index);
  /* The figure stands beside its window while there is room for it, and goes under it when there is not. */
  .moved{display:flex;flex-wrap:wrap;align-items:center;gap:14px 28px;margin:20px 0 0}
  .moved.is-waiting{opacity:0}
+ /* The caption comes first in the markup, so it is read before the note; on screen the picture leads. */
  .moved figcaption{flex:1 1 150px;min-width:0}
+ .moved-window{order:-1}
  .moved-window{flex:none;padding:18px 18px 12px;background:var(--background);outline:1px solid var(--outline);outline-offset:-1px}
  .moved-pair{display:grid;grid-template-columns:auto minmax(20px,48px) auto;justify-content:start;align-items:center;row-gap:8px}
  .moved-pair>.cells{grid-area:1/1}
