@@ -42,7 +42,7 @@ const [, ...later] = fee.steps;
    <p class="ff-key" aria-hidden="true"><span><i></i>{fee.figure.key.reward}</span><span><i class="ff-burned"></i>{fee.figure.key.burned}</span></p>
   </div>
  </div>
- <p class="ff-burn" data-reveal>{fee.figure.burn}</p>
+ <p class="ff-burn" data-reveal><span class="ff-fact">{fee.figure.burn.fact}</span> {fee.figure.burn.text}</p>
 </section>
 <style>
  .lead{color:var(--muted-foreground);text-wrap:pretty}
@@ -98,8 +98,10 @@ const [, ...later] = fee.steps;
  @keyframes ff-s5{0%,46%{opacity:0;scale:.7;clip-path:inset(0)}49%,85.5%{opacity:1;scale:1;clip-path:inset(0)}88.2%{opacity:1;scale:1;clip-path:inset(0 0 100%)}88.3%,100%{opacity:0;scale:1;clip-path:inset(0)}}
  @keyframes ff-s6{0%,57%{opacity:0;scale:.7;clip-path:inset(0)}60%,84%{opacity:1;scale:1;clip-path:inset(0)}86.7%{opacity:1;scale:1;clip-path:inset(0 0 100%)}86.8%,100%{opacity:0;scale:1;clip-path:inset(0)}}
 
- /* The heading's split again, so the sentence starts where the lead and the squares do. */
- .ff-burn{--hg:80px;max-width:36em;margin:24px 0 0 calc((100% - var(--hg)) * 500 / 1168 + var(--hg));font-size:17px;line-height:26px;color:var(--muted-foreground);text-wrap:pretty}
+ /* The heading's split again, so the note's bar stands where the lead and the squares start. A note, as the
+    steps' notes on Products are: a Green bar, the text 16 px in, the fact in Paper and what it means muted. */
+ .ff-burn{--hg:80px;max-width:36em;margin:24px 0 0 calc((100% - var(--hg)) * 500 / 1168 + var(--hg));padding-left:14px;border-left:2px solid var(--color-signal);font-size:17px;line-height:26px;color:var(--muted-foreground);text-wrap:pretty}
+ .ff-fact{color:var(--color-paper)}
  @media(max-width:1200px){.ff,.ff-burn{--hg:48px}}
  /* Narrow: the reward, then the fee under it. */
  @media(max-width:1023px){

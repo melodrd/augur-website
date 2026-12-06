@@ -125,7 +125,9 @@ export const fee = {
     // only to bring the supply back to its size before the fork (§2.2), so a burn is not undone. His label, "What
     // holders gain.", is left out: the FAQ's approved answer says holding pays "no yield, dividend or share of
     // fees", and the whitepaper calls this burn "a dividend" (§4.5). The sentence says it as arithmetic.
-    burn: 'Burned $REP is gone for good. Each burn reduces the supply, so the same balance is a larger share of all $REP.',
+    // Set as a note in two parts (owner, 6 December 2026: "presented in a better way ... maybe in a callout"):
+    // the fact, then what it means for a balance.
+    burn: { fact: 'Burned $REP is gone for good.', text: 'Each burn reduces the supply, so the same balance is a larger share of all $REP.' },
     key: { reward: 'Reward', burned: 'Burned' },
   },
 } as const;
