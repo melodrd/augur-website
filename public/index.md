@@ -7,15 +7,15 @@ Augur Lituus is Augur’s next-generation oracle: it tells blockchain apps what 
 Jump to:
 
 - [For traders](#smart-contracts-cant-see-the-world)
-- [For REP holders](#know-what-happened-get-paid-to-report-it)
 - [For builders](#what-can-augur-lituus-power)
+- [For $REP holders](#know-what-happened-get-paid-to-report-it)
 
 ## Smart contracts can't see the world.
 
 Blockchain apps need to know what happened before they pay out or act. With Augur, no middleman controls the answers.
 
 - **Permissionless.** Anyone can ask. Anyone can answer. Ask a question, report what happened or challenge an answer you believe is wrong.
-- **Trustless.** No governance. No multisigs. No company, developer or governing body can overrule the outcome of a dispute.
+- **Trustless.** No governance. No multisigs. No company, developer, governing body or key holder can overrule a dispute.
 - **Robust.** Harder to game. Costlier to manipulate. Designed with economic defenses against false outcomes that set a new bar.
 
 ### The answer is nobody’s call.
@@ -65,26 +65,26 @@ Want Augur Lituus in a platform you use? Or one you’re building? [Talk to us](
 
 ## Know what happened? Get paid to report it.
 
-Every Augur Lituus answer has REP staked behind it. Be right and you’re paid. Be wrong and you lose your stake.
+Every answer that stands has $REP staked behind it. Be right and you’re paid. Be wrong and you lose your stake.
 
-1. **Ask.** Pay a fee in REP. Anyone can ask. A fee funds the reward. The reward grows until someone reports what happened.
+1. **Ask.** Pay a fee in $REP. Anyone can ask. A fee funds the reward. The reward grows until someone reports what happened.
 2. **Report.** Stake on an answer. Do research. Stake on your answer. Timer starts. Nobody disputes? You earn the reward and get your stake back.
 3. **Challenge.** Back another answer. Think somebody is wrong? Double their stake to dispute. Timer resets for another round with your answer.
 4. **Get paid.** If your answer holds. No new stake in time? The answer is final. Whoever backed it wins most of the losing stake, plus rewards.
 
 ### An example
 
-- **Ask.** Say someone asks, “Has room-temperature superconductivity been independently demonstrated at ambient pressure?” They set the rules for judging it and pay a fee in REP. Part of it pays whoever first backs the right answer; the rest is burned. In this example, the fee is 15 REP.
-- **Report.** Anyone can report. Here, someone reports YES and stakes 15 REP on it, the same as the fee.
-- **Challenge.** You think the reporter is wrong, so you challenge with NO and stake 30 REP on it, double theirs. The time to challenge starts again, and now anyone can challenge you.
-- **Get paid.** No one challenges you in time, so the final answer is NO. You get your 30 REP back, plus 12 REP from the reporter’s stake, plus the reward. The other 3 REP of their stake is burned.
+- **Ask.** Say someone asks, “Has room-temperature superconductivity been independently demonstrated at ambient pressure?” They set the rules for judging it and pay a fee in $REP. Part of it pays whoever first backs the right answer; the rest is burned. In this example, the fee is 15 $REP.
+- **Report.** Anyone can report. Here, someone reports YES and stakes 15 $REP on it, the same as the fee.
+- **Challenge.** You think the reporter is wrong, so you challenge with NO and stake 30 $REP on it, double theirs. The time to challenge starts again, and now anyone can challenge you.
+- **Get paid.** No one challenges you in time, so the final answer is NO. You get your 30 $REP back, plus 12 $REP from the reporter’s stake, plus the reward. The other 3 $REP of their stake is burned.
 
-### Holding REP?
+### Holding $REP?
 
-- **Earn REP.** Report or challenge when you know what happened, and get paid in REP when your answer holds.
-- **Stay in the loop.** Holding is mostly hands-off. If a fork ever starts, there’s a window to move your REP to the answer you believe in.
+- **Earn $REP.** Report or challenge when you know what happened, and get paid in $REP when your answer holds.
+- **When Augur forks.** Holding is mostly hands-off. If Augur ever splits in two over a disputed answer, there’s a window to move your $REP to the answer you believe in.
 
-[How REP works](/rep.md)
+[How $REP works](/rep.md)
 
 ## Roadmap
 
@@ -114,7 +114,7 @@ The paper: Augur Lituus Whitepaper, PDF, January 2026, AugurProject/whitepaper o
 
 ### A fork, run live (completed, Augur v2, 3 August 2026)
 
-Augur v2's fork mechanism completed its first live run on Ethereum mainnet. REP holders migrated to the universe they backed, and Yes won. [Read the Q2 2026 report](/blog/q2-2026-progress-report/)
+Augur v2's fork mechanism completed its first live run on Ethereum mainnet. It split Augur into one universe per answer; REP holders migrated to the one they backed, and Yes won. [Read the Q2 2026 report](/blog/q2-2026-progress-report/)
 
 REP migrated, by universe: Yes universe 6,398,081 REP; No universe 1,786 REP. That is 6.4 million REP in total, about 58.2% of the original 11 million supply. Source: Q2 2026 report, 1 October 2026.
 
@@ -144,7 +144,7 @@ Apps ask, Augur Lituus answers: prediction markets, insurance and DAOs each send
 
 Answers, updates and the people around Augur.
 
-- [FAQ](/faq.md): plain answers on markets, REP and how questions get settled.
+- [FAQ](/faq.md): plain answers on markets, $REP and how questions get settled.
 - [Blog](/blog/): progress reports, research and design notes from the team.
 - [Community ↗](https://discord.gg/Y3tCZsSmz3): ask questions, share ideas and follow the build on Discord.
 

@@ -25,8 +25,10 @@ export const legacyRep = [
   { symbol: 'REPv2_No_1', role: 'the REP of the Moon Fork’s losing No universe', address: '0x2F4005456c2F098358213f01DbE34abDAa2989A4' },
 ] as const;
 
-/** Also the homepage's How it works lead (components/home/data/homepage.ts): one source for the fact. */
-export const stakedBehind = 'Every Augur Lituus answer has REP staked behind it';
+/** Also the homepage's How it works lead (components/home/data/homepage.ts): one source for the fact. "That stands"
+ * since 6 December 2026 (launch review proposal 8, picked by melo): a question nobody answers in 3 days resolves as
+ * Invalid with no stake behind it (whitepaper §4.3). */
+export const stakedBehind = 'Every answer that stands has $REP staked behind it';
 
 export const meta = {
   title: '$REP | Augur’s token',

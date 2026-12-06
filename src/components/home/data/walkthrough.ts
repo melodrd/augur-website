@@ -43,9 +43,9 @@ export const walkthrough: readonly {
   title: string; description: string; status: string; state: 'pending' | 'active' | 'final';
   answerLabel: string; outcome: 'YES' | 'NO' | null;
 }[] = [
-  { title: 'A question opens', description: 'Anyone can ask a multiple-choice question and pay a fee in REP. The fee funds a reward for reporting the right answer, and the reward grows the longer the question waits.',
+  { title: 'A question opens', description: 'Anyone can ask a multiple-choice question and pay a fee in $REP. The fee funds a reward for reporting the right answer, and the reward grows the longer the question waits.',
     status: 'Awaiting report', state: 'pending', answerLabel: 'Possible outcomes', outcome: null },
-  { title: 'Report what happened', description: 'Stake REP equal to the fee on the outcome you saw. Until its appeal period ends, anyone can challenge it.',
+  { title: 'Report what happened', description: 'Stake $REP equal to the fee on the outcome you saw. Until its appeal period ends, anyone can challenge it.',
     status: 'Open to challenge', state: 'active', answerLabel: 'Reported answer', outcome: 'YES' },
   { title: 'Challenge a wrong answer', description: 'Think a report is wrong? Stake double its bond on the right outcome. Each challenge doubles the bond again and restarts the appeal period.',
     status: 'Challenge received', state: 'active', answerLabel: 'Current answer', outcome: 'NO' },

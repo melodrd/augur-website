@@ -20,7 +20,7 @@ const copy=homeCopy,how=copy.howItWorks,holderCopy=copy.holder;
 // how-path.js draws “paid” in the heading, then plays the shown step's scene.
 const path=how.path;
 const [,reported,challenged]=ledger,finalAnswer=walkthrough[walkthrough.length-1]!.outcome;
-const reps=(value:number)=>`${value} REP`;
+const reps=(value:number)=>`${value} $REP`;
 const values:Record<string,string>={fee:reps(rep.fee),bond:reps(rep.bond),challenge:reps(rep.challenge),share:reps(rep.share),burned:reps(rep.burned),reported:reported!.stake!,challenged:challenged!.stake!,final:finalAnswer!,question:query.title};
 // The example's sentences (homepage.ts): {name} is the value, **…** bold, and {+name} the value bold in Green
 // ({+words} with no such value sets the words themselves, as {+the reward}).

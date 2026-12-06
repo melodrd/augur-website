@@ -33,13 +33,14 @@ export const homeCopy = {
     // in the hero's action area (Hero.astro, home-extra.css), in place of "See how it works". Traders
     // first, so theirs is the one Green action. Each link lands on its section's heading; the REP link
     // targets the How it works heading, not #how-it-works, which would open the example (how-path.js).
-    // Ryan's copy reads these.
+    // Ryan's copy reads these. Since 6 December 2026 they run in the page's order, traders (Why Augur), builders
+    // (applications), $REP holders (How it works), with "$REP" for today's token (launch review proposals 7 and 9).
     paths: {
       label: 'Jump to',
       links: [
         { label: 'For traders', href: '#tenets-heading' },
-        { label: 'For REP holders', href: '#how-heading' },
         { label: 'For builders', href: '#applications-heading' },
+        { label: 'For $REP holders', href: '#how-heading' },
       ],
     },
     // No whitepaper link under the three (owner, 29 Oct 2026: "doesn't really make much sense there"); the
@@ -68,8 +69,10 @@ export const homeCopy = {
       // lines at 1024. "No multisigs." sits in the claim. Abstract p1: truth "is not decided by token holders,
       // governance, multisigs, or anyone else"; §2 p2: "without any centralized backstops or vetoes". Augus's
       // "no admin keys" stays out: the whitepaper never mentions admin keys (open question for Augus). The
-      // middleman who falls away shows it.
-      { title: 'Trustless', diagram: 'authority', claim: ['No governance.', 'No multisigs.'], body: 'No company, developer or governing body can overrule the outcome of a dispute.' },
+      // middleman who falls away shows it. Since 6 December 2026 the body names "key holder", so the claim's "multisigs"
+    // is said in plain words once (launch review proposal 17), and "a dispute" for "the outcome of a dispute" keeps it
+    // the same length: all three bodies now take two lines from 1280 up and three at 1024 (measured).
+      { title: 'Trustless', diagram: 'authority', claim: ['No governance.', 'No multisigs.'], body: 'No company, developer, governing body or key holder can overrule a dispute.' },
       // Owner, 29 Oct 2026: Augus's claim, verbatim (as on /ryan-augus/), and his body with "Designed with" for
       // "Built with", since the design isn't deployed, and "that set a new bar" for his "some of the strongest …
       // of any oracle" (the owner turned down "that few can match"): the paper's "unprecedented security"
@@ -208,7 +211,7 @@ export const homeCopy = {
     // (the reward, 80% of a wrong bond) stay in the example, where the numbers have context.
     // One line from 1200 up; where it wraps it balances, and the no-break space keeps "A" with
     // "wrong", so it breaks between the sentences (it left "your bond." alone at 1024, "A" at 390).
-    lead: 'Stake REP on what you saw. A wrong call costs your bond.',
+    lead: 'Stake $REP on what you saw. A wrong call costs your bond.',
     // The toggle's two labels (aria-expanded carries the state; the words say what a press does).
     open: 'Walk through an example',
     close: 'Hide the example',
@@ -246,7 +249,7 @@ export const homeCopy = {
       // fee per question in REP (§4.4.2 p7), a report stakes on an outcome (§4.1 p5), a challenge stakes on another
       // (§4.0.2 p4), rewards go to the outcome that becomes final (§4.3.1 p6). Short enough for one line from 1024.
       stops: [
-        { title: 'Ask', note: 'Pay a fee in REP', scene: 'ask', claim: ['Anyone can ask.', 'A fee funds the reward.'], body: 'The reward grows until someone reports what happened.' },
+        { title: 'Ask', note: 'Pay a fee in $REP', scene: 'ask', claim: ['Anyone can ask.', 'A fee funds the reward.'], body: 'The reward grows until someone reports what happened.' },
         { title: 'Report', note: 'Stake on an answer', scene: 'report', claim: ['Do research.', 'Stake on your answer.'], body: 'Timer starts. Nobody disputes? You earn the reward and get your stake back.' },
         { title: 'Challenge', note: 'Back another answer', scene: 'challenge', claim: ['Think somebody is wrong?', 'Double their stake to dispute.'], body: 'Timer resets for another round with your answer.' },
         { title: 'Get paid', note: 'If your answer holds', scene: 'paid', claim: ['No new stake in time?', 'The answer is final.'], body: 'Whoever backed it wins most of the losing stake, plus rewards.' },
@@ -275,7 +278,7 @@ export const homeCopy = {
       example: {
         label: 'An example, step by step',
         story: [
-          'Say someone asks, “{question}” They set the rules for judging it and pay a fee in REP. Part of it pays whoever first backs the right answer; the rest is burned. In this example, the fee is **{fee}**.',
+          'Say someone asks, “{question}” They set the rules for judging it and pay a fee in $REP. Part of it pays whoever first backs the right answer; the rest is burned. In this example, the fee is **{fee}**.',
           'Anyone can report. Here, someone reports **{reported}** and stakes **{bond}** on it, the same as the fee.',
           'You think the reporter is wrong, so you challenge with **{challenged}** and stake **{challenge}** on it, double theirs. The time to challenge starts again, and now anyone can challenge you.',
           'No one challenges you in time, so the final answer is **{final}**. You get your {challenge} back, plus {+share} from the reporter’s stake, plus {+the reward}. The other {burned} of their stake is burned.',
@@ -306,11 +309,14 @@ export const homeCopy = {
     // is mostly hands-off, and a fork opens a window to move (the two-week window is a proposed design, so it
     // stays unnamed; what unmoved REP loses is on the REP page). `link` names the REP page by what it gives you
     // ("Learn more" says nothing), an outline button in the card.
-    title: 'Holding REP?',
-    link: 'How REP works',
+    // Since 6 December 2026 (launch review proposals 7 and 17, picked by melo): "$REP" for today's token, "Earn
+    // $REP." with its full stop, "When Augur forks" for "Stay in the loop" (which read like a newsletter sign-up),
+    // and the fork said in plain words where the page first names it.
+    title: 'Holding $REP?',
+    link: 'How $REP works',
     points: [
-      { label: 'Earn REP', text: 'Report or challenge when you know what happened, and get paid in REP when your answer holds.', earn: true },
-      { label: 'Stay in the loop', text: 'Holding is mostly hands-off. If a fork ever starts, there’s a window to move your REP to the answer you believe in.' },
+      { label: 'Earn $REP.', text: 'Report or challenge when you know what happened, and get paid in $REP when your answer holds.', earn: true },
+      { label: 'When Augur forks', text: 'Holding is mostly hands-off. If Augur ever splits in two over a disputed answer, there’s a window to move your $REP to the answer you believe in.' },
     ],
   },
   learnMore: {
@@ -318,7 +324,7 @@ export const homeCopy = {
     // stays v1's ("Learn more about Augur.", on two lines in LearnMore.astro), and the section gets the
     // shared heading row like every other one: this lead is the published /faq/ lead (faq.astro), so it
     // says what the list holds. One line from 1024 up.
-    lead: 'Short answers about Augur, REP and Augur Lituus.',
+    lead: 'Short answers about Augur, $REP and Augur Lituus.',
     // A text link beside the outline "View all questions" (DESIGN.md: the outline button ends a list
     // that continues on its own page; the blog is a second, lighter way on). PRODUCT.md: the homepage
     // points to writing and FAQs.
@@ -332,7 +338,7 @@ export const homeCopy = {
     keepGoing: {
       heading: 'Keep going.',
       lead: 'Answers, updates and the people around Augur.',
-      faq: { title: 'FAQ', line: 'Plain answers on markets, REP and how questions get settled.' },
+      faq: { title: 'FAQ', line: 'Plain answers on markets, $REP and how questions get settled.' },
       blog: { title: 'Blog', line: 'Progress reports, research and design notes from the team.' },
       community: { title: 'Community', line: 'Ask questions, share ideas and follow the build on Discord.' },
     },
