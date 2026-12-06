@@ -8,6 +8,7 @@ import Icon from '../components/primitives/Icon.astro';
 import { story, pool, fork, names, florist } from '../data/history';
 import { links, isExternal } from '../data/links';
 import { pages } from '../data/navigation';
+import { homeInline } from '../components/home/scripts/inline';
 
 // Rebuilt 19 November 2026 (owner: one professional page on Augur's mission, tenets, history, recent progress
 // and next steps, with visuals, structure and life; nothing on how Augur Lituus resolves a question. The fork and
@@ -26,7 +27,8 @@ import { pages } from '../data/navigation';
 // at the owner's request) drives the
 // scenes, the one picture in each year of the story (the fork pool that fills, the REP that moves in the Moon Fork,
 // the test bench every piece is put through) and everything tied to the scroll from the one
-// script below; the opening and the three small loops play in CSS alone. The markup is the finished page, so no
+// script below; sections settle in through the site's one reveal (reveal.js, as on the homepage, Products and
+// $REP); the opening and the three small loops play in CSS alone. The markup is the finished page, so no
 // JavaScript, reduced motion and print show everything complete and at rest.
 // The ballot. A company and a committee are the position's own ("no company or committee should hold the final
 // word"), with the whitepaper announcement's reasons (29 January 2026: centralized power over outcomes makes
@@ -114,10 +116,10 @@ const cells = Array.from({ length: 100 }, (_, index) => index);
  </header>
 
  <section id="principles" class="section site-container" aria-labelledby="principles-title">
-  <div class="section-heading stacked"><h2 id="principles-title" data-rise>What “no one” means</h2><p class="lead augur-type-editorial-lead" data-rise>The four tenets Augur is built on.</p></div>
+  <div class="section-heading stacked"><h2 id="principles-title" data-reveal>What “no one” means</h2><p class="lead augur-type-editorial-lead" data-reveal>The four tenets Augur is built on.</p></div>
   <ul class="meanings" role="list" data-tenets>
    {meanings.map(item => (
-    <li class="tile" data-tile data-rise data-tenet>
+    <li class="tile" data-tile data-reveal="item" data-tenet>
      <TenetScene kind={item.kind} />
      <div class="meaning-copy"><p class="term" data-term>{item.word}</p><h3>{item.title}</h3><p class="meaning-text">{item.text}</p></div>
     </li>
@@ -126,11 +128,11 @@ const cells = Array.from({ length: 100 }, (_, index) => index);
  </section>
 
  <section id="history" aria-labelledby="history-title">
-  <div class="site-container story-intro"><div class="section-heading stacked"><span class="year-stop" aria-hidden="true"></span><h2 id="history-title" data-rise>The story</h2><p class="lead augur-type-editorial-lead" data-rise>The record so far, and the goals ahead.</p></div></div>
+  <div class="site-container story-intro"><div class="section-heading stacked"><span class="year-stop" aria-hidden="true"></span><h2 id="history-title" data-reveal>The story</h2><p class="lead augur-type-editorial-lead" data-reveal>The record so far, and the goals ahead.</p></div></div>
   {story.map((chapter, index) => (
    <article id={`y${chapter.year}`} class:list={['chapter', { band: index % 2 === 1, future: chapter.future }]} aria-labelledby={`y${chapter.year}-title`}>
     <div class="site-container chapter-grid">
-     <div class="chapter-head" data-rise>
+     <div class="chapter-head" data-reveal>
       <span class="year-stop" aria-hidden="true"></span>
       <p class="year" data-settle data-year><span class="year-outline" aria-hidden={chapter.future ? undefined : 'true'}>{chapter.year}</span>{!chapter.future && <span class="year-fill">{chapter.year}</span>}</p>
       <h3 id={`y${chapter.year}-title`}>{chapter.title}</h3>
@@ -140,7 +142,7 @@ const cells = Array.from({ length: 100 }, (_, index) => index);
       {!chapter.future && <span class="light" aria-hidden="true" data-light></span>}
       <ol class="moments" data-moments>
        {chapter.moments.map(moment => (
-        <li class:list={['moment', { now: moment.now }]} data-rise>
+        <li class:list={['moment', { now: moment.now }]} data-reveal="item">
          <span class="stop" aria-hidden="true"></span>
          <p class="when">{moment.when}</p>
          <h4>{moment.title}</h4>
@@ -185,19 +187,19 @@ const cells = Array.from({ length: 100 }, (_, index) => index);
  <section id="names" class="band names" aria-labelledby="names-title">
   <div class="site-container">
    <div class="which-head">
-    <h2 id="names-title" data-rise>{names.title}</h2>
-    <a class="line-link is-ruled to-products" href={pages.products} data-rise><span class="button-label">{names.cta}</span><Icon name="arrow-right" /></a>
+    <h2 id="names-title" data-reveal>{names.title}</h2>
+    <a class="line-link is-ruled to-products" href={pages.products} data-reveal><span class="button-label">{names.cta}</span><Icon name="arrow-right" /></a>
    </div>
    <ul class="rows" role="list">
     {names.lines.map(line => (
-     <li data-rise>
+     <li data-reveal="item">
       <details class="row">
        <summary><span class="say"><b>{line.name}</b> {line.text}</span><span class="sq" aria-hidden="true"></span></summary>
        <div class="row-more">{line.more.map(text => <p>{text}</p>)}</div>
       </details>
      </li>
     ))}
-    <li data-rise>
+    <li data-reveal="item">
      <details class="row" id="dark-florist">
       <summary><span class="say"><b>{florist.name}</b> {florist.text}</span><span class="sq" aria-hidden="true"></span></summary>
       <div class="row-more">
@@ -210,10 +212,10 @@ const cells = Array.from({ length: 100 }, (_, index) => index);
  </section>
 
  <section id="proof" class="section site-container" aria-labelledby="proof-title">
-  <div class="section-heading stacked"><h2 id="proof-title" data-rise>Don’t take our word for it</h2><p class="lead augur-type-editorial-lead" data-rise>The design, the code and the progress are all public.</p></div>
+  <div class="section-heading stacked"><h2 id="proof-title" data-reveal>Don’t take our word for it</h2><p class="lead augur-type-editorial-lead" data-reveal>The design, the code and the progress are all public.</p></div>
   <ul class="proofs" role="list" data-proofs>
    {proofs.map(item => (
-    <li data-rise>
+    <li data-reveal="item">
      <a class="tile proof" href={item.href} data-tile>
       <ProofScene kind={item.kind} />
       <span class="proof-copy">
@@ -229,7 +231,7 @@ const cells = Array.from({ length: 100 }, (_, index) => index);
  </section>
 
  <section id="contact" class="closing site-container" aria-labelledby="closing-title">
-  <div class="tile cta" data-tile data-rise data-cta>
+  <div class="tile cta" data-tile data-reveal data-cta>
    <span class="cta-rule" aria-hidden="true"></span>
    <h2 id="closing-title">Questions, or building on Augur?</h2>
    <div class="cta-actions">
@@ -239,7 +241,14 @@ const cells = Array.from({ length: 100 }, (_, index) => index);
    </div>
   </div>
  </section>
+ <script is:inline type="module" set:html={homeInline.scripts.reveal}></script>
 </PageLayout>
+<style is:global>
+ /* The reveal (reveal.js) hides only what it has armed below the fold; print and forced colours show everything. */
+ main [data-armed]{opacity:0}
+ @media print{main :is([data-armed],[data-reveal]){opacity:1!important;transform:none!important}}
+ @media(forced-colors:active){main [data-armed]{opacity:1!important}}
+</style>
 <script>
  import { animate, inView } from 'motion';
  import { playScene, type TenetKind } from '../components/about/tenet-scenes';
@@ -254,37 +263,13 @@ const cells = Array.from({ length: 100 }, (_, index) => index);
  const clamp = (amount: number) => Math.min(1, Math.max(0, amount));
  const wait = (seconds: number) => new Promise(resolve => setTimeout(resolve, seconds * 1000));
 
- // Entrances. Each [data-rise] group fades in as it rises, when it comes on screen; a section heading is
- // uncovered from the top as it rises. Groups that arrive in the same moment follow one another in reading
- // order. A group announces `risen` when it has landed, so the picture inside it starts after, never with it.
- if (!reduced) {
-  let batch: HTMLElement[] = [], queued = false;
-  const flush = () => {
-   queued = false;
-   const list = batch.sort((a, b) => a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1);
-   batch = [];
-   list.forEach((element, index) => {
-    const heading = element.matches('h2');
-    const frames = heading
-     ? { opacity: [0, 1], y: [36, 0], clipPath: ['inset(0% 0% 100% 0%)', 'inset(-20% -5% -30% -5%)'] }
-     : { opacity: [0, 1], y: [30, 0], scale: [.985, 1] };
-    animate(element, frames, { duration: heading ? 1.05 : .95, delay: index * .075, ease: settle }).then(() => {
-     if (heading) element.style.clipPath = '';
-     element.dataset.risen = ''; element.dispatchEvent(new Event('risen'));
-    });
-   });
-  };
-  // Only groups that lie wholly below the fold when the script starts are hidden and brought in; whatever is
-  // already on screen stays as it is, so nothing the reader can see ever blinks out.
-  document.querySelectorAll<HTMLElement>('[data-rise]').forEach(element => {
-   if (element.getBoundingClientRect().top < innerHeight) { element.dataset.risen = ''; return; }
-   element.style.opacity = '0';
-   inView(element, () => { batch.push(element); if (!queued) { queued = true; setTimeout(flush, 20); } }, { margin: '0px 0px -8% 0px' });
-  });
- }
- const afterRise = (element: Element, start: () => void) => {
-  const group = element.closest<HTMLElement>('[data-rise]');
-  if (!group || 'risen' in group.dataset) start(); else group.addEventListener('risen', start, { once: true });
+ // Entrances: the site's one section reveal (reveal.js, rendered in the page above, as on the homepage, Products
+ // and $REP). It hides only groups wholly below the fold, settles them in reading order once per tab session, and
+ // shows everything on a reload, a history visit, a #link, print, reduced motion or forced colours. A picture inside
+ // a group starts once its group has landed (its `revealed` event), never with it.
+ const afterReveal = (element: Element, start: () => void) => {
+  const group = element.closest<HTMLElement>('[data-reveal]');
+  if (!group || !group.hasAttribute('data-armed')) start(); else group.addEventListener('revealed', start, { once: true });
  };
 
  // Things tied to the scroll. Each has a goal that the scroll position sets, and glides to it at its own pace
@@ -359,7 +344,7 @@ const cells = Array.from({ length: 100 }, (_, index) => index);
   const sync = () => loop.forEach(animation => { if (seen && !document.hidden) animation.play(); else animation.pause(); });
   inView(tile, () => { seen = true; sync(); return () => { seen = false; sync(); }; }, { amount: .2 });
   document.addEventListener('visibilitychange', sync);
-  afterRise(tile, () => { loop = start(); sync(); });
+  afterReveal(tile, () => { loop = start(); sync(); });
  };
  const tenets = document.querySelector<HTMLElement>('[data-tenets]');
  if (tenets && !reduced) tenets.querySelectorAll<HTMLElement>('[data-tenet]').forEach(tile => {
@@ -369,9 +354,9 @@ const cells = Array.from({ length: 100 }, (_, index) => index);
   // The tile's one word arrives dim and brightens once the tile has landed. It used to arrive blurred too; the owner
   // had the blur taken out (26 November 2026).
   const term = tile.querySelector<HTMLElement>('[data-term]');
-  if (term && !('risen' in tile.dataset)) {
+  if (term && tile.hasAttribute('data-armed')) {
    term.style.opacity = '.55';
-   afterRise(tile, () => animate(term, { opacity: [.55, 1] }, { duration: 1.1, ease: settle }).then(() => later(.1, () => { term.style.opacity = ''; })));
+   afterReveal(tile, () => animate(term, { opacity: [.55, 1] }, { duration: 1.1, ease: settle }).then(() => later(.1, () => { term.style.opacity = ''; })));
   }
  });
 
@@ -518,12 +503,10 @@ const cells = Array.from({ length: 100 }, (_, index) => index);
   document.querySelectorAll<SVGSVGElement>('[data-story]').forEach(scene => looping(scene.closest('figure')!, () => playStory(scene, scene.dataset.story as StoryKind)));
   // The closing box draws its Green edge as it arrives.
   const cta = document.querySelector<HTMLElement>('[data-cta]');
-  if (cta) { cta.dataset.live = ''; afterRise(cta, () => cta.classList.add('is-on')); }
+  if (cta) { cta.dataset.live = ''; afterReveal(cta, () => cta.classList.add('is-on')); }
  }
 </script>
 <style>
- /* Groups the page script has hidden for their entrance show in print. */
- @media print{[data-rise]{opacity:1!important;transform:none!important}}
  .hidden-title{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
 
  /* The opening: the mission as a ballot. One line, then three candidates, each considered, struck out and
