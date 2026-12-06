@@ -129,6 +129,10 @@ button.button:focus-visible { outline-offset:6px; }
   .field-error { @apply text-sm text-paper; }
   .page-field { @apply pointer-events-none absolute top-0 left-0 z-10 max-w-full overflow-hidden; }
   .page-field svg { @apply block; }
+  /* The design system's reduced-motion rule gives every element a 0.01 ms transition on every property, so the
+     layer's collapse before it measures the page (page-field.ts) would read its old size back and keep the page
+     that tall after a resize. The layer never transitions. */
+  .page-field, .page-field svg { transition-property:none; }
   .page-field .field-light { @apply absolute top-0 left-0 size-[5px] bg-paper opacity-0; }
   .page-field .field-light.is-green { @apply bg-signal; }
 }
