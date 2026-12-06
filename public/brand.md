@@ -21,9 +21,9 @@ Variants, for each composition (SVG and PNG):
 - **Navy.** One tint, for supporting roles on light.
 - **White.** One tint, for supporting roles on dark.
 
-### REP token icon
+### $REP token icon
 
-The canonical icon for the REP token. The navy circle belongs to the icon, so never crop it, recolor it or swap in the glyph. Available as SVG and PNG.
+The canonical icon for the $REP token. The navy circle belongs to the icon, so never crop it, recolor it or swap in the glyph. Available as SVG and PNG.
 
 ## Space and size
 

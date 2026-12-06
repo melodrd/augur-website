@@ -27,7 +27,7 @@ export const logoCompositions = [
 
 export const logoFile = (composition: string, variant: LogoVariant, format: 'svg' | 'png') => `/brand/kit/${composition}/augur-${composition}-${variant}.${format}`;
 
-export const tokenIcon = { name: 'REP token icon', summary: 'The canonical icon for the REP token. The navy circle belongs to the icon, so never crop it, recolor it or swap in the glyph.', svg: '/brand/kit/rep-token/rep-token-icon.svg', png: '/brand/kit/rep-token/rep-token-icon.png' };
+export const tokenIcon = { name: '$REP token icon', summary: 'The canonical icon for the $REP token. The navy circle belongs to the icon, so never crop it, recolor it or swap in the glyph.', svg: '/brand/kit/rep-token/rep-token-icon.svg', png: '/brand/kit/rep-token/rep-token-icon.png' };
 
 /** Clearspace unit: the lowercase a of the supplied wordmark, measured from the
  * 360 × 121 horizontal master (a = 41.39 wide, 49.91 tall; PDF 02.5). */
