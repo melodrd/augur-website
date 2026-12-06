@@ -5,7 +5,7 @@ import Problem from '../components/products/Problem.astro';
 import HowItWorks from '../components/products/HowItWorks.astro';
 import ForkLayer from '../components/products/ForkLayer.astro';
 import Closing from '../components/products/Closing.astro';
-import Motion from '../components/products/Motion.astro';
+import { homeInline } from '../components/home/scripts/inline';
 import { meta } from '../data/product-page';
 // The Products page tells one story (owner, 27 November 2026: the problem, why it is a problem, how we solve it
 // and how it works), for a reader who may know nothing about oracles, and never needs a click: every figure plays
@@ -20,8 +20,10 @@ import { meta } from '../data/product-page';
 //   a closing section of the page's own, in place of the footer's contact call.
 // One example question, a bet on a final, runs through it. Each product begins with a line that names it and a
 // heading at the hero's size; sections put words on the left and the figure on the right, on the site's 500 / 668
-// split. Motion comes from the motion package. The tenets stay on About, and the use cases and the roadmap on the
-// homepage. Copy and sources are in product-page.ts.
+// split. The figures' motion comes from the motion package; sections settle in as the page scrolls through the
+// site's one reveal (reveal.js, as on the homepage and $REP: once per tab session, never on a reload or a history
+// visit, and print, reduced motion and forced colours show everything). The tenets stay on About, and the use cases
+// and the roadmap on the homepage. Copy and sources are in product-page.ts.
 ---
 <PageLayout title={meta.title} description={meta.description} contactBand={false}>
  <Overview />
@@ -29,5 +31,11 @@ import { meta } from '../data/product-page';
  <HowItWorks />
  <ForkLayer />
  <Closing />
- <Motion />
+ <script is:inline type="module" set:html={homeInline.scripts.reveal}></script>
 </PageLayout>
+<style is:global>
+ /* The reveal (reveal.js) hides only what it has armed below the fold; print and forced colours show everything. */
+ main [data-armed]{opacity:0}
+ @media print{main :is([data-armed],[data-reveal]){opacity:1!important;transform:none!important}}
+ @media(forced-colors:active){main [data-armed]{opacity:1!important}}
+</style>

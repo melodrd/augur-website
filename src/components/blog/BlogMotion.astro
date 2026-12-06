@@ -1,10 +1,13 @@
 ---
+import { homeInline } from '../home/scripts/inline';
 // Motion for /blog/ and the post pages. Place it before the content it animates.
 // - Entrance: elements marked data-enter (with --enter-step for order) rise into place on arrival, in CSS, so
 //   nothing is hidden before first paint. Like the site's other entrances (src/motion/seen.ts) it plays once per
 //   tab session: a reload, a back/forward visit or a page already seen this session shows everything settled.
-// - Reveal: elements marked data-reveal that start below the fold rise in as they scroll into view, through
-//   playOnce. Elements already on screen at load are left alone.
+// - Reveal: elements marked data-reveal that start below the fold settle in as they scroll into view, through the
+//   site's one reveal (reveal.js, as on the homepage, Products and $REP). It hides them before they can be seen,
+//   so a card never scrolls in whole and then blinks out to rise again, as it did when each card was armed only
+//   once a sixth of it was on screen. Elements already on screen at load are left alone.
 // Reduced motion, print and no-JavaScript readers see every element settled and visible.
 ---
 <script is:inline>
@@ -21,20 +24,15 @@
  })();
 </script>
 <script>
- import {playOnce} from '../../motion/play-once';
  // Once the entrance has finished, settle it, so an element shown again later (a filter brings the featured
  // post back) doesn't replay it.
  window.setTimeout(()=>document.documentElement.setAttribute('data-blog-entrance','settled'),1600);
- const fold=innerHeight;
- document.querySelectorAll<HTMLElement>('[data-reveal]').forEach(element=>{
-  const box=element.getBoundingClientRect();
-  if(box.top<fold||box.height===0)return;
-  // Cards that enter together cascade left to right.
-  const column=Math.min(3,Math.floor(box.left/Math.max(1,innerWidth)*3));
-  playOnce(element,animate=>{animate(element,[{opacity:0,transform:'translateY(18px)'},{opacity:1,transform:'none'}],{duration:480,delay:column*80});},{threshold:.15});
- });
 </script>
+<script is:inline type="module" set:html={homeInline.scripts.reveal}></script>
 <style is:global>
+ [data-armed]{opacity:0}
+ @media print{:is([data-armed],[data-reveal]){opacity:1!important;transform:none!important}}
+ @media(forced-colors:active){[data-armed]{opacity:1!important}}
  @keyframes blog-enter{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
  @media(prefers-reduced-motion:no-preference){
   html:not([data-blog-entrance=settled]) [data-enter]{animation:blog-enter 620ms cubic-bezier(.22,.61,.36,1) both;animation-delay:calc(var(--enter-step,0) * 70ms + 60ms)}
