@@ -46,6 +46,20 @@ const { split } = fork;
     <figure class="fl-figure" data-reveal>
      <ForkSplit all={split.all} sides={split.sides} rows={split.rows} />
     </figure>
+    <script is:inline>
+     // Before the first paint, the drawing takes the form the script below gives it at its start: every holder
+     // still in the one $REP, no branch yet, nothing said. Without this a reader who opened the page on it saw the
+     // finished picture, then saw it emptied when the module script ran, after the first paint.
+     (() => {
+      const body = document.currentScript.closest('[data-fork]');
+      if (!body || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      const all = name => [...body.querySelectorAll(`[data-${name}]`)];
+      for (const item of [...all('copy'), ...all('holder'), ...all('say')]) item.style.opacity = '0';
+      all('copy').forEach(copy => copy.classList.remove('is-over', 'is-won', 'is-empty'));
+      all('slot').forEach(slot => slot.classList.remove('is-gone'));
+      all('all').forEach(bar => bar.classList.remove('is-spent'));
+     })();
+    </script>
     <dl class="fl-points" data-reveal>
      {fork.points.map(point => <div><dt>{point.label}</dt><dd>{point.text}</dd></div>)}
     </dl>
@@ -149,6 +163,9 @@ const { split } = fork;
   calm.addEventListener('change', run);
   // Left before it played, or halfway: the page is kept as the finished picture.
   window.addEventListener('pagehide', end);
+  // Printed, it is the finished picture.
+  addEventListener('beforeprint', end);
+  addEventListener('afterprint', run);
   run();
  }
 </script>

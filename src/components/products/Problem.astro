@@ -76,6 +76,15 @@ const squares = (name: string, seed: number) => {
  </div>
  <div class="pb-why">
   <div class="pb-grid">
+   <script is:inline>
+    // The block's form is set before any of it is parsed (see the script at the section's end).
+    (() => {
+     if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+     const grid = document.currentScript.parentElement, navigation = performance.getEntriesByType ? performance.getEntriesByType('navigation')[0] : undefined;
+     grid.classList.add('is-live');
+     if (!location.hash && (!navigation || navigation.type === 'navigate')) grid.classList.add('is-telling');
+    })();
+   </script>
    <p class="pb-band" data-reveal><i aria-hidden="true"></i>{why.label}</p>
    <div class="pb-say">
     <div class="pb-ask" data-reveal><h3>{why.answer}</h3></div>
@@ -103,6 +112,19 @@ const squares = (name: string, seed: number) => {
   </div>
   </div>
  </div>
+ <script is:inline>
+  // Before the first paint, the block is as the script below starts it: the causes in one place (is-live, set
+  // at the grid's top) with the first one shown, and on a first visit the sentences' tile waiting out of sight to
+  // be dealt in (is-telling). Without this the list of six stood until the module script ran, after the first
+  // paint, and the block changed height under a reader who had opened the page on it. A reload, a history
+  // visit or a #link shows the sentences at once, as every entrance on the site does (seen.ts).
+  (() => {
+   const tile = document.currentScript.closest('.pb').querySelector('.is-live [data-flip]');
+   if (!tile) return;
+   tile.querySelector('[data-cause]').classList.add('is-on');
+   tile.querySelector('[data-step]').classList.add('is-on');
+  })();
+ </script>
 </section>
 <script>
  import { inView } from 'motion';
@@ -128,19 +150,22 @@ const squares = (name: string, seed: number) => {
   };
   const run = () => {
    clearInterval(timer); timer = 0;
-   if (calm.matches) { grid.classList.remove('is-live'); say?.classList.remove('is-telling'); causes.forEach(cause => cause.classList.remove('is-on')); return; }
+   if (calm.matches) { grid.classList.remove('is-live', 'is-telling'); causes.forEach(cause => cause.classList.remove('is-on')); return; }
    grid.classList.add('is-live'); show(tick);
    if (seen && !document.hidden) timer = window.setInterval(() => show(tick + 1), EACH);
   };
   inView(tile, () => { seen = true; run(); return () => { seen = false; run(); }; }, { amount: .5 });
   // Once in, a sentence stays: it is told once, the first time most of the column is on screen (so not
   // while the reader is still at the phone, with only the question's tile showing at the foot of the screen).
-  if (say && !calm.matches) {
-   say.classList.add('is-telling');
+  // Whether it is told at all was decided before the first paint (the inline script in the section).
+  if (say && grid.classList.contains('is-telling') && !calm.matches) {
    const stop = inView(say, () => { stop(); lines.forEach((line, k) => window.setTimeout(() => { told?.classList.add('is-on'); line.classList.add('is-on'); }, FIRST + k * NEXT)); }, { amount: .6 });
   }
   document.addEventListener('visibilitychange', run);
   calm.addEventListener('change', run);
+  // Printed, the block is the markup: the six causes as a list and both sentences.
+  addEventListener('beforeprint', () => { clearInterval(timer); timer = 0; grid.classList.remove('is-live', 'is-telling'); causes.forEach(cause => cause.classList.remove('is-on')); });
+  addEventListener('afterprint', run);
   run();
  }
 </script>

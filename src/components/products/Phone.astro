@@ -38,6 +38,18 @@ import { problem } from '../../data/product-page';
 const { notes, turn } = problem.figure;
 ---
 <figure class="pf" data-reveal data-phone>
+ <script is:inline>
+  // Before any of the figure is parsed, it takes the form the script below gives it at its start (is-live): the
+  // phone in the middle, asleep, the line waiting; and the clock keeps its room (is-timed), unseen until the
+  // visitor's time is written into it. Without this the finished picture showed until the module script ran,
+  // after the first paint, then the figure re-laid itself out and the clock pushed the notifications down some
+  // 110px under a reader who had opened the page on it (a layout shift of 0.067 on a reload at the problem).
+  (() => {
+   const figure = document.currentScript.parentElement;
+   figure.classList.add('is-timed');
+   if (!matchMedia('(prefers-reduced-motion: reduce)').matches) figure.classList.add('is-live');
+  })();
+ </script>
  <div class="pf-stage">
   <p class="pf-line" data-line><span>{turn[0]}</span> <span>{turn[1]}</span></p>
   <div class="pf-move">
@@ -45,7 +57,7 @@ const { notes, turn } = problem.figure;
     <div class="pf-screen">
      <canvas class="pf-wall" aria-hidden="true" data-wall></canvas>
      <div class="pf-bar" aria-hidden="true"><span class="pf-sig"><i></i><i></i><i></i><i></i></span><span class="pf-bat"></span></div>
-     <div class="pf-time" data-time hidden><p data-date></p><p class="pf-clock" data-clock></p></div>
+     <div class="pf-time" data-time><p data-date></p><p class="pf-clock" data-clock></p></div>
      <ul class="pf-notes" role="list" data-notes>
       {notes.map(note => (
        <li data-note={note.id} data-before={note.before}>
@@ -117,7 +129,7 @@ const { notes, turn } = problem.figure;
   };
   const stop = () => { timers.forEach(clearTimeout); timers = []; turn++; time.getAnimations().forEach(motion => motion.cancel()); };
   moment(notes.length - 1);
-  time.hidden = false;
+  time.classList.add('is-set');
   window.setInterval(() => { if (at === null) write(); }, 15000);
 
   // The wallpaper: squares of one size on Navy, lit by alpha and never by size, so none turns to dust. Two ridges
@@ -184,6 +196,9 @@ const { notes, turn } = problem.figure;
   document.addEventListener('visibilitychange', run);
   calm.addEventListener('change', run);
   window.addEventListener('pagehide', still);
+  // Printed, it is the finished picture.
+  addEventListener('beforeprint', still);
+  addEventListener('afterprint', run);
   resize();
   run();
  }
@@ -217,7 +232,13 @@ const { notes, turn } = problem.figure;
  .pf-bat::after{content:'';position:absolute;left:.8cqi;top:.8cqi;bottom:.8cqi;width:3.4cqi;background:var(--color-paper)}
  /* The visitor's date and time, filled in by the script. */
  .pf-time{display:grid;justify-items:center;margin-top:6cqi}
- .pf-time[hidden]{display:none}
+ /* The clock is the visitor's own time, so without the script there is none. With it, the clock keeps its room
+    from the first paint (is-timed, set before the figure is parsed), unseen until the time is written (is-set);
+    each line is as tall empty as with its words. */
+ .pf:not(.is-timed) .pf-time{display:none}
+ .pf-time:not(.is-set){visibility:hidden}
+ .pf-time [data-date]{min-height:1.3em}
+ .pf-time .pf-clock{min-height:1em}
  [data-date]{font:600 max(12px,4.6cqi)/1.3 var(--font-heading);color:var(--muted-foreground)}
  .pf-clock{margin-top:.6cqi;font:400 22cqi/1 var(--font-heading);letter-spacing:-.045em;font-variant-numeric:tabular-nums}
  /* Notifications on flat tiles in the site's raised grey, the newest on top. The list is in the order they came,

@@ -50,6 +50,11 @@ const sentences = (id: string, text: string) => text.split(/(?<=[.?!])\s+(?=[A-Z
  </div>
 </section>
 <section class="section site-container hw" id="how-it-works" aria-labelledby="hw-title" data-how>
+ <script is:inline>
+  // The stage's form (is-ready) is set before any of it is parsed, so a paint part-way through the section is
+  // already the final layout; the script at the section's end shows the first step.
+  matchMedia('(prefers-reduced-motion: reduce)').matches || document.currentScript.parentElement.classList.add('is-ready');
+ </script>
  <div class="section-heading">
   <h2 id="hw-title" data-reveal>{how.title}</h2>
   <p class="lead augur-type-editorial-lead" data-reveal>{how.lead[0]} <a href={how.rep.href}>{how.rep.label}</a>{how.lead[1]}</p>
@@ -86,6 +91,24 @@ const sentences = (id: string, text: string) => text.split(/(?<=[.?!])\s+(?=[A-Z
    ))}
   </ol>
  </div>
+ <script is:inline>
+  // Before the first paint, the stage is as the script below starts it: the steps in one place (is-ready, set at
+  // the section's top), the first one shown at rest, its stage lit on the rail. Without this the six steps stood
+  // one under the other until the module script ran, after the first paint, and then the section shrank by some
+  // 2,250px: a reload or a link further down the page opened in the middle of the steps and jumped (a layout
+  // shift of 0.94 on a reload at the fork layer, at 1440px).
+  (() => {
+   const section = document.currentScript.closest('[data-how]');
+   if (!section || !section.classList.contains('is-ready')) return;
+   const step = section.querySelector('[data-step]'), link = section.querySelector('[data-go]');
+   step.classList.add('is-now'); link.parentElement.classList.add('is-now'); link.setAttribute('aria-current', 'step');
+   // A step at rest is its end state (settle, below): each class it changes part-way through is where it ends.
+   for (const element of step.querySelectorAll('[data-then]')) for (const entry of element.dataset.then.split(' ')) {
+    const name = entry.split('@')[0], off = name.startsWith('-');
+    element.classList.toggle(off ? name.slice(1) : name, !off);
+   }
+  })();
+ </script>
 </section>
 <script>
  import { animate, inView } from 'motion';
@@ -262,6 +285,7 @@ const sentences = (id: string, text: string) => text.split(/(?<=[.?!])\s+(?=[A-Z
   links.forEach((link, at) => link.addEventListener('click', event => { event.preventDefault(); started = true; show(at); turn(); }));
   stage.addEventListener('focusin', () => { inside = stage.querySelector(':focus-visible') !== null; pace(); });
   stage.addEventListener('focusout', () => { inside = false; pace(); });
+  // Already set before the first paint by the inline script in the section; kept so the stage works without it.
   section.classList.add('is-ready');
   show(0, false);
   // It starts from the first step the first time that step's picture is on screen, so what the picture does is

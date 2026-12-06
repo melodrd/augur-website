@@ -51,6 +51,18 @@ const bare = (text: string) => text.replace(/\.$/, '');
   <i class="oa-caret" aria-hidden="true"></i><i class="oa-scan" aria-hidden="true"></i>
  </div>
 </figure>
+<script is:inline>
+ // Before the first paint, the figure takes the form the script below gives it at its start (start: is-live, the
+ // first line, an empty field, the question waiting), so a reader who opens the page on it does not see the
+ // finished picture first and then see it emptied.
+ (() => {
+  const open = document.currentScript.previousElementSibling;
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const at = (name, value) => open.querySelector(`[data-${name}]`).style.setProperty('--at', String(value));
+  open.classList.add('is-live'); open.dataset.answer = '';
+  at('who', JSON.parse(open.dataset.whoAt || '[0]')[0]); at('what', 0); at('value', 0); at('name', 0);
+ })();
+</script>
 <script>
  import { inView } from 'motion';
  // When each thing happens, in ms from the start of a round: each line (the first stands from the start), the
@@ -96,6 +108,9 @@ const bare = (text: string) => text.replace(/\.$/, '');
   document.addEventListener('visibilitychange', run);
   calm.addEventListener('change', run);
   window.addEventListener('pagehide', still);
+  // Printed, it is the finished picture.
+  addEventListener('beforeprint', still);
+  addEventListener('afterprint', run);
   run();
  }
 </script>
