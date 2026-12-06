@@ -147,3 +147,9 @@ Answers, updates and the people around Augur.
 - [FAQ](/faq.md): plain answers on markets, REP and how questions get settled.
 - [Blog](/blog/): progress reports, research and design notes from the team.
 - [Community ↗](https://discord.gg/Y3tCZsSmz3): ask questions, share ideas and follow the build on Discord.
+
+## We’d like to talk to you.
+
+Questions, feedback and ideas are all welcome. Send us a message, or join us on Discord and Telegram.
+
+[Talk to us](/contact.md) · [Discord ↗](https://discord.gg/Y3tCZsSmz3) · [Telegram ↗](https://t.me/augurlituus)
