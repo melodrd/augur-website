@@ -59,7 +59,7 @@ Most of the time, holding it asks nothing of you. But if the oracle ever forks, 
 
 A contract upgrade and the Moon Fork explain why several tokens still carry the REP name.
 
-- **2018 · REPv1.** Augur goes live on Ethereum with the first $REP.
+- **2018 · REPv1.** Augur goes live on Ethereum with $REP from its 2015 crowdsale.
 - **2020 · REPv2.** Augur v2 is a new set of contracts. Holders convert one for one.
 - **2026.** The Moon Fork splits REPv2 in two.
   - **REPv2_Yes_1 · Current $REP.** The Yes branch won. This is the token Augur Lituus is being built on.

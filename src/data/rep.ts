@@ -196,7 +196,7 @@ export const lineage = {
   title: 'Which $REP is which',
   lead: 'A contract upgrade and the Moon Fork explain why several tokens still carry the REP name.',
   stops: [
-    { year: '2018', symbol: legacyRep[0].symbol, text: 'Augur goes live on Ethereum with the first $REP.' },
+    { year: '2018', symbol: legacyRep[0].symbol, text: 'Augur goes live on Ethereum with $REP from its 2015 crowdsale.' },
     { year: '2020', symbol: legacyRep[1].symbol, text: 'Augur v2 is a new set of contracts. Holders convert one for one.' },
     { year: '2026', text: 'The Moon Fork splits REPv2 in two.' },
   ],
