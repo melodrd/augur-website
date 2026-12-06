@@ -101,7 +101,7 @@ export const protect = {
     { id: 'lost', label: 'Stake at risk', figure: '100%', text: 'Back the losing answer and you lose your stake.' },
     { id: 'double', label: 'Next challenge', figure: '2×', text: 'Each challenge backs a different answer with twice the previous stake, up to the threshold that triggers a fork.' },
     // The picture: the challenger's stake in Paper and what it earns in Green, one square to 3 $REP as in the hero.
-    { id: 'earned', label: 'Earned by a correction', figure: `${earned}%`, text: `In this example, 80% of the losing ${example.bond} $REP stake goes to the challenger. That’s ${example.share} $REP earned on ${example.challenge} $REP staked. The protocol burns the remaining ${example.bond - example.share} $REP.`, squares: { stake: squares(example.challenge), earned: squares(example.share) } },
+    { id: 'earned', label: 'Earned by a correction', figure: `${earned}%`, text: `In this example, 80% of the losing ${example.bond} $REP stake goes to the challenger. That’s ${example.share} $REP earned on ${example.challenge} $REP staked. The protocol burns the remaining ${example.bond - example.share} $REP.`, squares: { stake: squares(example.challenge), earned: squares(example.share) } },
   ],
 } as const;
 
@@ -116,7 +116,7 @@ export const fee = {
   // amount until the reporter's share is the whole fee (as on the homepage's meter).
   steps: Array.from({ length: example.fee / example.reward0 }, (_, i) => example.reward0 * (i + 1)),
   figure: {
-    label: 'Reward', of: `of a ${example.fee} $REP fee`,
+    label: 'Reward', of: `of a ${example.fee} $REP fee`,
     grows: 'The longer a question waits, the larger the reward.',
     // What the burn does for holders (Augus, 4 December 2026: "Highlighted the fact that the burn is beneficial for
     // holders (reduces total supply)"): "Burning REP reduces total supply" (§4.4.4). After a fork new REP is minted
@@ -145,7 +145,7 @@ export const earn = {
   // Under each bar, what its two colours are (owner, 28 November 2026: "make it clear ... The white bar is the
   // stake. The green is the earn/reward").
   labels: { stake: 'Stake', reward: 'Reward', unit: '$REP', on: 'on the stake' },
-  example: `From the whitepaper’s example: a ${example.fee} $REP fee, first reported after ${reportHour} hours.`,
+  example: `From the whitepaper’s example: a ${example.fee} $REP fee, first reported after ${reportHour} hours.`,
 } as const;
 
 /** Two ways to hold $REP, a part of its own before the band (owner, 28 November 2026). Six forms came before
