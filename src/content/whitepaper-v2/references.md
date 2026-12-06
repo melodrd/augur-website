@@ -14,7 +14,7 @@
 
 - [8] S. Nakamoto. Bitcoin: a peer-to-peer electronic cash system. https://bitcoin.org/bitcoin.pdf, 2008.
 
-- [9] V. Buterin. A next generation smart contract and decentralized application platform. https://github.com/ethereum/wiki/wiki/White-Paper, 2013.
+- [9] V. Buterin. A next generation smart contract and decentralized application platform. https://ethereum.org/whitepaper/, 2013.
 
 - [10] J. Clark, J. Bonneau, E.W. Felten, J.A. Kroll, A. Miller, and A. Narayanan. On decentralizing prediction markets and order books. In WEIS ’14: Proceedings of the 10th Workshop on the Economics of Information Security, June 2014.
 
