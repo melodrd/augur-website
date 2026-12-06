@@ -14,6 +14,20 @@ Dated checks, newest first, with what each did and did not cover. A check is evi
 - The contact form against Proton's real SMTP server and a deployed `augur-forms` Worker; it has been checked only locally, with the `log` provider and a fake SMTP server (29 October 2026).
 - Live inspection of the Figma file, and a visual-conformity audit against it. Hover, focus, error, reduced-motion and responsive states need browser checks before conformity with the design is claimed.
 
+## 6 December 2026: launch polish after the owner's decisions
+
+Checked `feat/launch-polish` at `b4c44b86` (cut from `next` at `7376e515`), with the owner's decisions of the morning applied ([decisions](decisions.md#6-december-2026)), with `npm run build` (exit 0, no warnings), served as built and through a compressing server, in headless Chromium driven by Playwright, with the instruments of the entry below; the evidence is in `.claude/launch-review/final/` (git-excluded).
+
+- Lighthouse, median of three: performance on a phone Home 97, Products 100, $REP 100, About 99, and 100 on all four with the desktop preset; accessibility, best practices and SEO 100 on all four; no layout shift.
+- Layout at 320, 390, 768, 1024, 1440 and 1920 px on 17 pages: no page wider than the screen and no console error except the 404 page's own request; the same flags as the entry below.
+- axe on every page at 390 and 1440 px: no violation. The keyboard walk on the homepage gains the three tenet scenes and the roadmap's evidence figures, which can now be paused; each shows a ring.
+- Pausing a figure: on `/rep/` (the history by click, the cost tiles by keyboard), `/about/` (a tenet scene, the test bench), `/products/` (the phone, the rolling answer, the How it works stage, the causes, the fork picture) and `/` (a tenet scene), a click or Enter holds the figure for 4 s and it plays on from where it was; no console error.
+- `node scripts/check-launch.mjs http://127.0.0.1:8787` against `npx wrangler dev`: 70 pass, 2 skipped, 3 fail, the supply snapshot behind www.augur.net, which is refreshed at cutover ([decisions](decisions.md#6-december-2026)). The new check of `/favicon.svg`'s caching passes.
+- Metadata over `dist/`: every description outside 100–165 characters is a post's own summary (eight); one warning, the homepage's Community door without a ↗, is the arrow drawn as an icon.
+- No code name in `dist/` or `public/`.
+
+Not checked: as in the entry below, and Firefox was not run again.
+
 ## 6 December 2026: launch polish, final measurements
 
 Checked `feat/launch-polish` at `f1110c7f` (cut from `next` at `7376e515`) with `npm run build` (exit 0, no warnings), served as built and through a compressing server, in headless Chromium driven by Playwright; the evidence is in `.claude/launch-review/after/` (git-excluded), against the same instruments' run on `next` in `.claude/launch-review/baseline/`.
