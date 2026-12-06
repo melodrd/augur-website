@@ -1,7 +1,7 @@
 ---
 // The three things anyone can check, each in a window in the tenet scenes' own hand: the design (a paper being
-// read, page after page), the code (a file being written, line after line) and the status (a chart that
-// gains a bar every quarter). proof-scenes.ts draws each one here as markup, at the frame where its loop
+// read, page after page), the code (a file being written, line after line) and the status (two quarterly
+// reports and the next one landing). proof-scenes.ts draws each one here as markup, at the frame where its loop
 // begins, and the page script plays the loop on from that frame. No JavaScript, reduced motion and print
 // show that finished picture.
 import { renderProof, type ProofKind } from './proof-scenes';
@@ -12,7 +12,7 @@ const { kind } = Astro.props;
 <style is:global>
  /* The marks are written by proof-scenes.ts, so their styles are global. The window, its dot grid, the Green
     light and the plain fills come from .tenet (TenetScene.astro); what follows is only what these three add:
-    sheets, lines of text and code, and a chart's rules. */
+    sheets, lines of text and code, and the reports' labels. */
  .proof-scene .p-sheet{fill:var(--web-quiet);stroke:var(--ink);stroke-width:1.5}
  .proof-scene .p-under{fill:var(--web-quiet);stroke:var(--border);stroke-width:1.5}
  .proof-scene .p-edge{fill:none;stroke:var(--ink);stroke-width:1.5}
@@ -27,7 +27,6 @@ const { kind } = Astro.props;
  .proof-scene .p-run.ink{stroke:var(--ink)}
  .proof-scene .p-run.mist{stroke:var(--border)}
  .proof-scene .p-run.lit{stroke:var(--primary)}
- .proof-scene .p-rule{stroke:var(--outline);stroke-width:1.5;stroke-dasharray:3 4}
- .proof-scene .p-rule.lit{stroke:var(--primary)}
- .proof-scene .p-tick{stroke:var(--border);stroke-width:2;stroke-opacity:.7}
+ .proof-scene .p-label{font:600 9.6px/1 var(--font-heading);letter-spacing:-.01em;fill:var(--muted-foreground)}
+ .proof-scene .p-label.lit{fill:var(--primary)}
 </style>

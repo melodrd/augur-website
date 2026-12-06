@@ -1,12 +1,12 @@
 /**
  * The three windows of "Don't take our word for it" on the About page: the design (a paper being read), the
- * code (a file being written) and the status (a chart that gains a bar every quarter). They are written with
+ * code (a file being written) and the status (the quarterly reports, the next one landing). They are written with
  * the tenet scenes' tools and in the same hand (tenet-scenes.ts), so each is drawn at build as the frame its
  * loop opens on, and played on from that frame in the browser.
  *
- * None of the three ever resets. The paper's page is turned and the next one read; the file scrolls up a line
- * and the typing goes on; the chart moves along one place for the new quarter. Where a loop closes, each mark
- * takes the place of the one it has come to look like, so the join cannot be seen.
+ * The paper and the file never reset: the paper's page is turned and the next one read; the file scrolls up a
+ * line and the typing goes on. Where their loops close, each mark takes the place of the one it has come to look
+ * like, so the join cannot be seen. The next report lands, is held, and fades, to land again.
  */
 import { IN, IO, LIN, OUT, SOFT, chance, play, px, render, type Mark, type Scene } from './tenet-scenes';
 
@@ -161,34 +161,28 @@ const SCENES: Record<ProofKind, Scene> = {
     idle.forEach(([from, upto]) => { for (let t = from + .5; t + .5 <= upto + 1e-6; t += 1) { jump(caret, 'opacity', t, 0); jump(caret, 'opacity', t + .5, 1); } });
   } },
 
-  // The status. Five quarters, each bar taller than the last and the newest in Green, up to the dashed mark.
-  // Every lap a quarter passes: the bars move along one place and settle lower as the scale makes room, the
-  // oldest leaves, the last Green one turns white, and a new Green bar rises to the mark, which lights.
-  status: { P: 4.8, start: 2.8, build({ set, pin, to, jump, rect, path, group, glow }) {
-    const floor = 126, top = 92, ratio = (top / 12) ** .25, move = .9, rises = .56, grow = 1;
-    const at = (place: number) => 65 + place * 28, tall = (place: number) => `1 ${+(ratio ** (place - 4)).toFixed(4)}`;
-    path(`M48 ${floor}H192`, 'p-hair'); path(`M48 ${floor - top}H192`, 'p-rule');
-    const reached = path(`M48 ${floor - top}H192`, 'p-rule lit'); set(reached, { opacity: 0 });
-    [0, 1, 2, 3, 4].forEach(place => path(`M${at(place) - 4} ${floor + 8}h8`, 'p-tick'));
-    const halo = glow(at(4), 0, 64); set(halo, { opacity: .6, translate: px(0, floor - top + 10) });
-    const bar = (place: number, cls: string) => {
-      const stand = group(); set(stand, { translate: px(at(place), floor), opacity: 1 });
-      const body = group(stand); pin(body, { transformOrigin: '50% 100%' }); set(body, { scale: tall(place) });
-      rect(-7, -top, 14, top, cls, body);
-      return { stand, body };
-    };
-    const bars = [0, 1, 2, 3, 4].map(place => bar(place, 't-ink'));
-    const green = rect(-7, -top, 14, top, 't-lit', bars[4]!.body); set(green, { opacity: 1 });
-    const fresh = bar(4, 't-lit');
-    // Every track starts on the same instant, so every mark changes places on it.
-    bars.forEach(({ stand, body }, place) => { to(stand, 'translate', 0, move, px(at(place - 1), floor), IO); to(body, 'scale', 0, move, tall(place - 1), IO); });
-    to(bars[0]!.stand, 'opacity', 0, .45, 0, LIN);
-    to(green, 'opacity', 0, .45, 0, SOFT);
-    // The new bar waits until the last one has cleared its place.
-    jump(fresh.body, 'scale', 0, '1 0'); to(fresh.body, 'scale', rises, grow, '1 1', OUT);
-    to(halo, 'opacity', 0, .3, 0, LIN); to(halo, 'opacity', rises + .04, .25, 1, LIN); to(halo, 'opacity', rises + 1.1, .9, .6, SOFT);
-    jump(halo, 'translate', rises, px(0, floor)); to(halo, 'translate', rises, grow, px(0, floor - top + 10), OUT);
-    to(reached, 'opacity', rises + .44, .2, .85, LIN); to(reached, 'opacity', rises + .64, 1.5, 0, SOFT);
+  // The status: the quarterly reports (melo, 6 December 2026: "draw the reports"), in place of a chart whose blank
+  // bars suggested some unnamed figure growing. Two report sheets labelled with the two quarters published so far
+  // (Q1 and Q2 2026, on the blog) and, beside them, the next one, which lands: it drops in, a Green light settles
+  // under it and its lines are written one by one; it is held, fades, and lands again. Its label says Next, not a
+  // quarter, since it is not out. The loop opens on it landed and written, which is the finished picture.
+  status: { P: 5.2, start: 2.8, build({ S, set, to, jump, rect, group, glow }) {
+    const W = 52, H = 70, gap = 14, Y = 52, X = (240 - 3 * W - 2 * gap) / 2;
+    const place = (i: number) => X + i * (W + gap);
+    const LINES: [number, number][] = [[26, 34], [35, 28], [44, 34], [53, 20]];
+    const label = (x: number, words: string, cls: string, parent?: Mark) => { const mark = S('text', { x, y: Y - 9, class: cls }, parent); mark.text = words; return mark; };
+    const text = (x: number, [y, width]: [number, number], cls: string, parent?: Mark) => S('path', { d: `M${x + 9} ${Y + y}h${width}`, class: cls, pathLength: 1 }, parent);
+    const sheet = (x: number, head: string, parent?: Mark) => { rect(x, Y, W, H, 'p-sheet', parent); rect(x + 9, Y + 11, 22, 5, head, parent); LINES.forEach(line => text(x, line, 'p-text', parent)); };
+    ['Q1 2026', 'Q2 2026'].forEach((quarter, i) => { label(place(i), quarter, 'p-label'); sheet(place(i), 't-ink'); });
+    const x = place(2), halo = glow(x + W / 2, Y + H, 72);
+    const next = group(); set(next, { translate: px(0, -22), opacity: 0 });
+    label(x, 'Next', 'p-label lit', next); sheet(x, 't-lit', next);
+    const ink = LINES.map(line => { const mark = text(x, line, 'p-read', next); set(mark, { strokeDashoffset: 1 }); return mark; });
+    to(next, 'translate', 0, .7, px(0, 0), OUT); to(next, 'opacity', 0, .3, 1, LIN);
+    to(halo, 'opacity', .5, .2, .9, LIN); to(halo, 'opacity', .8, 1.3, 0, SOFT);
+    ink.forEach((mark, i) => to(mark, 'strokeDashoffset', .9 + i * .3, .28, 0, SOFT));
+    to(next, 'opacity', 4.3, .5, 0, LIN);
+    jump(next, 'translate', 4.9, px(0, -22)); ink.forEach(mark => jump(mark, 'strokeDashoffset', 4.9, 1));
   } },
 };
 

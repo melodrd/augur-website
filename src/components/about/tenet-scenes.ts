@@ -16,7 +16,7 @@ import { easing } from '../../motion/timelines';
 export type TenetKind = 'decentralized' | 'trustless' | 'permissionless' | 'censorship-resistant';
 
 type Value = string | number;
-export interface Mark { tag: string; attrs: Record<string, Value>; kids: Mark[]; n: number; style: Record<string, Value>; tracked: boolean }
+export interface Mark { tag: string; attrs: Record<string, Value>; kids: Mark[]; n: number; style: Record<string, Value>; tracked: boolean; text?: string }
 interface Frame { t: number; v: Value; e: string }
 interface Track { el: Mark; prop: string; base: Value; frames: Frame[] }
 export type Point = readonly [number, number];
@@ -345,6 +345,8 @@ const kebab = (name: string) => name.replace(/[A-Z]/g, letter => `-${letter.toLo
 const write = (mark: Mark): string => {
   const style = Object.entries(mark.style).map(([key, value]) => `${kebab(key)}:${value}`).join(';');
   const open = `<${mark.tag}${Object.entries(mark.attrs).map(([key, value]) => ` ${key}="${value}"`).join('')}${mark.tracked ? ` data-n="${mark.n}"` : ''}${style ? ` style="${style}"` : ''}`;
+  // A label's words (the About page's report sheets), written as text and kept from closing the element.
+  if (mark.text !== undefined) return `${open}>${mark.text.replace(/&/g, '&amp;').replace(/</g, '&lt;')}</${mark.tag}>`;
   return mark.kids.length ? `${open}>${mark.kids.map(write).join('')}</${mark.tag}>` : `${open}/>`;
 };
 const compose = (kind: string, scene: Scene) => { const k = tools(kind, scene.P); scene.build(k); return { ...k, P: scene.P, start: scene.start ?? 0 }; };
