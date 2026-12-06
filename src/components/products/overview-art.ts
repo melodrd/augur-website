@@ -353,14 +353,17 @@ export function startOverviewArt(art: HTMLElement, options: { still?: boolean; f
 
  // Running: only on screen, in a visible tab, and not under reduced motion.
  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
- let raf = 0, last = 0, visible = false, mounted = false;
+ // The motion steps on every frame, by the time since the last, but is drawn at most 60 times a second, as the
+ // homepage hero is: a 120 Hz screen would otherwise draw the whole picture twice as often for nothing.
+ const FPS = 60;
+ let raf = 0, last = 0, drawn = 0, visible = false, mounted = false;
  const frame = (now: number) => {
   raf = 0;
   if (!visible || document.hidden || reduced.matches) { last = 0; sync(); return; }
   const dt = last ? Math.min(.05, (now - last) / 1000) : 0;
   last = now;
   step(dt);
-  draw();
+  if (now - drawn >= 1000 / FPS - 2) { draw(); drawn = now; }
   raf = requestAnimationFrame(frame);
  };
  const sync = () => {
