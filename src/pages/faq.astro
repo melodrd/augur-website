@@ -21,6 +21,10 @@ const structured = {
   mainEntity: await Promise.all(faqEntries.map(async entry => ({ '@type': 'Question', name: entry.question, acceptedAnswer: { '@type': 'Answer', text: await renderFaqMarkdown(entry.answer) } }))),
 };
 const structuredJson = JSON.stringify(structured).replaceAll('<', '\\u003c');
+// A link to a question (or to an old name for it, faqAliases) opens it while the page is still being parsed, before
+// its first paint, so the page lands on it already open and nothing below it moves. The script at the end rewrites an
+// old name in the address and scrolls to it.
+const openLinked = `try{const r=document.querySelector('[data-faq]'),h=decodeURIComponent(location.hash.slice(1)),a=JSON.parse(r.dataset.faqAliases||'{}'),t=document.getElementById(document.getElementById(h)?h:a[h]||h);if(t instanceof HTMLDetailsElement&&r.contains(t))t.open=true}catch{}`;
 const contactCopy = { title: 'Still have a question?', text: ['Come ask us on Discord. The team is active there and happy to take any question about Augur.', 'Building something? We’d love to hear about it.'] };
 ---
 <PageLayout title="Frequently asked questions | Augur" description="Answers to common questions about Augur, Augur Lituus and $REP." contactCopy={contactCopy}>
@@ -33,6 +37,7 @@ const contactCopy = { title: 'Still have a question?', text: ['Come ask us on Di
     <div class="faq-list">{category.entries.map(entry => <FaqItem entry={entry} idPrefix="" name="faq-question" quiet reveal />)}</div>
    </section>)}
   </div>
+  <script is:inline set:html={openLinked}></script>
  </div>
  <script is:inline type="module" set:html={homeInline.scripts.reveal}></script>
 </PageLayout>
