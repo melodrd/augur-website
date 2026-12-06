@@ -5,6 +5,7 @@ import PageLayout from '../../layouts/PageLayout.astro';
 import HeritageField from '../../components/art/HeritageField.astro';
 import Prose from '../../components/content/Prose.astro';
 import BlogMotion from '../../components/blog/BlogMotion.astro';
+import { blogPosting } from '../../data/structured-data';
 import PostContents from '../../components/blog/PostContents.astro';
 import PostCard from '../../components/blog/PostCard.astro';
 import PostShare from '../../components/blog/PostShare.astro';
@@ -34,7 +35,7 @@ const shareImage = { path: shareCover.src, width: Number(shareCover.attributes.w
 // What the share buttons copy, once per page. "<" is escaped so the text can't close the element.
 const shareData = JSON.stringify({ markdown: postMarkdown(post, Astro.site!), url }).replace(/</g, '\\u003c');
 ---
-<PageLayout title={pageTitle} description={description} image={shareImage} article={{ published: publishDate, modified: updated }} feed contactCopy={blogContact(true)}>
+<PageLayout title={pageTitle} description={description} structuredData={blogPosting({ headline: title, description, url, image: new URL(shareImage.path, Astro.site).href, published: publishDate, modified: updated, author })} image={shareImage} article={{ published: publishDate, modified: updated }} feed contactCopy={blogContact(true)}>
  <BlogMotion />
  <script type="application/json" id="post-share-data" is:inline set:html={shareData}></script>
  <div class="read-progress" aria-hidden="true"><span data-read-progress></span></div>
