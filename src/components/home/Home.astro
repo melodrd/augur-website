@@ -6,6 +6,7 @@ import HowItWorks from './sections/HowItWorks.astro';
 import Roadmap from './sections/Roadmap.astro';
 import LearnMore from './sections/LearnMore.astro';
 import {homeInline} from './scripts/inline';
+import Reveal from '../content/Reveal.astro';
 // Melo's design from the web lab (the lab's homepage, "/", at 795ca0c). Its sheets scope every rule to
 // `.home-page` and follow every component style (linked in the head), so they win ties, as in the lab. They
 // render before the sections: placed after them, they sat about 500 KB into the page, and the browser painted
@@ -17,7 +18,7 @@ import {homeInline} from './scripts/inline';
 <div class="home-page">
  <Hero/><Tenets/><Applications/><HowItWorks/><Roadmap/><LearnMore/>
 </div>
-<script is:inline type="module" set:html={homeInline.scripts.reveal}></script>
+<Reveal/>
 <script>
  // The shared tabs controller binds the use cases, How it works' steps and the roadmap once; each section's own
  // motion is its inline script (inline.ts).

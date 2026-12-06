@@ -179,14 +179,20 @@ button.button:focus-visible { outline-offset:6px; }
   html { scroll-behavior:auto; }
   *,*::before,*::after { animation-duration:.001ms!important; animation-iteration-count:1!important; transition-duration:.001ms!important; }
 }
+/* The section reveal (reveal.js, src/components/content/Reveal.astro): a group below the fold waits invisible under
+   data-armed, which only the script sets, and lifts as it lands, so without JavaScript nothing is ever armed. Print
+   and forced colours show every group whatever the script is doing. */
+:root [data-armed] { opacity:0; }
 @media print {
   *,*::before,*::after { animation:none!important; transition:none!important; }
+  :is([data-armed],[data-reveal]) { opacity:1!important; transform:none!important; }
   .page-field,.site-header,.announcement,.site-footer,.skip-link { display:none!important; }
   :root { --section-space:32px; }
   .site-container { width:100%; }
 }
 @media (forced-colors:active) {
   .page-field { display:none; }
+  [data-armed] { opacity:1!important; }
   .button { border:1px solid ButtonText; }
   :focus-visible { outline:2px solid Highlight; }
 }

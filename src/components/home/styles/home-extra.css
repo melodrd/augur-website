@@ -655,14 +655,6 @@
 .home-page #roadmap .roadmap-status.is-now>span::after{animation:none}
 .home-page [data-roadmap][data-still] .roadmap-stop.is-now::after{animation-play-state:paused}
 
-/* Section reveal (owner, 29 Oct 2026: "content should appear little by little while scrolling"; reveal.js). A group
-   below the fold waits invisible under data-armed, which only the script sets, and lifts as the group lands, so without
-   JavaScript nothing is ever armed. Print and forced colours show every group whatever the script is doing. The footer
-   sits outside .home-page, so these rules are unscoped; only the review copies load this sheet. */
-[data-armed]{opacity:0}
-@media print{:is([data-armed],[data-reveal]){opacity:1!important;transform:none!important}}
-@media(forced-colors:active){[data-armed]{opacity:1!important}}
-
 /* Hero fork (Ryan 16; Melo's too, owner, 29 Oct 2026; Ryan + Augus has none): three reader links in the
    action area, so the page's main fork is on the first screen at every width. It takes the place of "See how it works" rather than adding to it: three
    choices plus the whitepaper link, instead of five (Hick's law), in the place a hero's actions are

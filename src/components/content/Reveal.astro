@@ -1,0 +1,9 @@
+---
+import { homeInline } from '../home/scripts/inline';
+// The site's one section reveal (reveal.js): rendered once on a page, after its last [data-reveal] group, as an
+// inline module, so it runs once the whole document is parsed. It hides only groups wholly below the fold
+// (data-armed), settles them in reading order once per tab session, and shows everything on a reload, a history
+// visit, a #link, reduced motion or forced colours. Its start state and the print and forced-colours rules are in
+// global.css, for every page that renders this.
+---
+<script is:inline type="module" set:html={homeInline.scripts.reveal}></script>

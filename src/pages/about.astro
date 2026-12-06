@@ -8,7 +8,7 @@ import Icon from '../components/primitives/Icon.astro';
 import { story, pool, fork, names, florist } from '../data/history';
 import { links, isExternal } from '../data/links';
 import { pages } from '../data/navigation';
-import { homeInline } from '../components/home/scripts/inline';
+import Reveal from '../components/content/Reveal.astro';
 import arriveScript from '../motion/arrive.js?raw';
 
 // Rebuilt 19 November 2026 (owner: one professional page on Augur's mission, tenets, history, recent progress
@@ -243,14 +243,8 @@ const cells = Array.from({ length: 100 }, (_, index) => index);
    </div>
   </div>
  </section>
- <script is:inline type="module" set:html={homeInline.scripts.reveal}></script>
+ <Reveal />
 </PageLayout>
-<style is:global>
- /* The reveal (reveal.js) hides only what it has armed below the fold; print and forced colours show everything. */
- main [data-armed]{opacity:0}
- @media print{main :is([data-armed],[data-reveal]){opacity:1!important;transform:none!important}}
- @media(forced-colors:active){main [data-armed]{opacity:1!important}}
-</style>
 <script>
  import { animate, inView } from 'motion';
  import { playScene, type TenetKind } from '../components/about/tenet-scenes';
