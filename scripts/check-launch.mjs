@@ -242,6 +242,7 @@ const checks = [
   expectRedirect('/about', '/about/'),
   expectRedirect('/rep', '/rep/'),
   cacheControl('/', value => /max-age=0\b|no-cache/.test(value), 'HTML revalidated'),
+  cacheControl('/favicon.svg', value => value === 'public, max-age=86400', 'public, max-age=86400'),
   cacheControl('/brand/kit/rep-token/rep-token-icon.svg', value => value === 'public, max-age=86400', 'public, max-age=86400'),
   apex,
 ];

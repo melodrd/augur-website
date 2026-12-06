@@ -71,8 +71,11 @@ const markdown = !bare && !noindex && mdFiles.has(mdPath) ? mdPath : undefined;
   <meta name="twitter:image:alt" content={image.alt} />
   {markdown && <link rel="alternate" type="text/markdown" href={markdown} />}
   {feed && <link rel="alternate" type="application/rss+xml" title="Augur Blog" href={pages.rss} />}
-  <link rel="icon" href="/brand/kit/rep-token/rep-token-icon.svg" type="image/svg+xml" />
-  <link rel="apple-touch-icon" href="/brand/kit/rep-token/rep-token-icon.png" />
+  {/* The tab icon is the Augur glyph (decision 6, melo, 6 Dec 2026: was the $REP token icon): the SVG turns its
+      Navy part white on a dark tab bar; the .ico and the home-screen icon set it on a Navy square. */}
+  <link rel="icon" href="/favicon.ico" sizes="48x48" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <link rel="preload" href={headlineFont} as="font" type="font/woff2" crossorigin />
   <link rel="preload" href={bodyFont} as="font" type="font/woff2" crossorigin />
   <script is:inline set:html={inlineScripts.landOnHash}></script>
