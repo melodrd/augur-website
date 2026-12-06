@@ -21,9 +21,10 @@
 
 /* FAQ questions (FaqItem.astro) open in a same-document view transition: each
    question's box eases to its new height and clips the live content, so the
-   answer is revealed rather than faded; the questions below slide. The page
-   itself does not crossfade. */
-.faq-item { view-transition-class: faq; }
+   answer is revealed rather than faded; the questions below slide, and the
+   topic headings among them (data-faq-flow) slide with them, on the same time
+   and curve. The page itself does not crossfade. */
+.faq-item, [data-faq-flow] { view-transition-class: faq; }
 ::view-transition-group(.faq),::view-transition-group(faq-frame) { animation-duration: var(--faq-transition-time, 380ms); animation-timing-function: var(--augur-ease-reveal); overflow: clip; }
 ::view-transition-old(.faq) { animation: faq-snapshot-out var(--faq-transition-time, 380ms) var(--augur-ease-reveal) both; }
 ::view-transition-new(.faq) { animation: none; }
