@@ -410,6 +410,9 @@
 @media(min-width:768px) and (hover:hover){.home-page .door:hover{background:var(--web-raised)}}
 @media(min-width:768px){.home-page .door:has(.door-link:focus-visible){background:var(--web-raised)}.home-page .door:active{background:var(--web-tile)}}
 @media(max-width:767px){.home-page .door{grid-template-columns:148px minmax(0,1fr) 20px}.home-page .door-art{width:148px;height:120px}}
+/* Phones keep their small tiles in the same surface: Dark 1 with no outline, a step up when pressed or focused. */
+@media(max-width:767px){.home-page .door,.home-page .door:is(:hover,:has(.door-link:focus-visible)){border-color:transparent}.home-page .door{background:var(--web-quiet)}.home-page .door:has(.door-link:focus-visible){background:var(--web-raised)}.home-page .door:active{background:var(--web-tile)}}
+@media(max-width:767px) and (hover:hover){.home-page .door:hover{background:var(--web-raised)}}
 
 /* Hero (item 24, first option from the 25 Oct audit): "decentralized" in Sora 400 against the headline's
    600, so the word keeps its difference after the underline sweep has gone and under reduced motion,
