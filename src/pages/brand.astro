@@ -12,6 +12,9 @@ const reversedPaths = reversedMaster.replace(/^[\s\S]*?<svg[^>]*>/, '').replace(
 const recolored = colorMaster.replace('#2AE7A8', '#A1A1B8').replaceAll('#0E0E21', '#095E42');
 const pad = 36;
 const view = `${-c.aWidth - pad} ${-c.aHeight - pad} ${c.width + 2 * (c.aWidth + pad)} ${c.height + 2 * (c.aHeight + pad)}`;
+// The Copy buttons show while the page is parsed in a browser that will run the script below, so they are in the
+// first paint (a link to #color-title lands on them) and the swatches don't grow as the script runs.
+const showCopy = `if('noModule' in HTMLScriptElement.prototype)document.currentScript.previousElementSibling.querySelectorAll('[data-copy]').forEach(b=>{b.hidden=false})`;
 ---
 <PageLayout title="Brand assets | Augur" description="Download the Augur logo, with its colors, typefaces and the rules for using them.">
  <PageHero title="Brand assets" lead="The Augur logo, ready to download, with the colors and typefaces that go with it. Use the supplied files as they are, so Augur looks the same wherever it appears.">
@@ -92,6 +95,7 @@ const view = `${-c.aWidth - pad} ${-c.aHeight - pad} ${c.width + 2 * (c.aWidth +
     </li>
    ))}
   </ul>
+  <script is:inline set:html={showCopy}></script>
   <p class="sr-only" role="status" aria-live="polite" data-copy-status></p>
   <ul class="pairings" role="list">
    {pairings.map(pair => (
