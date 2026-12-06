@@ -8,7 +8,7 @@ import headlineFont from '@fontsource/sora/files/sora-latin-600-normal.woff2?url
 import bodyFont from '@fontsource/schibsted-grotesk/files/schibsted-grotesk-latin-400-normal.woff2?url';
 import introScript from '../motion/page-intro.js?raw';
 import introStyle from '../styles/page-intro.css?inline';
-import landOnHash from '../motion/land-on-hash.js?raw';
+import { inlineScripts } from '../motion/inline-scripts';
 import { site } from '../data/site';
 import { links } from '../data/links';
 import { pages } from '../data/navigation';
@@ -75,7 +75,7 @@ const markdown = !bare && !noindex && mdFiles.has(mdPath) ? mdPath : undefined;
   <link rel="apple-touch-icon" href="/brand/kit/rep-token/rep-token-icon.png" />
   <link rel="preload" href={headlineFont} as="font" type="font/woff2" crossorigin />
   <link rel="preload" href={bodyFont} as="font" type="font/woff2" crossorigin />
-  <script is:inline set:html={landOnHash}></script>
+  <script is:inline set:html={inlineScripts.landOnHash}></script>
   {intro && <style is:inline set:html={introStyle}></style>}{intro && <script is:inline set:html={introScript}></script>}
   <script is:inline define:vars={analytics}>if(location.hostname===host){const tag=document.createElement('script');tag.async=true;tag.src='https://www.googletagmanager.com/gtag/js?id='+id;document.head.append(tag);window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments);};gtag('js',new Date());gtag('config',id,{allow_google_signals:true,allow_ad_personalization_signals:true});}</script>
   <slot name="head" />

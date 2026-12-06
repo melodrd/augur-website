@@ -21,10 +21,10 @@ import { overview } from '../../data/product-page';
  * The headline rises on the first visit in a tab only, armed before the first paint (src/motion/arrive.js) and played by
  * CSS (global.css), so the hero never paints finished and then jumps back to its start. On that first visit the
  * picture starts empty and the pieces stream in; on any later one the canvas starts on the still's own frame. */
-import arriveScript from '../../motion/arrive.js?raw';
+import { inlineScripts } from '../../motion/inline-scripts';
 ---
 <section class="po" aria-labelledby="po-title" data-overview>
- <script is:inline set:html={arriveScript}></script>
+ <script is:inline set:html={inlineScripts.arrive}></script>
  <div class="site-container po-inner">
   <div class="po-copy">
    <h1 id="po-title" class="po-title" data-arrive-title>{overview.title.map(line => <Fragment><span>{line}</span>{' '}</Fragment>)}</h1>

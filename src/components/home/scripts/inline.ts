@@ -15,8 +15,7 @@ import {isoTracks} from '../data/tenets-iso';
 import {howActs} from '../data/how-scenes';
 import {doorTracks} from '../data/door-loops';
 import {easing,timing,heroTimeline,useCaseTimeline,howPathTimeline,roadmapTimeline,ribbonTimeline,revealTimeline} from '../motion/timelines';
-// Comment lines and indentation are dropped; the line breaks stay, so the script parses as written.
-const compact = (js: string) => js.replace(/^\s*\/\/.*\n/gm, '').replace(/^[ \t]+/gm, '').trim();
+import { compact } from '../../../motion/compact';
 // `tenets` plays the isometric Why Augur scenes; `floor` the hero's live
 // floor; `useCases` the use-case product cards; `howPath` How it works' four steps,
 // its entrance ("paid", then the scene) and its example; `roadmap` the roadmap's picker motion and its track's

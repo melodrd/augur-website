@@ -9,7 +9,7 @@ import { story, pool, fork, names, florist } from '../data/history';
 import { links, isExternal } from '../data/links';
 import { pages } from '../data/navigation';
 import Reveal from '../components/content/Reveal.astro';
-import arriveScript from '../motion/arrive.js?raw';
+import { inlineScripts } from '../motion/inline-scripts';
 
 // Rebuilt 19 November 2026 (owner: one professional page on Augur's mission, tenets, history, recent progress
 // and next steps, with visuals, structure and life; nothing on how Augur Lituus resolves a question. The fork and
@@ -100,7 +100,7 @@ const cells = Array.from({ length: 100 }, (_, index) => index);
  </nav>
 
  <header id="mission" class="opening" data-opening>
-  <script is:inline set:html={arriveScript}></script>
+  <script is:inline set:html={inlineScripts.arrive}></script>
   <div class="site-container opening-grid">
    <div>
     <h1 class="hidden-title">About Augur</h1>

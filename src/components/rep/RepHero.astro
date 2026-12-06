@@ -20,10 +20,10 @@ import { hero } from '../../data/rep';
  * drawn. Re-render the still whenever the drawing changes. The picture is hidden from assistive technology: the
  * title and the sentence say what it shows. */
 const { art } = hero;
-import arriveScript from '../../motion/arrive.js?raw';
+import { inlineScripts } from '../../motion/inline-scripts';
 ---
 <section class="rh" aria-labelledby="rh-title" data-rep-hero>
- <script is:inline set:html={arriveScript}></script>
+ <script is:inline set:html={inlineScripts.arrive}></script>
  <div class="site-container rh-inner">
   <div class="rh-copy">
    <h1 id="rh-title" class="rh-title" data-arrive-title>{hero.title.map(line => <Fragment><span>{line}</span>{' '}</Fragment>)}</h1>
