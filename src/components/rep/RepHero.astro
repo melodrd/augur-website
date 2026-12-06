@@ -26,7 +26,7 @@ import arriveScript from '../../motion/arrive.js?raw';
  <script is:inline set:html={arriveScript}></script>
  <div class="site-container rh-inner">
   <div class="rh-copy">
-   <h1 id="rh-title" class="rh-title" data-arrive-title>{hero.title.map(line => <span>{line} </span>)}</h1>
+   <h1 id="rh-title" class="rh-title" data-arrive-title>{hero.title.map(line => <Fragment><span>{line}</span>{' '}</Fragment>)}</h1>
    <p class="lead augur-type-editorial-lead">{hero.lead}</p>
   </div>
   <div class="rh-art" data-art data-arrive-art data-scene={JSON.stringify(art)} aria-hidden="true">
@@ -61,7 +61,7 @@ import arriveScript from '../../motion/arrive.js?raw';
  .rh-art[data-drawn] .rh-still{visibility:hidden}
  .rh-art :global(.rh-canvas){position:absolute;inset:0;width:100%;height:100%}
  @media(max-width:1200px){.rh-inner{column-gap:48px}}
- @media(max-width:1023px){.rh{padding-block:48px 64px}.rh-inner{grid-template-columns:1fr;row-gap:24px}.rh-title span{display:inline}.rh-art{justify-self:start;max-width:460px}}
+ @media(max-width:1023px){.rh{padding-block:48px 64px}.rh-inner{grid-template-columns:1fr;row-gap:24px}.rh-title span{display:inline-block}.rh-art{justify-self:start;max-width:460px}}
  @media(max-width:599px){.rh{padding-block:32px 48px}.lead{margin-top:20px}.rh-art{max-width:none}}
  @media print{.rh{min-height:0;padding-top:0}.rh-art :global(.rh-canvas){display:none}.rh-art[data-drawn] .rh-still{visibility:visible}}
 </style>

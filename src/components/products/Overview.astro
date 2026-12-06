@@ -27,7 +27,7 @@ import arriveScript from '../../motion/arrive.js?raw';
  <script is:inline set:html={arriveScript}></script>
  <div class="site-container po-inner">
   <div class="po-copy">
-   <h1 id="po-title" class="po-title" data-arrive-title>{overview.title.map(line => <span>{line} </span>)}</h1>
+   <h1 id="po-title" class="po-title" data-arrive-title>{overview.title.map(line => <Fragment><span>{line}</span>{' '}</Fragment>)}</h1>
    <p class="lead augur-type-editorial-lead">{overview.text}</p>
   </div>
   <div class="po-art" data-art data-arrive-art aria-hidden="true">
@@ -62,7 +62,7 @@ import arriveScript from '../../motion/arrive.js?raw';
  .po-art[data-drawn] .po-still{visibility:hidden}
  .po-art :global(.po-canvas){position:absolute;inset:0;width:100%;height:100%}
  @media(max-width:1200px){.po-inner{column-gap:48px}}
- @media(max-width:1023px){.po{padding-block:48px 64px}.po-inner{grid-template-columns:1fr;row-gap:24px}.po-title span{display:inline}.po-art{justify-self:start;max-width:440px}}
+ @media(max-width:1023px){.po{padding-block:48px 64px}.po-inner{grid-template-columns:1fr;row-gap:24px}.po-title span{display:inline-block}.po-art{justify-self:start;max-width:440px}}
  @media(max-width:599px){.po{padding-block:32px 48px}.lead{margin-top:20px}.po-art{max-width:none}}
  @media print{.po{min-height:0;padding-top:0}.po-art :global(.po-canvas){display:none}.po-art[data-drawn] .po-still{visibility:visible}}
 </style>
