@@ -51,9 +51,9 @@ export const applicationTimeline = { threshold:.6, out:160, start:120, enter:640
 /** Sitewide field (owner, 19 Oct 2026): cells within `margin` px of text or an object stay empty; full-width
  * bands darker than `bandLuminance` count as background. A `density` share of the rest hold a 3 px square,
  * `green` of them Green, in `steps` opacity steps across `paperOpacity` / `greenOpacity`; redrawn `debounce`
- * ms after a size change. Trail: `pool` squares of `size` px, every `greenEvery`th Green, growing from `from`
+ * ms after a size change, measured in slices of `slice` ms, the first in idle time within `idleWithin` ms. Trail: `pool` squares of `size` px, every `greenEvery`th Green, growing from `from`
  * to full by `rise` of `fade` and peaking at `greenPeak` / `paperPeak`. */
-export const fieldTimeline = { margin:12, bandLuminance:.06, density:.22, green:.18, steps:4, paperOpacity:[.05,.12], greenOpacity:[.12,.26], debounce:200, pool:24, greenEvery:3, size:5, from:.4, rise:.18, fade:800, greenPeak:.5, paperPeak:.22 } as const;
+export const fieldTimeline = { margin:12, bandLuminance:.06, density:.22, green:.18, steps:4, paperOpacity:[.05,.12], greenOpacity:[.12,.26], debounce:200, slice:8, idleWithin:1000, pool:24, greenEvery:3, size:5, from:.4, rise:.18, fade:800, greenPeak:.5, paperPeak:.22 } as const;
 /** Case pictures (owner, 19 Oct 2026: "polished, professional"), from `applicationTimeline.graphic`. The
  * picture fades in over `fade`; a ring marks the moment the answer acts, growing over `pulse`.
  * Market: the grid draws over `grid`, `gridStagger` apart; from `lead` the prices draw over `draw`,

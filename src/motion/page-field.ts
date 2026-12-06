@@ -34,33 +34,35 @@ export function initPageField() {
   const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
   svg.setAttribute('aria-hidden', 'true'); svg.setAttribute('focusable', 'false');
   layer.append(svg);
-  let occupied = new Set<string>(), cols = 0, rows = 0;
+  let occupied = new Set<string>(), cols = 0, rows = 0, x0 = 0, y0 = 0;
 
-  const measure = () => {
+  // A generator, so the walk over every text node and box on the page runs in short slices (see `slice`).
+  function* measure() {
     // Positions are read against the layer itself, so they hold while the page is lifted (the
-    // announcement's drop-in moves the layer with everything else). The layer is collapsed first:
-    // its own size from the last draw counts in scrollWidth and scrollHeight, so without this it never
-    // shrinks after the window narrows and leaves the page scrolling sideways.
+    // announcement's drop-in moves the layer with everything else) or scrolled between slices. The layer
+    // is collapsed first: its own size from the last draw counts in scrollWidth and scrollHeight, so
+    // without this it never shrinks after the window narrows and leaves the page scrolling sideways.
+    // It takes the new size straight away, so the field stays on screen while the slices run.
     layer.style.width = '0'; layer.style.height = '0';
     const root = document.documentElement, width = root.scrollWidth, height = root.scrollHeight;
-    const origin = layer.getBoundingClientRect(), x0 = -origin.left, y0 = -origin.top;
-    cols = Math.ceil(width / GRID); rows = Math.ceil(height / GRID);
-    occupied = new Set();
+    layer.style.width = `${width}px`; layer.style.height = `${height}px`;
+    const across = Math.ceil(width / GRID), down = Math.ceil(height / GRID), taken = new Set<string>();
     const mark = (rect: DOMRect, margin: number = t.margin) => {
       if (!rect.width || !rect.height) return;
       const left = rect.left + x0 - margin, right = rect.right + x0 + margin, top = rect.top + y0 - margin, bottom = rect.bottom + y0 + margin;
-      for (let c = Math.max(0, Math.ceil((left - OFFSET) / GRID)); c <= Math.min(cols - 1, Math.floor((right - OFFSET) / GRID)); c++)
-        for (let r = Math.max(0, Math.ceil((top - OFFSET) / GRID)); r <= Math.min(rows - 1, Math.floor((bottom - OFFSET) / GRID)); r++) occupied.add(`${c},${r}`);
+      for (let c = Math.max(0, Math.ceil((left - OFFSET) / GRID)); c <= Math.min(across - 1, Math.floor((right - OFFSET) / GRID)); c++)
+        for (let r = Math.max(0, Math.ceil((top - OFFSET) / GRID)); r <= Math.min(down - 1, Math.floor((bottom - OFFSET) / GRID)); r++) taken.add(`${c},${r}`);
     };
     document.querySelectorAll(SKIP).forEach(element => mark(element.getBoundingClientRect(), 0));
     // Text, wherever it is.
     const range = document.createRange();
     const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, { acceptNode: node => node.nodeValue?.trim() && !node.parentElement?.closest(`script,style,noscript,template,[data-page-field],${SKIP}`) ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT });
-    for (let node = walker.nextNode(); node; node = walker.nextNode()) { range.selectNodeContents(node); for (const rect of range.getClientRects()) mark(rect); }
+    for (let node = walker.nextNode(); node; node = walker.nextNode()) { range.selectNodeContents(node); for (const rect of range.getClientRects()) mark(rect); yield; }
     // Objects: pictures and controls, and any box with its own background or border, except the
     // full-width dark bands the field is meant to sit on.
     for (const element of document.body.querySelectorAll<HTMLElement | SVGElement>('*')) {
-      if (element.closest(`[data-page-field],${SKIP},script,style`)) continue;
+      yield;
+      if (!element.isConnected || element.closest(`[data-page-field],${SKIP},script,style`)) continue;
       const rect = element.getBoundingClientRect();
       if (!rect.width || !rect.height) continue;
       if (REPLACED.has(element.tagName.toUpperCase())) { mark(rect); continue; }
@@ -71,8 +73,10 @@ export function initPageField() {
       const band = rect.width >= width - 2 && background >= 0 && background < t.bandLuminance && !image;
       if ((background >= 0 || image || border) && !band) mark(rect);
     }
+    // The pointer's trail reads the cells too, so they change only once the walk is whole.
+    occupied = taken; cols = across; rows = down;
     draw(width, height);
-  };
+  }
 
   const draw = (width: number, height: number) => {
     layer.style.width = `${width}px`; layer.style.height = `${height}px`;
@@ -95,9 +99,27 @@ export function initPageField() {
     }));
   };
 
-  // Redraw once fonts have settled, and after any change of size, debounced.
-  let timer = 0;
-  const schedule = () => { clearTimeout(timer); timer = window.setTimeout(() => (window.requestIdleCallback ?? ((f: () => void) => setTimeout(f, 1)))(measure), t.debounce); };
+  // Redraw once fonts have settled, and after any change of size, debounced. The walk reads every box on
+  // the page, which took 100–190 ms in one go on a slow phone (the homepage, the About page), long enough
+  // to hold back a tap; so it runs a few milliseconds at a time, and a tap, a key or a frame waits one
+  // slice at most. It starts in idle time, with a deadline so that a page always busy drawing (the
+  // homepage hero) still gets its turn, and carries on in the tasks after it. A change of size during the
+  // walk starts it over: the slices of the walk it replaced find they are no longer the job and stop.
+  let timer = 0, job: Generator<void, void> | undefined;
+  const slice = (own: Generator<void, void>) => {
+    if (job !== own) return;
+    const origin = layer.getBoundingClientRect(), end = performance.now() + t.slice;
+    x0 = -origin.left; y0 = -origin.top;
+    while (performance.now() < end) if (own.next().done) { job = undefined; return; }
+    window.setTimeout(slice, 0, own);
+  };
+  const schedule = () => {
+    clearTimeout(timer); job = undefined;
+    timer = window.setTimeout(() => {
+      const own = job = measure(), start = () => slice(own);
+      if (window.requestIdleCallback) requestIdleCallback(start, { timeout: t.idleWithin }); else window.setTimeout(start, 1);
+    }, t.debounce);
+  };
   document.fonts?.ready.then(schedule, schedule); schedule();
   window.addEventListener('resize', schedule);
   new ResizeObserver(schedule).observe(document.body);
