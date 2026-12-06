@@ -1,7 +1,7 @@
 // Inlined in <head> (PageLayout.astro). A link to a section (/products/#fork-layer) lands on it while the page is
 // still being parsed. The browser's own jump waits for the load event, after the page's deferred scripts, so the
 // top of the page showed for half a second or more and then, under `scroll-behavior:smooth`, the page glided
-// through every section to the target (films/baseline/*-deep). Here, as soon as the target is in the document,
+// through every section to the target. Here, as soon as the target is in the document,
 // and again whenever more of the page arrives above or below it, the target is brought to the top, instantly,
 // until the document is parsed; the reader scrolling, pressing a key or touching the page stops it at once. The
 // scroll stays instant until a moment after load, so the browser's own jump at load, if anything above the target
