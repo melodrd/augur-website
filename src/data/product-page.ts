@@ -129,7 +129,7 @@ export const problem = {
     // draws them), and one tile shows them one at a time.
     causes: {
       items: [
-        { name: 'Colluding whales', picture: 'whales' },
+        { name: 'A few large holders working together', picture: 'whales' },
         { name: 'A captured committee', picture: 'committee' },
         { name: 'A pressured operator', picture: 'operator' },
         { name: 'Voters with a stake', picture: 'voters' },
@@ -284,7 +284,8 @@ export const how = {
   // and Final its tick. Augus called the challenge a dispute (§2.1); it is a challenge again (suggestion C, 4 December
   // 2026), the word of the homepage, the $REP page, the FAQ and Augus's own $REP mock. The fork's tag names what
   // starts it (suggestion G, after Augus's "Fork threshold reached"): the escalation becomes a fork when the next
-  // stake would pass the Fork Threshold (§4.1).
+  // stake would pass the Fork Threshold (§4.1); since 6 December 2026 the rail says it in plain words, "Only if the
+  // stakes grow huge" (owner's pick of the launch review: the term was never explained on the page).
   process: {
     label: 'The whole process',
     stages: [
@@ -293,7 +294,7 @@ export const how = {
       { id: 'challenge', name: 'Challenge', when: 'Only if someone disagrees' },
       { id: 'escalation', name: 'Escalation game', when: 'Only if challenged again' },
       { id: 'final', name: 'Final', when: '' },
-      { id: 'fork', name: 'Fork', when: 'Only at the fork threshold' },
+      { id: 'fork', name: 'Fork', when: 'Only if the stakes grow huge' },
     ],
   },
   title: 'How it works.',
@@ -330,7 +331,7 @@ export const how = {
     { id: 'answer', title: 'Answer', text: 'Anyone can stake $REP on an answer for a reward.', more: 'Alice stakes $REP equal to the full query fee on an answer. The reward starts at zero and rises toward that fee over time. If Yes stands, she gets her stake back and the reward offered when she reported.' },
     { id: 'challenge', title: 'Challenge', text: 'Anyone can challenge an answer by staking twice as much.', more: 'Bob backs No with 30 $REP. If no one challenges it in time, No will be the final answer and Bob gets most of Alice’s stake and the reward.' },
     { id: 'escalation', title: 'Escalation game', text: 'Each new round doubles the stake.', more: 'Alice stakes 60 $REP to make Yes the answer that stands again. Anyone who sees that Bob is wrong can back Yes and earn a share of his stake if Yes stands.' },
-    { id: 'final', title: 'Final', text: 'The challenge window closes. Yes is final.', more: 'In this example Bob stops after Alice’s 60 $REP challenge. The app receives Yes and pays the winning side. But what if Bob kept going?' },
+    { id: 'final', title: 'Final', text: 'The challenge window closes. Yes is final.', more: 'In this example Bob stops after Alice’s 60 $REP challenge. The app receives Yes and settles its bets. But what if Bob kept going?' },
     { id: 'fork', title: 'Fork', text: 'If nobody backs down, eventually $REP splits into one branch for each outcome.', more: 'Alice’s and Bob’s stakes go into every branch, and each branch pays whoever backed its answer. All other $REP holders are forced to choose where to migrate.' },
   ],
   rare: 'Extremely rare',
@@ -423,7 +424,7 @@ export const fork = {
       // A quarter of the example's squares move to Yes and three quarters to No, as two and six did before the
       // squares were made small (5 December 2026). The lead says only "most of the $REP".
       { side: 'truth', name: 'Yes', holders: 8, says: ['Your $REP moves to the truthful branch.', 'It keeps working and keeps rewarding its reporters.'] },
-      { side: 'wrong', name: 'No', holders: 24, says: ['The attacker moved more $REP here, giving up its claim on Yes.', 'No one uses this branch, so that $REP is worth nothing.'] },
+      { side: 'wrong', name: 'No', holders: 24, says: ['The attacker moved more $REP here, giving up its claim on Yes.', 'No one is expected to use this branch, so that $REP becomes worthless.'] },
     ],
   },
   points: [
