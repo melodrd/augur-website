@@ -10,7 +10,7 @@ const { title, description, publishDate, topic, featuredImage } = post.data;
 ---
 <article class:list={['post-card', { featured }]} data-topic={topic}>
  <Image class="cover" src={featuredImage} alt="" widths={featured ? [480, 720, 1080] : [400, 640, 800]}
-  sizes={featured ? '(max-width: 767px) calc(100vw - 48px), (max-width: 1023px) calc(100vw - 64px), 600px' : '(max-width: 767px) calc(100vw - 48px), (max-width: 1023px) calc(50vw - 48px), 400px'}
+  sizes={featured ? '(max-width: 767px) calc(100vw - 48px), (max-width: 1023px) calc(100vw - 64px), 600px' : '(max-width: 767px) calc(100vw - 48px), (max-width: 1023px) calc(50vw - 46px), 400px'}
   loading={featured ? 'eager' : 'lazy'} fetchpriority={featured ? 'high' : undefined} decoding="async" />
  <div class="body">
   <h3><a href={postPath(post)}>{title}</a></h3>
