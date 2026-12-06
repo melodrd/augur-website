@@ -69,6 +69,8 @@
 :root {
   --augur-font-primary: "Sora", "Sora Fallback", ui-sans-serif, system-ui, -apple-system, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
   --augur-font-secondary: "Schibsted Grotesk", "Schibsted Grotesk Fallback", ui-sans-serif, system-ui, -apple-system, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  /* The site's `settle` curve (src/motion/timelines.ts), which the design system's tokens don't carry. */
+  --augur-ease-settle: cubic-bezier(.16,1,.3,1);
 }
 
 @layer base {

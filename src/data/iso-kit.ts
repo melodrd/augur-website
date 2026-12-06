@@ -5,6 +5,7 @@
  * track per `data-iso` name, which tenets-iso.js plays on one 12 s cycle. The keyframes are exact: each
  * track opens and closes on the resting frame, and only what changes is animated. Transform and opacity only. */
 
+import { easing } from '../motion/timelines';
 export type Attrs = Record<string, string | number | undefined>;
 export interface SvgNode { tag: string; attrs: Attrs; children?: SvgNode[] }
 export interface Keyframe { offset: number; transform?: string; opacity?: number; easing?: string }
@@ -19,7 +20,7 @@ export const CYCLE = 12000, COS = Math.cos(Math.PI / 6);
 // The scenes' easings: `reveal`, `cross` (crossfade) and `out` (settle) are the site's own (src/motion/timelines.ts).
 // `in` and `fall` are not, on purpose: inside a scene a thing that drops or is thrown speeds up as it goes, as a
 // falling thing does, and the site's set, made for things that arrive and settle, has no such curve.
-export const E = { reveal: 'cubic-bezier(.22,.61,.36,1)', cross: 'cubic-bezier(.45,0,.55,1)', lin: 'linear', in: 'cubic-bezier(.7,0,.84,0)', fall: 'cubic-bezier(.55,0,1,.45)', out: 'cubic-bezier(.16,1,.3,1)' };
+export const E = { reveal: easing.reveal, cross: easing.crossfade, lin: 'linear', in: 'cubic-bezier(.7,0,.84,0)', fall: 'cubic-bezier(.55,0,1,.45)', out: easing.settle };
 export const card = '#1d1d30', navy = '#0e0e21', mist = '#71728a', paper = '#f5f5f8', green = '#2ae7a8', deep = '#095e42', pewter = '#a1a1b8';
 export const mix = (a: string, b: string, t: number) => '#' + [0, 1, 2].map(i => Math.round(parseInt(a.slice(1 + i * 2, 3 + i * 2), 16) * t + parseInt(b.slice(1 + i * 2, 3 + i * 2), 16) * (1 - t)).toString(16).padStart(2, '0')).join('');
 export const r2 = (v: number) => Math.round(v * 100) / 100;
