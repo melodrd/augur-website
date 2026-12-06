@@ -1,7 +1,7 @@
 ---
 import { Image } from 'astro:assets';
 import { getEntry } from 'astro:content';
-import { roadmap, roadmapHref, roadmapPaperSquares, roadmapPosts, roadmapBuild, roadmapBlocks, roadmapBlocksStill, roadmapFork, roadmapChecks, roadmapApps } from '../data/roadmap';
+import { roadmap, roadmapHref, roadmapPaperSquares, roadmapPosts, roadmapBuild, roadmapBlocks, roadmapBuilt, roadmapPieces, roadmapFork, roadmapChecks, roadmapApps } from '../data/roadmap';
 import { links, isExternal } from '../../../data/links';
 import { postPath, formatPostDate, isoDate, readingMinutes } from '../../../data/blog';
 import Icon from '../../../components/primitives/Icon.astro';
@@ -25,15 +25,16 @@ const plotCycle=9000,plotStep=220;
 const plotLead=.6,plotStops=paperDots.map(([x,y],k)=>`${(plotLead+k*plotStep/plotCycle*100).toFixed(2)}%{opacity:1;transform:translate(${x-1}px,${y-1}px)}`).join('');
 const plotEnd=plotLead+(paperDots.length-1)*plotStep/plotCycle*100;
 const plotCss=`@keyframes roadmap-plot{0%{opacity:0;transform:translate(${paperDots[0][0]-1}px,${paperDots[0][1]-1}px)}${plotStops}${(plotEnd+2).toFixed(2)}%{opacity:1;transform:translate(${paperDots.at(-1)![0]-1}px,${paperDots.at(-1)![1]-1}px)}${(plotEnd+5).toFixed(2)}%,100%{opacity:0;transform:translate(${paperDots.at(-1)![0]-1}px,${paperDots.at(-1)![1]-1}px)}}`;
-// Now's progress bar, on one clock. Each segment is a piece of Augur Lituus and takes one `lap`: a Green square
-// crosses it in four moves, one per step of roadmapBuild, each move `stepTime` after the last; then the square shows
-// a check and turns to the fill's colour, which leaves the segment full, and the next segment begins. After the last
-// one the full bar rests for `rest` seconds and clears. The step named beside the title changes with each move. The
+// Now's progress bar, on one clock. Each segment is a piece of Augur Lituus, named under it; the built ones stand
+// full and the rest each take one `lap`: a Green square crosses it in four moves, one per step of roadmapBuild, each
+// move `stepTime` after the last; then the square shows a check and turns to the fill's colour, which leaves the
+// segment full, and the next segment begins. After the last one the full bar rests for `rest` seconds and clears
+// back to the built pieces. The step named beside the title changes with each move. The
 // keyframes are built here because they follow from the data: roadmap-seg-N (the square and the fill behind it),
 // roadmap-seg-live-N (its Green), roadmap-seg-ok-N (its check) and roadmap-step-N (the step's word).
-const lap=8,stepTime=1.76,rest=3.2,cycle=lap*roadmapBlocks+rest,moves=roadmapBuild.length;
+const building=roadmapBlocks-roadmapBuilt,lap=8,stepTime=1.76,rest=3.2,cycle=lap*building+rest,moves=roadmapBuild.length;
 const at=(seconds:number)=>`${(Math.min(cycle,Math.max(0,seconds))/cycle*100).toFixed(3)}%`;
-const segCss=Array.from({length:roadmapBlocks},(_,j)=>{
+const segCss=Array.from({length:building},(_,j)=>{
  const t=j*lap;
  const run=roadmapBuild.map((_,k)=>`${at(t+k*stepTime+.16)}{opacity:1;transform:translateX(${k*100/moves}%);animation-timing-function:cubic-bezier(.45,0,.55,1)}${at(t+k*stepTime+1.44)}{opacity:1;transform:translateX(${(k+1)*100/moves}%)}`).join('');
  return `@keyframes roadmap-seg-${j}{0%,${at(t)}{opacity:0;transform:none}${at(t+.12)}{opacity:1;transform:none}${run}${at(cycle-.9)}{opacity:1;transform:translateX(100%)}${at(cycle-.5)},100%{opacity:0;transform:translateX(100%)}}`
@@ -43,7 +44,7 @@ const segCss=Array.from({length:roadmapBlocks},(_,j)=>{
 const stepCss=roadmapBuild.map((_,k)=>{
  const below='{opacity:0;transform:translateY(6px)}',shown='{opacity:1;transform:none}',above='{opacity:0;transform:translateY(-6px)}';
  const stops=[`0%${k===0?shown:below}`];
- for(let j=0;j<roadmapBlocks;j++){
+ for(let j=0;j<building;j++){
   const t=j*lap,last=k===moves-1;
   if(k>0||j>0)stops.push(`${at(t+k*stepTime-.2)}${below}`,`${at(t+k*stepTime)}${shown}`);
   stops.push(`${at(last?t+7.6:t+(k+1)*stepTime-.36)}${shown}`,`${at(last?t+7.8:t+(k+1)*stepTime-.2)}${above}`);
@@ -71,7 +72,7 @@ const labels={posts:'From the blog',paper:'The paper',fork:'REP migrated, by uni
     {milestone.evidence==='posts'&&<div class="evidence-posts"><span class="posts-rail" aria-hidden="true"><i></i><i></i><span class="posts-run"><b></b></span></span>{posts.map(({post,title},i)=><a class="evidence-post" data-post={i} href={postPath(post)} data-evidence-step><Image class="evidence-cover" src={post.data.featuredImage} alt="" widths={[152,304,456]} sizes="152px" loading="lazy" decoding="async"/><span class="evidence-post-text"><strong>{title}</strong><span class="evidence-post-meta"><time datetime={isoDate(post.data.publishDate)}>{formatPostDate(post.data.publishDate)}</time><span>{readingMinutes(post)} min read</span></span></span><Icon name="arrow-right"/></a>)}</div>}
     {milestone.evidence==='paper'&&<a class="paper-evidence" href={links.whitepaper.url} data-evidence-step><span class="paper-stack" aria-hidden="true"><i></i><i></i><svg class="paper-cover" width="104" height="136" viewBox="0 0 104 136"><rect class="paper-sheet" x=".5" y=".5" width="103" height="135"/>{paperDots.map(([x,y,green],d)=><rect class="paper-dot" x={x} y={y} width="3" height="3" fill={green?'var(--primary)':'var(--foreground)'} style={`--d:${d};--o:${green?1:.4}`}/>)}<rect class="paper-plot" width="5" height="5" fill="var(--primary)"/><text x="14" y="79" fill="var(--foreground)" font-family="var(--font-heading)" font-size="13" font-weight="600"><tspan>Augur</tspan><tspan x="14" dy="16">Lituus</tspan></text></svg></span><span class="paper-text"><strong>Augur Lituus Whitepaper<Icon name="arrow-up-right"/></strong><span>PDF · January 2026</span><span>AugurProject/<wbr/>whitepaper on GitHub</span></span></a>}
     {milestone.evidence==='fork'&&<div class="evidence-fork"><span class="fork-wire" aria-hidden="true">{[0,1,2,3,4,5,6,7].map(k=><b style={`--k:${k}`}></b>)}<b class="is-no"></b></span>{roadmapFork.map((universe,i)=><div class:list={['evidence-stat',{'is-no':i>0}]} data-evidence-step><span>{universe.name}</span><strong><span class="sr-only">{repFormat.format(universe.rep)} REP</span><span aria-hidden="true"><span data-count={universe.rep}>{repFormat.format(universe.rep)}</span> REP</span></strong><div class="evidence-bar"><span class:list={{'is-accent':i===0}} style={`width:${universe.share};min-width:2px`}></span></div></div>)}</div>}
-    {milestone.evidence==='build'&&<div class="evidence-loop" style={`--cycle:${cycle}s`} data-evidence-step><p class="loop-name"><i aria-hidden="true"></i>Augur Lituus</p><ol class="loop-steps">{roadmapBuild.map((step,i)=><li class="loop-step" data-step={i+1}><span class="loop-n" aria-hidden="true">{i+1}</span>{step}</li>)}</ol><span class="loop-bar" aria-hidden="true">{Array.from({length:roadmapBlocks},(_,j)=><i class:list={{'is-still':j<roadmapBlocksStill}} style={`--move:roadmap-seg-${j};--live:roadmap-seg-live-${j};--ok:roadmap-seg-ok-${j}`}><span><b><Icon name="check"/></b></span></i>)}</span></div>}
+    {milestone.evidence==='build'&&<div class="evidence-loop" style={`--cycle:${cycle}s`} data-evidence-step><p class="loop-name"><i aria-hidden="true"></i>Augur Lituus</p><ol class="loop-steps">{roadmapBuild.map((step,i)=><li class="loop-step" data-step={i+1}><span class="loop-n" aria-hidden="true">{i+1}</span>{step}</li>)}</ol><span class="loop-bar" aria-hidden="true">{roadmapPieces.map((piece,j)=><span class:list={['loop-piece',{'is-built':j<roadmapBuilt}]}><i style={j<roadmapBuilt?undefined:`--move:roadmap-seg-${j-roadmapBuilt};--live:roadmap-seg-live-${j-roadmapBuilt};--ok:roadmap-seg-ok-${j-roadmapBuilt}`}><span><b><Icon name="check"/></b></span></i><small>{piece}</small></span>)}</span></div>}
     {milestone.evidence==='checks'&&<ol class="evidence-gates"><li class="gates-wire" aria-hidden="true"><span class="gates-run"><b></b><b></b></span></li>{roadmapChecks.map((check,i)=><li class="gate" data-gate={i} data-evidence-step><span class="gate-mark" aria-hidden="true"><Icon name="check"/></span><strong>{check}</strong></li>)}</ol>}
     {milestone.evidence==='apps'&&<div class="evidence-apps"><ul>{roadmapApps.map((app,i)=><li style={`--i:${i}`} data-evidence-step><span class="app-name">{app}</span><span class="app-wire" aria-hidden="true"><span class="app-ask"><b>?</b></span><span class="app-answer"><b><Icon name="check"/></b></span></span></li>)}</ul><span class="apps-drop" aria-hidden="true"><span class="app-ask"><b>?</b></span><span class="app-answer"><b><Icon name="check"/></b></span></span><p class="apps-oracle" data-evidence-step><span aria-hidden="true"></span>Augur Lituus</p></div>}
     </div>
@@ -148,23 +149,29 @@ const labels={posts:'From the blog',paper:'The paper',fork:'REP migrated, by uni
  .evidence-stat>strong{font-variant-numeric:tabular-nums}
  /* Now: Augur Lituus, built piece by piece (melo, 28 and 29 Nov 2026: no names, the steps of developing,
     something that reads as progress, fewer pieces that fill slowly, less noise, one step at a time). One tile:
-    the name, the step the piece in hand is at, and a bar of five segments, a piece each. A Green square crosses
-    the segment being built in four moves (1 Plan, 2 Write, 3 Test, 4 Review), filling it behind itself; at the
-    end it shows a check and the segment stands full; then the next segment. The full bar rests and clears.
+    the name, the step the piece in hand is at, and a bar of five segments, a piece each, named under it (Ask,
+    Report and Resolve built and full from the start; Dispute and Fork being built: melo, 6 Dec 2026). A Green
+    square crosses the segment being built in four moves (1 Plan, 2 Write, 3 Test, 4 Review), filling it behind
+    itself; at the end it shows a check and the segment stands full; then the next segment. The full bar rests and
+    clears back to the built three.
     Before this: four step tiles round a wire, then two tiles on a wire with the step's word flipping, both
     turned down. Without motion the four steps stand as a list under a bar with its first segments full. */
  .evidence-loop{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:24px 16px;padding:28px 28px 32px;background:var(--web-tile);border-top:2px solid var(--primary)}
  .loop-name{grid-area:1/1/2/-1;display:flex;align-items:center;gap:10px;margin:0;font:600 18px/24px var(--font-heading);white-space:nowrap}
  .loop-name>i{width:8px;height:8px;background:var(--primary);flex-shrink:0}
- .loop-bar{grid-area:2/1/3/-1;display:flex;gap:6px}
- .loop-bar>i{position:relative;flex:1;min-width:0;height:16px;background:var(--web-well);overflow:clip}
- .loop-bar>i>span{position:absolute;inset:0 16px 0 0;opacity:0}
- .loop-bar>i>span::before{content:'';position:absolute;top:0;bottom:0;right:calc(100% - 1px);width:calc(100% + 2px);background:var(--foreground)}
+ .loop-bar{grid-area:2/1/3/-1;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+ .loop-piece{display:grid;row-gap:8px;min-width:0}
+ /* Each segment's name under it: the built ones in Paper, the ones being built muted. */
+ .loop-piece>small{font:600 13px/16px var(--font-heading);color:var(--muted-foreground);white-space:nowrap}
+ .loop-piece.is-built>small{color:var(--foreground)}
+ .loop-piece>i{position:relative;min-width:0;height:16px;background:var(--web-well);overflow:clip}
+ .loop-piece>i>span{position:absolute;inset:0 16px 0 0;opacity:0}
+ .loop-piece>i>span::before{content:'';position:absolute;top:0;bottom:0;right:calc(100% - 1px);width:calc(100% + 2px);background:var(--foreground)}
  .loop-bar b{position:absolute;left:0;top:0;width:16px;height:16px;background:var(--foreground)}
  .loop-bar b::before{content:'';position:absolute;inset:0;background:var(--primary);opacity:0}
  .loop-bar b :global(.web-icon){position:relative;display:grid;place-items:center;width:16px;height:16px;color:var(--background);opacity:0}
  .loop-bar b :global(.web-icon>span),.loop-bar b :global(svg){width:10px;height:10px}
- .loop-bar>i.is-still>span{opacity:1;transform:translateX(100%)}
+ .loop-piece.is-built>i>span{opacity:1;transform:translateX(100%)}
  .loop-steps{grid-area:3/1/4/-1;display:flex;flex-wrap:wrap;gap:6px 20px;margin:0;padding:0;list-style:none}
  .loop-step{display:flex;align-items:center;gap:8px;font:600 15px/24px var(--font-heading);white-space:nowrap;color:var(--muted-foreground)}
  .loop-n{flex:none;width:18px;height:18px;border:1px solid var(--mark-participant);font:600 13px/16px var(--font-heading);text-align:center}
@@ -231,6 +238,8 @@ const labels={posts:'From the blog',paper:'The paper',fork:'REP migrated, by uni
     title keeps to two lines. */
  @container (max-width:330px){.evidence-fork{grid-template-columns:minmax(0,1fr)}.fork-wire{display:none}.evidence-stat{grid-column:1}}
  @container (max-width:320px){.evidence-loop{gap:18px 10px;padding:20px 16px 24px}.loop-name{gap:8px;font-size:15px}.loop-step{gap:6px;font-size:13px}.loop-n{width:16px;height:16px;line-height:14px}.loop-bar{gap:4px}}
+ /* Too narrow for five names side by side: the pieces stack, each name in front of its segment. */
+ @container (max-width:380px){.loop-bar{grid-template-columns:minmax(0,1fr);row-gap:8px}.loop-piece{grid-template-columns:64px minmax(0,1fr);align-items:center;column-gap:12px}.loop-piece>small{grid-area:1/1;font-size:13px}.loop-piece>i{grid-area:1/2}}
  @container (max-width:280px){.evidence-post{grid-template-columns:72px minmax(0,1fr)}.evidence-cover{width:72px}.loop-name>i{display:none}}
  /* The loops. Each starts once its parts have landed (.6s) and runs while its panel is shown; roadmap.js rests
     them all while the roadmap is off screen (data-still). Transform and opacity only. Without motion each figure
@@ -251,8 +260,8 @@ const labels={posts:'From the blog',paper:'The paper',fork:'REP migrated, by uni
   .loop-step[data-step="1"]{opacity:1}
   .loop-step[data-step="2"]{animation-name:roadmap-step-2}.loop-step[data-step="3"]{animation-name:roadmap-step-3}.loop-step[data-step="4"]{animation-name:roadmap-step-4}
   .loop-n{border-color:transparent;background:var(--primary);color:var(--background)}
-  .loop-bar>i>span{animation-name:var(--move)}.loop-bar b::before{animation-name:var(--live)}.loop-bar b :global(.web-icon){animation-name:var(--ok)}
-  .loop-step,.loop-bar>i>span,.loop-bar b::before,.loop-bar b :global(.web-icon){animation-duration:var(--cycle);animation-timing-function:linear;animation-delay:.6s;animation-iteration-count:infinite;animation-fill-mode:backwards}
+  .loop-piece>i>span{animation-name:var(--move)}.loop-bar b::before{animation-name:var(--live)}.loop-bar b :global(.web-icon){animation-name:var(--ok)}
+  .loop-step,.loop-piece>i>span,.loop-bar b::before,.loop-bar b :global(.web-icon){animation-duration:var(--cycle);animation-timing-function:linear;animation-delay:.6s;animation-iteration-count:infinite;animation-fill-mode:backwards}
   .gates-run{animation:gates-run 7s linear .6s infinite backwards}.gates-run b+b{animation:gates-ready 7s linear .6s infinite backwards}
   .gate :global(.web-icon){animation:gate-0 7s linear .6s infinite backwards}.gate[data-gate="1"] :global(.web-icon){animation-name:gate-1}.gate[data-gate="2"] :global(.web-icon){animation-name:gate-2}
   .app-ask{animation:app-ask 9s linear calc(.6s + var(--i) * 3s) infinite backwards}.app-answer{animation:app-answer 9s linear calc(.6s + var(--i) * 3s) infinite backwards}

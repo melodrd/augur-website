@@ -23,9 +23,12 @@ export const roadmapPosts:{id:string;title?:string}[]=[{id:'augur-reboot-2025'},
  * part of the protocol and no count. A list of what is built, the two organisations as tiles and lines of code
  * typing themselves were each turned down. */
 export const roadmapBuild=['Plan','Write','Test','Review'] as const;
-/** The Augur Lituus bar: this many segments, one filled each lap, then it clears (melo, 29 Nov 2026: fewer
- * pieces, filling up slowly). Without motion the first `roadmapBlocksStill` stand filled. */
-export const roadmapBlocks=5,roadmapBlocksStill=3;
+/** The Augur Lituus bar: a segment for each piece of the protocol, named as the story beside it names them, so the
+ * figure shows what the text says (melo, 6 Dec 2026, launch review proposal 15: "Name the bars and start with the
+ * built ones filled"). The first `roadmapBuilt` stand filled from the start; the loop builds the rest one lap at a
+ * time, rests full and clears back to the built ones (melo, 29 Nov 2026: fewer pieces, filling up slowly). */
+export const roadmapPieces=['Ask','Report','Resolve','Dispute','Fork'] as const;
+export const roadmapBlocks=roadmapPieces.length,roadmapBuilt=3;
 /** The Moon Fork's two universes: REPv2 migrated to each, as the Q2 2026 report (1 October 2026) and the onchain count give it. The fork report of 5 August 2026 counts differently (6,545,760.43 to Yes). `rep` is whole REP, counted up as the bar draws
  * (melo, 29 Nov 2026); `share` is the bar's width, and No's is a sliver. */
 export const roadmapFork=[{name:'Yes universe',rep:6398081,share:'100%'},{name:'No universe',rep:1786,share:'.028%'}] as const;
