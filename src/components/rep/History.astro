@@ -13,13 +13,13 @@ import { lineage } from '../../data/rep';
  *   looks like it is a year!"); a card is a different kind of thing from a year. The other arm leaves the line
  *   in a curve, thin and grey, and ends lower at the copy that lost, set small with an empty mark, the page's
  *   sign for what is lost.
- * One loop, twelve seconds (loops.ts): the map clears to its first stop and is drawn again in the order it
- * happened, each stop and its words lighting as the line reaches it; at the fork both arms are drawn together,
- * then the copy that lost appears. The card of the token that won stays lit all the way through (4 December
- * 2026): it is what the section is about, and it used to wait dim for half the loop. It begins and ends as the
- * finished map, which is what the markup holds and what no JavaScript, reduced motion and print show.
- * On a narrow screen the stops run down the page, each under its own rule, the two copies last, and they light in
- * the same order; the drawn line is left out. */
+ * One loop, twelve seconds (loops.ts): the line clears to its first stop and is drawn again in the order it
+ * happened; at the fork both arms are drawn together. The words stay lit the whole time (melo, 6 December 2026: a
+ * layout is never dimmed, and words that come in stay); only the line redraws. It begins and ends as the finished
+ * map, which is what the markup holds and what no JavaScript, reduced motion and print show.
+ * On a narrow screen the stops run down the page, the two copies last, and one line runs down their left edge
+ * through each year's square into the current token's card (melo, 6 December 2026), drawn on the same loop; the
+ * copy that lost keeps its empty mark in the line's column. */
 const { stops, yes, no } = lineage;
 ---
 <section class="section site-container hs" id="versions" aria-labelledby="hs-title">
@@ -95,36 +95,44 @@ const { stops, yes, no } = lineage;
   .is-live .hs-y{animation:hs-y 12s var(--augur-ease-draw) infinite both}
   .is-live .hs-curve{animation:hs-curve 12s var(--augur-ease-draw) infinite both}
   .is-live .hs-n{animation:hs-n 12s var(--augur-ease-draw) infinite both}
-  .is-live .hs-stop:nth-child(2){animation:hs-lit-b 12s var(--augur-ease-reveal) infinite both}
-  .is-live .hs-fork{animation:hs-lit-c 12s var(--augur-ease-reveal) infinite both}
-  /* The card of the $REP that is current stays lit all the way through: it is what the section is about. */
-  .is-live .hs-no{animation:hs-lit-d 12s var(--augur-ease-reveal) infinite both}
  }
  @keyframes hs-a{0%,3%{scale:1 1;opacity:1}5%{scale:1 1;opacity:0}6%,8%{scale:0 1;opacity:1}18%,100%{scale:1 1;opacity:1}}
  @keyframes hs-b{0%,3%{scale:1 1;opacity:1}5%{scale:1 1;opacity:0}6%,23%{scale:0 1;opacity:1}33%,100%{scale:1 1;opacity:1}}
  @keyframes hs-y{0%,3%{scale:1 1;opacity:1}5%{scale:1 1;opacity:0}6%,39%{scale:0 1;opacity:1}52%,100%{scale:1 1;opacity:1}}
  @keyframes hs-curve{0%,3%{clip-path:inset(-4px 0 -4px 0);opacity:1}5%{clip-path:inset(-4px 0 -4px 0);opacity:0}6%,39%{clip-path:inset(-4px 100% -4px 0);opacity:1}47%,100%{clip-path:inset(-4px 0 -4px 0);opacity:1}}
  @keyframes hs-n{0%,3%{scale:1 1;opacity:1}5%{scale:1 1;opacity:0}6%,47%{scale:0 1;opacity:1}52%,100%{scale:1 1;opacity:1}}
- @keyframes hs-lit-b{0%,3%{opacity:1}6%,18%{opacity:.22}22%,100%{opacity:1}}
- @keyframes hs-lit-c{0%,3%{opacity:1}6%,33%{opacity:.22}37%,100%{opacity:1}}
- @keyframes hs-lit-d{0%,3%{opacity:1}6%,51%{opacity:.22}56%,100%{opacity:1}}
+ /* The narrow line's three parts, on the same beats, drawn downwards. */
+ @keyframes hs-va{0%,3%{scale:1 1;opacity:1}5%{scale:1 1;opacity:0}6%,8%{scale:1 0;opacity:1}18%,100%{scale:1 1;opacity:1}}
+ @keyframes hs-vb{0%,3%{scale:1 1;opacity:1}5%{scale:1 1;opacity:0}6%,23%{scale:1 0;opacity:1}33%,100%{scale:1 1;opacity:1}}
+ @keyframes hs-vy{0%,3%{scale:1 1;opacity:1}5%{scale:1 1;opacity:0}6%,39%{scale:1 0;opacity:1}52%,100%{scale:1 1;opacity:1}}
 
  @media(max-width:1200px){.hs-map{--lead:30px}.hs-stop{padding-right:24px}}
- /* Narrow: the stops run down the page, each under its own rule, the two copies last. */
+ /* Narrow: the stops run down the page and one line down their left edge, through each year's square (centred
+    6px in) and on as the Green arm into the card's Green edge; the copy that lost comes last, its mark in the
+    same column. Each stop draws the part down to the next square: its own height, the gap and the fork's
+    margin less the card's pull (58px). */
  @media(max-width:1023px){
-  .hs-map{--year:48px;--lead:0px;min-height:0}
+  .hs-map{--year:48px;--lead:0px;--gap:36px;min-height:0}
   .hs-rails{display:none}
-  .hs-line{grid-template-columns:1fr;row-gap:36px}
-  .hs-stop{padding-right:0}
-  .hs-stop::after{content:'';position:absolute;inset:var(--line-y) 0 auto;height:2px;translate:0 -50%;background:var(--outline)}
-  .hs-stop::before{z-index:1}
+  .hs-line{grid-template-columns:1fr;row-gap:var(--gap)}
+  .hs-stop{padding:0 0 0 36px}
+  .hs-stop h3{margin-top:12px}
+  .hs-stop::before{z-index:1;left:1px;top:calc(var(--year) / 2)}
+  .hs-stop::after{content:'';position:absolute;left:5px;top:calc(var(--year) / 2);width:2px;height:calc(100% + var(--gap));background:var(--outline);transform-origin:top}
   .hs-fork{margin-bottom:30px}
+  .hs-fork::before{left:0}
+  .hs-fork::after{left:4px;width:4px;height:calc(100% - var(--year) / 2 + 58px);background:var(--color-signal)}
   .hs-fork .hs-text{max-width:none}
   .hs-end{position:relative;left:auto;top:auto;translate:none}
-  .hs-yes{margin-top:-8px;padding:22px 22px 24px 26px}
-  .hs-no{padding-left:28px}
-  .hs-no::before{left:2px;top:7px;translate:none}
+  .hs-yes{margin:-8px 0 0 4px;padding:22px 22px 24px 32px}
+  .hs-no{padding-left:36px}
+  .hs-no::before{left:0;top:7px;translate:none}
+ }
+ @media(max-width:1023px) and (prefers-reduced-motion:no-preference){
+  .is-live .hs-stop:nth-child(1)::after{animation:hs-va 12s var(--augur-ease-draw) infinite both}
+  .is-live .hs-stop:nth-child(2)::after{animation:hs-vb 12s var(--augur-ease-draw) infinite both}
+  .is-live .hs-fork::after{animation:hs-vy 12s var(--augur-ease-draw) infinite both}
  }
  @media(max-width:599px){.hs-text{font-size:16px;line-height:24px}}
- @media(forced-colors:active){.hs-yes{border:1px solid CanvasText}.hs-tag,.hs-y{background:Highlight;color:HighlightText;forced-color-adjust:none}.hs-seg{background:CanvasText}.hs-curve path{stroke:CanvasText}}
+ @media(forced-colors:active){.hs-yes{border:1px solid CanvasText}.hs-tag,.hs-y,.hs-fork::after{background:Highlight;color:HighlightText;forced-color-adjust:none}.hs-seg,.hs-stop::after{background:CanvasText}.hs-curve path{stroke:CanvasText}}
 </style>
