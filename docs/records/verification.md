@@ -4,15 +4,32 @@ Dated checks, newest first, with what each did and did not cover. A check is evi
 
 ## Not yet checked
 
-- Phone layouts on a real phone, browsers other than a Chromium-based one (Safari, Firefox), and widths above 1024px.
+- Phone layouts on a real phone, and Safari or any other WebKit browser.
 - No-JavaScript behavior in a browser with JavaScript turned off, including the `<noscript>` navigation fallback.
 - How each motion scene looks under reduced motion, and animation playback in other browsers.
 - Print preview, page breaks and print colours.
 - Full accessibility: text over images or gradients, hover and focus states, non-text contrast, screen readers, forced colors, 200% zoom and light scheme; the full keyboard tab order below the first section.
-- Page performance.
+- Page performance in the field: only lab runs (Lighthouse) so far.
 - The newsletter form against a deployed `augur-forms` Worker and remote D1 database; it has been checked only locally (29 October 2026).
 - The contact form against Proton's real SMTP server and a deployed `augur-forms` Worker; it has been checked only locally, with the `log` provider and a fake SMTP server (29 October 2026).
 - Live inspection of the Figma file, and a visual-conformity audit against it. Hover, focus, error, reduced-motion and responsive states need browser checks before conformity with the design is claimed.
+
+## 6 December 2026: launch readiness of `next`
+
+Checked `next` at `fe29b0f1` (built from the tree of `82a279bb`; the later commit changes records only) with `npm run build` (exit 0, no warnings), served through a compressing server, in headless Chromium and Firefox driven by Playwright, and the live www.augur.net; the evidence is in `.claude/launch-review/launch/` (git-excluded).
+
+- Layout at 320, 390, 768, 1024, 1440 and 1920 px on 17 pages: every count equal to the morning's run (entry below); no page wider than the screen and no console error except the 404 page's own request.
+- axe on every page at 390 and 1440 px: no violation. The keyboard walk's stops without a ring of their own are the FAQ questions, the post cards and the homepage's three doors, whose ring is drawn on the card around them.
+- Firefox 159, all 17 pages at 390 and 1440 px, scrolled to the foot: no console or page error, no failed request, no sideways scroll. How it works at 1440 px: the three joins between steps and the wrap-around back to the first step differ by 0 pixels.
+- Lighthouse, median of three, the pages changed today: on a phone Home 96 (97 in the entry below: total blocking time 107 ms against 50, largest paint unchanged at 2.55 s), About 99, Contact 100; 100 on all three with the desktop preset; accessibility, best practices and SEO 100. The homepage's hidden How it works and Use cases panels run no animation.
+- Metadata over `dist/`: 48 pages, no broken internal link or anchor; the same notes as the entry below.
+- External links, 73: 69 answer 200 to a plain request. CoinDesk (429) and The Defiant (403) refuse scripts and open the cited article in a browser; the whitepaper PDF (429 after a burst of requests) exists at the linked path, by the GitHub API. The Wall Street Journal (401) was not opened.
+- `node scripts/check-launch.mjs http://127.0.0.1:8787` against `npx wrangler dev`: 70 pass, 2 skipped, 3 fail: the supply snapshot, which the Pages workflow regenerates on every deploy.
+- www.augur.net is served by this repository's GitHub Pages site: custom domain set, HTTPS enforced, the hourly deploys of `main` succeeding. `main` is `f0b7589b` (28 November), 212 commits behind `next`. augur.net answers 301 to `https://www.augur.net/`; the old repository has no custom domain. `node scripts/check-launch.mjs https://www.augur.net`: 61 pass, 6 skipped (the headers Pages does not send), 8 fail: the removed `/learn/` pages, which `main` still serves. `dist/` of `next` holds a refresh page to `/faq/` for each of them and no `/learn/how-augur-answers-a-question.md`.
+- The live pages carry the GA4 snippet. The token address on `/rep/` is the one in www.augur.net's `/api/supply/meta.json` (`REPv2_Yes_1`).
+- No code name, "lorem", "TODO", "TBD" or "undefined" in `dist/`.
+
+Not checked: Safari or any WebKit browser (Playwright's WebKit is installed but does not start on this machine, which lacks its system libraries) and a real phone; the Pages build on Node 22 (built here on Node 26; no feature newer than Node 22 found in `src/` or `scripts/`); GA4 Realtime; the forms (switched off); the Wall Street Journal link.
 
 ## 6 December 2026: launch polish after the owner's decisions
 
