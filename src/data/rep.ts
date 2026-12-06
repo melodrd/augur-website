@@ -24,8 +24,6 @@ export const legacyRep = [
   { symbol: 'REPv2', role: 'Augur v2’s token from before the Moon Fork', address: '0x221657776846890989a759BA2973e427DfF5C9bB' },
   { symbol: 'REPv2_No_1', role: 'the REP of the Moon Fork’s losing No universe', address: '0x2F4005456c2F098358213f01DbE34abDAa2989A4' },
 ] as const;
-/** As wallets show it: the first six and last four characters. */
-export const shortAddress = `${currentRep.address.slice(0, 6)}…${currentRep.address.slice(-4)}`;
 
 /** Also the homepage's How it works lead (components/home/data/homepage.ts): one source for the fact. */
 export const stakedBehind = 'Every Augur Lituus answer has REP staked behind it';

@@ -1,5 +1,5 @@
 ---
-import { currentRep, shortAddress, token } from '../../data/rep';
+import { currentRep, token } from '../../data/rep';
 import Icon from '../primitives/Icon.astro';
 /** Which token, exactly: the page's reference, last before the closing (owner, 27 November 2026: it "should be
  * one of the last sections, if not the last ... without the weird widget"; then: "polish this section make it
@@ -28,7 +28,7 @@ const head = currentRep.address.slice(0, 6), tail = currentRep.address.slice(-4)
   <div class="ct-field">
    <div class="ct-value">
     <p class="rf-label" id="ct-label">{token.contractLabel}</p>
-    <p class="ct-address" aria-labelledby="ct-label"><span class="ct-end">{head}</span><span class="ct-middle">{middle}</span><span class="ct-end">{tail}</span></p>
+    <p class="ct-address"><span class="ct-end">{head}</span><span class="ct-middle">{middle}</span><span class="ct-end">{tail}</span></p>
    </div>
    <button type="button" class="button ct-copy" hidden data-copy-address={currentRep.address}><span class="ct-idle"><Icon name="copy"/>{token.copy.idle}</span><span class="ct-done" aria-hidden="true"><Icon name="check"/>{token.copy.done}</span></button>
   </div>
@@ -36,7 +36,7 @@ const head = currentRep.address.slice(0, 6), tail = currentRep.address.slice(-4)
   <div class="ct-row">
    <div class="ct-hints">
     <p class="ct-wallet"><span>{names.label}</span>{names.list.map((name, i) => <>{i > 0 && i === names.list.length - 1 && <span>{names.or}</span>}<b class="ct-name">{name}</b></>)}</p>
-    <p class="ct-wallet"><span>{token.wallet.label}</span><b aria-label={shortAddress}><span class="ct-end">{head}</span>…<span class="ct-end">{tail}</span></b><span>{token.wallet.how}</span></p>
+    <p class="ct-wallet"><span>{token.wallet.label}</span><b><span class="ct-end">{head}</span>…<span class="ct-end">{tail}</span></b><span>{token.wallet.how}</span></p>
    </div>
    <a class="button text" href={token.explorer.href}><span class="button-label">{token.explorer.label}</span><Icon name="arrow-up-right"/></a>
   </div>
