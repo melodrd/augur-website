@@ -118,7 +118,7 @@ const cells = Array.from({ length: 100 }, (_, index) => index);
  </header>
 
  <section id="principles" class="section site-container" aria-labelledby="principles-title">
-  <div class="section-heading stacked"><h2 id="principles-title" data-reveal>What “no one” means.</h2><p class="lead augur-type-editorial-lead" data-reveal>The four tenets Augur is built on.</p></div>
+  <div class="section-heading stacked"><h2 id="principles-title" data-reveal>What “no&nbsp;one” means.</h2><p class="lead augur-type-editorial-lead" data-reveal>The four tenets Augur is built on.</p></div>
   <ul class="meanings" role="list" data-tenets>
    {meanings.map(item => (
     <li class="tile" data-tile data-reveal="item" data-tenet>
@@ -784,7 +784,7 @@ const cells = Array.from({ length: 100 }, (_, index) => index);
  .row summary::-webkit-details-marker{display:none}
  .row summary:focus-visible{outline:2px solid var(--ring);outline-offset:-2px}
  .say{font:600 clamp(22px,2.5vw,36px)/1.2 var(--font-heading);letter-spacing:-.025em;color:var(--border);text-wrap:balance}
- .say b{font-weight:inherit;color:var(--foreground)}
+ .say b{font-weight:inherit;color:var(--foreground);white-space:nowrap}
  .sq{position:relative;flex:none;width:48px;height:48px;border:1px solid var(--outline);transition:border-color .2s var(--augur-ease-reveal)}
  .sq::before,.sq::after{content:'';position:absolute;left:15px;top:23px;width:16px;height:2px;background:var(--foreground);transition:transform 320ms var(--augur-ease-reveal),background-color 180ms var(--augur-ease-reveal)}
  .sq::after{transform:rotate(90deg)}
