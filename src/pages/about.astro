@@ -78,7 +78,7 @@ const spine = [
  { id: 'history', label: 'The story: 2025' },
  { id: 'y2026', label: '2026' },
  { id: 'y2027', label: '2027' },
- { id: 'names', label: names.title },
+ { id: 'names', label: names.title.replace(/\.$/, '') },
  { id: 'proof', label: 'Check it yourself' },
 ];
 // Augur is back (Q2 2026 report: "the project's quieter years"; restart in March 2025), set as then and now:
@@ -116,7 +116,7 @@ const cells = Array.from({ length: 100 }, (_, index) => index);
  </header>
 
  <section id="principles" class="section site-container" aria-labelledby="principles-title">
-  <div class="section-heading stacked"><h2 id="principles-title" data-reveal>What “no one” means</h2><p class="lead augur-type-editorial-lead" data-reveal>The four tenets Augur is built on.</p></div>
+  <div class="section-heading stacked"><h2 id="principles-title" data-reveal>What “no one” means.</h2><p class="lead augur-type-editorial-lead" data-reveal>The four tenets Augur is built on.</p></div>
   <ul class="meanings" role="list" data-tenets>
    {meanings.map(item => (
     <li class="tile" data-tile data-reveal="item" data-tenet>
@@ -128,7 +128,7 @@ const cells = Array.from({ length: 100 }, (_, index) => index);
  </section>
 
  <section id="history" aria-labelledby="history-title">
-  <div class="site-container story-intro"><div class="section-heading stacked"><span class="year-stop" aria-hidden="true"></span><h2 id="history-title" data-reveal>The story</h2><p class="lead augur-type-editorial-lead" data-reveal>The record so far, and the goals ahead.</p></div></div>
+  <div class="site-container story-intro"><div class="section-heading stacked"><span class="year-stop" aria-hidden="true"></span><h2 id="history-title" data-reveal>The story.</h2><p class="lead augur-type-editorial-lead" data-reveal>The record so far, and the goals ahead.</p></div></div>
   {story.map((chapter, index) => (
    <article id={`y${chapter.year}`} class:list={['chapter', { band: index % 2 === 1, future: chapter.future }]} aria-labelledby={`y${chapter.year}-title`}>
     <div class="site-container chapter-grid">
@@ -212,7 +212,7 @@ const cells = Array.from({ length: 100 }, (_, index) => index);
  </section>
 
  <section id="proof" class="section site-container" aria-labelledby="proof-title">
-  <div class="section-heading stacked"><h2 id="proof-title" data-reveal>Don’t take our word for it</h2><p class="lead augur-type-editorial-lead" data-reveal>The design, the code and the progress are all public.</p></div>
+  <div class="section-heading stacked"><h2 id="proof-title" data-reveal>Don’t take our word for it.</h2><p class="lead augur-type-editorial-lead" data-reveal>The design, the code and the progress are all public.</p></div>
   <ul class="proofs" role="list" data-proofs>
    {proofs.map(item => (
     <li data-reveal="item">

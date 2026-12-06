@@ -2,11 +2,11 @@
 
 The final word on what happened belongs to no one. Not a company, which can be pressured. Not a committee, which can be captured. Not a few whales, who can collude. No one is Augur's answer.
 
-## Augur is back
+## The quiet is over. Augur is back.
 
 The quiet is over. Back with one mission: to establish the truth on the blockchain, with no one in charge of the answer. Now building Augur Lituus, the oracle that puts that idea to work.
 
-## What "no one" means
+## What "no one" means.
 
 The four tenets Augur is built on.
 
@@ -15,7 +15,7 @@ The four tenets Augur is built on.
 - **Permissionless: no one needs permission.** Anyone can ask, answer or challenge.
 - **Unstoppable: no one can stop it.** No question can be blocked and no answer taken down.
 
-## The story
+## The story.
 
 The record so far, and the goals ahead.
 
@@ -48,7 +48,7 @@ The last mile. Ship it, prove it, and make sure everyone knows.
 - **Launch: Deploy it on mainnet.** Deploy Augur Lituus on mainnet. From then on, anyone can ask and get truth onchain, and no one owns the answer.
 - **Beyond: Become the default.** Make Augur Lituus the place onchain apps go for the truth.
 
-## Which Augur is which
+## Which Augur is which.
 
 - **Augur** is the ecosystem. Think of Augur as the umbrella. Under it sit Augur Lituus, where anyone can ask and get an answer onchain with no middleman in charge, and Dark Florist's products: the fork layer, and a user-facing prediction market built on top of it.
 
@@ -67,7 +67,7 @@ The last mile. Ship it, prove it, and make sure everyone knows.
 
 [Explore products](/products.md)
 
-## Don't take our word for it
+## Don't take our word for it.
 
 The design, the code and the progress are all public.
 

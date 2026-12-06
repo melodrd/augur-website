@@ -86,7 +86,7 @@ export const fork = { share: 58, rep: '6.4 million', supply: '11 million' } as c
  * named once, in the Augur row, as Dark Florist's own and built on the fork layer (owner, 26 November 2026; it had
  * been kept off this section since 23 November). */
 export const names = {
-  title: 'Which Augur is which',
+  title: 'Which Augur is which.',
   lines: [
     { name: 'Augur', text: 'is the ecosystem.', more: [
       'Think of Augur as the umbrella. Under it sit Augur Lituus, where anyone can ask and get an answer onchain with no middleman in charge, and Dark Florist’s products: the fork layer, and a user-facing prediction market built on top of it.',
