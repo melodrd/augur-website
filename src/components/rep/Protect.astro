@@ -64,16 +64,18 @@ const squares = (count: number) => Array.from({ length: count }, (_, i) => i);
      column-gap: 24px;
    }
    .pt-label { grid-column: 1; }
-   .pt-tiles .pt-num { grid-column: 1; grid-row: 2; margin-top: 8px; }
+   /* The number sits under its label at one distance in every tile, however long the sentence beside it. */
+   .pt-tiles .pt-num { grid-column: 1; grid-row: 2; align-self: start; margin-top: 8px; }
    .pt-vis { grid-column: 2; grid-row: 1; margin-top: 0; }
-   .pt-text { grid-column: 2; grid-row: 2; margin-top: 10px; }
+   .pt-text { grid-column: 2; grid-row: 2; align-self: start; margin-top: 10px; }
  }
  @media (max-width: 599px) {
-   .pt-tiles { --sq: clamp(6px, 2vw, 11px); }
+   /* Squares as large as the half tile allows (ten in a row, 9 px at 320, 11 px at 390, 12 px from 430). */
+   .pt-tiles { --sq: clamp(7px, 2.8vw, 12px); }
    .pt-tiles li { grid-template-columns: 1fr 1fr; grid-template-rows: auto auto auto; gap: 8px 12px; }
    .pt-label { grid-column: 1 / -1; }
    .pt-tiles .pt-num { margin: 0; font-size: clamp(38px, 11vw, 54px); }
-   .pt-vis { grid-row: 2; justify-self: end; width: min(100%, 130px); align-content: center; gap: 3px; }
+   .pt-vis { grid-row: 2; justify-self: end; width: min(100%, 140px); align-content: center; gap: 3px; }
    .pt-row { gap: 2px; }
    .pt-text { grid-column: 1 / -1; grid-row: 3; font-size: 16px; line-height: 24px; margin: 4px 0 0; }
  }
