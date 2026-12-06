@@ -129,9 +129,11 @@ hr { border:0; margin-block:3rem; }
   .page-field .field-light.is-green { @apply bg-signal; }
 }
 /* The arrival of a page hero (Products, $REP), armed before the first paint by src/motion/arrive.js: on wide screens
-   the headline comes up out of a mask a line at a time, on narrow ones as one block, and the sentence follows. The
-   start state belongs to the animation (`backwards`), so the first painted frame is already its start and nothing
-   flashes; the hero's picture waits hidden until its canvas has drawn, or shows its still after 3 s if it never does. */
+   the headline comes up out of a mask a line at a time, on narrow ones as one block. The sentence under it stands
+   from the first paint: it is the largest thing in the hero while the picture builds, and fading it in held back
+   the page's largest paint by about half a second (Lighthouse, phone: 2.0 to 2.6 s on $REP). The start state
+   belongs to the animation (`backwards`), so the first painted frame is already its start and nothing flashes; the
+   hero's picture waits hidden until its canvas has drawn, or shows its still after 3 s if it never does. */
 /* The mask is the line's own clip, its bottom edge rising with the line so the edge stays put, and it ends at an
    inset() (clip-path cannot blend into `none`, which would pop the line in halfway); the -.25em top and bottom
    keep ascenders and descenders whole, and the clip goes when the animation ends. */
@@ -139,10 +141,8 @@ hr { border:0; margin-block:3rem; }
   from { clip-path:inset(-.25em 0 100% 0); transform:translateY(var(--arrive-rise,100%)); }
   to { clip-path:inset(-.25em 0 -.25em 0); transform:none; }
 }
-@keyframes arrive-lead { from { opacity:0; transform:translateY(16px); } }
 @keyframes arrive-still { from { opacity:0; } to { opacity:1; } }
 @media (prefers-reduced-motion:no-preference) {
-  [data-arrive] [data-arrive-lead] { animation:arrive-lead 500ms var(--augur-ease-hero) 400ms backwards; }
   [data-arrive] [data-arrive-art]:not([data-drawn]) img { animation:arrive-still 1ms 3s both; }
 }
 @media (prefers-reduced-motion:no-preference) and (min-width:1024px) {

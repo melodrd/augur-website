@@ -18,7 +18,7 @@ import { overview } from '../../data/product-page';
  * The markup is a still of the finished block, rendered from the same code at twice the picture's size
  * (/images/products/overview-block.webp, on Navy), which no JavaScript and print show; the canvas hides it once it
  * has drawn. Re-render the still whenever the drawing changes.
- * The words rise on the first visit in a tab only, armed before the first paint (src/motion/arrive.js) and played by
+ * The headline rises on the first visit in a tab only, armed before the first paint (src/motion/arrive.js) and played by
  * CSS (global.css), so the hero never paints finished and then jumps back to its start. On that first visit the
  * picture starts empty and the pieces stream in; on any later one the canvas starts on the still's own frame. */
 import arriveScript from '../../motion/arrive.js?raw';
@@ -28,7 +28,7 @@ import arriveScript from '../../motion/arrive.js?raw';
  <div class="site-container po-inner">
   <div class="po-copy">
    <h1 id="po-title" class="po-title" data-arrive-title>{overview.title.map(line => <span>{line} </span>)}</h1>
-   <p class="lead augur-type-editorial-lead" data-arrive-lead>{overview.text}</p>
+   <p class="lead augur-type-editorial-lead">{overview.text}</p>
   </div>
   <div class="po-art" data-art data-arrive-art aria-hidden="true">
    <img class="po-still" src="/images/products/overview-block.webp" alt="" width="1160" height="1160" decoding="async" />

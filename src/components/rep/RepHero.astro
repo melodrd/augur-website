@@ -10,8 +10,8 @@ import { hero } from '../../data/rep';
  * texts and polish a little bit or find a better way of representing truth and lie", the same day). The drawing,
  * its timing and what the reader can do with it are in hero-art.ts; the amounts are the whitepaper's example, one
  * cube to 3 $REP (rep.ts).
- * The words come in as the Products hero's do: the headline rises out of a mask a line at a time, and the sentence
- * follows, on the first visit in a tab only; the arrival is armed before the first paint (src/motion/arrive.js) and
+ * The words come in as the Products hero's do: the headline rises out of a mask a line at a time, on the first visit
+ * in a tab only, while the sentence under it stands; the arrival is armed before the first paint (src/motion/arrive.js) and
  * played by CSS (global.css), so the hero never paints finished and then jumps back to its start. On that first
  * visit the picture starts empty and builds; on any later one the canvas starts on the still's own frame and plays
  * on from there. Nothing on the page says the picture can be handled; the pointer over it is a hand.
@@ -27,7 +27,7 @@ import arriveScript from '../../motion/arrive.js?raw';
  <div class="site-container rh-inner">
   <div class="rh-copy">
    <h1 id="rh-title" class="rh-title" data-arrive-title>{hero.title.map(line => <span>{line} </span>)}</h1>
-   <p class="lead augur-type-editorial-lead" data-arrive-lead>{hero.lead}</p>
+   <p class="lead augur-type-editorial-lead">{hero.lead}</p>
   </div>
   <div class="rh-art" data-art data-arrive-art data-scene={JSON.stringify(art)} aria-hidden="true">
    <img class="rh-still" src="/images/rep/hero-stakes.webp" alt="" width="1160" height="1160" decoding="async" />
