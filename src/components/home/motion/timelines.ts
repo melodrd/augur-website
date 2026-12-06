@@ -57,7 +57,8 @@ export const roadmapTimeline = {track:1000,stopStagger:110,stopDuration:320,evid
  * steps back to `past`, and a 2 px line fades in over `waitIn`, `waitIn` after the report, and fills until
  * `final`; at `final` the Yes turns Green and its seal grows in, with its check, from `swapIn` over `seal`; at
  * `paid` the app's part lights again and acts; from `rest` everything is back up, and the finished card holds
- * to the end of the cycle (3.3 s). A rising price slides `slide` percent up as it rises; a word swaps in place,
+ * to the end of the cycle (2.3 s). The report stays open to challenge for 3 s, from `reported` to `final`: time to
+ * read the answer and its status ("Yes", "Reported", "Open to challenge") at 0.3 s a word plus 1.5 s; 2 s was too quick. A rising price slides `slide` percent up as it rises; a word swaps in place,
  * the old one gone over `out` before the new one is in by `in`. Transform and opacity only, so the loop runs
  * off the main thread (the check's stroke no longer draws: drawn on every cycle, it restyled every frame).
  * The market card (owner, 26 Oct 2026, "Split it is") plays the whitepaper's order (§4.5): the price's digits
@@ -74,7 +75,7 @@ export const roadmapTimeline = {track:1000,stopStagger:110,stopDuration:320,evid
  * Yes over `in`, its checked label shows `pick` later, and No steps back to `other`. At `paid` the switch slides
  * back off over `slide`, its knob turning Green halfway, and the status turns to Blocked. The query's status chip
  * comes in from `statusFrom` scale. */
-export const useCaseTimeline = { threshold:.6, link:240, out:160, at:160, in:320, swapIn:120, statusFrom:.92, loop:{ cycle:12000, fade:600, reset:400, resetOut:300, resetIn:400, out:200, in:520, light:400, dim:.35, past:.5, slide:55, glow:1400, focus:1400, ticks:[1800, 2400, 3000], reported:4400, waitIn:280, final:6400, seal:420, paid:7200, rest:8300 }, relay:{ depart:1200, pay:640, arrive:560 }, switch:{ close:2600, slide:480, pick:240, other:.4 } } as const;
+export const useCaseTimeline = { threshold:.6, link:240, out:160, at:160, in:320, swapIn:120, statusFrom:.92, loop:{ cycle:12000, fade:600, reset:400, resetOut:300, resetIn:400, out:200, in:520, light:400, dim:.35, past:.5, slide:55, glow:1400, focus:1400, ticks:[1800, 2400, 3000], reported:4400, waitIn:280, final:7400, seal:420, paid:8200, rest:9300 }, relay:{ depart:1200, pay:640, arrive:560 }, switch:{ close:2600, slide:480, pick:240, other:.4 } } as const;
 /** How it works on /2/ (owner, 25 Oct 2026, item 4: "build A on /2", four steps over one stage; how-path.js,
  * which gets this, `easing` and how-scenes.ts's acts written in). Steps are picked by press or key, never hover
  * (owner, 26 Oct 2026). A pick swaps the stage: the shown step fades out over `out` and the picked one fades in from
