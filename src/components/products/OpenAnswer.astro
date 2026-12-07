@@ -1,22 +1,24 @@
 ---
 import { how } from '../../data/product-page';
-/** The picture beside "No one has the final say.": large words that roll, one verb at a time, over
+/** The picture beside "With Augur Lituus, no one has the final say.": large words that roll, one verb at a time, over
  * the question's card, and the question and its answer doing what each verb says.
  * It was a crowd (4 to 5 December 2026), and before that a seat and rows (the history is in product-page.ts, at
  * `how.figure`). Of three rounds of four figures in an artifact, the owner turned down the first as "too clean
  * and doesn't present enough useful information" and the second as "Too much text in all of them", asked for
  * loops that show one piece at a time, and took the third round's A: "Let's just polish a little bit like figure
  * out a way to mention that augur is an open anyone blablabla and polish the square that shows stuff".
- * The words are one sentence, "In Augur Lituus, anyone can ask.", whose name stands still and in Paper while the
- * rest rolls (owner: "more focus on 'Augur Lituus' please idk maybe keep it static there?", then "i meant like 'in
- * Augur Lituus [changing stuff]'"). One line at a time, through what anyone can do:
- *   "anyone can ask.": the question comes into its card a word at a time, after a caret has blinked where it goes;
- *   "anyone can answer.": No rolls into the answer's field, in the red of a loss, the No the oracle reported in
+ * The words were one sentence, "In Augur Lituus, anyone can ask.", whose name stood still and in Paper while the
+ * rest rolled (owner: "more focus on 'Augur Lituus' please idk maybe keep it static there?", then "i meant like 'in
+ * Augur Lituus [changing stuff]'"). Since 7 December 2026 the claim beside it says the name ("With Augur Lituus,
+ * no one has the final say."), and the words start at the who, so the name is not said twice (owner: "it looks
+ * repeated"). One line at a time, through what anyone can do:
+ *   "Anyone can ask.": the question comes into its card a word at a time, after a caret has blinked where it goes;
+ *   "Anyone can answer.": No rolls into the answer's field, in the red of a loss, the No the oracle reported in
  *   the problem's figure;
- *   "anyone can challenge.": the answer changes: Yes rolls in in Green, and the No is gone (owner: "the 'No'
+ *   "Anyone can challenge.": the answer changes: Yes rolls in in Green, and the No is gone (owner: "the 'No'
  *   shouldn't be present if the 'Yes' is in the screen. the answer should just change");
- *   "anyone can check.": a line passes over the card and it lights for a moment;
- *   "no one can veto it." (whitepaper §2: no centralized vetoes or backstops): the field's name turns to "Final
+ *   "Anyone can check.": a line passes over the card and it lights for a moment;
+ *   "No one can veto it." (whitepaper §2: no centralized vetoes or backstops): the field's name turns to "Final
  *   answer", in Green, and a Green square lands as the Yes's period.
  * Then the rolling words, the question and the answer fade and it starts again. The who rolls only when it
  * changes. Every period in these words is a Green square (owner: "add the period being a green squares").
@@ -24,8 +26,8 @@ import { how } from '../../data/product-page';
  * question, its answer. The answer is a form's field, named Answer and empty ("–") until someone answers (owner,
  * of the answer in the tile's upper right, above the question: "a clear mistake. Eyes are going to the 'Yes' or
  * 'No' first. The Yes/No looks like a part of the Augur Lituus thing, not a reply of the question"; of four kinds
- * of answer drawn to fix it, he took the field: "b it is"). The name and the words share a line, so nothing waits in
- * the tile's upper right (owner, earlier: its being "extremely empty is concerning").
+ * of answer drawn to fix it, he took the field: "b it is"). The who and the verb fill the tile's top, so nothing
+ * waits in its upper right (owner, earlier: its being "extremely empty is concerning").
  * Every state is a class or an attribute set by the script, and every change a CSS transition or a short
  * keyframe. The markup is the finished picture: the last line, the question in full and the final answer. That is
  * what no JavaScript, reduced motion and print show; a screen reader hears the rolling lines as one sentence, then
@@ -42,7 +44,7 @@ const bare = (text: string) => text.replace(/\.$/, '');
 <figure class="oa" data-reveal data-open data-figure data-answer="final" data-who-at={JSON.stringify(whoAt)}>
  <p class="sr-only">{figure.said}</p>
  <p class="oa-words" aria-hidden="true">
-  <span class="oa-lead">{figure.lead.before}<b>{figure.lead.name}</b>{figure.lead.after} <span class="oa-roll"><span class="oa-track" style={`--at:${whoAt[last]}`} data-who>{whos.map(who => <span>{who}</span>)}</span></span></span>
+  <span class="oa-lead"><span class="oa-roll"><span class="oa-track" style={`--at:${whoAt[last]}`} data-who>{whos.map(who => <span>{who}</span>)}</span></span></span>
   <span class="oa-roll oa-what"><span class="oa-track" style={`--at:${last}`} data-what>{figure.lines.map(line => <span>{bare(line.what)}<i class="oa-dot"></i></span>)}</span></span>
  </p>
  <div class="oa-card">
@@ -103,8 +105,13 @@ const bare = (text: string) => text.replace(/\.$/, '');
    later(AT.dim, () => open.classList.add('is-dim'));
    later(AT.again, play);
   };
+  // The first round waits for the claim beside it to have said its words (HowItWorks.astro), so the two never move
+  // at once; a claim that does not play (seen before, a reload) leaves nothing to wait for.
+  const claim = document.querySelector<HTMLElement>('[data-claim]');
+  let ready = !claim?.closest('.is-asking');
+  claim?.addEventListener('said', () => { ready = true; run(); }, { once: true });
   // In view and wanted, it plays; out of view it waits at its start; under reduced motion it is the finished picture.
-  const run = () => { if (calm.matches) still(); else if (seen && !document.hidden) play(); else start(); };
+  const run = () => { if (calm.matches) still(); else if (seen && ready && !document.hidden) play(); else start(); };
   inView(open, () => { seen = true; run(); return () => { seen = false; run(); }; }, { amount: .6 });
   document.addEventListener('visibilitychange', run);
   calm.addEventListener('change', run);
@@ -127,9 +134,8 @@ const bare = (text: string) => text.replace(/\.$/, '');
  .oa-roll{display:block;height:var(--lh);overflow:hidden}
  .oa-track{display:grid;transform:translateY(calc(var(--at, 0) * -1 * var(--lh)));transition:transform 700ms var(--augur-ease-draw)}
  .oa-track span{display:block;height:var(--lh);white-space:nowrap}
- /* The first line: the name standing still in Paper, then the who, rolling in a window of its own. */
+ /* The first line: the who, rolling in a window of its own. */
  .oa-lead{--lh:40px;margin-left:-.04em;font:600 32px/40px var(--font-heading);letter-spacing:-.02em;color:var(--muted-foreground)}
- .oa-lead b{font-weight:600;color:var(--color-paper)}
  .oa-lead .oa-roll{display:inline-block;vertical-align:top}
  .oa-what{--lh:1.1em;margin-left:-.04em;font:600 min(80px,13.6cqi)/1.1 var(--font-heading);letter-spacing:-.04em;color:var(--color-paper)}
  /* A period, drawn as a Green square standing on the line. */

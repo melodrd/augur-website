@@ -228,7 +228,23 @@ export const how = {
   // the one thing that differs, who settles it. The claim and the lead are Augus's (1 December 2026); the claim
   // answers the problem's "Who has the final say?". It opened with a quieter first line, "Same question.", until the
   // owner cut it (5 December 2026: "i guess it works better just 'No one has the final say'").
-  claim: 'No one has the final say.',
+  // On 7 December 2026 the owner asked for the claim to say whose it is: "shouldn't we mention that 'With Augur
+  // Lituus' or something that makes it clear that we're talking about Augur Lituus?". Of five ways drawn in an
+  // artifact he took B, a quieter first line that the claim finishes ("i like b"), and asked for the name not to be
+  // said twice, as the picture beside it also opened "In Augur Lituus," ("it looks repeated"), and for motion. So
+  // the name is said here only, and the heading is one sentence over two sizes: "With Augur Lituus," in the
+  // picture's lead size, "no one has the final say." at full size, its period a Green square like the picture's.
+  // Its motion answers the problem's question: the heading first reads "Who has the final say?", then "Who" rolls
+  // to "no one" and the question mark to the Green square, and the name comes in above ("lgtm", the same day).
+  claim: {
+    said: 'With Augur Lituus, no one has the final say.',
+    lead: { before: 'With ', name: 'Augur Lituus', after: ',' },
+    // Its two lines. The heading starts as the problem's question ("Who", "?") and rolls to the claim.
+    asked: 'Who',
+    who: 'no one',
+    first: 'has',
+    second: 'the final say',
+  },
   idea: 'Your app asks Augur Lituus what happened. Anyone can report or challenge an answer. Every dispute follows the same public rules, and anyone can verify the result.',
   // The picture has been through rows (27 to 29 November 2026: "'who settles is' super small lol it lookks like
   // 'no one' is the answer to the question asked"; the result "looks amateur and weird"; "The floating text is
@@ -257,18 +273,20 @@ export const how = {
   // in the question's card, and of four kinds of answer ("figure out something that makes it clear that it is the
   // answer of that question") the owner took a form's field: named Answer, empty until someone answers, its name
   // turning to Final answer once no one can veto it.
+  // Since 7 December 2026 the name is said once, in the claim beside the picture ("With Augur Lituus" and "In Augur
+  // Lituus": "it looks repeated"), so the words start at the who: "Anyone can ask.", and they read as the rest of
+  // the claim's sentence.
   figure: {
     question: hero.examples[0].question,
-    lead: { before: 'In ', name: 'Augur Lituus', after: ',' },
     lines: [
-      { who: 'anyone can', what: 'ask.' },
-      { who: 'anyone can', what: 'answer.' },
-      { who: 'anyone can', what: 'challenge.' },
-      { who: 'anyone can', what: 'check.' },
-      { who: 'no one can', what: 'veto it.' },
+      { who: 'Anyone can', what: 'ask.' },
+      { who: 'Anyone can', what: 'answer.' },
+      { who: 'Anyone can', what: 'challenge.' },
+      { who: 'Anyone can', what: 'check.' },
+      { who: 'No one can', what: 'veto it.' },
     ],
     // What a screen reader hears in place of the rolling words.
-    said: 'In Augur Lituus, anyone can ask, answer, challenge and check, and no one can veto it.',
+    said: 'Anyone can ask, answer, challenge and check, and no one can veto it.',
     // The first answer in the picture is the wrong one, the No the oracle reported in the problem's figure, so that the challenge has
     // something to put right. It is an example of the design at work, not a promise about any market.
     answers: { wrong: 'No', final: hero.examples[0].final },

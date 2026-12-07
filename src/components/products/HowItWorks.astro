@@ -5,12 +5,17 @@ import OpenAnswer from './OpenAnswer.astro';
 import { how } from '../../data/product-page';
 import { said } from './step-times';
 /** Augur Lituus's part of the page: what it is, then how it works.
- * What it is. On the left a claim, "No one has the final say.", and one sentence on how it
- * answers, standing on the picture's lines: the claim's capitals start on the tile's top edge and the sentence's
- * last line sits on the line of the card's foot (owner, 5 December 2026: "could be better structured aligned size
- * font placement"). On the right, one tile with one picture in it: large words that roll through what
- * anyone can do, "In Augur Lituus, anyone can ask." to "no one can veto it.", over the question and its answer
- * (OpenAnswer.astro, which has its history).
+ * What it is. On the left a claim, "With Augur Lituus, no one has the final say.", the name on a quieter first
+ * line, and one sentence on how it answers, standing on the picture's lines: the claim's capitals start on the
+ * tile's top edge, the name just above it, and the sentence's last line sits on the line of the card's foot (owner,
+ * 5 December 2026: "could be better structured aligned size font placement"). On the right, one tile with one picture in it: large words
+ * that roll through what anyone can do, "Anyone can ask." to "No one can veto it.", over the question and its
+ * answer (OpenAnswer.astro, which has its history).
+ * The claim plays once a tab session, as seen.ts rules for entrance scenes, once its heading has landed: it reads
+ * first as the problem's question, "Who has the final say?"; then "Who" rolls to "no one" and the question mark
+ * to a Green square, the name comes in above, and the sentence under it comes in a sentence at a time and stays.
+ * The picture's first round waits for it (its `said` event), so the two never move at once. The markup is the
+ * said claim, which is what no JavaScript, reduced motion, print and a screen reader get.
  * How it works, one step at a time (owner: "should show one step at the time! Not everything at the screen").
  * One stage. Along its top, the whole process on a rail: six stages, of which two, the escalation game and the
  * fork, are drawn open and say when they happen. Under the rail, a single step: on the left its number, its name
@@ -39,12 +44,37 @@ const { steps, process } = how;
 const number = (id: string) => process.stages.filter(stage => stage.id !== 'final').findIndex(stage => stage.id === id) + 1;
 // A step's longer text, sentence by sentence, each with the moment it comes in (step-times.ts).
 const sentences = (id: string, text: string) => text.split(/(?<=[.?!])\s+(?=[A-Z])/).map((line, at) => ({ line, at: said[id]?.[at] ?? 0 }));
+const { claim } = how;
 ---
 <section class="site-container lh" id="augur-lituus" aria-labelledby="lh-title">
  <div class="lh-inner">
   <div class="lh-copy">
-   <h2 id="lh-title" class="lh-title" data-reveal>{how.claim}</h2>
-   <p class="lead augur-type-editorial-lead lh-lead" data-reveal>{how.idea}</p>
+   <h2 id="lh-title" class="lh-title" data-reveal data-claim>
+    <span class="sr-only">{claim.said}</span>
+    <span aria-hidden="true">
+     <span class="lh-name" data-claim-in>{claim.lead.before}<b>{claim.lead.name}</b>{claim.lead.after}</span>
+     <span class="lh-line"><span class="lh-roll"><span class="lh-track"><span>{claim.asked}</span><span>{claim.who}</span></span></span> {claim.first}</span>
+     <span class="lh-line">{claim.second}<span class="lh-roll"><span class="lh-track"><span>?</span><span><i class="lh-dot"></i></span></span></span></span>
+    </span>
+   </h2>
+   <p class="lead augur-type-editorial-lead lh-lead" data-reveal>{how.idea.split(/(?<=[.?!])\s+(?=[A-Z])/).map((line, at) => <>{at ? ' ' : ''}<span data-claim-in>{line}</span></>)}</p>
+   <script is:inline>
+    // Before the first paint, a claim that is going to play takes its start: the problem's question, with the
+    // name and the sentence under it waiting, each rolling word's window as wide as its first word (in em, so it
+    // holds at every size). It plays once a tab session, under seen.ts's rule and key: a reload, a history visit or
+    // a later visit in the session shows it said (`?motion=replay` plays it again on the dev server).
+    (() => {
+     const section = document.getElementById('augur-lituus');
+     if (matchMedia('(prefers-reduced-motion: reduce)').matches || matchMedia('(forced-colors: active)').matches) return;
+     if (new URLSearchParams(location.search).get('motion') !== 'replay') {
+      const nav = performance.getEntriesByType?.('navigation')[0];
+      if (nav?.type === 'reload' || nav?.type === 'back_forward') return;
+      try { if (JSON.parse(sessionStorage.getItem('augur:motion-seen') ?? '[]').includes(`${location.pathname}:claim:0`)) return; } catch {}
+     }
+     section.classList.add('is-asking', 'is-saying');
+     section.querySelectorAll('.lh-roll').forEach(roll => { roll.style.width = `${roll.firstElementChild.children[0].offsetWidth / parseFloat(getComputedStyle(roll).fontSize)}em`; });
+    })();
+   </script>
   </div>
   <OpenAnswer />
  </div>
@@ -110,6 +140,50 @@ const sentences = (id: string, text: string) => text.split(/(?<=[.?!])\s+(?=[A-Z
   })();
  </script>
 </section>
+<script>
+ import { inView } from 'motion';
+ import { sceneKey, markSeen } from '../../motion/seen';
+ // The claim: the problem's question, answered. The inline script in the section set its start if it is to play.
+ const lh = document.getElementById('augur-lituus');
+ const key = sceneKey('claim');
+ if (lh?.classList.contains('is-asking')) {
+  const claim = lh.querySelector<HTMLElement>('[data-claim]')!;
+  const rolls = [...lh.querySelectorAll<HTMLElement>('.lh-roll')], pieces = [...lh.querySelectorAll<HTMLElement>('[data-claim-in]')];
+  const calm = matchMedia('(prefers-reduced-motion: reduce)');
+  // When each thing happens, in ms from the start: the words roll, the name comes in, then each sentence; the
+  // picture beside it starts its first round; the end.
+  const AT = { roll: 900, name: 1700, sentences: [2400, 2900, 3400], picture: 3000, end: 4200 };
+  const timers: number[] = [];
+  const later = (ms: number, then: () => void) => timers.push(window.setTimeout(then, ms));
+  // Each rolling word's window takes the width of the word it shows, so the words after it move along with it.
+  const fit = (at: number) => rolls.forEach(roll => { roll.style.width = `${(roll.firstElementChild!.children[at] as HTMLElement).offsetWidth / parseFloat(getComputedStyle(roll).fontSize)}em`; });
+  const say = () => claim.dispatchEvent(new Event('said'));
+  let begun = false, done = false;
+  // The said claim, which is the markup: at the end, or at once for reduced motion, print or leaving the page.
+  const finish = () => {
+   if (done) return;
+   done = true; timers.forEach(clearTimeout);
+   lh.classList.remove('is-asking', 'is-saying'); pieces.forEach(piece => piece.classList.remove('is-on')); rolls.forEach(roll => { roll.style.width = ''; });
+   say();
+  };
+  const begin = () => {
+   if (begun || done) return;
+   begun = true; markSeen(key);
+   later(AT.roll, () => { lh.classList.remove('is-asking'); fit(1); });
+   later(AT.name, () => pieces[0]!.classList.add('is-on'));
+   AT.sentences.forEach((ms, at) => later(ms, () => pieces[at + 1]?.classList.add('is-on')));
+   later(AT.picture, say);
+   later(AT.end, finish);
+  };
+  // The inline script measured before the fonts had loaded.
+  document.fonts?.ready.then(() => { if (!begun) fit(0); });
+  // It starts once the heading has landed (reveal.js's `revealed`) and is on screen.
+  inView(claim, () => { if (claim.hasAttribute('data-armed')) claim.addEventListener('revealed', begin, { once: true }); else begin(); }, { amount: .6 });
+  calm.addEventListener('change', () => { if (calm.matches) finish(); });
+  addEventListener('beforeprint', finish);
+  addEventListener('pagehide', finish);
+ }
+</script>
 <script>
  import { animate, inView } from 'motion';
  import { PICK } from './step-times';
@@ -322,6 +396,22 @@ const sentences = (id: string, text: string) => text.split(/(?<=[.?!])\s+(?=[A-Z
  .lh-inner{display:grid;grid-template-columns:minmax(0,500fr) minmax(0,668fr);column-gap:80px;align-items:center}
  .lh-title{margin:0;font-size:clamp(2.25rem,3.35vw,3rem);line-height:1.125;letter-spacing:-.02em}
  .lh-lead{margin-top:24px;color:var(--muted-foreground);text-wrap:pretty}
+ /* The claim: the name on a quieter first line, at half the claim's size (the picture's lead size beside it), then
+    the claim on two lines that always break in the same place, so nothing reflows while its ends roll. Each rolling
+    word is a window one line high that its words pass through, as in the picture; its period is a Green square. */
+ .lh-name{display:block;margin-bottom:.2em;font-size:min(.5em,32px);line-height:1.25;letter-spacing:-.02em;color:var(--muted-foreground)}
+ .lh-name b{font-weight:inherit;color:var(--color-paper)}
+ .lh-line{display:block;white-space:nowrap}
+ .lh-roll{--lh:1.125em;display:inline-block;vertical-align:top;height:var(--lh);overflow:hidden;transition:width 700ms var(--augur-ease-draw)}
+ .lh-track{display:grid;justify-items:start;transform:translateY(calc(var(--at, 1) * -1 * var(--lh)));transition:transform 700ms var(--augur-ease-draw)}
+ .lh-track>span{display:block;height:var(--lh)}
+ .lh-dot{display:inline-block;width:.16em;height:.16em;margin-left:.07em;background:var(--color-signal)}
+ /* Its start, set by the script before the first paint: the problem's question, the name and the sentence waiting. */
+ .is-asking .lh-track{--at:0}
+ [data-claim-in]{transition:opacity 500ms var(--augur-ease-reveal),transform 600ms var(--augur-ease-reveal)}
+ .is-saying [data-claim-in]:not(.is-on){opacity:0}
+ .is-saying .lh-name:not(.is-on){transform:translateY(10px)}
+ @media print{.lh .lh-track{--at:1!important}.lh [data-claim-in]{opacity:1!important;transform:none!important}.lh .lh-roll{width:auto!important}}
  /* Beside the tile, the words take its lines: the column is the tile's height, the claim at its top with its
     capitals on the tile's edge (in Sora they start .1725em into a line 1.125 high), and the sentence at its foot,
     its last baseline on the line of the card's foot, which is the tile's padding above the tile's own (in
@@ -336,7 +426,11 @@ const sentences = (id: string, text: string) => text.split(/(?<=[.?!])\s+(?=[A-Z
   /* One line shorter since "Same question." went, the claim is set larger so that it and the sentence fill the
      tile's height with about one line of the sentence's own space between them, not a hole (owner, 5 December
      2026: "no huge spaces between"). */
-  .lh-title{margin-top:-.1725em;font-size:clamp(4rem,5vw,4.5rem)}
+  /* The name, which opened the claim on 7 December 2026, stands just above the tile's top edge, at the same
+     distance from the claim as below 1100px: in the column it would need 26px to 38px more than the tile has, and the
+     tile would grow an empty space. So the claim keeps its size and its capitals on the tile's edge. */
+  .lh-title{position:relative;margin-top:-.1725em;font-size:clamp(4rem,5vw,4.5rem)}
+  .lh-name{position:absolute;bottom:100%;left:0}
   .lh-lead{margin-bottom:-.39em}
  }
  @media(min-width:1100px) and (max-width:1200px){.lh-copy{padding-bottom:32px}}

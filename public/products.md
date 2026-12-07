@@ -27,11 +27,13 @@ The market follows its oracle. If one operator controls the answer, that operato
 
 - **Someone can flip it.** (Picture: one tile shows one cause at a time, each drawn in squares beside its name: a few large holders working together, a captured committee, a pressured operator, voters with a stake, a bribed insider, a vague rule.) It only takes one.
 
-## Augur Lituus: No one has the final say.
+## With Augur Lituus, no one has the final say.
+
+(On the page the heading first reads as the problem's question, "Who has the final say?"; then "Who" rolls to "no one", the question mark to a green square, and "With Augur Lituus," comes in above it on a quieter line.)
 
 Your app asks Augur Lituus what happened. Anyone can report or challenge an answer. Every dispute follows the same public rules, and anyone can verify the result.
 
-The picture: large words that roll one line at a time, "In Augur Lituus, anyone can" ask, answer, challenge, check, then "no one can veto it.", the name standing still. Under them, the question, "Did the new antibiotic pass its final trial?", and after it a field named Answer. The first answer, No, is wrong; when it is challenged it changes to Yes, and the field's name turns to Final answer.
+The picture: large words that roll one line at a time, "Anyone can" ask, answer, challenge, check, then "No one can veto it." Under them, the question, "Did the new antibiotic pass its final trial?", and after it a field named Answer. The first answer, No, is wrong; when it is challenged it changes to Yes, and the field's name turns to Final answer.
 
 ## How it works.
 
