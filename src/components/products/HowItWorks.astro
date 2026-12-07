@@ -62,15 +62,13 @@ const { claim } = how;
     // Before the first paint, a claim that is going to play takes its start: the problem's question, with the
     // name and the sentence under it waiting, each rolling word's window as wide as its first word (in em, so it
     // holds at every size). It plays once a tab session, under seen.ts's rule and key: a reload, a history visit or
-    // a later visit in the session shows it said (`?motion=replay` plays it again on the dev server).
+    // a later visit in the session shows it said.
     (() => {
      const section = document.getElementById('augur-lituus');
      if (matchMedia('(prefers-reduced-motion: reduce)').matches || matchMedia('(forced-colors: active)').matches) return;
-     if (new URLSearchParams(location.search).get('motion') !== 'replay') {
-      const nav = performance.getEntriesByType?.('navigation')[0];
-      if (nav?.type === 'reload' || nav?.type === 'back_forward') return;
-      try { if (JSON.parse(sessionStorage.getItem('augur:motion-seen') ?? '[]').includes(`${location.pathname}:claim:0`)) return; } catch {}
-     }
+     const nav = performance.getEntriesByType?.('navigation')[0];
+     if (nav?.type === 'reload' || nav?.type === 'back_forward') return;
+     try { if (JSON.parse(sessionStorage.getItem('augur:motion-seen') ?? '[]').includes(`${location.pathname}:claim:0`)) return; } catch {}
      section.classList.add('is-asking', 'is-saying');
      section.querySelectorAll('.lh-roll').forEach(roll => { roll.style.width = `${roll.firstElementChild.children[0].offsetWidth / parseFloat(getComputedStyle(roll).fontSize)}em`; });
     })();
