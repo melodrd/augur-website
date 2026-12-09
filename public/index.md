@@ -91,7 +91,7 @@ The road to Augur Lituus. The research is published and the build is underway.
 - 2027: Testing & audits (up next)
 - 2027: Launch (then)
 
-### Augur starts again (completed, 2025)
+### Augur starts again (completed)
 
 The Lituus Foundation restarted Augur in March 2025. In May it proposed Generalized Augur: a universal, permissionless oracle for any application. [Read the mission](/about.md).
 
@@ -100,27 +100,27 @@ From the blog:
 - [Augur Reboot 2025 Roadmap](/blog/augur-reboot-2025/), 1 April 2025, 2 min read
 - [Generalized Augur](/blog/generalized-augur/), 13 May 2025, 2 min read
 
-### The design, published (completed, 29 January 2026)
+### The design, published (completed)
 
-The whitepaper explains how Augur Lituus works. It also estimates what it would cost to force a false answer, and compares that cost with other oracle designs. [Read the whitepaper ↗](https://github.com/AugurProject/whitepaper/blob/master/Lituus/English/Augur_Lituus_Whitepaper.pdf)
+The whitepaper explains how Augur Lituus works and what it would cost to force a false answer out of it. Then it runs the same numbers for other oracle designs. [Read the whitepaper ↗](https://github.com/AugurProject/whitepaper/blob/master/Lituus/English/Augur_Lituus_Whitepaper.pdf)
 
 The paper: Augur Lituus Whitepaper, PDF, January 2026, AugurProject/whitepaper on GitHub.
 
-### A fork, run live (completed, Augur v2, 3 August 2026)
+### A fork, run live (completed)
 
 Augur v2's fork mechanism completed its first live run on Ethereum mainnet. It split Augur into one universe per answer; REP holders migrated to the one they backed, and Yes won. [Read the Q2 2026 report](/blog/q2-2026-progress-report/)
 
 REP migrated, by universe: Yes universe 6,398,081 REP; No universe 1,786 REP. That is 6.4 million REP in total, about 58.2% of the original 11 million supply. Source: Q2 2026 report, 1 October 2026.
 
-### Building Augur Lituus (in progress, first milestones completed in July 2026)
+### Building Augur Lituus (in progress)
 
-ChainSafe is building Augur Lituus in the open, and the Foundation checks the code against the whitepaper. Asking, reporting and resolving are built. Disputes and forks are being built now. [Follow the build ↗](https://github.com/AugurProject/Lituus-CS) · [Q2 2026 report](/blog/q2-2026-progress-report/)
+ChainSafe is turning the whitepaper into working code, one piece at a time. The first milestones were completed in July 2026. [Follow the build ↗](https://github.com/AugurProject/Lituus-CS) · [Q2 2026 report](/blog/q2-2026-progress-report/)
 
 Built piece by piece: each piece goes through four steps (1 Plan, 2 Write, 3 Test, 4 Review) and is then added to Augur Lituus.
 
-### Tested and audited (up next, 2027)
+### Tested and audited (up next)
 
-An oracle matters most when someone wants it to lie. So before any app relies on Augur Lituus, the code gets tested and audited, and we explain how it works in plain language. [Read the Q2 2026 report](/blog/q2-2026-progress-report/)
+An oracle matters most when someone wants it to lie. So before any app relies on Augur Lituus, the code gets tested and audited. [Read the Q2 2026 report](/blog/q2-2026-progress-report/)
 
 Before launch:
 
@@ -128,9 +128,9 @@ Before launch:
 - Audited
 - Explained
 
-### Ready for applications (then, 2027)
+### Ready for applications (then)
 
-Augur Lituus is designed for the prediction markets, insurance apps and DAOs that call on it when a real-world outcome is disputed. [Talk to us](/contact.md)
+Anyone who needs onchain truth can ask Augur Lituus, from a prediction market settling a bet to a person asking if an event happened. [Talk to us](/contact.md)
 
 Apps ask, Augur Lituus answers: prediction markets, insurance and DAOs each send a question to Augur Lituus and get its answer back.
 
