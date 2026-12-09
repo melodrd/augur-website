@@ -995,3 +995,9 @@ On `fix/roadmap-copy` from `next` at `c9a48830`, with the change uncommitted, on
 
 Not checked: `npm run build`, other widths, no JavaScript, reduced motion, print, Firefox and Safari, and real phones.
 
+## 9 December 2026 — Home, Holding $REP's answer rolling in over its question
+
+On `feat/holding-earn-text` from `next` at `d3ebc4fc`, uncommitted, on the dev server at port 4321, filmed in headless Chromium 158 over CDP in real time on a fresh profile, scrolling down to the card. At 1440px the card lands about 1.1 s after the scroll, "Holding $REP?" stands alone about 1 s more, and the roll takes about 0.7 s: each word moves exactly one line (36px), the question's up and out and the answer's up and in, "$REP" 80 ms after the first word, so no two words ever overlap; filmed at a quarter speed, the words are cut 4px beyond the line's top and bottom edges and none shows past them. The heading is then one line, 580 × 36px, "Earn $REP." starting at x 144 as the question did. At 1024, 375 and 320px it ends as one line (425 × 32, 287 × 30 and 232 × 30px) and nothing is wider than the page. With reduced motion the heading keeps its two lines (580 × 72px), the answer under the question, and nothing moves.
+
+Not checked: `npm run build`, no JavaScript and print (both use the same rest state as reduced motion, from the markup and the print rule), Firefox and Safari, and real phones.
+
