@@ -78,8 +78,13 @@ export const useCaseTimeline = { threshold:.6, link:240, out:160, at:160, in:320
  * moving by itself.)
  * Opening the example: its four sentences rise `rise` px and fade in over `row` (settle), `stagger` apart (0.65 s
  * in all). Closing is instant.
- * The walk (6 December 2026): each step holds `read` ms after its scene has acted, then the next is picked. */
-export const howPathTimeline = { read:4200, threshold:.6, underline:560, out:160, at:160, in:320, pick:200, rail:360, railStagger:360, lightAt:300, light:280, rise:8, row:320, stagger:110 } as const;
+ * The walk (6 December 2026): each step holds `read` ms after its scene has acted, then the next is picked.
+ * Holding $REP? (melo, 9 Dec 2026: "Holding rep? then the earn rep appears over it like the holding rep disappears"):
+ * the question stands alone `askHold` ms once its line is above `swapLine` % from the screen's foot (or once the card
+ * has landed, when the section reveal brought it in). Then it rolls over like a flap board: each word rises a line
+ * out of sight as its answer's word rises a line into its place, fading as they go, over `swapRoll` (travel), the
+ * second word `swapStagger` after the first, so no two words ever cross. */
+export const howPathTimeline = { askHold:1100, swapLine:15, swapRoll:600, swapStagger:80, read:4200, threshold:.6, underline:560, out:160, at:160, in:320, pick:200, rail:360, railStagger:360, lightAt:300, light:280, rise:8, row:320, stagger:110 } as const;
 /** Section reveal on the review copies (owner, 29 Oct 2026: "content should appear little by little while scrolling";
  * the scroll-motion brief; reveal.js, which gets this, `easing` and `timing.panel` written in). Each [data-reveal]
  * group armed below the fold settles in once, when its top passes `line` of the screen: it fades in as it rises `rise`

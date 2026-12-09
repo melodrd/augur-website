@@ -589,15 +589,24 @@
    terms read "too small, out of focus", and as two cells split by a hairline it was the Why Augur closer again
    ("too similar", same day). So it takes the section's own opening form, a heading row, then a foot. The heading is
    the question and its answer, setup and payoff as on the stage: "Holding REP?" in Pewter, then the earning point's
-   term in Green (both Sora 600 28/36), on the card's left edge; the point's sentence (18/28 Pewter) stands beside
+   term in Green (both Sora 600 28/36), on the card's left edge, the answer taking the question's place on screen; the point's sentence (18/28 Pewter) stands beside
    them on the stage's words (580 + 48), as a lead stands beside its heading. The foot uses a quiet background: the other points, quieter as the fork should be, each term (Sora 600 Paper) run into its sentence (16/24
    Pewter); then the outline button at the right, where reading ends. Versions without labels keep the squares. */
 .home-page .holding.has-labels{background:var(--background)}
 .home-page .holding-top{display:grid;grid-template-columns:minmax(0,500fr) 80px minmax(0,668fr);align-items:center;padding:32px 0}
-.home-page .holding-top :is(.holding-title,.holding-earn){grid-column:1/3;margin:0;padding-left:48px;font:600 28px/36px var(--font-heading);letter-spacing:-.01em}
+.home-page .holding-ask{grid-column:1/3;padding-left:48px;font:600 28px/36px var(--font-heading);letter-spacing:-.01em}
+.home-page .holding-ask :is(.holding-title,.holding-earn){margin:0;font:inherit;letter-spacing:inherit}
+.home-page .holding-word{display:inline-block}
+/* The swap (melo, 9 Dec 2026): how-path.js stacks the question and its answer in one line (data-swap), shows the
+   question alone ("ask"), then rolls its answer into its place ("earn"); the question stays there, unseen, for screen
+   readers. The line is a window: words rolling out of it or into it are cut 4 px beyond it, above and below, and
+   never wrap. Without JavaScript, with reduced motion and on paper the answer simply stands under its question. */
+.home-page .holding-ask[data-swap]{display:grid;clip-path:inset(-4px -100vmax)}
+.home-page .holding-ask[data-swap]>*{grid-area:1/1;white-space:nowrap}
+.home-page .holding-ask[data-swap=ask] .holding-earn .holding-word,.home-page .holding-ask[data-swap=earn] .holding-title .holding-word{opacity:0}
 .home-page .holding-top .holding-title{color:var(--muted-foreground)}
 .home-page .holding-earn{color:var(--primary)}
-.home-page .holding-line{grid-column:3;grid-row:1/3;margin:0;padding:0 48px;font-size:18px;line-height:28px;color:var(--muted-foreground);text-wrap:pretty}
+.home-page .holding-line{grid-column:3;grid-row:1;margin:0;padding:0 48px;font-size:18px;line-height:28px;color:var(--muted-foreground);text-wrap:pretty}
 .home-page .holding-foot{display:flex;align-items:center;justify-content:space-between;gap:16px 32px;padding:20px 48px;background:var(--web-quiet)}
 .home-page .holding-notes{display:grid;row-gap:8px;margin:0;padding:0;list-style:none;font-size:16px;line-height:24px;color:var(--muted-foreground);text-wrap:balance}
 .home-page .holding-notes .holding-label{margin-right:4px;font-family:var(--font-heading);font-weight:600;color:var(--foreground)}
@@ -605,8 +614,8 @@
 /* Under 1280 the card's padding steps down, and Holding REP's heading to 24/32 and its sentence to 16/24. At 1200 and
    under the heading row's gap is 48, so the steps reach across 48 to the stage, the stage tightens and Holding REP's
    sentence follows its words. */
-@media(max-width:1279px){.home-page .example{padding:24px}.home-page .holding-top :is(.holding-title,.holding-earn){font-size:24px;line-height:32px}.home-page .holding-line{font-size:16px;line-height:24px}}
-@media(max-width:1200px){.home-page .holding-points{column-gap:48px}.home-page .holding-top{grid-template-columns:minmax(0,500fr) 48px minmax(0,668fr);padding:24px 0}.home-page .holding-top :is(.holding-title,.holding-earn){padding-left:32px}.home-page .holding-line{padding:0 32px}.home-page .holding-foot{padding:16px 32px}.home-page .how-path{grid-template-columns:minmax(0,500fr) 48px minmax(0,668fr)}.home-page .how-path-panel{padding:32px}}
+@media(max-width:1279px){.home-page .example{padding:24px}.home-page .holding-ask{font-size:24px;line-height:32px}.home-page .holding-line{font-size:16px;line-height:24px}}
+@media(max-width:1200px){.home-page .holding-points{column-gap:48px}.home-page .holding-top{grid-template-columns:minmax(0,500fr) 48px minmax(0,668fr);padding:24px 0}.home-page .holding-ask{padding-left:32px}.home-page .holding-line{padding:0 32px}.home-page .holding-foot{padding:16px 32px}.home-page .how-path{grid-template-columns:minmax(0,500fr) 48px minmax(0,668fr)}.home-page .how-path-panel{padding:32px}}
 /* Below 1024 the steps stand over the stage, 4 px above it, each row as tall as its words; the scene is centred, at
    most 440 px; the example's step names narrow to 120, and Holding REP's heading row keeps its two columns. Below 768
    the example's names stand over their sentences, and Holding REP stacks: the heading, its sentence, then the foot's
@@ -634,7 +643,7 @@
 .home-page .example-line{font-size:16px;line-height:24px}
 .home-page .holding-points{grid-template-columns:minmax(0,1fr)}
 .home-page .holding-top{display:block;padding:20px 20px 24px}
-.home-page .holding-top :is(.holding-title,.holding-earn){padding-left:0;font-size:22px;line-height:30px}
+.home-page .holding-ask{padding-left:0;font-size:22px;line-height:30px}
 .home-page .holding-line{margin-top:12px;padding:0}
 .home-page .holding-foot{flex-direction:column;align-items:flex-start;padding:20px 20px 24px}
 .home-page .holding-notes{text-wrap:pretty}
@@ -654,7 +663,7 @@
 }
 /* On paper every step prints, one after another, and the scenes keep their colours (backgrounds don't print by
    default). */
-@media print{.home-page .how-path-stage{display:block}.home-page .how-path-panel[hidden]{visibility:visible}.home-page .how-path-panel{break-inside:avoid}.home-page :is(.how-scene,.holding-mark){-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+@media print{.home-page .holding-ask[data-swap]{display:block}.home-page .holding-word{opacity:1!important;transform:none!important}.home-page .how-path-stage{display:block}.home-page .how-path-panel[hidden]{visibility:visible}.home-page .how-path-panel{break-inside:avoid}.home-page :is(.how-scene,.holding-mark){-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 
 /* The roadmap's Now (the scroll-motion brief, 29 Oct 2026): one pulse marks it, on the track's stop; the panel's status
    square, which pulsed in step beside it, holds still. The stop's pulse rests while the roadmap is off screen

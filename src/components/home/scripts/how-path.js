@@ -16,6 +16,33 @@ const section = document.getElementById('how-it-works');
 if (!section) return;
 const root = section.querySelector('[data-how-path]'), toggle = section.querySelector('[data-how-more]'), example = document.getElementById('how-example');
 const reduced = matchMedia('(prefers-reduced-motion: reduce)'), animates = typeof Element.prototype.animate === 'function';
+// Holding $REP? (melo, 9 Dec 2026: "Holding rep? then the earn rep appears over it like the holding rep disappears"):
+// the markup is the rest state, the answer under its question, which no JavaScript, reduced motion and print keep. This
+// stacks the two in one line before the card is seen (data-swap, home-extra.css), shows the question alone, and once
+// it has been read rolls it over: each word rises a line out of sight as "Earn $REP." rises into its place, word by
+// word, and stays. On every visit; it waits for the card to land when the section reveal (reveal.js) brings it in.
+const ask = section.querySelector('.holding-ask');
+if (ask && animates && !reduced.matches && 'IntersectionObserver' in window) {
+const card = ask.closest('.holding'), words = part => [...ask.querySelectorAll(`.${part} .holding-word`)];
+let timer = 0, played = [];
+const swap = () => {
+ask.dataset.swap = 'earn';
+played = [
+...words('holding-title').map((word, i) => word.animate([{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'translateY(-100%)' }], { delay: i * L.swapStagger, duration: L.swapRoll, easing: E.travel, fill: 'backwards' })),
+...words('holding-earn').map((word, i) => word.animate([{ opacity: 0, transform: 'translateY(100%)' }, { opacity: 1, transform: 'none' }], { delay: i * L.swapStagger, duration: L.swapRoll, easing: E.travel, fill: 'backwards' }))
+];
+};
+const watch = new IntersectionObserver(([entry]) => {
+if (!entry.isIntersecting) return;
+watch.disconnect();
+const read = () => { timer = setTimeout(swap, L.askHold); };
+if (card?.hasAttribute('data-armed')) card.addEventListener('revealed', read, { once: true }); else read();
+}, { rootMargin: `0px 0px -${L.swapLine}% 0px`, threshold: 1 });
+ask.dataset.swap = 'ask';
+watch.observe(ask);
+// Reduced motion turned on midway: the rest state at once.
+reduced.addEventListener('change', () => { if (!reduced.matches) return; watch.disconnect(); clearTimeout(timer); played.forEach(a => a.cancel()); delete ask.dataset.swap; });
+}
 // The example. Closed, it is hidden="until-found", so find in page can still open it (plainly hidden where
 // that isn't supported); aria-expanded follows, and the button's words say what a press does next. Opening
 // moves what follows down at once (no height animation) while the story's sentences rise in, `stagger` apart,
