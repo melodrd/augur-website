@@ -16,9 +16,13 @@ import Reveal from '../components/content/Reveal.astro';
 // question?" and its sentences (`contactCopy`). The tile and its actions are the footer's own (SiteFooter.astro).
 // FAQPage structured data repeats the visible questions and answers. Google shows FAQ rich results only for a
 // few authoritative sites, so this is for any reader of the markup, with no rich result expected.
+// The answers as structured data take the page's HTML without the ↗ mark (a span, which Answer text does not
+// allow) and with absolute links, so they read the same wherever the markup is quoted.
+const origin = new URL(import.meta.env.SITE).origin;
+const ldAnswer = (html: string) => html.replace(/<span class="offsite-mark"[^>]*>[^<]*<\/span>/g, '').replace(/href="\//g, `href="${origin}/`);
 const structured = {
   '@context': 'https://schema.org', '@type': 'FAQPage',
-  mainEntity: await Promise.all(faqEntries.map(async entry => ({ '@type': 'Question', name: entry.question, acceptedAnswer: { '@type': 'Answer', text: await renderFaqMarkdown(entry.answer) } }))),
+  mainEntity: await Promise.all(faqEntries.map(async entry => ({ '@type': 'Question', name: entry.question, acceptedAnswer: { '@type': 'Answer', text: ldAnswer(await renderFaqMarkdown(entry.answer)) } }))),
 };
 const structuredJson = JSON.stringify(structured).replaceAll('<', '\\u003c');
 // A link to a question (or to an old name for it, faqAliases) opens it while the page is still being parsed, before

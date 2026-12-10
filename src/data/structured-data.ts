@@ -13,8 +13,11 @@ export const organization: Thing = {
   '@type': 'Organization',
   '@id': organizationId,
   name: site.name,
+  description: site.description,
   url: `${origin}/`,
   logo: `${origin}/brand/kit/glyph/augur-glyph-color.png`,
+  // The footer of every page: "Augur's work is funded and coordinated by the Lituus Foundation".
+  funder: { '@type': 'Organization', name: 'Lituus Foundation', url: links.foundation.url },
   sameAs: [links.x.url, links.github.url, links.discord.url, links.telegram.url],
 };
 
