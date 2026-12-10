@@ -3,6 +3,7 @@ import Button from '../../../components/primitives/Button.astro';
 import {links} from '../../../data/links';
 import {heroTimeline} from '../motion/timelines';
 import heroArrival from '../../../motion/hero-arrival.js?raw';
+import {compact} from '../../../motion/compact';
 import {homeCopy} from '../data/homepage';
 import {homeInline} from '../scripts/inline';
 import {heroScripts} from '../scripts/hero-inline';
@@ -46,7 +47,7 @@ const keep='keep' in copy.hero?copy.hero.keep:5;
 const intro='intro' in copy.hero?copy.hero.intro:'Augur Lituus is the next generation of Augur’s oracle, one of the most robust ways to put data onchain.';
 // A copy may also set the second sentence's opening (Melo's adds "Anyone can ask").
 const bodyStart='bodyStart' in copy.hero?copy.hero.bodyStart:'Anyone can answer, anyone can challenge, and ';
-const arrivalScript=heroArrival.replace('__DEV__',String(import.meta.env.DEV));
+const arrivalScript=compact(heroArrival).replace('__DEV__',String(import.meta.env.DEV));
 // The arrival (heroTimeline): the headline and the support line only rise, under 300 ms, so they paint at
 // once (home-extra.css swaps their keyframes); the underline draws before the actions arrive and retracts
 // sooner; the art fades in once the text has landed.

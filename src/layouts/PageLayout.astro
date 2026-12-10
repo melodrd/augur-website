@@ -9,6 +9,7 @@ import bodyFont from '@fontsource/schibsted-grotesk/files/schibsted-grotesk-lati
 import introScript from '../motion/page-intro.js?raw';
 import introStyle from '../styles/page-intro.css?inline';
 import { inlineScripts } from '../motion/inline-scripts';
+import { compact } from '../motion/compact';
 import { site } from '../data/site';
 import { links } from '../data/links';
 import { pages } from '../data/navigation';
@@ -80,7 +81,7 @@ const markdown = !bare && !noindex && mdFiles.has(mdPath) ? mdPath : undefined;
   <link rel="preload" href={headlineFont} as="font" type="font/woff2" crossorigin />
   <link rel="preload" href={bodyFont} as="font" type="font/woff2" crossorigin />
   <script is:inline set:html={inlineScripts.landOnHash}></script>
-  {intro && <style is:inline set:html={introStyle}></style>}{intro && <script is:inline set:html={introScript}></script>}
+  {intro && <style is:inline set:html={introStyle}></style>}{intro && <script is:inline set:html={compact(introScript)}></script>}
   <script is:inline define:vars={analytics}>if(location.hostname===host){const tag=document.createElement('script');tag.async=true;tag.src='https://www.googletagmanager.com/gtag/js?id='+id;document.head.append(tag);window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments);};gtag('js',new Date());gtag('config',id,{allow_google_signals:false,allow_ad_personalization_signals:false});}</script>
   <slot name="head" />
  </head>
