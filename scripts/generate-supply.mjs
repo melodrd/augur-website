@@ -60,6 +60,9 @@ const formatWholeTokens = wei => {
 };
 
 const read = async url => {
+  // An endpoint on another chain could answer the same calls at the same address; refuse anything but mainnet.
+  const chainId = await rpc(url, 'eth_chainId', []);
+  if (chainId !== '0x1') throw new Error(`chain id ${chainId} is not 0x1 (Ethereum mainnet); refusing to publish`);
   const block = Number(BigInt(await rpc(url, 'eth_blockNumber', []))) - blockLag;
   const symbol = decodeString(await call(url, selectors.symbol, block));
   if (symbol !== token.symbol) throw new Error(`on-chain symbol "${symbol}" is not "${token.symbol}"; refusing to publish`);
