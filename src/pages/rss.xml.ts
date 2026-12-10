@@ -18,6 +18,8 @@ export async function GET(context: APIContext) {
       author: post.data.author,
       categories: post.data.tags,
     })),
-    customData: '<language>en-us</language>',
+    // A self link, which feed validators expect; the old feed's fields are unchanged.
+    xmlns: { atom: 'http://www.w3.org/2005/Atom' },
+    customData: `<language>en-us</language><atom:link href="${new URL('/rss.xml', context.site!)}" rel="self" type="application/rss+xml"/>`,
   });
 }
