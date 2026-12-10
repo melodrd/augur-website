@@ -183,7 +183,7 @@ const cells = Array.from({ length: 100 }, (_, index) => index);
            <figcaption><strong><span class="hidden-title">100</span><span aria-hidden="true" data-tally="100">100</span>%</strong><span>of the target, up from {pool.start}% at the start of October.</span></figcaption>
            <div class="moved-window" aria-hidden="true">
             <div class="pool"><div class="slots"><div class="cells tank">{cells.map(() => <i class="gone"></i>)}</div><div class="cells tank" data-tank>{cells.map(cell => <i class:list={{ late: cell >= pool.start }} style={`grid-area:${5 - Math.floor(cell / 20)}/${cell % 20 + 1}`}></i>)}</div></div>
-            <p class="key"><span>The fork pool</span><span data-goal>{pool.target}&nbsp;$REP</span></p></div>
+            <p class="key"><span>The fork pool</span><span data-goal>{pool.target}&nbsp;REP</span></p></div>
            </div>
           </figure>
          )}
@@ -194,7 +194,7 @@ const cells = Array.from({ length: 100 }, (_, index) => index);
          )}
          {moment.fork && (
           <figure class="moved" data-moved>
-           <figcaption><strong><span class="hidden-title">{fork.share}</span><span aria-hidden="true" data-tally={fork.share}>{fork.share}</span>%</strong><span>of the $REP supply moved to the new token.</span></figcaption>
+           <figcaption><strong><span class="hidden-title">{fork.share}</span><span aria-hidden="true" data-tally={fork.share}>{fork.share}</span>%</strong><span>of the REP supply moved to the new token.</span></figcaption>
            <div class="moved-window" aria-hidden="true">
             <div class="moved-pair">
              <div class="cells" data-from>{cells.map(cell => <i class:list={{ gone: cell < fork.share }}></i>)}</div>
@@ -202,7 +202,7 @@ const cells = Array.from({ length: 100 }, (_, index) => index);
              <p class="from">REPv2</p><Icon name="arrow-right" /><p class="to" data-to-name>REPv2_Yes_1</p>
             </div>
            </div>
-           <p class="moved-note">{fork.rep} of {fork.supply}&nbsp;$REP. Kraken, OKX and Bitpanda moved their customers’ balances.</p>
+           <p class="moved-note">{fork.rep} of {fork.supply}&nbsp;REP. Kraken, OKX and Bitpanda moved their customers’ balances.</p>
           </figure>
          )}
         </li>

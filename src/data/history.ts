@@ -16,7 +16,7 @@ export const story: Chapter[] = [
   { year: 2025, title: 'Back in public', lead: 'After years of quiet, Augur restarts in the open.', moments: [
     { when: 'Mar', title: 'The restart', text: 'The Lituus Foundation restarts Augur in public. From here on, it funds and coordinates the work.' },
     { when: 'May', title: 'The proposal', text: 'The Foundation proposes Generalized Augur: a universal, permissionless oracle that any application can use. That idea becomes Augur Lituus.' },
-    { when: 'Oct–Dec', title: 'The community calls a fork', text: 'The community raises the 200,000\u00a0$REP needed to trigger Augur v2’s first live fork.', pool: true },
+    { when: 'Oct–Dec', title: 'The community calls a fork', text: 'The community raises the 200,000\u00a0REP needed to trigger Augur v2’s first live fork.', pool: true },
   ] },
   { year: 2026, title: 'Words into work', lead: 'The design is published, the build begins and the fork runs live.', moments: [
     { when: 'Jan', title: 'The whitepaper', text: 'The Foundation publishes the design for Augur Lituus, one of the next iterations of Augur’s oracle.' },
