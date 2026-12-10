@@ -29,7 +29,7 @@ export const roadmapBuild=['Plan','Write','Test','Review'] as const;
  * time, rests full and clears back to the built ones (melo, 29 Nov 2026: fewer pieces, filling up slowly). */
 export const roadmapPieces=['Ask','Report','Resolve','Dispute','Fork'] as const;
 export const roadmapBlocks=roadmapPieces.length,roadmapBuilt=3;
-/** The Moon Fork's two universes: REPv2 migrated to each, as the Q2 2026 report (1 October 2026) and the onchain count give it. The fork report of 5 August 2026 counts differently (6,545,760.43 to Yes). `rep` is whole REP, counted up as the bar draws
+/** The Moon Fork's two universes: REPv2 migrated to each, as the Q2 2026 report (1 October 2026) and the onchain count give it. The fork report of 5 August 2026 gives the same count since 10 December 2026. `rep` is whole REP, counted up as the bar draws
  * (melo, 29 Nov 2026); `share` is the bar's width, and No's is a sliver. */
 export const roadmapFork=[{name:'Yes universe',rep:6398081,share:'100%'},{name:'No universe',rep:1786,share:'.028%'}] as const;
 /** "Before launch" on Testing & audits: three gates, one word each (the Q2 2026 report: tested, audited,
