@@ -316,7 +316,7 @@ export const homeCopy = {
     link: 'How $REP works',
     points: [
       { label: 'Earn $REP.', text: 'Report or challenge when you know what happened, and get paid in $REP when your answer holds.', earn: true },
-      { label: 'If Augur forks', text: 'Holding is mostly hands-off. If Augur ever splits in two over a disputed answer, there’s a window to move your $REP to the answer you believe in.' },
+      { label: 'If Augur forks', text: 'Holding is mostly hands-off. If Augur ever forks over a disputed answer, there’s a window to move your $REP to the answer you believe in.' },
     ],
   },
   learnMore: {
