@@ -65,6 +65,12 @@ export default defineConfig({
   redirects: {
     '/mission': '/about/', '/team': '/about/', '/learn': pages.faq,
     ...Object.fromEntries(['how-augur-answers-a-question', 'fork', 'fork/disputes-and-bonds', 'fork/migration-mechanics', 'fork/migration', 'fork/moon-fork', 'fork/what-to-do'].map(path => [`/learn/${path}`, pages.faq])),
+    // Old augur.net (v1/v2 era, 2015 to 2024) paths that public code and old captures still link to (post-launch
+    // audit, 10 December 2026): pages with an equivalent here, retired features to the FAQ answer that replaces
+    // them, and the v1/v2 announcement posts to the FAQ's answer on how Augur Lituus differs from v1 and v2.
+    '/faqs': pages.faq, '/privacy-policy': '/privacy/', '/cookies-and-related-technologies-notice': '/privacy/', '/terms-of-service': '/terms/', '/disclaimer': '/terms/', '/whitepaper.pdf': '/whitepapers/',
+    '/bounty': '/faq/#official-channels', '/bounties': '/faq/#official-channels', '/invite': '/faq/#official-channels', '/get-started': '/faq/#trading', '/download': '/faq/#trading', '/developers': '/faq/#integration-flow',
+    ...Object.fromEntries(['v1-cutoff', 'v1-cutoff-update', 'augur-v2', 'v2-launch', 'augur-v2-launch', 'final-launch-update', 'v2-resolution', 'v2-transition-update', 'v2-and-beyond', 'v2-bug-bounty', 'augur-v2-deployment-update', 'augur-v2-deployment-details', 'augur-v2-redo'].map(post => [`/blog/${post}`, '/faq/#augur-versions'])),
   },
   // Ported content from the old augur.net (docs/reference/ported-content.md). `.md` (the whitepaper) gets
   // KaTeX math and the whitepaper's cross-file links. `.mdx` (blog posts) gets no math, so prose like "You don't spend $2 to steal $1." stays text (the old site parsed it as

@@ -14,6 +14,7 @@ The site is a plain static build in `dist/` with no adapter: every page is prere
 | Unknown path | [404.astro](../../src/pages/404.astro), built to `dist/404.html`, with status 404 (`assets.not_found_handling: "404-page"`) | the same `404.html`, with status 404 |
 | `/mission`, `/team` (with or without the slash) | 301 to `/about/` ([\_redirects](../../public/_redirects)) | `/mission` 301 to `/mission/`, which is a meta-refresh page to `/about/` with `noindex` and a canonical to `/about/` (`redirects` in [astro.config.mjs](../../astro.config.mjs)) |
 | `/learn` and everything under it (the worked example and the fork guides, removed on 1 December 2026) | 301 to `/faq/`; `/learn/how-augur-answers-a-question.md` 301 to `/faq.md` | a meta-refresh page to `/faq/` for `/learn/` and each removed page; the removed `.md` is a 404 |
+| Old augur.net paths that still have links (`/bounty`, `/whitepaper.pdf`, `/privacy-policy`, 13 v1 and v2 posts and others: the second group in `redirects`) | 301 to their page or FAQ answer ([\_redirects](../../public/_redirects)) | a meta-refresh page to the same place, as for `/mission` |
 | `/about` without the slash | 301 to `/about/` (rule added at build, below) | 301 to `/about/` (Pages' own behaviour) |
 | Response headers | [\_headers](../../public/_headers), below | none of `_headers`; the workflow deletes `_headers` and `_redirects` from the upload, because Pages would serve them as files |
 | Caching | below | `max-age=600` on every file, not configurable |
