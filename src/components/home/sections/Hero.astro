@@ -23,7 +23,7 @@ import {heroScripts} from '../scripts/hero-inline';
 // the query), and the inline script after the layer swaps the still to match before it paints.
 const layer=('art' as 'floor'|'art');
 // G, the question on the map, is the hero (owner, 1 Dec 2026: "G it is"). The build ships it alone; in
-// development the other sketches stay one `?hero=` away for comparison.
+// development the other sketches stay one `?hero=` away for comparison; the build, with one scene, prints no switch.
 const art='g';
 const scenes=import.meta.env.DEV?['a','b','c','d','e','f','g']:[art];
 const name=layer==='floor'?'floor':art;
@@ -55,7 +55,7 @@ const style=`--line-duration:${lines[0].end}ms;--copy-start:${t.copy.start}ms;--
 ---
 <section class="home-hero" aria-labelledby="hero-title" data-home-hero style={style}>
  <script is:inline set:html={arrivalScript}></script>
- <div class="hero-video" data-hero-floor={layer==='floor'?'':undefined} data-hero-art={layer==='art'?art:undefined} aria-hidden="true"><img src={still} srcset={stills} sizes="(min-width:768px) 95vw, 134vw" alt="" width="1920" height="1080" decoding="async"/></div>{layer==='art'&&<script is:inline set:html={pick}></script>}
+ <div class="hero-video" data-hero-floor={layer==='floor'?'':undefined} data-hero-art={layer==='art'?art:undefined} aria-hidden="true"><img src={still} srcset={stills} sizes="(min-width:768px) 95vw, 134vw" alt="" width="1920" height="1080" decoding="async"/></div>{layer==='art'&&scenes.length>1&&<script is:inline set:html={pick}></script>}
  <div class="site-container hero-inner">
   <div class="hero-copy">
    <h1 id="hero-title" class="display augur-type-editorial-display"><span data-hero-line style={`--line-start:${lines[0].start}ms`}>The frontier of</span>{' '}<span data-hero-line style={`--line-start:${lines[1].start}ms`}><span class="hero-emphasis">decentralized</span></span>{' '}<span data-hero-line style={`--line-start:${lines[2].start}ms`}>truth<span class="hero-dot">.</span></span></h1>
