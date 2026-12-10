@@ -56,7 +56,9 @@ const contactCopy = { title: 'Still have a question?', text: ['Come ask us on Di
   // A link to a question opens it; an old fragment (faq-<id>, a merged question) is rewritten first and
   // scrolled to, since the browser found nothing to scroll to.
   const reveal=()=>{
-   let id=decodeURIComponent(location.hash.slice(1));
+   // A malformed escape (#%E0) would throw here and stop the print handlers below from being added.
+   let id='';
+   try{id=decodeURIComponent(location.hash.slice(1));}catch{return;}
    if(!id)return;
    const alias=aliases[id];
    if(alias&&!document.getElementById(id)){id=alias;history.replaceState(history.state,'',`#${id}`);}
