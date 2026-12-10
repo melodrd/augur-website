@@ -26,7 +26,7 @@ The FAQ at `/faq/`, its data, and the other places its answers appear. Why it is
 | `aliases` | Old fragments that open this entry. |
 | `when` | Builds the entry only while true, for a `products.ts` switch. |
 
-As of 16 November 2026 there are 20 entries in three sections: Augur 6, Augur Lituus 9 and $REP 5. All 20 keep owner-approved wording, with the cuts, the $REP spelling and the rewritten "What secures Augur Lituus?" of 16 November 2026, and none is flagged for review ([decisions](../records/decisions.md#16-november-2026)).
+As of 16 November 2026 there are 20 entries in three sections: Augur 6, Augur Lituus 9 and $REP 5. All 20 keep owner-approved wording, with the cuts, the $REP spelling and the rewritten "What secures Augur Lituus?" of 16 November 2026, and none is flagged for review ([decisions](../records/decisions.md#16-november-2026)). "What secures Augur Lituus?" keeps the wording of 20 November 2026, which gives the cost as the whitepaper authors' estimate, and "Is Augur back?" names Dark Florist's work as the fork layer ([decisions](../records/decisions.md#10-december-2026)).
 
 | Section | Ids, in page order |
 |---|---|
