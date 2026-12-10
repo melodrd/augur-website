@@ -66,3 +66,9 @@ Don't:
 - Add shadows, glows, bevels or gradients.
 - Place it on photos or busy patterns.
 - Attach taglines or partner marks.
+
+## We’d like to talk to you.
+
+Questions, feedback and ideas are all welcome. Send us a message, or join us on Discord and Telegram.
+
+[Talk to us](/contact.md) · [Discord ↗](https://discord.gg/Y3tCZsSmz3) · [Telegram ↗](https://t.me/augurlituus)

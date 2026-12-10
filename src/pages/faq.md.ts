@@ -1,4 +1,5 @@
 import { faqCategories } from '../data/faq';
+import { links } from '../data/links';
 
 // /faq.md, the FAQ for LLMs and other plain-text readers (docs/reference/markdown-pages.md). Unlike the other
 // pages' copies in public/, it's generated from the same entries as /faq/, so the two can't drift apart.
@@ -24,5 +25,7 @@ export function GET() {
       lines.push('', `### ${entry.question}`, '', withLinks(entry.answer));
     }
   }
+  // The page's closing tile, as `contactCopy` in faq.astro words it, with the footer's three actions.
+  lines.push('', '## Still have a question?', '', 'Come ask us on Discord. The team is active there and happy to take any question about Augur. Building something? We’d love to hear about it.', '', `[Talk to us](/contact.md) · [Discord ↗](${links.discord.url}) · [Telegram ↗](${links.telegram.url})`);
   return new Response(`${lines.join('\n')}\n`, { headers: { 'Content-Type': 'text/markdown; charset=utf-8' } });
 }

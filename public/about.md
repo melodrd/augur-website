@@ -4,7 +4,7 @@ The final word on what happened belongs to no one. Not a company, which can be p
 
 ## The quiet is over. Augur is back.
 
-The quiet is over. Back with one mission: to establish the truth on the blockchain, with no one in charge of the answer. Now building Augur Lituus, the oracle that puts that idea to work.
+Back with one mission: to establish the truth on the blockchain, with no one in charge of the answer. Now building Augur Lituus, the oracle that puts that idea to work.
 
 ## What "no one" means.
 
