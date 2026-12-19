@@ -66,7 +66,7 @@ const shareData = JSON.stringify({ markdown: postMarkdown(post, Astro.site!), ur
    </div>
    {hasContents && <div class="post-bar"><PostContents headings={contents} variant="bar" /></div>}
    <div class="post-cover" data-enter style="--enter-step:4">
-    <Image src={featuredImage} alt="" widths={[680, 1020, 1360]} sizes="(max-width: 767px) calc(100vw - 48px), 680px" loading="eager" fetchpriority="high" />
+    <Image src={featuredImage} alt="" widths={[640, 960, 1280]} sizes="(max-width: 767px) calc(100vw - 48px), 640px" loading="eager" fetchpriority="high" />
    </div>
    <div class="post-text" data-post-text data-field-skip><Prose class="post-prose"><Content /></Prose></div>
    <div class="post-end"><PostShare title={title} url={url} variant="row" /></div>
@@ -101,14 +101,15 @@ const shareData = JSON.stringify({ markdown: postMarkdown(post, Astro.site!), ur
 </script>
 <style>
  /* One grid for the whole article: the "On this page" rail runs beside the title and the text; the header, cover
-    and text share one 680px column, so the cover lines up with the text on both edges. At 18px, full lines run to
-    about 80 characters (Schibsted Grotesk is narrow; 780px ran past 90). Below 1024px the column is centred. */
+    and text share one 640px column, so the cover lines up with the text on both edges. At 18px, full lines run to
+    about 75 characters, the upper end of what reads best (Schibsted Grotesk is narrow; 680px ran to about 80).
+    Below 1024px the column is centred. */
  /* Reading progress: a 3px green line fixed to the top of the window, above the site header. */
  .read-progress{position:fixed;inset:0 0 auto;z-index:30;height:3px;pointer-events:none}
  .read-progress span{display:block;height:100%;background:var(--primary);transform:scaleX(0);transform-origin:left}
  .post{position:relative}
  .post-art{position:absolute;inset:0 0 auto;height:720px;overflow:hidden;pointer-events:none;mask-image:linear-gradient(to bottom,#000 55%,transparent)}
- .post-layout{position:relative;display:grid;grid-template-columns:240px 96px minmax(0,680px);padding-block:40px 112px}
+ .post-layout{position:relative;display:grid;grid-template-columns:240px 96px minmax(0,640px);padding-block:40px 112px}
  /* The rail's box spans the gap to the text too. With the text column, it is left out of the sitewide field
     (page-field.ts, data-field-skip): the field places its squares once, around where things first sit, so the
     sticky rail would scroll over them, and squares in the text's ragged edges and heading gaps sat on the reading
@@ -137,7 +138,7 @@ const shareData = JSON.stringify({ markdown: postMarkdown(post, Astro.site!), ur
  .post-byline>span:first-child::after,.byline-when>:not(:last-child)::after{content:'·';margin-inline:10px}
 
  .post-bar{display:none}
- .post-cover{margin-block:40px 56px}
+ .post-cover{margin-block:32px 48px}
  .post-cover :global(img){display:block;width:100%;height:auto;aspect-ratio:1200/630;object-fit:cover;border:1px solid var(--outline);background:var(--web-quiet)}
  .post-end{margin-top:48px}
 
@@ -149,9 +150,11 @@ const shareData = JSON.stringify({ markdown: postMarkdown(post, Astro.site!), ur
  .post-text :global(.prose-article.post-prose :where(h2,h3)){color:var(--foreground);scroll-margin-top:128px;text-wrap:balance}
  .post-text :global(.prose-article.post-prose :where(h2)){position:relative;font-size:28px;line-height:36px;letter-spacing:-.01em;margin-top:72px}
  .post-text :global(.prose-article.post-prose :where(h2)::before){content:'';position:absolute;left:-26px;top:14px;width:8px;height:8px;background:var(--primary)}
- .post-text :global(.prose-article.post-prose :where(h3)){font-size:21px;line-height:30px;margin-top:44px}
+ .post-text :global(.prose-article.post-prose :where(h3)){font-size:22px;line-height:30px;margin-top:44px}
  .post-text :global(.prose-article.post-prose :where(h2,h3)+*){margin-top:14px}
  .post-text :global(.prose-article.post-prose :where(li+li)){margin-top:12px}
+ /* Room for the numbers, so they start at the text's left edge rather than outside it. */
+ .post-text :global(.prose-article.post-prose :where(ol)){padding-left:1.6em}
  .post-text :global(.prose-article.post-prose :where(strong,a)){color:var(--foreground)}
  .post-text :global(.prose-article.post-prose>:where(:first-child)){margin-top:0}
 
@@ -184,9 +187,9 @@ const shareData = JSON.stringify({ markdown: postMarkdown(post, Astro.site!), ur
  .all-link{display:inline-flex;align-items:center;min-height:44px;font:600 15px/22px var(--font-heading);color:var(--foreground)}
  .queue{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;list-style:none;margin:0;padding:0}
 
- @media(max-width:1200px){.post-layout{grid-template-columns:200px 56px minmax(0,680px)}.aside-sticky{width:200px}}
+ @media(max-width:1200px){.post-layout{grid-template-columns:200px 56px minmax(0,640px)}.aside-sticky{width:200px}}
  @media(max-width:1023px){
-  .post-layout{grid-template-columns:minmax(0,680px);justify-content:center;padding-block:28px 80px}
+  .post-layout{grid-template-columns:minmax(0,640px);justify-content:center;padding-block:28px 80px}
   .post-aside{display:none}
   .post-head,.post-bar,.post-cover,.post-text,.post-end{grid-column:1}
   .post-cover{margin-block:32px 40px}
@@ -212,6 +215,7 @@ const shareData = JSON.stringify({ markdown: postMarkdown(post, Astro.site!), ur
   .post-text :global(.prose-article.post-prose :where(h2)){font-size:24px;line-height:32px;margin-top:56px}
   .post-text :global(.prose-article.post-prose :where(h2)::before){left:-16px;top:12px;width:6px;height:6px}
   .post-text :global(.prose-article.post-prose :where(h3)){font-size:19px;line-height:28px;margin-top:36px}
+  .post-text :global(.prose-article.post-prose :where(h2,h3)+*){margin-top:14px}
   .post-text :global(.prose-article.post-prose .standfirst){font-size:19px;line-height:30px}
   .post-text :global(.prose-article.post-prose .callout){padding:14px 16px 14px 44px;font-size:16px;line-height:26px}
   .post-text :global(.prose-article.post-prose .callout::before){font-size:16px;line-height:26px}
