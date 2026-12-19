@@ -3,12 +3,12 @@
  * check further down the page). The Moon Fork and the new REP are named as accomplishments and are not
  * explained; the page says nothing about how Augur Lituus resolves a question.
  * Sources. 2025: Reboot roadmap (1 April 2025), Generalized Augur (13 May 2025), Augur's Decade (2 January 2026:
- * the fork crowdsourcer of 200k REP filled in October to December 2025). 2026: whitepaper (29 January), Q1 2026 report
- * (2 July: the Foundation partnered with ChainSafe to build Augur Lituus; the announcement post it embeds dates to 27 April), Q2 2026 report
+ * the fork crowdsourcer of 200k REP filled in October to December 2025). 2026: whitepaper (29 January), Q2 2026 report
+ * (2 July: the Foundation partnered with ChainSafe to build Augur Lituus; the announcement post it embeds dates to 27 April), Q3 2026 report
  * (1 October: first milestones in July; tests from about 40 to more than 300 over the quarter; work now on
  * dispute resolution and forking; 6.4 million REP, about 58.2% of the original 11 million, migrated), fork report
  * (5 August: Kraken, OKX and Bitpanda migrated balances for their customers; since 10 December 2026 it gives the
- * same count as the Q2 report, melo). */
+ * same count as the Q3 report, melo). */
 export interface Moment { when: string; title: string; text: string; pool?: boolean; fork?: boolean; audit?: boolean; now?: boolean }
 export interface Chapter { year: number; title: string; lead: string; future?: boolean; moments: Moment[] }
 
@@ -27,7 +27,7 @@ export const story: Chapter[] = [
   ] },
   /** 2027 is one path of goals in order, not dates (owner, 25 November 2026: audits and launch are the fixed
    * points; the earlier REP, integrators and growth goals read as departments and were dropped). Finishing the
-   * build, the Q2 2026 report's current work, is 2026's "Now" step, so 2027 no longer repeats it (melo, 6 December
+   * build, the Q3 2026 report's current work, is 2026's "Now" step, so 2027 no longer repeats it (melo, 6 December
    * 2026). Testing, audits and launch are
    * the homepage roadmap's (src/components/home/data/roadmap.ts). A step on resolving the first question,
    * which carried the year's picture, was removed at the owner's request (25 November 2026), and its sketch went
@@ -35,7 +35,7 @@ export const story: Chapter[] = [
    * blocks) was rejected by the owner at once, as was a first set of five drafts. The year's picture is now the
    * test bench, a scene under "Get it audited", the owner's pick from a second set of five (26 November 2026;
    * src/components/about/story-scenes.ts). Explaining it and making the case are the year's non-technical work, as
-   * two steps (owner, 25 November 2026): the Q2 2026 report promises a plain-language walkthrough and educational
+   * two steps (owner, 25 November 2026): the Q3 2026 report promises a plain-language walkthrough and educational
    * content, and lists the press, podcasts and conferences so far. A step on serving the first apps was cut
    * the same day. The last step is the owner's own ambition for the year, in the owner's words (25 November
    * 2026); no published report states it. */

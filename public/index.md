@@ -108,19 +108,19 @@ The paper: Augur Lituus Whitepaper, PDF, January 2026, AugurProject/whitepaper o
 
 ### A fork, run live (completed)
 
-Augur v2's fork mechanism completed its first live run on Ethereum mainnet. It split Augur into one universe per answer; REP holders migrated to the one they backed, and Yes won. [Read the Q2 2026 report](/blog/q2-2026-progress-report/)
+Augur v2's fork mechanism completed its first live run on Ethereum mainnet. It split Augur into one universe per answer; REP holders migrated to the one they backed, and Yes won. [Read the Q3 2026 report](/blog/q2-2026-progress-report/)
 
-REP migrated, by universe: Yes universe 6,398,081 REP; No universe 1,786 REP. That is 6.4 million REP in total, about 58.2% of the original 11 million supply. Source: Q2 2026 report, 1 October 2026.
+REP migrated, by universe: Yes universe 6,398,081 REP; No universe 1,786 REP. That is 6.4 million REP in total, about 58.2% of the original 11 million supply. Source: Q3 2026 report, 1 October 2026.
 
 ### Building Augur Lituus (in progress)
 
-ChainSafe is turning the whitepaper into working code, one piece at a time. The first milestones were completed in July 2026. [Follow the build ↗](https://github.com/AugurProject/Lituus-CS) · [Q2 2026 report](/blog/q2-2026-progress-report/)
+ChainSafe is turning the whitepaper into working code, one piece at a time. The first milestones were completed in July 2026. [Follow the build ↗](https://github.com/AugurProject/Lituus-CS) · [Q3 2026 report](/blog/q2-2026-progress-report/)
 
 Built piece by piece: each piece goes through four steps (1 Plan, 2 Write, 3 Test, 4 Review) and is then added to Augur Lituus.
 
 ### Tested and audited (up next)
 
-An oracle matters most when someone wants it to lie. So before any app relies on Augur Lituus, the code gets tested and audited. [Read the Q2 2026 report](/blog/q2-2026-progress-report/)
+An oracle matters most when someone wants it to lie. So before any app relies on Augur Lituus, the code gets tested and audited. [Read the Q3 2026 report](/blog/q2-2026-progress-report/)
 
 Before launch:
 

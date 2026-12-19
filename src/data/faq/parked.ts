@@ -35,7 +35,7 @@ export const parkedProduct: FaqEntryInput[] = [
 - **Forked.** A migration window of about two weeks follows, then an auction that restores the REP supply.
 
 A contested outcome can take weeks: a 15 REP stake that doubles with every challenge reaches a fork threshold of 2% of the current REP supply in about 13 rounds. The whitepaper does not fix the length of the window, which it calls the appeal period, so an application should not promise its users a settlement time. A [worked example](${pages.learn}how-augur-answers-a-question/) follows one question from submission to a final outcome.`,
-    sources: ['whitepaper §2.1, §2.2 (two-week migration window), §4.1 (appeal period; the required stake is capped at the fork threshold), §4.2.1 (threshold 0.5–4% of supply suggested), §4.2.2–4.2.3 (weeks suggested for migration and for supply restoration), §4.5 (one day passes without an appeal)', 'Q2 2026 report: REPv2_Yes_1 supply 6,545,760.43 (2% ≈ 130,915 REP; 15 × 2^13 = 122,880, so the fourteenth stake would pass it)', 'learn/how-augur-answers-a-question.md (one example from start to finish)', 'docs/records/faq-research.md (the paper gives no appeal-period length; Lituus-CS dev uses a day and a 30-day migration window)'],
+    sources: ['whitepaper §2.1, §2.2 (two-week migration window), §4.1 (appeal period; the required stake is capped at the fork threshold), §4.2.1 (threshold 0.5–4% of supply suggested), §4.2.2–4.2.3 (weeks suggested for migration and for supply restoration), §4.5 (one day passes without an appeal)', 'Q3 2026 report: REPv2_Yes_1 supply 6,545,760.43 (2% ≈ 130,915 REP; 15 × 2^13 = 122,880, so the fourteenth stake would pass it)', 'learn/how-augur-answers-a-question.md (one example from start to finish)', 'docs/records/faq-research.md (the paper gives no appeal-period length; Lituus-CS dev uses a day and a 30-day migration window)'],
     reviewed: '2026-11-15', needsReview: true,
   },
   {
@@ -51,7 +51,7 @@ The design provides no way to amend a submitted question, so precise wording is 
     answer: `A fork is the last resort for a dispute that escalating stakes cannot settle. When a challenge reaches the fork threshold, a set share of all REP, Augur splits into one universe for each possible outcome, each with its own REP. Holders migrate their REP, one way, to the universe they consider correct, and the universe that receives the most prevails. REP that is not migrated, or that sits in a universe no one uses, loses its value, which is what makes forcing a false outcome so costly. An Augur fork does not split Ethereum.
 
 Forks are intended to be rare, but another could occur before Augur Lituus launches, because the current REP belongs to a live Augur v2 universe. Any deadline would be announced on Augur's official channels, and the fork guides explain [how to prepare](/learn/fork/what-to-do/).`,
-    sources: ['whitepaper §2.2, §4.1, §4.2.1, §4.2.2, §4.2.4', 'fork-guides/index.mdx (Augur v2: threshold 2.5% of theoretical REP)', 'fork-guides/what-to-do.mdx (preparedness for a possible future fork)', 'fork-guides/moon-fork.mdx (the Yes universe is a v2 child universe)', 'Q2 2026 report (the fork as last resort; first fork; meant to be rare)', 'phase-2-the-fork-migration post (truth as the Schelling point)'],
+    sources: ['whitepaper §2.2, §4.1, §4.2.1, §4.2.2, §4.2.4', 'fork-guides/index.mdx (Augur v2: threshold 2.5% of theoretical REP)', 'fork-guides/what-to-do.mdx (preparedness for a possible future fork)', 'fork-guides/moon-fork.mdx (the Yes universe is a v2 child universe)', 'Q3 2026 report (the fork as last resort; first fork; meant to be rare)', 'phase-2-the-fork-migration post (truth as the Schelling point)'],
     reviewed: '2026-11-15', needsReview: true,
     aliases: ['what-is-a-fork-in-simple-terms', 'lituus-fork', 'future-fork', 'honest-fork'],
   },
@@ -83,7 +83,7 @@ The protocol does not cap that exposure. The design relies on applications and t
 - **Bounded exposure.** The total value that depends on the oracle, including value the market cannot see, must stay below the cost of corrupting it.
 
 The 134% estimate depends on its inputs. It assumes that 90% of REP responds in a fork, whereas 58% of the original supply migrated in the Moon Fork, and that an attacker pays almost twice the market price for REP. The [whitepaper](${links.whitepaper.url}) publishes its formulas so that the estimate can be recomputed.`,
-    sources: ['whitepaper §3 (readers are encouraged to substitute their own parameter estimates), §4.2.2, §4.6.3–4.6.4 (hidden vulnerable open interest; friction), §6.4 (formula), §7.0.1 (responsiveREP 0.9, plausible 0.7–1.0; premium 1.9; falseMarketShare 0.04), §8, Appendix.2 (assumptions), Appendix.7.6', 'computed on 15 November 2026 from the §6.4 formula, other inputs at their most likely values: 134% at responsiveREP 0.9, about 129% at 0.58; the first term is linear in premium, and falseMarketShare lowers both terms', 'augur-reboot-2025 post (REP liquidity needed to defend the oracle)', 'Q2 2026 report (58.2% migrated)'],
+    sources: ['whitepaper §3 (readers are encouraged to substitute their own parameter estimates), §4.2.2, §4.6.3–4.6.4 (hidden vulnerable open interest; friction), §6.4 (formula), §7.0.1 (responsiveREP 0.9, plausible 0.7–1.0; premium 1.9; falseMarketShare 0.04), §8, Appendix.2 (assumptions), Appendix.7.6', 'computed on 15 November 2026 from the §6.4 formula, other inputs at their most likely values: 134% at responsiveREP 0.9, about 129% at 0.58; the first term is linear in premium, and falseMarketShare lowers both terms', 'augur-reboot-2025 post (REP liquidity needed to defend the oracle)', 'Q3 2026 report (58.2% migrated)'],
     reviewed: '2026-11-15', needsReview: true, aliases: ['low-participation'],
   },
   {
@@ -109,7 +109,7 @@ export const parkedToken: FaqEntryInput[] = [
     answer: `Augur Lituus is being built around the current REP, ${currentRep.symbol}. No new token is on sale and there is no public fundraising round, so any presale, airdrop or site offering an "Augur Lituus token" should be treated as a scam.
 
 Nothing is required of holders today, and reporting or challenging in Augur Lituus is not yet possible, because it is not deployed. How REP will be used with its contracts at launch, and whether holders will need to take any step, has not been announced. The Lituus Foundation has said that it will address this directly; any instruction will come through Augur's official channels.`,
-    sources: ['Q2 2026 report (REPv2_Yes_1 is the token Augur Lituus will build on)', 'the-augur-lituus-whitepaper post (no public fundraising round)', 'augur-testing-past-building-future post, 21 July 2026 ("We know REP holders will ask what Augur Lituus means for them... we will address it directly in a future post"); no such post in src/content/blog on 15 November 2026', 'Lituus-CS: nothing deployed (15 November 2026)', 'docs/records/faq-research.md (tokens in the code: wrapped REP and Query Tokens inside the protocol; no token sale)'],
+    sources: ['Q3 2026 report (REPv2_Yes_1 is the token Augur Lituus will build on)', 'the-augur-lituus-whitepaper post (no public fundraising round)', 'augur-testing-past-building-future post, 21 July 2026 ("We know REP holders will ask what Augur Lituus means for them... we will address it directly in a future post"); no such post in src/content/blog on 15 November 2026', 'Lituus-CS: nothing deployed (15 November 2026)', 'docs/records/faq-research.md (tokens in the code: wrapped REP and Query Tokens inside the protocol; no token sale)'],
     reviewed: '2026-11-15', timeSensitive: true, needsReview: true, aliases: ['lituus-token'],
   },
   {
@@ -119,7 +119,7 @@ Nothing is required of holders today, and reporting or challenging in Augur Litu
     // 21 July 2026 that it would address this in a future post.
     id: 'rep-action', question: 'Do $REP holders need to take any action?',
     answer: `Not today. Holding $REP requires nothing, and no step has been announced for the launch of Augur Lituus; any instruction will come through Augur's [official channels](/faq/#official-channels). The one exception is a fork: holders must migrate their $REP to the universe they consider correct before the migration window closes, or it loses its role in Augur. The [REP page](${pages.rep}#fork) explains what a fork involves.`,
-    sources: ['owner-approved wording (melo, 15 November 2026, with the answers of docs/records/faq-review.md)', 'augur-testing-past-building-future post, 21 July 2026 ("We know REP holders will ask what Augur Lituus means for them... we will address it directly in a future post"); no such post in src/content/blog on 15 November 2026', 'whitepaper §2.2 (a one-way migration window; legacy REP is deprecated after migration), §4.2.2 (a holder who chooses inaction has REP that is effectively destroyed)', 'Q2 2026 report ("REP is not a passive asset... in a fork, migrating their REP is how they do it")', 'rep.ts fork and /rep/#fork ("If a fork happens")'],
+    sources: ['owner-approved wording (melo, 15 November 2026, with the answers of docs/records/faq-review.md)', 'augur-testing-past-building-future post, 21 July 2026 ("We know REP holders will ask what Augur Lituus means for them... we will address it directly in a future post"); no such post in src/content/blog on 15 November 2026', 'whitepaper §2.2 (a one-way migration window; legacy REP is deprecated after migration), §4.2.2 (a holder who chooses inaction has REP that is effectively destroyed)', 'Q3 2026 report ("REP is not a passive asset... in a fork, migrating their REP is how they do it")', 'rep.ts fork and /rep/#fork ("If a fork happens")'],
     reviewed: '2026-11-15', timeSensitive: true, needsReview: false,
   },
   {
@@ -133,7 +133,7 @@ It is the REP of the universe that prevailed in the 2026 Moon Fork, and the toke
 ${legacyRep.map(token => `- **${token.symbol}**, ${token.role}: \`${token.address}\``).join('\n')}
 
 A REP token is identified by its contract address, not by its name or ticker, which anyone can copy. Compare every character with the address above, or verify the token on [Etherscan](${links.repToken.url}).`,
-    sources: ['rep.ts currentRep, legacyRep and versions', 'fork-guides/moon-fork.mdx and migration.mdx (token identities)', 'Q2 2026 report (Kraken lists REPv2_Yes_1 under the ticker AUGUR; its onchain symbol remains REPv2_Yes_1)', 'CoinGecko listing "AUGUR" read 11 November 2026'],
+    sources: ['rep.ts currentRep, legacyRep and versions', 'fork-guides/moon-fork.mdx and migration.mdx (token identities)', 'Q3 2026 report (Kraken lists REPv2_Yes_1 under the ticker AUGUR; its onchain symbol remains REPv2_Yes_1)', 'CoinGecko listing "AUGUR" read 11 November 2026'],
     reviewed: '2026-11-15', needsReview: true,
     aliases: ['current-rep', 'legacy-rep', 'is-there-a-new-rep-token', 'does-the-old-rep-token-still-exist', 'rep-augur-ticker', 'is-augur-on-kraken-the-same-as-repv2-yes-1'],
   },
@@ -148,7 +148,7 @@ A REP token is identified by its contract address, not by its name or ticker, wh
 Price sites can lag as well: as of November 2026, CoinMarketCap lists only the original REPv1 contract, and figures shown for legacy tokens do not describe ${currentRep.symbol}.
 
 A wallet that shows REPv1 or REPv2 holds a legacy token, which cannot be converted to ${currentRep.symbol}. Never enter a seed phrase into a site that offers to find or recover tokens.`,
-    sources: ['rep.ts currentRep (decimals 18)', 'Moon Fork case study (wallet discovery)', 'Q2 2026 report (platform updates; CoinGecko shows REP correctly; working with CoinMarketCap)', 'CoinGecko and CoinMarketCap pages read 11 November 2026, not re-read on 15 November'],
+    sources: ['rep.ts currentRep (decimals 18)', 'Moon Fork case study (wallet discovery)', 'Q3 2026 report (platform updates; CoinGecko shows REP correctly; working with CoinMarketCap)', 'CoinGecko and CoinMarketCap pages read 11 November 2026, not re-read on 15 November'],
     reviewed: '2026-11-15', timeSensitive: true, needsReview: true, aliases: ['the-new-token-doesnt-appear-in-my-wallet-yet-is-something-wrong', 'price-sites'],
   },
   {
@@ -159,7 +159,7 @@ A wallet that shows REPv1 or REPv2 holds a legacy token, which cannot be convert
 - **Not migrated:** it remains in the original universe as REPv1 or pre-fork REPv2, which has no role in Augur Lituus. The fork contract enforced the deadline, so the window cannot be reopened and no one can migrate REP on a holder's behalf; converting REPv1 to REPv2 now does not change this. REP held on an exchange that did not take part is a matter for that exchange.
 
 Any offer to migrate, recover or unlock legacy REP is a scam. Augur and the Lituus Foundation do not initiate direct messages, and no legitimate process asks for a seed phrase, a signature to "verify" a wallet, or a transfer of tokens.`,
-    sources: ['fork-guides/moon-fork.mdx (contract deadline; migrateIn rejects after it)', 'Q2 2026 report (cannot be reopened, including by the Foundation; every exchange contacted)', 'Moon Fork report (Kraken, OKX, Bitpanda)', 'rep.ts versions and versions.safety', 'augur-testing-past-building-future post (impersonators, no first contact)', 'old augur.net FAQ (no verify signature)'],
+    sources: ['fork-guides/moon-fork.mdx (contract deadline; migrateIn rejects after it)', 'Q3 2026 report (cannot be reopened, including by the Foundation; every exchange contacted)', 'Moon Fork report (Kraken, OKX, Bitpanda)', 'rep.ts versions and versions.safety', 'augur-testing-past-building-future post (impersonators, no first contact)', 'old augur.net FAQ (no verify signature)'],
     reviewed: '2026-11-11', needsReview: true,
     aliases: ['i-didnt-migrate-in-time-is-there-anything-i-can-do', 'i-own-repv2-what-happened', 'exchange-rep', 'my-rep-was-on-kraken-did-i-need-to-do-anything', 'what-about-rep-on-other-exchanges-gate-upbit', 'what-happened-to-rep-left-on-an-exchange', 'rep-scams', 'someone-offered-to-migrate-or-recover-my-rep-is-that-real'],
   },
