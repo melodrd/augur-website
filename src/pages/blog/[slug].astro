@@ -9,6 +9,7 @@ import { blogPosting } from '../../data/structured-data';
 import PostContents from '../../components/blog/PostContents.astro';
 import PostCard from '../../components/blog/PostCard.astro';
 import PostShare from '../../components/blog/PostShare.astro';
+import ImageViewer from '../../components/blog/ImageViewer.astro';
 import { blogContact, getPosts, postPath, formatPostDate, isoDate, readingMinutes, readingQueue, postMarkdown, topics, type Post } from '../../data/blog';
 
 export async function getStaticPaths() {
@@ -72,6 +73,7 @@ const shareData = JSON.stringify({ markdown: postMarkdown(post, Astro.site!), ur
    <div class="post-end"><PostShare title={title} url={url} variant="row" /></div>
   </div>
  </article>
+ <ImageViewer />
  <section class="keep-reading" aria-labelledby="keep-reading-heading">
   <div class="site-container">
    <div class="keep-head">

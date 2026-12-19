@@ -1,0 +1,126 @@
+---
+import Icon from '../primitives/Icon.astro';
+// A post image opens larger, over the page (owner, 19 December 2026). An image counts when the screen can show it
+// noticeably larger than the post does, so small screenshots, and every image on a phone, stay as they are. It
+// grows out of its place in the post to the largest size that fits the screen, never past its own pixels, and
+// shrinks back there on close.
+// Open: a click, or Enter or Space on the focused image. Close: the button, Escape, a click anywhere, or any try
+// to scroll, which closes it without moving the page, so the image always lands back where it was. Reduced motion
+// opens and closes in place, without the growth.
+// The native dialog keeps focus inside while open and hands it back to the image on close. No caption: the
+// images' alt texts are long descriptions for screen readers, and the larger image carries the same alt.
+---
+<dialog class="image-viewer" aria-label="Enlarged image" tabindex="-1" data-image-viewer>
+  <div class="viewer-shade" data-viewer-dismiss></div>
+  <button type="button" class="viewer-close" aria-label="Close enlarged image" data-viewer-dismiss><Icon name="x" /></button>
+</dialog>
+
+<script>
+  import { easing } from '../../motion/timelines';
+
+  const dialog = document.querySelector<HTMLDialogElement>('[data-image-viewer]');
+  // The large image is made here and joins the dialog on the first open, so the page never carries an <img>
+  // without a source.
+  const view = dialog ? document.createElement('img') : null;
+  if (view) { view.className = 'viewer-image'; view.alt = ''; view.decoding = 'async'; view.setAttribute('data-viewer-dismiss', ''); }
+  const shade = dialog?.querySelector<HTMLElement>('.viewer-shade');
+  const close = dialog?.querySelector<HTMLElement>('.viewer-close');
+  // The text's own images (Markdown puts each in a paragraph); linked images and the X cards' avatars stay out.
+  const images = [...document.querySelectorAll<HTMLImageElement>('.post-prose p > img')];
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  const GAIN = 1.15, DURATION = 360;
+  let source: HTMLImageElement | null = null, busy = false;
+
+  // The image's own size in CSS pixels: the width and height attributes Astro writes from the file.
+  const own = (img: HTMLImageElement) => [Number(img.getAttribute('width')) || img.naturalWidth, Number(img.getAttribute('height')) || img.naturalHeight];
+  // Room on screen: a gutter on every side, more at the top on phones, where the close button sits above the image.
+  const room = () => { const narrow = innerWidth < 768, side = narrow ? 16 : 48; return { width: innerWidth - 2 * side, height: innerHeight - (narrow ? 72 : 2 * side) - (narrow ? 16 : 0) }; };
+  const fit = (img: HTMLImageElement) => { const [w, h] = own(img), r = room(), s = Math.min(r.width / w, r.height / h, 1); return [Math.round(w * s), Math.round(h * s)]; };
+  // The largest file the image offers: its src, or the widest srcset candidate.
+  const largest = (img: HTMLImageElement) => {
+    const candidates = (img.srcset || '').split(',').map(part => part.trim().split(/\s+/)).filter(([url, size]) => url && /w$/.test(size ?? ''));
+    return candidates.length ? candidates.sort((a, b) => parseInt(b[1]) - parseInt(a[1]))[0][0] : img.currentSrc || img.src;
+  };
+
+  const mark = () => {
+    for (const img of images) {
+      const zoomable = fit(img)[0] > img.getBoundingClientRect().width * GAIN;
+      img.toggleAttribute('data-zoomable', zoomable);
+      if (zoomable) { img.tabIndex = 0; img.setAttribute('role', 'button'); img.setAttribute('aria-haspopup', 'dialog'); }
+      else { img.removeAttribute('tabindex'); img.removeAttribute('role'); img.removeAttribute('aria-haspopup'); }
+    }
+  };
+
+  const size = () => { if (!source || !view) return; const [w, h] = fit(source); view.style.width = `${w}px`; view.style.height = `${h}px`; };
+  // The transform that puts the large image over its place in the post.
+  const over = (from: DOMRect) => { const to = view!.getBoundingClientRect(); return `translate(${from.left + from.width / 2 - (to.left + to.width / 2)}px,${from.top + from.height / 2 - (to.top + to.height / 2)}px) scale(${from.width / to.width})`; };
+
+  const open = (img: HTMLImageElement) => {
+    if (!dialog || !view || busy || dialog.open) return;
+    source = img;
+    view.src = largest(img); view.alt = img.alt;
+    if (!view.isConnected) dialog.querySelector('.viewer-close')?.before(view);
+    dialog.showModal(); size();
+    // Focus stays put on the dialog itself, so a keyboard user's next Tab reaches the close button.
+    dialog.focus({ preventScroll: true });
+    if (reduced.matches) { img.style.visibility = 'hidden'; return; }
+    busy = true;
+    const grow = view.animate([{ transform: over(img.getBoundingClientRect()) }, { transform: 'none' }], { duration: DURATION, easing: easing.reveal });
+    img.style.visibility = 'hidden';
+    shade?.animate([{ opacity: 0 }, { opacity: 1 }], { duration: DURATION, easing: 'linear' });
+    close?.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 200, delay: DURATION - 120, easing: 'linear', fill: 'backwards' });
+    grow.finished.finally(() => { busy = false; });
+  };
+
+  const done = () => { dialog?.close(); if (source) { source.style.visibility = ''; source.focus({ preventScroll: true }); } source = null; busy = false; };
+  const shut = () => {
+    if (!dialog?.open || !view || !source || busy) return;
+    if (reduced.matches) { done(); return; }
+    busy = true;
+    const back = view.animate([{ transform: 'none' }, { transform: over(source.getBoundingClientRect()) }], { duration: DURATION - 40, easing: easing.reveal, fill: 'forwards' });
+    shade?.animate([{ opacity: 1 }, { opacity: 0 }], { duration: DURATION - 40, easing: 'linear', fill: 'forwards' });
+    close?.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 120, easing: 'linear', fill: 'forwards' });
+    back.finished.finally(() => { done(); view.getAnimations().forEach(a => a.cancel()); shade?.getAnimations().forEach(a => a.cancel()); close?.getAnimations().forEach(a => a.cancel()); });
+  };
+
+  if (dialog && view && images.length) {
+    for (const img of images) {
+      img.addEventListener('click', () => { if (img.hasAttribute('data-zoomable')) open(img); });
+      img.addEventListener('keydown', event => { if (img.hasAttribute('data-zoomable') && (event.key === 'Enter' || event.key === ' ')) { event.preventDefault(); open(img); } });
+      if (!img.complete) img.addEventListener('load', mark, { once: true });
+    }
+    dialog.addEventListener('click', event => { if (event.target instanceof Element && event.target.closest('[data-viewer-dismiss]')) shut(); });
+    dialog.addEventListener('cancel', event => { event.preventDefault(); shut(); });
+    // A try to scroll closes the viewer and is held back, so the page stays where the image returns to.
+    // Ctrl and the wheel is the browser's own zoom, left alone.
+    const hold = (event: Event) => { event.preventDefault(); shut(); };
+    dialog.addEventListener('wheel', event => { if (!event.ctrlKey) hold(event); }, { passive: false });
+    dialog.addEventListener('touchmove', hold, { passive: false });
+    const scrollKeys = ['ArrowUp', 'ArrowDown', 'PageUp', 'PageDown', 'Home', 'End'];
+    dialog.addEventListener('keydown', event => { if (scrollKeys.includes(event.key) || (event.key === ' ' && !(event.target instanceof HTMLButtonElement))) hold(event); });
+    addEventListener('scroll', () => { if (dialog.open) shut(); }, { passive: true });
+    addEventListener('resize', () => { mark(); size(); });
+    addEventListener('pagehide', () => { if (dialog.open) done(); });
+    mark();
+  }
+</script>
+
+<style>
+  /* The dialog fills the screen; the shade under the image is the page's navy, nearly opaque. */
+  .image-viewer{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;background:transparent;overflow:hidden}
+  .image-viewer[open]{display:grid;place-items:center}
+  .image-viewer::backdrop{background:transparent}
+  .image-viewer:focus{outline:none}
+  .viewer-shade{position:absolute;inset:0;background:color-mix(in srgb,var(--background) 94%,transparent);cursor:zoom-out}
+  /* The same 1px Outline edge the image has in the post, so its edge shows against the navy. */
+  .image-viewer :global(.viewer-image){position:relative;display:block;max-width:none;border:1px solid var(--outline);background:var(--web-quiet);cursor:zoom-out;transform-origin:center}
+  .viewer-close{position:absolute;top:24px;right:24px;width:40px;height:40px;display:flex;align-items:center;justify-content:center;padding:0;border:1px solid var(--outline);background:var(--background);color:var(--foreground);cursor:pointer;transition:border-color 180ms var(--augur-ease-reveal)}
+  .viewer-close:hover{border-color:var(--foreground)}
+  .viewer-close:focus-visible{outline:2px solid var(--ring);outline-offset:2px}
+  .viewer-close :global(svg){width:16px;height:16px}
+  @media(max-width:767px){.image-viewer[open]{place-items:end center;padding-bottom:16px}.viewer-close{top:16px;right:16px}}
+  /* The post's images that open larger. */
+  :global(.post-prose img[data-zoomable]){cursor:zoom-in}
+  :global(.post-prose img[data-zoomable]:focus-visible){outline:2px solid var(--ring);outline-offset:4px}
+  @media(forced-colors:active){.viewer-close{color:ButtonText}}
+</style>
