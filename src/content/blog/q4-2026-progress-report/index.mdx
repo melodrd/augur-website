@@ -1,0 +1,112 @@
+---
+title: "Q4 2026: Steady Progress and Augur’s New Look"
+description: "The development work continues in the open, and Augur has a new website and brand to go with it."
+author: "Lituus Foundation"
+publishDate: 2027-01-01
+tags: ["augur", "quarterly", "lituus", "rep"]
+topic: progress-report
+featuredImage: ./featured-image.webp
+---
+
+import XPostCard from '../../../components/blog/XPostCard.astro';
+
+## Q4 Summary
+
+When we published our last report, the Moon Fork was done and the migration window had closed. That chapter is behind us now, and this quarter our focus has been on building the next generation of Augur's oracle infrastructure.
+
+Much of that work went into Augur Lituus. On the technical side, the biggest step was finishing its forking process, which is now merged into the code. A fork is the last resort when a dispute can't be settled any other way, and almost 250 new automated tests now back it up. On the fork layer, Dark Florist focused on testing and checking its smart contracts. Both are developed in public repositories, so every change behind these numbers can be read line by line on [GitHub](https://github.com/AugurProject).
+
+We also said we'd rebuild augur.net and give Augur a new look. Both are now live.
+
+The previous augur.net was built to bring Augur back: it introduced Augur's return, its mission and its history, and later guided holders through the fork. Now the site needed to do something different: show people clearly what the next generation of Augur is and where it's headed. The new augur.net is built for that. It's built with every audience in mind: newcomers, longtime Augur holders, traders, and the developers and teams interested in its approach to decentralized resolution. The look changed with it, inspired by Augur v2.
+
+On the $REP side, most wallets, explorers and data sites now show the post-fork token correctly.
+
+### Highlights this quarter
+
+- The [full forking process](https://github.com/AugurProject/Lituus-CS/pull/45) for Augur Lituus was merged on November 11, one of [14 pull requests](https://github.com/AugurProject/Lituus-CS/pulls?q=is%3Apr+is%3Amerged+merged%3A2026-10-06..2026-12-08) merged this quarter.
+- The Augur Lituus test suite grew from just over 300 automated tests to nearly 570.
+- Dark Florist documented 62 properties its smart contracts must always keep, and reached full line coverage in its tests.
+- The [new augur.net](/) is live, rebuilt from scratch around what Augur is now.
+- Augur has a new visual identity, with a [brand page](/brand/) that makes it easy to use anywhere.
+- Nearly all wallets, explorers and data sites now show the right data for the post-fork token.
+
+## A New augur.net
+
+<XPostCard post="new-site" />
+
+The previous augur.net did its job well. It welcomed people back to Augur after years of quiet, and it explained what Augur has always stood for: settling real-world questions onchain, with no one in charge of the answer. For longtime holders, it was also the place to follow along as the work started up again.
+
+But Augur's work has grown a lot since then, and the site didn't keep up. Augur Lituus is taking shape as Augur's next-generation oracle. Alongside it, Dark Florist is building the fork layer that any oracle can build on, and its own prediction market on top. The old site's first screen still said "The Frontier of Prediction Markets", and it said very little about either of them.
+
+So we started over. The [new augur.net](/) opens with what Augur is: real-world answers for onchain apps, controlled by no one. Further down, the homepage follows one example question from start to finish. We checked every number in it against the [Augur Lituus whitepaper](/blog/the-augur-lituus-whitepaper/).
+
+The rest of the site got the same care. We added a new [$REP page](/rep/), rebuilt the [FAQ](/faq/) around the questions people actually ask us, refocused the [Products page](/products/) on Augur Lituus, and gave the [blog](/blog/) new layouts and thumbnails, all written and designed to the same standard as the homepage.
+
+### A new look
+
+![augur.net before and after. Left: the old reboot homepage, in green monospaced, terminal-style type that reads “The Frontier of Prediction Markets” and “Is rebooting.” Right: the new homepage, in navy and green, with the headline “The frontier of decentralized truth.” above “Real-world answers for onchain apps, controlled by no one.” and a globe drawn in small squares beside it.](./before-and-after.webp)
+
+A new site was also the right moment for a new look. Augur is an oracle that apps are meant to rely on, and we wanted it to look the part.
+
+The new brand borrows from Augur v2's, the one most longtime $REP holders remember, which still holds up. We took its color palette as the starting point and modernized it.
+
+The full identity now lives on the new [brand page](/brand/). It has the Augur logo in every layout and color version, as SVG and PNG files, along with the $REP token icon, the exact color values and both typefaces, which are free to use. It also sets out simple rules for using them, such as how much space to leave around the logo and what not to do with it, so Augur looks the same wherever it shows up, whether that's on a partner's site or in a news article. Our [X profile](https://x.com/AugurProject) got the new look too.
+
+## Augur Lituus
+
+Last quarter we said forking would be the main focus of Augur Lituus development. It was.
+
+A fork is Augur's last resort. When a dispute escalates past a limit set by the protocol, Augur splits into one branch for each answer, and $REP holders move their $REP to the one they back. The [Moon Fork](/blog/post-fork-announcements/) was that process running on Augur v2, and it worked. This quarter, the same process was built into the smart contracts for Augur Lituus, which we're developing with ChainSafe.
+
+All of it lives in the [development branch](https://github.com/AugurProject/Lituus-CS/tree/dev). Here's how the quarter's work came together:
+
+| Month | What was merged |
+|---|---|
+| October | [Payouts at the same rate in every branch](https://github.com/AugurProject/Lituus-CS/pull/48) when a question forks, [stakes on other open questions returned](https://github.com/AugurProject/Lituus-CS/pull/52) in the branch the holder chooses, and [query tokens carried across a fork](https://github.com/AugurProject/Lituus-CS/pull/54) |
+| November | The [full forking process](https://github.com/AugurProject/Lituus-CS/pull/45), merged on November 11, with the [forking rules](https://github.com/AugurProject/Lituus-CS/pull/56) and [fee calculations](https://github.com/AugurProject/Lituus-CS/pull/59) moved into separate parts of the code, and [signed approvals](https://github.com/AugurProject/Lituus-CS/pull/55) so staking $REP needs one transaction instead of two |
+| December | [Tips](https://github.com/AugurProject/Lituus-CS/pull/60) that anyone can put on an unanswered question |
+
+An [automated test](https://github.com/AugurProject/Lituus-CS/blob/dabd773f332d6408125b5e4de1cc4d0550a57d2a/test/invariant/Multiverse.fork.invariant.t.sol#L284-L302) also checks that a fork can never create or erase query tokens.
+
+The numbers: [14 pull requests](https://github.com/AugurProject/Lituus-CS/pulls?q=is%3Apr+is%3Amerged+merged%3A2026-10-06..2026-12-08) were merged between October 6 and December 8, and the automated test suite went from [319 tests](https://github.com/AugurProject/Lituus-CS/tree/6898050f6e385e284b8ca4fedb95c3935e00faaf/test) at the start of October to [567](https://github.com/AugurProject/Lituus-CS/tree/dabd773f332d6408125b5e4de1cc4d0550a57d2a/test) by mid-December.
+
+![A step chart of Augur Lituus automated tests in Q4 2026, rising from 319 on October 1 to 482 when the forking process was merged on November 11, and to 567 when tips were merged on December 8.](./tests.webp)
+
+### The fork layer
+
+Underneath Augur Lituus sits the fork layer, which Dark Florist is building. It may be the most fundamental piece of everything Augur is working on. The fork layer is a small, immutable base that records questions, holds $REP and runs forks, but never picks an answer itself. Any oracle that can handle a fork can be built on top of it and share the same $REP token, falling back on the fork layer when an answer is disputed. Augur Lituus is one of those oracles, and other teams can bring designs of their own. Whatever is built on top, the guarantee underneath stays the same: when a dispute ends in a fork, even a dishonest majority can't stop the honest side from carrying on.
+
+This quarter, Dark Florist focused on making sure that foundation holds up. The team wrote down 62 properties its smart contracts must always keep, reached full line coverage in its tests, and started proving the most important ones formally, a mathematical check that goes further than testing. Alongside the fork layer, it kept building its own prediction market on top of it, with deployment tooling for the Sepolia testnet already in place. It's all public in the [repository](https://github.com/AugurProject/statoblast).
+
+## $REP
+
+Work on the post-fork token, [REPv2_Yes_1](https://etherscan.io/token/0xCf6A0A7826fa124B7705d6f3c675eAD76f1e540D), didn't stop when the Moon Fork ended. Since then, we've kept working with the explorers, wallets and data sites that display $REP so they show the right data and not figures from an older version, and nearly all of them now do. CoinMarketCap is the one still open, and we're in contact with their team to get its page updated.
+
+A specialist firm is also preparing a MiCA white paper for $REP, the document EU rules call for before a token can trade in the European Economic Area. It's in its final stages, and we expect it to be finished soon.
+
+## Next Quarter
+
+Augur Lituus keeps moving. With forking merged, development continues on the rest of the smart contracts, with more testing and refinement ahead. We'll keep reporting it the same way we did here, with merged pull requests and tests you can check yourself.
+
+We also want Augur in front of more people. Next quarter we'll work on getting Augur featured in more places, from podcasts and newsletters to the communities where builders already spend their time. Our aim is for more people to understand the problem we're working to solve: settling what really happened without handing the final say to any single party.
+
+An oracle only matters if apps use it. So we'll also spend more time talking with developers whose apps depend on settling real-world questions, to learn what it would take for them to integrate Augur. All of this is shaping our priorities for 2027.
+
+Also on the list:
+
+- Keep working with CoinMarketCap until its page shows the post-fork $REP.
+- Go through every platform that displays $REP again, MetaMask and Chainalysis included.
+- Keep improving augur.net based on what people ask us and where they get stuck.
+- Post more regularly on X, and make Discord a livelier place to talk about Augur.
+- Dark Florist continues its work on the fork layer, in the open.
+
+We'll keep sharing our progress as we go, including the parts we're still figuring out. And you don't have to wait for the next report: the work happens in the open on [GitHub](https://github.com/AugurProject), where you can watch it land week by week.
+
+## Join Us
+
+Thanks for following along this quarter. If you have questions about Augur, $REP or anything in this report, come find us on Discord or X. Everyone's welcome, and we're always around.
+
+[Discord](https://discord.gg/Y3tCZsSmz3) · [@AugurProject on X](https://x.com/AugurProject) · [augur.net](/)
+
+— The Lituus Foundation

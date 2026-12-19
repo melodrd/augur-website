@@ -9,7 +9,7 @@ The pages are reachable by URL and through links that already existed. They are 
 | URL | Here | Old source |
 |---|---|---|
 | `/blog/` | [blog/index.astro](../../src/pages/blog/index.astro) | `src/pages/blog/index.astro` |
-| `/blog/<post>/`, 16 posts | [src/content/blog](../../src/content/blog/), [blog/[slug].astro](../../src/pages/blog/[slug].astro) | `src/content/blog` |
+| `/blog/<post>/`, 16 ported posts and the Q4 2026 report | [src/content/blog](../../src/content/blog/), [blog/[slug].astro](../../src/pages/blog/[slug].astro) | `src/content/blog` |
 | `/rss.xml` | [rss.xml.ts](../../src/pages/rss.xml.ts) | `src/pages/rss.xml.ts` |
 | `/whitepapers/` | [whitepapers/index.astro](../../src/pages/whitepapers/index.astro) | `src/pages/whitepapers/index.astro` |
 | `/whitepapers/augur-v2/` and its 8 sections | [src/content/whitepaper-v2](../../src/content/whitepaper-v2/), [augur-v2/[...slug].astro](../../src/pages/whitepapers/augur-v2/[...slug].astro) | `src/content/whitepaper-v2` |

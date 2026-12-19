@@ -15,6 +15,7 @@ export const xPostSources = {
   'kraken-listing': { id: '2079209259019989011', label: 'Kraken lists the new token' },
   // The linked original includes historical migration instructions; the window is closed.
   'okx-bitpanda-migration': { id: '2082881323677426038', label: 'OKX and Bitpanda will migrate REP automatically', paragraphs: 2 },
+  'new-site': { id: '2131112737430454511', label: 'Augur’s new site, with the launch video' },
 } satisfies Record<string, XPostSource>;
 
 export type XPostKey = keyof typeof xPostSources;
