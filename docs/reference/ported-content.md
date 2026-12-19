@@ -46,6 +46,6 @@ The words are the old pages' words except where listed here.
 
 ## Links to these pages
 
-- [links.ts](../../src/data/links.ts): `archive`, `testingPastFuture`, `moonFork`, `q2Report`, `reboot` and `generalized` hold `/blog/` paths. `isExternal()` decides the ↗ wherever they render (About, both homepage designs' roadmaps, the live homepage's blog door, the REP page's Moon Fork link). FAQ labels mark ↗ by hand, so the two Moon Fork labels dropped it.
+- [links.ts](../../src/data/links.ts): `archive`, `testingPastFuture`, `moonFork`, `q3Report`, `q4Report`, `reboot` and `generalized` hold `/blog/` paths. `isExternal()` decides the ↗ wherever they render (About, both homepage designs' roadmaps, the live homepage's blog door, the REP page's Moon Fork link). FAQ labels mark ↗ by hand, so the two Moon Fork labels dropped it.
 - The Markdown copies in [public](../../public/) link to `/blog/` paths without ↗; see [markdown pages](markdown-pages.md).
 - The `/rss.xml` feed has the old title, description, language and items, with links built from `site` (`https://www.augur.net`).

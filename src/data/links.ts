@@ -28,6 +28,7 @@ export const links = {
   krakenAugurTicker: { url: "https://api.kraken.com/0/public/Ticker?pair=AUGURUSD", verified: true, source: "Kraken's public ticker for AUGUR/USD, checked 27 November 2026." },
   uniswapRepUsdc: { url: `https://app.uniswap.org/explore/pools/ethereum/${repUsdcPoolId}`, verified: true, source: "Uniswap v4 pool on Ethereum. Tokens and 0.99% fee verified on-chain on 27 November 2026." },
   repUsdcPoolStats: { url: `https://api.geckoterminal.com/api/v2/networks/eth/pools/${repUsdcPoolId}`, verified: true, source: "GeckoTerminal's volume for this pool ID, checked 27 November 2026." },
+  q4Report: { url: "/blog/q4-2026-progress-report/", verified: true, source: "Official Augur blog, Q4 2026: Steady Progress and Augur’s New Look, 1 January 2027 (src/content/blog)." },
   q3Report: { url: "/blog/q2-2026-progress-report/", verified: true, source: "Official Augur blog, Q3 2026: The Fork and What Comes Next, 1 October 2026. Ported page (src/content/blog)." },
   reboot: { url: "/blog/augur-reboot-2025/", verified: true, source: "Official Augur blog, Augur Reboot 2025 Roadmap, 1 April 2025. Ported page (src/content/blog)." },
   decade: { url: "/blog/augurs-decade/", verified: true, source: "Official Augur blog, Q4 2025: Augur's Decade, 2 January 2026: the fork crowdsourcer filled in October to December 2025. Ported page (src/content/blog)." },
