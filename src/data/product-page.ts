@@ -12,7 +12,7 @@ import { pages } from './navigation';
  * The page holds two things and marks them apart. It opens with an overview that names both, each in one tile.
  * Then the problem (elsewhere a vote decides, and a vote can be bought). Then Augur Lituus, the oracle: an opening
  * whose query is one wide box; the same question under attack, which the reader plays, round by round, to a fork;
- * and what corrupting it would cost, led by the attacker's loss. Then the fork layer, the foundation, on a band of
+ * and what corrupting it would cost, led by the attacker's loss. Then the forking layer, the foundation, on a band of
  * its own. A closing section of the page's own ends it. Motion throughout (the motion package), including as the
  * page scrolls. The page leaves the tenets to About, and the four steps, the use cases and the roadmap to the
  * homepage.
@@ -25,13 +25,13 @@ import { pages } from './navigation';
  * threshold forks. The whitepaper fixes no length for the challenge window, so the page gives none. No other
  * oracle is named (owner, 15 November 2026), and no code name (owner, 23 and 27 November 2026). */
 export const meta = {
-  title: 'Augur Lituus and the fork layer | Augur products',
-  description: 'Augur Lituus is the oracle for questions a price feed can’t answer. See how it settles a question, and the fork layer underneath.',
+  title: 'Augur Lituus and the forking layer | Augur products',
+  description: 'Augur Lituus is the oracle for questions a price feed can’t answer. See how it settles a question, and the forking layer underneath.',
 };
 
 /** The hero (owner, 27 November 2026: "One title, one subtext, one animation", alone on the first screen; then,
  * in the next review: "the hero should be abstract, something about aggregative truth. Use motion to create
- * something beautiful. Make Augur Lituus the focus on the copy as well. No need to mention the fork layer", which
+ * something beautiful. Make Augur Lituus the focus on the copy as well. No need to mention the forking layer", which
  * is shown at the end of the page). So the hero is Augur Lituus's alone: a title about
  * many people's knowledge becoming one answer, and one sentence that says what an oracle is and how this one
  * differs. The picture is abstract: scattered pieces gather into one square. Draft copy; the headline "An oracle,
@@ -301,7 +301,7 @@ export const how = {
   // escalation only if challenged, the fork is rare and only happens if the escalation gets to an end"). Each stage links to the
   // part of the page that shows it.
   // Since Augus's review (3 December 2026) the plain case ends first, at Final, and the fork comes after it, as the
-  // answer to "But what if Bob kept going?", leading into the fork layer's section. The fork keeps its number, 5,
+  // answer to "But what if Bob kept going?", leading into the forking layer's section. The fork keeps its number, 5,
   // and Final its tick. Augus called the challenge a dispute (§2.1); it is a challenge again (suggestion C, 4 December
   // 2026), the word of the homepage, the $REP page, the FAQ and Augus's own $REP mock. The fork's tag names what
   // starts it (suggestion G, after Augus's "Fork threshold reached"): the escalation becomes a fork when the next
@@ -365,7 +365,7 @@ export const how = {
   // end the answer goes out to the app; Alice has her stakes back, most of Bob's (80% of a losing stake goes to
   // the side that was right, whitepaper §4.3.1) and a reward out of the fee; the rest of the fee is burned
   // (§4.4.2). In the fork, holders move to the copy that is true (owner: "show the fork rep migrating to truthful
-  // universe"); one stays behind, as in the fork layer's own figure.
+  // universe"); one stays behind, as in the forking layer's own figure.
   // The scene's words. $REP is drawn as Green squares, one for 15 $REP, and the scene says so (owner, 27 November
   // 2026: "alice and bob are taking squares...out of nothing? show their squares and make it clear that it is
   // $REP i'd like green squares to represent rep"). Alice and Bob each hold some from the start; what they stake
@@ -408,7 +408,7 @@ export const how = {
   },
 } as const;
 
-/** The fork layer: what happens when most $REP backs the wrong answer (Augus, 3 December 2026: "it's about Augur
+/** The forking layer: what happens when most $REP backs the wrong answer (Augus, 3 December 2026: "it's about Augur
  * not being a KBC oracle", one where the Schelling point is "what do i think the majority will do" rather than "what do
  * I think the truth is"; "we need people to migrate based on their interpretation of truth ... This allows us to
  * force a cost against an attacker while also keeping those that 'vote' into a minority from taking punishment").
@@ -423,7 +423,7 @@ export const how = {
  * so the lead says the oracle's Yes branch keeps running, not the oracle itself; and every holder moves their $REP
  * (§4.2.2), so "Your $REP moves to" the truthful branch, not "stays on" it. The picture is the attacker's case: more
  * holders move to No than to Yes, and No's branch is then emptied of its value. No oracle is named (owner, 15
- * November 2026). With "Bring your own oracle." gone, the page no longer says what the fork layer offers other
+ * November 2026). With "Bring your own oracle." gone, the page no longer says what the forking layer offers other
  * oracle builders.
  * Since 5 December 2026 (owner: "i don't like floating text", "remove the 25% rep and 75% rep text", "maybe add one
  * follow up like the truthful branch keeps fine working rewarding its users ... and the wrong one even if the
@@ -456,11 +456,11 @@ export const fork = {
   // The closing line, in the two parts the band under the points sets one over the other (owner, 5 December 2026: "i
   // hate floating text this should be inside a component ... like under the three boxes like a band"). The words
   // are unchanged. The second part is suggestion A (4 December 2026): with "Bring your own oracle." gone, it is the
-  // one place that names the fork layer and says what it offers other oracles (its catalogue entry: "Different
+  // one place that names the forking layer and says what it offers other oracles (its catalogue entry: "Different
   // oracle designs can share the same REP, as long as they handle forking").
   note: [
     'Two holders can reach the same answer just by checking the trial results. Neither needs to guess what the other will do.',
-    'This is the fork layer: any oracle that can handle a fork can build on it and share $REP.',
+    'This is the forking layer: any oracle that can handle a fork can build on it and share $REP.',
   ],
 } as const;
 

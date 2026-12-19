@@ -1,4 +1,4 @@
-// Inlined in <head> (PageLayout.astro). A link to a section (/products/#fork-layer) lands on it while the page is
+// Inlined in <head> (PageLayout.astro). A link to a section (/products/#forking-layer) lands on it while the page is
 // still being parsed. The browser's own jump waits for the load event, after the page's deferred scripts, so the
 // top of the page showed for half a second or more and then, under `scroll-behavior:smooth`, the page glided
 // through every section to the target. Here the first paint waits until the target is in the document, where the

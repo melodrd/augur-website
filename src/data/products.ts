@@ -6,7 +6,7 @@ import { links } from './links';
  */
 export const showStatoblast = false;
 /** Controls Zoltar's sitewide catalogue entry (AUG73). The Products page describes it by its role only, as
- * "the fork layer", and does not read this switch (owner, 26 November 2026). */
+ * "the forking layer", and does not read this switch (owner, 26 November 2026). */
 export const showZoltar = false;
 /** Figma Products 219:81. Descriptions and statuses require maintainer review. */
 const allProducts = [
@@ -23,8 +23,8 @@ const allProducts = [
     detail: '', status: 'In development', builder: 'Dark Florist, with Lituus Foundation backing', design: '', codeLabel: 'In the Zoltar repository', paper: '', code: links.zoltarCode.url, needsReview: true },
 ] as const;
 export const zoltar = allProducts.find(product => product.id === 'zoltar')!;
-/** The fork layer by its role, for the Products page and the Products menu (owner, 27 November 2026: the page
+/** The forking layer by its role, for the Products page and the Products menu (owner, 27 November 2026: the page
  * explains it and the menu lists it, never by its code name). Its menu line is the catalogue's own tagline. This
  * is apart from `showZoltar`, which controls the entry under the code name. */
-export const forkLayer = { name: 'The fork layer', href: '/products/#fork-layer', tagline: zoltar.tagline } as const;
+export const forkingLayer = { name: 'The forking layer', href: '/products/#forking-layer', tagline: zoltar.tagline } as const;
 export const products = allProducts.filter(product => (showStatoblast || product.id !== 'augur-statoblast') && (showZoltar || product.id !== 'zoltar'));

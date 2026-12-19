@@ -67,9 +67,9 @@ export const fork = { share: 58, rep: '6.4 million', supply: '11 million' } as c
  * 2026, "C · Rows that open" from three drawn options). The first is the owner's pick from lettered options (26
  * November 2026; "the project" was too generic, since Augur Lituus is a project too), and its two paragraphs are the
  * owner's outline polished at the owner's direction (26 November 2026: the umbrella; Augur Lituus; Dark Florist's
- * fork layer and the prediction market built on it, which the owner chose to name here; the Lituus Foundation as
+ * forking layer and the prediction market built on it, which the owner chose to name here; the Lituus Foundation as
  * steward; the work public), then a paragraph for builders at the owner's request (integrate Augur Lituus, or build
- * an oracle on the fork layer). The fork layer's repository holds the base layer and a prediction market built on it,
+ * an oracle on the forking layer). The forking layer's repository holds the base layer and a prediction market built on it,
  * and a fork follows a dispute that escalates far enough; the second's line is the owner's words, and its two paragraphs
  * are the owner's own draft, polished (26 November 2026; launch "2027", where the FAQ says the second half of 2027). The third is the owner's
  * pick from lettered options (26 November 2026), in place of "is our breakthrough", since Dark Florist, not Augur,
@@ -79,26 +79,27 @@ export const fork = { share: 58, rep: '6.4 million', supply: '11 million' } as c
  * note that oracle designs which can handle forking may share the same token. "Every Augur product is built on top of
  * it" is the owner's statement (26 November 2026; also 23 and 25 November: Augur Lituus and the prediction market run
  * on it). The
- * fork layer is still in R&D under a code name, so the page uses this descriptive label and never the code name.
- * "The fork layer" is the owner's pick from lettered options (26 November 2026), in place of "the base layer"; its
- * repository calls it "the forkable oracle base layer".
+ * forking layer is still in R&D under a code name, so the page uses this descriptive label and never the code name.
+ * "The forking layer" is the owner's name for it (19 December 2026), which matches the repository's name,
+ * AugurForkingLayer; it renamed his pick from lettered options (26 November 2026) that had replaced "the base
+ * layer". The repository's own text calls it "the forkable oracle base layer".
  * The fourth row is Dark Florist, which had a section of its own until this version. Its prediction market is
- * named once, in the Augur row, as Dark Florist's own and built on the fork layer (owner, 26 November 2026; it had
+ * named once, in the Augur row, as Dark Florist's own and built on the forking layer (owner, 26 November 2026; it had
  * been kept off this section since 23 November). */
 export const names = {
   title: 'Which Augur is which.',
   lines: [
     { name: 'Augur', text: 'is the ecosystem.', more: [
-      'Think of Augur as the umbrella. Under it sit Augur Lituus, where anyone can ask and get an answer onchain with no middleman in charge, and Dark Florist’s products: the fork layer, and a user-facing prediction market built on top of it.',
-      'Anyone can build on Augur with these. Integrate Augur Lituus into an app, or build an oracle of your own on the fork layer: it shares the same $REP token, and the fork layer handles any disagreement that grows large enough to end in a fork.',
+      'Think of Augur as the umbrella. Under it sit Augur Lituus, where anyone can ask and get an answer onchain with no middleman in charge, and Dark Florist’s products: the forking layer, and a user-facing prediction market built on top of it.',
+      'Anyone can build on Augur with these. Integrate Augur Lituus into an app, or build an oracle of your own on the forking layer: it shares the same $REP token, and the forking layer handles any disagreement that grows large enough to end in a fork.',
       'The Lituus Foundation stewards all of it, funding the teams and coordinating their work. The design, the code and the progress are public.',
     ] },
     { name: 'Augur Lituus', text: 'is the decentralized truth machine.', more: [
       'Augur Lituus is the oracle being built with Augur’s core tenets in mind: decentralized, trustless, permissionless and censorship-resistant. Anyone can ask. Anyone can challenge. There is no middleman, and no one is in charge of the truth.',
       'Every answer is truth backed by $REP: anyone can answer by putting $REP behind it. Augur Lituus is in development now, with mainnet launch planned for 2027.',
     ] },
-    { name: 'The fork layer', text: 'is the bedrock.', more: [
-      'Building an oracle usually means building a token and a way to settle disputes from scratch. The fork layer takes care of both. Every Augur product is built on top of it, and any other oracle that can handle a fork can join them, sharing the same $REP token and falling back on its forks when an answer is disputed.',
+    { name: 'The forking layer', text: 'is the bedrock.', more: [
+      'Building an oracle usually means building a token and a way to settle disputes from scratch. The forking layer takes care of both. Every Augur product is built on top of it, and any other oracle that can handle a fork can join them, sharing the same $REP token and falling back on its forks when an answer is disputed.',
       'It records the questions, holds the $REP and runs the forks, but never picks an answer itself. When a dispute ends in a fork, even a dishonest majority can’t stop the honest side from carrying on.',
     ] },
   ],
@@ -107,13 +108,13 @@ export const names = {
 
 /** The fourth row: the owner's pick from lettered options (26 November 2026), in place of "is the team building it.".
  * Its two paragraphs are the owner's own angle, polished (26 November 2026: "a second development stream focused on
- * the developing the fork layer + its own user facing platform"). "In the open": the fork layer's repository is public
+ * the developing the forking layer + its own user facing platform"). "In the open": the forking layer's repository is public
  * on Dark Florist's GitHub. The row once ended with a link there; the owner had it removed (26 November 2026). */
 export const florist = {
   name: 'Dark Florist',
   text: 'is the independent team.',
   more: [
     'Dark Florist is an independent team funded by the Lituus Foundation. It is Augur’s second development stream, running alongside the work on Augur Lituus.',
-    'Its focus is the fork layer, and its own user-facing prediction market built on top of it. Both are built in the open.',
+    'Its focus is the forking layer, and its own user-facing prediction market built on top of it. Both are built in the open.',
   ],
 } as const;

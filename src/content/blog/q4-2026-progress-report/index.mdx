@@ -14,7 +14,7 @@ import XPostCard from '../../../components/blog/XPostCard.astro';
 
 When we published our last report, the Moon Fork was done and the migration window had closed. That chapter is behind us now, and this quarter our focus has been on building the next generation of Augur's oracle infrastructure.
 
-Much of that work went into Augur Lituus. On the technical side, the biggest step was finishing its forking process, which is now merged into the code. A fork is the last resort when a dispute can't be settled any other way, and almost 250 new automated tests now back it up. On the fork layer, Dark Florist focused on testing and checking its smart contracts. Both are developed in public repositories, so every change behind these numbers can be read line by line on [GitHub](https://github.com/AugurProject).
+Much of that work went into Augur Lituus. On the technical side, the biggest step was finishing its forking process, which is now merged into the code. A fork is the last resort when a dispute can't be settled any other way, and almost 250 new automated tests now back it up. On the forking layer, Dark Florist focused on testing and checking its smart contracts. Both are developed in public repositories, so every change behind these numbers can be read line by line on [GitHub](https://github.com/AugurProject).
 
 We also said we'd rebuild augur.net and give Augur a new look. Both are now live.
 
@@ -37,7 +37,7 @@ On the $REP side, most wallets, explorers and data sites now show the post-fork 
 
 The previous augur.net did its job well. It welcomed people back to Augur after years of quiet, and it explained what Augur has always stood for: settling real-world questions onchain, with no one in charge of the answer. For longtime holders, it was also the place to follow along as the work started up again.
 
-But Augur's work has grown a lot since then, and the site didn't keep up. Augur Lituus is taking shape as Augur's next-generation oracle. Alongside it, Dark Florist is building the fork layer that any oracle can build on, and its own prediction market on top. The old site's first screen still said "The Frontier of Prediction Markets", and it said very little about either of them.
+But Augur's work has grown a lot since then, and the site didn't keep up. Augur Lituus is taking shape as Augur's next-generation oracle. Alongside it, Dark Florist is building the forking layer that any oracle can build on, and its own prediction market on top. The old site's first screen still said "The Frontier of Prediction Markets", and it said very little about either of them.
 
 So we started over. The [new augur.net](/) opens with what Augur is: real-world answers for onchain apps, controlled by no one. Further down, the homepage follows one example question from start to finish. We checked every number in it against the [Augur Lituus whitepaper](/blog/the-augur-lituus-whitepaper/).
 
@@ -73,11 +73,11 @@ The numbers: [14 pull requests](https://github.com/AugurProject/Lituus-CS/pulls?
 
 ![A step chart of Augur Lituus automated tests in Q4 2026, rising from 319 on October 1 to 482 when the forking process was merged on November 11, and to 567 when tips were merged on December 8.](./tests.webp)
 
-### The fork layer
+### The forking layer
 
-Underneath Augur Lituus sits the fork layer, which Dark Florist is building. It may be the most fundamental piece of everything Augur is working on. The fork layer is a small, immutable base that records questions, holds $REP and runs forks, but never picks an answer itself. Any oracle that can handle a fork can be built on top of it and share the same $REP token, falling back on the fork layer when an answer is disputed. Augur Lituus is one of those oracles, and other teams can bring designs of their own. Whatever is built on top, the guarantee underneath stays the same: when a dispute ends in a fork, even a dishonest majority can't stop the honest side from carrying on.
+Underneath Augur Lituus sits the forking layer, which Dark Florist is building. It may be the most fundamental piece of everything Augur is working on. The forking layer is a small, immutable base that records questions, holds $REP and runs forks, but never picks an answer itself. Any oracle that can handle a fork can be built on top of it and share the same $REP token, falling back on the forking layer when an answer is disputed. Augur Lituus is one of those oracles, and other teams can bring designs of their own. Whatever is built on top, the guarantee underneath stays the same: when a dispute ends in a fork, even a dishonest majority can't stop the honest side from carrying on.
 
-This quarter, Dark Florist focused on making sure that foundation holds up. The team wrote down 62 properties its smart contracts must always keep, reached full line coverage in its tests, and started proving the most important ones formally, a mathematical check that goes further than testing. Alongside the fork layer, it kept building its own prediction market on top of it, with deployment tooling for the Sepolia testnet already in place. It's all public in the [repository](https://github.com/AugurProject/statoblast).
+This quarter, Dark Florist focused on making sure that foundation holds up. The team wrote down 62 properties its smart contracts must always keep, reached full line coverage in its tests, and started proving the most important ones formally, a mathematical check that goes further than testing. Alongside the forking layer, it kept building its own prediction market on top of it, with deployment tooling for the Sepolia testnet already in place. It's all public in the [repository](https://github.com/AugurProject/statoblast).
 
 ## $REP
 
@@ -99,7 +99,7 @@ Also on the list:
 - Go through every platform that displays $REP again, MetaMask and Chainalysis included.
 - Keep improving augur.net based on what people ask us and where they get stuck.
 - Post more regularly on X, and make Discord a livelier place to talk about Augur.
-- Dark Florist continues its work on the fork layer, in the open.
+- Dark Florist continues its work on the forking layer, in the open.
 
 We'll keep sharing our progress as we go, including the parts we're still figuring out. And you don't have to wait for the next report: the work happens in the open on [GitHub](https://github.com/AugurProject), where you can watch it land week by week.
 

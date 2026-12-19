@@ -17,20 +17,20 @@ The four tenets Augur is built on.
 
 ## Which Augur is which.
 
-- **Augur** is the ecosystem. Think of Augur as the umbrella. Under it sit Augur Lituus, where anyone can ask and get an answer onchain with no middleman in charge, and Dark Florist's products: the fork layer, and a user-facing prediction market built on top of it.
+- **Augur** is the ecosystem. Think of Augur as the umbrella. Under it sit Augur Lituus, where anyone can ask and get an answer onchain with no middleman in charge, and Dark Florist's products: the forking layer, and a user-facing prediction market built on top of it.
 
-  Anyone can build on Augur with these. Integrate Augur Lituus into an app, or build an oracle of your own on the fork layer: it shares the same $REP token, and the fork layer handles any disagreement that grows large enough to end in a fork.
+  Anyone can build on Augur with these. Integrate Augur Lituus into an app, or build an oracle of your own on the forking layer: it shares the same $REP token, and the forking layer handles any disagreement that grows large enough to end in a fork.
 
   The Lituus Foundation stewards all of it, funding the teams and coordinating their work. The design, the code and the progress are public.
 - **Augur Lituus** is the decentralized truth machine. Augur Lituus is the oracle being built with Augur's core tenets in mind: decentralized, trustless, permissionless and censorship-resistant. Anyone can ask. Anyone can challenge. There is no middleman, and no one is in charge of the truth.
 
   Every answer is truth backed by $REP: anyone can answer by putting $REP behind it. Augur Lituus is in development now, with mainnet launch planned for 2027.
-- **The fork layer** is the bedrock. Building an oracle usually means building a token and a way to settle disputes from scratch. The fork layer takes care of both. Every Augur product is built on top of it, and any other oracle that can handle a fork can join them, sharing the same $REP token and falling back on its forks when an answer is disputed.
+- **The forking layer** is the bedrock. Building an oracle usually means building a token and a way to settle disputes from scratch. The forking layer takes care of both. Every Augur product is built on top of it, and any other oracle that can handle a fork can join them, sharing the same $REP token and falling back on its forks when an answer is disputed.
 
   It records the questions, holds the $REP and runs the forks, but never picks an answer itself. When a dispute ends in a fork, even a dishonest majority can't stop the honest side from carrying on.
 - **Dark Florist** is the independent team. Dark Florist is an independent team funded by the Lituus Foundation. It is Augur's second development stream, running alongside the work on Augur Lituus.
 
-  Its focus is the fork layer, and its own user-facing prediction market built on top of it. Both are built in the open.
+  Its focus is the forking layer, and its own user-facing prediction market built on top of it. Both are built in the open.
 
 [Explore products](/products.md)
 

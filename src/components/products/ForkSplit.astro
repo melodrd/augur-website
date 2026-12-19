@@ -6,7 +6,7 @@
  * The two places draw a branch differently:
  *   in the last step of "How it works" (`step`) a branch is its name over its holders, and a holder that left the
  *   bar leaves an open square there, as it does in a wallet of the step scene;
- *   in the fork layer's section a branch is a wide tile: its name, its holders beside it at the tile's far end,
+ *   in the forking layer's section a branch is a wide tile: its name, its holders beside it at the tile's far end,
  *   as in the bar, and under them what happens there, in sentences (`says`). Nothing is written outside a tile,
  *   and a branch says no share: its squares are its share (owner, 5 December 2026: "i don't like floating text",
  *   "remove the 25% rep and 75% rep text"). A holder that left the bar is gone from it, with no outline, and
@@ -27,7 +27,7 @@
  *   enough, each on two where they are not, so no tile is a line ahead of the other.
  * The component is the drawing only, in its finished state. Whoever shows it moves it:
  *   in the step, the stage's script, through the marks every step uses (`data-token`, `data-then`);
- *   in the section, ForkLayer.astro's script, through `data-slot`, `data-holder`, `data-copy` and `data-say`.
+ *   in the section, ForkingLayer.astro's script, through `data-slot`, `data-holder`, `data-copy` and `data-say`.
  * Its sizes are custom properties, so the step sets it smaller, and they follow the room the drawing is given, not
  * the screen: its box is a size container, and each narrower room has its own set. In a narrow room the section's
  * branches stand one under the other on a rail down from the bar, so that their sentences keep their width. */
