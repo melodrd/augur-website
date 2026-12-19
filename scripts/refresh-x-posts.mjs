@@ -19,8 +19,8 @@ function plainText(node) {
   if (node.type !== 'element' || ['script', 'style'].includes(node.tagName)) return '';
   if (node.tagName === 'br') return '\n';
   const text = node.children.map(plainText).join('');
-  // Keep the words in mentions and cashtags, but not the media links that trail oEmbed excerpts.
-  return node.tagName === 'a' && /^pic\.(?:twitter|x)\.com\//i.test(text.trim()) ? '' : text;
+  // Keep the words in mentions and cashtags, but not the media links or bare t.co links in oEmbed excerpts.
+  return node.tagName === 'a' && /^(?:pic\.(?:twitter|x)\.com|https:\/\/t\.co)\//i.test(text.trim()) ? '' : text;
 }
 
 function sourcePath(href) {
