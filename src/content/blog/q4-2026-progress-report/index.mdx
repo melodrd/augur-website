@@ -17,7 +17,7 @@ import XPostCard from '../../../components/blog/XPostCard.astro';
 
 - **Website:** The new augur.net follows one question from start to finish and adds a dedicated $REP page and a rewritten FAQ.
 - **Brand:** We updated Augur v2’s color palette and published the logos, $REP icon, typefaces and usage guidelines in one place.
-- **Augur Lituus:** We merged 14 pull requests, including the full forking process on November 11. The test suite grew from 319 to 567 tests.
+- **Augur Lituus:** We merged 16 pull requests, including the full forking process on November 11. The test suite grew from 319 to 592 tests.
 - **Forking layer:** Dark Florist documented 62 contract rules, tested every line of code and began proving the most important rules mathematically.
 - **$REP:** Most platforms now show the post-fork token. CoinMarketCap’s update is pending, and the MiCA white paper is nearly complete.
 
@@ -59,13 +59,13 @@ All of it lives in the [development branch](https://github.com/AugurProject/Litu
 |---|---|
 | October | [Payouts at the same rate in every branch](https://github.com/AugurProject/Lituus-CS/pull/48) when a question forks, [stakes on other open questions returned](https://github.com/AugurProject/Lituus-CS/pull/52) in the branch the holder chooses, and [query tokens carried across a fork](https://github.com/AugurProject/Lituus-CS/pull/54) |
 | November | The [full forking process](https://github.com/AugurProject/Lituus-CS/pull/45), merged on November 11, with the [forking rules](https://github.com/AugurProject/Lituus-CS/pull/56) and [fee calculations](https://github.com/AugurProject/Lituus-CS/pull/59) moved into separate parts of the code, and [signed approvals](https://github.com/AugurProject/Lituus-CS/pull/55) so staking $REP needs one transaction instead of two |
-| December | [Tips](https://github.com/AugurProject/Lituus-CS/pull/60) that anyone can put on an unanswered question |
+| December | [Tips](https://github.com/AugurProject/Lituus-CS/pull/60) that anyone can put on an unanswered question, and Augur Lituus [built directly on the forking layer's published interface](https://github.com/AugurProject/Lituus-CS/pull/61) instead of a copy of it |
 
 An [automated test](https://github.com/AugurProject/Lituus-CS/blob/dabd773f332d6408125b5e4de1cc4d0550a57d2a/test/invariant/Multiverse.fork.invariant.t.sol#L284-L302) also checks that a fork can never create or erase query tokens.
 
-The numbers: [14 pull requests](https://github.com/AugurProject/Lituus-CS/pulls?q=is%3Apr+is%3Amerged+merged%3A2026-10-06..2026-12-08) were merged between October 6 and December 8, and the automated test suite went from [319 tests](https://github.com/AugurProject/Lituus-CS/tree/6898050f6e385e284b8ca4fedb95c3935e00faaf/test) at the start of October to [567](https://github.com/AugurProject/Lituus-CS/tree/dabd773f332d6408125b5e4de1cc4d0550a57d2a/test) by mid-December.
+The numbers: [16 pull requests](https://github.com/AugurProject/Lituus-CS/pulls?q=is%3Apr+is%3Amerged+merged%3A2026-10-01..2026-12-17) were merged between October 1 and December 17, and the automated test suite went from [319 tests](https://github.com/AugurProject/Lituus-CS/tree/6898050f6e385e284b8ca4fedb95c3935e00faaf/test) at the start of October to [592](https://github.com/AugurProject/Lituus-CS/tree/734954df9a8b3aad78db08038f6e0c33e499cb78/test) by December 17.
 
-![A step chart of Augur Lituus automated tests in Q4 2026, rising from 319 on October 1 to 482 when the forking process was merged on November 11, and to 567 when tips were merged on December 8.](./tests.webp)
+![Automated tests in Augur Lituus in Q4 2026, in two parts. First, a field of 592 small squares, one for each test: 319 grey squares for the tests that existed on 1 October and 273 green squares for those added by 17 December. Below it, a bar shows what the 273 new tests cover: 142 forking, 47 tips, 39 approvals and 45 other.](./tests.webp)
 
 ### The forking layer
 
