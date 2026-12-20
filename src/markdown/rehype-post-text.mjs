@@ -1,4 +1,4 @@
-import { visit } from 'unist-util-visit';
+import { SKIP, visit } from 'unist-util-visit';
 
 /** Blog posts: marks text blocks the post page styles (src/pages/blog/[slug].astro), without changing words.
  * - A paragraph that is only italic text is a standfirst before the first section heading, and a sign-off
@@ -13,6 +13,8 @@ export default function rehypePostText() {
 		if (!path.includes('/src/content/blog/')) return;
 		let seenHeading = false;
 		visit(tree, (node) => {
+			// A summary comes before the article's standfirst and first section.
+			if (node.type === 'mdxJsxFlowElement' && node.name === 'PostSummary') return SKIP;
 			if (node.type === 'element' && node.tagName === 'h2') seenHeading = true;
 			if (node.type === 'element' && node.tagName === 'p') {
 				const kids = node.children.filter((child) => !blank(child));

@@ -9,11 +9,28 @@ topic: moon-fork
 featuredImage: ./featured-image.webp
 ---
 
+import PostSummary from '../../../components/blog/PostSummary.astro';
 import ProseCard from '../../../components/content/ProseCard.astro'
 
 <ProseCard>
-**MIGRATION CLOSED** — The fork and migration described in this post are complete. This post is preserved as published; treat its tooling, dates, and instructions as historical context, not current guidance. For the current record, see the [FAQ](/faq/).
+**MIGRATION CLOSED** — The fork and migration described in this post are complete. The tools, dates and instructions below are historical. For the current record, see the [FAQ](/faq/).
 </ProseCard>
+
+<PostSummary>
+
+## Summary
+
+- **Fork trigger:** Micah Zoltu raised enough REP to test what happens when a single dispute round reaches 2.5% of the REP supply.
+- **Two stages:** The plan called for escalating rounds of staking, followed by a 60-day window for holders to move REP to their chosen outcome.
+- **Exchanges:** The Foundation contacted 17 exchanges about migrating customer balances and planned a public tracker for their responses.
+- **Dispute funding:** Micah planned to stake 200,000 REP on the wrong answer. Holders could choose whether to stake against him.
+- **Settled markets:** The planned fork left winning shares in finalized v1 and v2 markets untouched. Holders could still redeem them for DAI or ETH.
+
+</PostSummary>
+
+Most disputes on Augur end when one side stops putting up REP. The community has now raised enough REP to keep a dispute going until the protocol forks.
+
+That matters even if you sit out every dispute round. A fork affects where your REP can be used, and who handles the move depends on whether you hold it in your own wallet or on an exchange.
 
 ## ⚖️ What is the fork, and why does it matter?
 

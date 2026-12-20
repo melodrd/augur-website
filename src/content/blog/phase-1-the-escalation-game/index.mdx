@@ -8,19 +8,28 @@ topic: moon-fork
 featuredImage: ./featured-image.webp
 ---
 
+import PostSummary from '../../../components/blog/PostSummary.astro';
 import ProseCard from '../../../components/content/ProseCard.astro'
 
 <ProseCard>
 **ARCHIVED RECORD** — The escalation and migration phases described in this post are complete. The linked tools and guide are historical references, not current instructions. For the current record, see the [FAQ](/faq/).
 </ProseCard>
 
-Did the Artemis II Mission successfully liftoff in the first week of April?
+<PostSummary>
 
-Augur is undergoing an end-to-end test of its 2020 dispute mechanism, including the fork backstop. Future Augur implementations will differ from Augur v2 (2020), but this test demonstrates the core escalation-and-fork pattern that has always made Augur distinct.
+## Summary
 
-The benefit of Augur is that it doesn't require any layered security councils, token votes, multisigs, or vetoes. It's a permissionless incentive design that's open for anybody to participate in, and roughly works by making truth profitable.
+- **Week five:** Micah Zoltu had funded the fifth round of the Artemis II dispute and raised enough REP to push it all the way to a fork.
+- **Winning a round:** If a challenge falls short before time runs out, the last answer stands. Losing stakes fund a 40% return for the winning side.
+- **Fork threshold:** Augur v2 doubles the required stake each round. At 2.5% of the REP supply, a fork takes the place of further bidding.
 
-This is important because prediction market resolution should be done in a way that doesn't require trusting any party to act honestly.
+</PostSummary>
+
+Artemis II lifted off in the first week of April. Five weeks into a dispute over that launch, why is Augur still taking stakes on the answer?
+
+Micah Zoltu deliberately challenged the result to test a mechanism built into Augur v2 in 2020. In each round, anyone can put up REP to challenge the current answer. The cost rises with every round, and the chance to win REP from the losing side gives people a reason to challenge a false claim.
+
+No security council, token vote, multisig or veto decides when the dispute ends. Either one side stops raising enough REP or the protocol forks. Future versions of Augur will change the rules of individual rounds while keeping that basic design.
 
 ![Augur dispute mechanism](./image-2.webp)
 
@@ -46,6 +55,8 @@ Since the escalation game will be how most people interact with Augur during nor
 The game works by flipping outcomes back and forth until one side fails to raise an escalating amount of capital during its timed round. At that point, the oracle resolves to the undisputed outcome and pays a +40% return from the losers pot. (Some is burned)
 
 The 40% profit motive makes it easier to fundraise against manipulation, because people are likelier to side with the truth. This pits an attacker, who has to stake their own capital on a blatant lie, against the entire open market that is trying to take their money.
+
+### The fork threshold
 
 The rounds don't go on forever though, because then an infinitely rich actor could always win with 0 cost. Instead, in a high-enough round, the protocol activates the fork backstop and changes its strategy from "Try to outspend the attacker" to "Make them lose as much as possible". But that's Phase 2 (which is 3 weeks away) and the content of a future post.
 

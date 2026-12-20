@@ -8,23 +8,30 @@ topic: moon-fork
 featuredImage: ./featured-image.webp
 ---
 
+import PostSummary from '../../../components/blog/PostSummary.astro';
 import ProseCard from '../../../components/content/ProseCard.astro'
 
 <ProseCard>
-**MIGRATION CLOSED** — The August 1 deadline and migration instructions described in this post are historical. The Moon Fork migration window closed on August 3, 2026; this post is preserved as published, not current guidance. For the current record, see the [FAQ](/faq/).
+**MIGRATION CLOSED** — The August 1 deadline and migration instructions described in this post are historical. The Moon Fork migration window closed on August 3, 2026. For the current record, see the [FAQ](/faq/).
 </ProseCard>
 
-*Three things are happening at once: the Moon Fork is running live, Augur Lituus has moved into development, and the Foundation is backing a second attempt at the resolution problem.*
+<PostSummary>
 
-Augur has spent long stretches out of the news. Three things are happening at once.
+## Summary
 
-The Moon Fork is live. For the first time in the protocol's history, Augur's fork mechanism is running as the dispute process of last resort, and participants are making choices with their own tokens on the line. Holders of REP, the protocol's dispute token, are inside the migration window, and what they do before August 1, 2026, matters.
+- **Disputed payouts:** Three Polymarket disputes show how ambiguous rules and conflicts of interest can affect who gets paid after an event.
+- **Moon Fork:** Holders contributed about 200,000 REP to test Augur v2’s fork mechanism on a real market about the Artemis II launch.
+- **Attack costs:** Under the paper’s assumptions, forcing a false result costs 134% of fully diluted token value in Augur Lituus versus 92% in v2.
+- **Dark Florist:** The Foundation funded an independent team to build a censorship-resistant prediction market and research its own oracle.
+- **ChainSafe:** ChainSafe began building Augur Lituus in public, with the Foundation reviewing the code against the whitepaper.
 
-At the same time, Augur Lituus, the redesigned oracle we published as a whitepaper in January, has moved from research into development, with ChainSafe now engineering the implementation. It returns to the problem Augur has worked on from the beginning: establishing the truth of real-world events without a central authority empowered to decide it on everyone's behalf. This time the mechanism is rebuilt for prediction platforms and other applications beyond Augur itself.
+</PostSummary>
 
-The Foundation is also backing a second attempt at the problem: Dark Florist, an independent team working on a censorship-resistant prediction market and its own line of oracle research.
+*When someone stands to profit from the wrong answer, who decides what actually happened?*
 
-Everything else here is context for those three facts, and the context starts with the question Augur was built around: when someone stands to profit from the wrong answer, who decides what actually happened?
+That question has been with Augur from the start. After years of relative quiet, the protocol is putting its answer to the test. The Moon Fork is the first time a dispute on Augur has reached the point where holders choose which version of the protocol to carry forward by moving their REP.
+
+The same question shapes what we’re building next. ChainSafe is implementing the Augur Lituus design we published in January, so other applications can use Augur to settle disputes. The Foundation is also funding Dark Florist’s independent work on a censorship-resistant prediction market and an oracle of its own.
 
 ## The resolution problem
 

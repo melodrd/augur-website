@@ -1,0 +1,47 @@
+---
+// Keep the heading in Markdown so it appears in Contents and Copy for AI.
+// Keep legacy links to a post's previous overview alongside the heading's own slug.
+interface Props { id?: string }
+const { id } = Astro.props;
+---
+<div class="post-summary" id={id}>
+  <slot />
+</div>
+<style>
+  .post-summary{
+    margin-bottom:32px;
+    padding:clamp(16px,4vw,24px);
+    scroll-margin-top:128px;
+    border:1px solid var(--outline);
+    background:var(--web-quiet);
+    overflow-wrap:anywhere;
+  }
+  /* Reserve the green squares for the list. */
+  :global(.post-text .post-prose) .post-summary :global(h2){
+    margin:0;
+    font-size:20px;
+    line-height:28px;
+  }
+  :global(.post-text .post-prose) .post-summary :global(h2)::before{content:none}
+  :global(.post-text .post-prose) .post-summary :global(ul){
+    margin-top:12px;
+    padding:18px 0 0 1em;
+    border-top:1px solid var(--outline);
+    font-size:16px;
+    line-height:25px;
+    text-wrap:pretty;
+  }
+  :global(.post-text .post-prose) .post-summary :global(li+li){margin-top:24px}
+  .post-summary :global(li)::marker{color:var(--primary)}
+  .post-summary :global(strong){font:600 15px/25px var(--font-heading)}
+  @media(max-width:660px){
+    .post-summary{margin-bottom:24px}
+    :global(.post-text .post-prose) .post-summary :global(h2){font-size:18px;line-height:24px}
+    :global(.post-text .post-prose) .post-summary :global(ul){padding-top:16px;font-size:15px;line-height:23px}
+    .post-summary :global(strong){font-size:14px;line-height:23px}
+  }
+  @media print{
+    .post-summary{background:none}
+    .post-summary :global(li){break-inside:avoid}
+  }
+</style>

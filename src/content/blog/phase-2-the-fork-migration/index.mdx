@@ -8,35 +8,29 @@ topic: moon-fork
 featuredImage: ./featured-image.webp
 ---
 
+import PostSummary from '../../../components/blog/PostSummary.astro';
 import ProseCard from '../../../components/content/ProseCard.astro'
 
 <ProseCard>
-**MIGRATION CLOSED** — The migration window described below ended on August 3, 2026. This post is preserved as published; treat it as a historical record, not as current guidance. The window cannot be reopened, so anyone offering to migrate or recover REP now is running a scam. For where things stand, see the [FAQ](/faq/).
+**MIGRATION CLOSED** — The migration window described below ended on August 3, 2026. The instructions below are historical. The window cannot be reopened, so anyone offering to migrate or recover REP now is running a scam. For where things stand, see the [FAQ](/faq/).
 </ProseCard>
 
-Did the Artemis II Mission successfully lift off in the first week of April?
+<PostSummary id="tldr">
 
-Recent controversies have made one thing clear:
+## Summary
 
-A prediction market is only as safe as the process that resolves it.
+- **Escalation:** The Artemis II dispute drew enough REP through successive staking rounds to trigger a fork and open the migration window.
+- **Custody:** People with REP in their own wallets handled migration themselves. Each exchange decided whether to migrate customer balances.
+- **Migration:** Holders could move REP one way at a 1:1 ratio until August 3, 2026. The Foundation chose Yes because Artemis II lifted off.
+- **Cost of an attack:** An attacker risks losing the value of the REP they spend if users and developers choose the branch backing the true answer.
 
-Not every market can be written perfectly in advance. But when criteria are ambiguous, the answer should come from a fair, standard process known ahead of time, not an improvised one after traders have already placed their bets.
+</PostSummary>
 
-Augur was built around that model: open economic incentives instead of discretionary intervention.
+The dispute over the Artemis II launch has reached the point where staking more REP can no longer settle it. After two months of escalating stakes, Augur v2 has split into separate branches, one for each possible answer.
 
-## TL;DR
+Until now, only people who chose to stake had to pick a side. In this second phase, every REP holder chooses which answer to back by moving their tokens to the corresponding branch.
 
-Augur is testing its fork design and Phase 2 just started: a two-month migration to a new token.
-
-All REP holders must migrate or be left behind with a worthless version of REP.
-
-If you hold REP, migrate by August 3: [https://6.augurfork.eth.limo/#/migration](https://6.augurfork.eth.limo/#/migration)
-
-The foundation has migrated its holdings and added liquidity to the new token: [REPv2_Yes_1 on Etherscan](https://etherscan.io/token/0xcf6a0a7826fa124b7705d6f3c675ead76f1e540d)
-
-This is a test of Augur v2's 2020 dispute mechanism and a live demonstration of the escalation-and-fork design that future Augur systems, including Lituus, are currently building around.
-
-This is what gives the protocol economic security: REP holders move value into the token corresponding with truth, while any attacker is left holding REP tied to a false outcome that the market should not value.
+Artemis II did lift off, so the answer here is clear. Other markets can be harder to call. Traders need to know how a dispute will be settled before they place their bets. The rules built into Augur v2 in 2020 let holders move value away from a false outcome even if an attacker funds every round. Augur Lituus builds on that same design.
 
 ![REP migration](./image-2.webp)
 
@@ -55,7 +49,7 @@ Phase 1 is now complete.
 
 The Escalation Game did what it was supposed to do. REP was staked on competing outcomes, the rounds escalated, and enough capital was raised to push the system into the fork. The 40% incentive for raising capital was proven to be enough.
 
-Now Phase 2 begins.
+Phase 2 opens a two-month window for REP holders to [migrate their tokens](https://6.augurfork.eth.limo/#/migration). The Foundation has already moved its holdings to the Yes branch and added liquidity for [REPv2_Yes_1](https://etherscan.io/token/0xcf6a0a7826fa124b7705d6f3c675ead76f1e540d).
 
 ![Phase 2 begins](./image-3.webp)
 
