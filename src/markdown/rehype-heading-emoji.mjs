@@ -1,9 +1,9 @@
 import { visit } from 'unist-util-visit';
 import { leadingEmojiLength } from './emoji.mjs';
 
-/** MDX: drops the decorative emoji that open blog headings ("## 🔥 Q4 Summary"). The old site swapped
+/** MDX: drops the decorative emoji that open blog headings ("## 🔥 Q3 Summary"). The old site swapped
  * them for React-rendered Phosphor icons; the port shows the heading text only. Runs before Astro's
- * heading ids, so anchors stay as they were (#q4-summary). */
+ * heading ids, so anchors stay as they were (#q3-summary). */
 export default function rehypeHeadingEmoji() {
 	return (tree) => {
 		visit(tree, 'element', (node) => {

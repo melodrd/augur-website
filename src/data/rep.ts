@@ -3,7 +3,7 @@ import { pages } from './navigation';
 import { rep as example } from './walkthrough';
 
 /** Proposed mechanism: January 2026 Augur Lituus whitepaper. The worked example's amounts
- * are shared with the walkthrough. Historical migration counts come from the Q3 2026 report. */
+ * are shared with the walkthrough. Historical migration counts come from the Q2 2026 report. */
 export const repPageReview = { needsReview: true, source: 'Draft copy, 27 November 2026: a first set was accepted as a whole; what was written after the owner’s reviews that day has not been reviewed.' } as const;
 
 /** The current token, as the Lituus Foundation's contract reference lists it. */
@@ -193,7 +193,7 @@ export const holding = {
   rare: { lead: 'Forks are rare by design.', rest: 'One may never happen.' },
 } as const;
 
-/** Token versions in the FAQ’s history and the Q3 report. */
+/** Token versions in the FAQ’s history and the Q2 report. */
 export const lineage = {
   title: 'Which $REP is which.',
   lead: 'A contract upgrade and the Moon Fork explain why several tokens still carry the REP name.',
