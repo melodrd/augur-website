@@ -8,9 +8,9 @@ export interface Milestone {id:string;date:string;label:string;status:string;tit
 export const roadmap:Milestone[]=[
  {id:'reboot',date:'2025',label:'Augur reboots',status:'Completed',title:'Augur starts again.',body:'The Lituus Foundation restarted Augur in March 2025. In May it proposed Generalized Augur: a universal, permissionless oracle for any application.',links:[{label:'Read the mission',href:'/about/'}],evidence:'posts'},
  {id:'whitepaper',date:'January 2026',label:'Whitepaper',status:'Completed',title:'The design, published.',body:'The whitepaper explains how Augur Lituus works and what it would cost to force a false answer out of it. Then it runs the same numbers for other oracle designs.',links:[{label:'Read the whitepaper',key:'whitepaper'}],evidence:'paper'},
- {id:'moon-fork',date:'August 2026',label:'Moon Fork',status:'Completed',title:'A fork, run live.',body:"Augur v2's fork mechanism completed its first live run on Ethereum mainnet. It split Augur into one universe per answer; REP holders migrated to the one they backed, and Yes won.",links:[{label:'Read the Q3 2026 report',key:'q3Report'}],evidence:'fork'},
- {id:'implementation',date:'Now',label:'Implementation',status:'In progress',title:'Building Augur Lituus.',body:'ChainSafe is turning the whitepaper into working code, one piece at a time. The first milestones were completed in July 2026.',links:[{label:'Follow the build',key:'lituusCode'},{label:'Q3 2026 report',key:'q3Report'}],evidence:'build'},
- {id:'testing',date:'2027',label:'Testing & audits',status:'Up next',title:'Tested and audited.',body:'An oracle matters most when someone wants it to lie. So before any app relies on Augur Lituus, the code gets tested and audited.',links:[{label:'Read the Q3 2026 report',key:'q3Report'}],evidence:'checks'},
+ {id:'moon-fork',date:'August 2026',label:'Moon Fork',status:'Completed',title:'A fork, run live.',body:"Augur v2's fork mechanism completed its first live run on Ethereum mainnet. It split Augur into one universe per answer; REP holders migrated to the one they backed, and Yes won.",links:[{label:'Read the Q2 2026 report',key:'q2Report'}],evidence:'fork'},
+ {id:'implementation',date:'Now',label:'Implementation',status:'In progress',title:'Building Augur Lituus.',body:'ChainSafe is turning the whitepaper into working code, one piece at a time. The first milestones were completed in July 2026.',links:[{label:'Follow the build',key:'lituusCode'},{label:'Q2 2026 report',key:'q2Report'}],evidence:'build'},
+ {id:'testing',date:'2027',label:'Testing & audits',status:'Up next',title:'Tested and audited.',body:'An oracle matters most when someone wants it to lie. So before any app relies on Augur Lituus, the code gets tested and audited.',links:[{label:'Read the Q2 2026 report',key:'q2Report'}],evidence:'checks'},
  {id:'launch',date:'2027',label:'Launch',status:'Then',title:'Ready for applications.',body:'Anyone who needs onchain truth can ask Augur Lituus, from a prediction market settling a bet to a person asking if an event happened.',links:[{label:'Talk to us',href:'/contact/'}],evidence:'apps'},
 ];
 export const roadmapHref=(link:RoadmapLink)=>link.key?links[link.key].url:link.href!;
@@ -29,10 +29,10 @@ export const roadmapBuild=['Plan','Write','Test','Review'] as const;
  * time, rests full and clears back to the built ones (melo, 29 Nov 2026: fewer pieces, filling up slowly). */
 export const roadmapPieces=['Ask','Report','Resolve','Dispute','Fork'] as const;
 export const roadmapBlocks=roadmapPieces.length,roadmapBuilt=3;
-/** The Moon Fork's two universes: REPv2 migrated to each, as the Q3 2026 report (1 October 2026) and the onchain count give it. The fork report of 5 August 2026 gives the same count since 10 December 2026. `rep` is whole REP, counted up as the bar draws
+/** The Moon Fork's two universes: REPv2 migrated to each, as the Q2 2026 report (1 October 2026) and the onchain count give it. The fork report of 5 August 2026 gives the same count since 10 December 2026. `rep` is whole REP, counted up as the bar draws
  * (melo, 29 Nov 2026); `share` is the bar's width, and No's is a sliver. */
 export const roadmapFork=[{name:'Yes universe',rep:6398081,share:'100%'},{name:'No universe',rep:1786,share:'.028%'}] as const;
-/** "Before launch" on Testing & audits: three gates, one word each (the Q3 2026 report: tested, audited,
+/** "Before launch" on Testing & audits: three gates, one word each (the Q2 2026 report: tested, audited,
  * documented; the plain-language walkthrough is a goal in it). Each had a line under its word until melo asked for
  * less noise (29 Nov 2026); the story beside the figure says the rest. */
 export const roadmapChecks=['Tested','Audited','Explained'] as const;

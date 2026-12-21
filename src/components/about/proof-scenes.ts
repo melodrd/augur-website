@@ -163,7 +163,7 @@ const SCENES: Record<ProofKind, Scene> = {
 
   // The status: the quarterly reports (melo, 6 December 2026: "draw the reports"), in place of a chart whose blank
   // bars suggested some unnamed figure growing. Two report sheets labelled with the two quarters published so far
-  // (Q2 and Q3 2026, on the blog) and, beside them, the next one, which lands: it drops in, a Green light settles
+  // (Q1 and Q2 2026, on the blog) and, beside them, the next one, which lands: it drops in, a Green light settles
   // under it and its lines are written one by one; it is held, fades, and lands again. Its label says Next, not a
   // quarter, since it is not out. The loop opens on it landed and written, which is the finished picture.
   status: { P: 5.2, start: 2.8, build({ S, set, to, jump, rect, group, glow }) {
@@ -173,7 +173,7 @@ const SCENES: Record<ProofKind, Scene> = {
     const label = (x: number, words: string, cls: string, parent?: Mark) => { const mark = S('text', { x, y: Y - 9, class: cls }, parent); mark.text = words; return mark; };
     const text = (x: number, [y, width]: [number, number], cls: string, parent?: Mark) => S('path', { d: `M${x + 9} ${Y + y}h${width}`, class: cls, pathLength: 1 }, parent);
     const sheet = (x: number, head: string, parent?: Mark) => { rect(x, Y, W, H, 'p-sheet', parent); rect(x + 9, Y + 11, 22, 5, head, parent); LINES.forEach(line => text(x, line, 'p-text', parent)); };
-    ['Q2 2026', 'Q3 2026'].forEach((quarter, i) => { label(place(i), quarter, 'p-label'); sheet(place(i), 't-ink'); });
+    ['Q1 2026', 'Q2 2026'].forEach((quarter, i) => { label(place(i), quarter, 'p-label'); sheet(place(i), 't-ink'); });
     const x = place(2), halo = glow(x + W / 2, Y + H, 72);
     const next = group(); set(next, { translate: px(0, -22), opacity: 0 });
     label(x, 'Next', 'p-label lit', next); sheet(x, 't-lit', next);

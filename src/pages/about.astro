@@ -66,7 +66,7 @@ const meanings = [
 // keeps the plain arrow: `offSite` leaves out addresses on the site itself.
 const liveBlog = new URL(`${links.archive.url}?topic=progress-report`, Astro.site).href;
 const offSite = (href: string) => isExternal(href) && !href.startsWith(String(Astro.site));
-// What anyone can check, each with who does it (Augur blog, 21 July 2026; Q3 2026 report). One fact per tile, and
+// What anyone can check, each with who does it (Augur blog, 21 July 2026; Q2 2026 report). One fact per tile, and
 // none the page says elsewhere (melo, 6 December 2026): what the design covers (the whitepaper's §§2–5, its cost
 // to corrupt in §5.3), where the contracts are built, and the quarterly reports.
 const proofs = [
@@ -84,7 +84,7 @@ const spine = [
  { id: 'y2027', label: '2027' },
  { id: 'proof', label: 'Check it yourself' },
 ];
-// Augur is back (Q3 2026 report: "the project's quieter years"; restart in March 2025), set as then and now:
+// Augur is back (Q2 2026 report: "the project's quieter years"; restart in March 2025), set as then and now:
 // the owner's pick from six drawn options (24 November 2026), after throwing out a rail of dates, a fact list,
 // a grid of figures and a plain headline over a paragraph. The two sentences under the headline are the owner's
 // pick from lettered options written on the owner's own draft ("Back with the mission of establishing the truth
